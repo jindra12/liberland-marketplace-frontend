@@ -153,6 +153,11 @@ const orders = {
     getLink: () => "/orders",
 };
 
+const pay = {
+    route: "/pay",
+    getLink: () => "/pay",
+};
+
 const ventures = {
     route: "/ventures",
     getLink: () => "/ventures",
@@ -198,6 +203,7 @@ export const routes = {
     cart,
     order,
     orders,
+    pay,
     ventures,
     unsubscribe,
     authCallback,

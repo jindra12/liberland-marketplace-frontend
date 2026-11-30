@@ -7,6 +7,9 @@ import { getAccessToken } from "../gqlFetcher";
 
 import { buildSignOutParameters } from "./auth/utils";
 import { buildAccountMenuItems, hasAnyLoggedInServer, parseAccountMenuValue } from "./authButton/utils";
+import { useCartSecrets } from "./cart/cartSecrets";
+import { removeCartSecretForServer } from "./cart/utils";
+import type { EndpointAction } from "./EndpointAuthAction/types";
 import { useEndpointAuthAction } from "./EndpointAuthAction/useEndpointAuthAction";
 
 type LoginButtonSelectProps = {
@@ -16,6 +19,14 @@ type LoginButtonSelectProps = {
 
 export const LoginButtonSelect: React.FunctionComponent<LoginButtonSelectProps> = (props) => {
     const { urls, runWithTargetAuthUrl } = useEndpointAuthAction();
+    const [, setCartSecrets] = useCartSecrets();
+    // Saved cart access is per browser, so the next person to sign in must not inherit this server's cart.
+    const buildSignOutAction =
+        (serverUrl: string): EndpointAction =>
+        async (currentAuth) => {
+            setCartSecrets((current) => removeCartSecretForServer(current, serverUrl));
+            await currentAuth.signoutRedirect(buildSignOutParameters(props.returnTo));
+        };
     const hasLoggedInServer = hasAnyLoggedInServer(urls);
     const loginEndpoints = urls.filter((endpoint) => !getAccessToken(endpoint.value));
     const logoutEndpoints = urls.filter((endpoint) => Boolean(getAccessToken(endpoint.value)));
@@ -43,9 +54,7 @@ export const LoginButtonSelect: React.FunctionComponent<LoginButtonSelectProps> 
                 return;
             }
 
-            await runWithTargetAuthUrl(parsed.targetAuthUrl, async (currentAuth) => {
-                await currentAuth.signoutRedirect(buildSignOutParameters(props.returnTo));
-            });
+            await runWithTargetAuthUrl(parsed.targetAuthUrl, buildSignOutAction(parsed.targetAuthUrl));
         },
     };
 
@@ -67,9 +76,7 @@ export const LoginButtonSelect: React.FunctionComponent<LoginButtonSelectProps> 
                         return;
                     }
 
-                    await runWithTargetAuthUrl(onlyEndpoint.value, async (currentAuth) => {
-                        await currentAuth.signoutRedirect(buildSignOutParameters(props.returnTo));
-                    });
+                    await runWithTargetAuthUrl(onlyEndpoint.value, buildSignOutAction(onlyEndpoint.value));
                 }}
             >
                 <span className="LoginButton__label">{label}</span>

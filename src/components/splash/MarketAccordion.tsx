@@ -142,17 +142,21 @@ export const MarketAccordion: React.FunctionComponent = () => {
                             gap={12}
                             className={md ? "MarketAccordion__header" : "MarketAccordionMobile__header"}
                         >
-                            <Link
-                                to={item.route}
-                                className={`MarketAccordion__titleLink MarketAccordion__titleLink--${item.key.startsWith("posts-") ? "posts" : item.key}`}
-                            >
-                                <Typography.Title
-                                    level={2}
-                                    className={`MarketAccordion__title${item.key.startsWith("posts-") && item.key !== firstPostKey ? " screen-reader-only" : ""}`}
-                                >
+                            {/* Later post groups keep a screen-reader heading but no invisible, focusable link. */}
+                            {item.key.startsWith("posts-") && item.key !== firstPostKey ? (
+                                <Typography.Title level={2} className="MarketAccordion__title screen-reader-only">
                                     {item.title}
                                 </Typography.Title>
-                            </Link>
+                            ) : (
+                                <Link
+                                    to={item.route}
+                                    className={`MarketAccordion__titleLink MarketAccordion__titleLink--${item.key.startsWith("posts-") ? "posts" : item.key}`}
+                                >
+                                    <Typography.Title level={2} className="MarketAccordion__title">
+                                        {item.title}
+                                    </Typography.Title>
+                                </Link>
+                            )}
                         </Flex>
                         {item.body}
                     </section>

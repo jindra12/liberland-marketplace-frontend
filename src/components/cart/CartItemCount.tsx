@@ -1,11 +1,10 @@
 import * as React from "react";
 
 import { Tag } from "antd";
-import useLocalStorage from "use-local-storage";
 
 import { useCartBySecretQuery } from "../hooks";
 
-import { CART_SECRETS_INDEX_KEY, CartSecretEntry } from "./cartSecrets";
+import { useCartSecrets } from "./cartSecrets";
 
 type CartItemCountProps = {
     productId: string;
@@ -15,7 +14,7 @@ type CartItemCountProps = {
 };
 export const CartItemCount: React.FunctionComponent<CartItemCountProps> = (props) => {
     const hideWhenZero = props.hideWhenZero === undefined ? true : props.hideWhenZero;
-    const [cartSecrets] = useLocalStorage<CartSecretEntry[]>(CART_SECRETS_INDEX_KEY, []);
+    const [cartSecrets] = useCartSecrets();
     const cartSecret = React.useMemo(
         () => (cartSecrets || []).find((entry) => entry.url === props.serverURL)?.secret || "",
         [cartSecrets, props.serverURL],
