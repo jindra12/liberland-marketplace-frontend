@@ -24,7 +24,8 @@ export const useMarketAccordion = () => {
     const ventures = useListStartupsQuery({ page: 1, limit: 7 });
     const tribes = useListIdentitiesQuery({ page: 1, limit: 7 });
     const posts = usePopularPostsQuery({ page, limit: MARKET_ACCORDION_POSTS_QUERY_LIMIT, sort: "-likeCount" });
-    const postItems = useAccumulatedDocs(posts.data?.Posts?.docs, page);
+    // Rank each page on its own and append it, so loading more never reshuffles posts already on screen.
+    const postItems = useAccumulatedDocs(getPopularPosts(posts.data?.Posts?.docs || []), page);
     const { urls } = useEndpointContext();
 
     return {
@@ -34,7 +35,7 @@ export const useMarketAccordion = () => {
         ventures,
         tribes,
         posts,
-        postItems: getPopularPosts(postItems),
+        postItems,
         hasSyndication: urls.length > 1,
         loadMorePosts: () => setPage(page + 1),
     };

@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import useLocalStorage from "use-local-storage";
-import { CART_SECRETS_INDEX_KEY, type CartSecretEntry } from "../../cart/cartSecrets";
+import { useCartSecrets } from "../../cart/cartSecrets";
 import type { URL as EndpointUrl } from "../../../types";
 import { enableOrInsertEndpoint, getDefaultEndpointUrls } from "../../endpoints/utils";
 import { mergeCheckoutCartSecrets, readCheckoutHandoff } from "./utils";
@@ -16,7 +16,7 @@ export const useCheckoutHandoff = () => {
         ),
     );
     const [accepted, setAccepted] = useState(false);
-    const [, setCartSecrets] = useLocalStorage<CartSecretEntry[]>(CART_SECRETS_INDEX_KEY, []);
+    const [, setCartSecrets] = useCartSecrets();
     const [, setUrls] = useLocalStorage<EndpointUrl[]>("endpoints.urls", getDefaultEndpointUrls());
 
     useEffect(() => {

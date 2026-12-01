@@ -1,10 +1,9 @@
 import * as React from "react";
 import { useQueries } from "@tanstack/react-query";
-import useLocalStorage from "use-local-storage";
 import type { ListProductsQuery } from "../../generated/graphql";
 import { CartBySecretDocument, CartBySecretQuery, CartBySecretQueryVariables } from "../../generated/graphql";
 import { gqlFetcher } from "../../gqlFetcher";
-import { CartSecretEntry, CART_SECRETS_INDEX_KEY } from "./cartSecrets";
+import { EMPTY_CART_SECRETS, useCartSecrets } from "./cartSecrets";
 
 type ProductDoc = NonNullable<NonNullable<ListProductsQuery["Products"]>["docs"]>[number];
 type CartDoc = NonNullable<NonNullable<CartBySecretQuery["Carts"]>["docs"]>[number];
@@ -20,10 +19,8 @@ export type CartSummary = {
     totalQuantity: number;
 };
 
-const EMPTY_CART_SECRETS: CartSecretEntry[] = [];
-
 export const useCartItems = () => {
-    const [storedEntries] = useLocalStorage<CartSecretEntry[]>(CART_SECRETS_INDEX_KEY, EMPTY_CART_SECRETS);
+    const [storedEntries] = useCartSecrets();
     const entries = storedEntries ?? EMPTY_CART_SECRETS;
 
     const queries = useQueries({

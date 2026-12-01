@@ -6,7 +6,6 @@ import { HomeOutlined, ReloadOutlined } from "@ant-design/icons";
 import { Button, Collapse, Flex, Typography } from "antd";
 
 import { routes } from "../../routes";
-import { RouteButton } from "../RouteButton";
 import { StorageResetPrompt } from "../shared/StorageResetPrompt";
 
 import { ErrorBoundaryScope } from "./trackRuntimeError";
@@ -35,9 +34,10 @@ export const RuntimeErrorState: React.FunctionComponent<RuntimeErrorStateProps> 
                     <Button type="primary" icon={<ReloadOutlined />} onClick={props.onRetry}>
                         Try again
                     </Button>
-                    <RouteButton to={routes.home.route} icon={<HomeOutlined />}>
+                    {/* A full page load resets the error boundary even when the crash happened on the home route. */}
+                    <Button href={routes.home.route} icon={<HomeOutlined />}>
                         Back to marketplace
-                    </RouteButton>
+                    </Button>
                     <Button type="text" onClick={() => window.location.reload()}>
                         Reload page
                     </Button>

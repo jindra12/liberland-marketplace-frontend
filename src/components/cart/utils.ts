@@ -28,6 +28,9 @@ export const notifyCartSecretsChanged = (entries: CartSecretEntry[]) => {
 export const getCartSecretForServer = (cartSecrets: CartSecretEntry[] | null | undefined, serverURL: string) =>
     (cartSecrets || []).find((entry) => entry.url === serverURL)?.secret || "";
 
+export const removeCartSecretForServer = (cartSecrets: CartSecretEntry[] | null | undefined, serverURL: string) =>
+    (cartSecrets || []).filter((entry) => entry.url !== serverURL);
+
 export const buildAddToCartProductKey = (productId: string, variantId?: string) =>
     `${productId}${ADD_TO_CART_PRODUCT_KEY_SEPARATOR}${variantId || ""}`;
 

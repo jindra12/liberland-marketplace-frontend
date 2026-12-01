@@ -243,7 +243,7 @@ const Main: React.FunctionComponent = () => {
                                 })}
                                 path={routes.order.route}
                             />
-                            <Route path="/pay" Component={suspense(HostedCheckout, { trackPage: true })} />
+                            <Route path={routes.pay.route} Component={suspense(HostedCheckout, { trackPage: true })} />
                             <Route
                                 Component={suspense(Startups, {
                                     trackPage: true,

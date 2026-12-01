@@ -3,7 +3,6 @@ import * as React from "react";
 import { useQueryClient } from "@tanstack/react-query";
 
 import { Form, message, type ButtonProps, type FormInstance } from "antd";
-import useLocalStorage from "use-local-storage";
 
 import type { Cart, MeUserQuery } from "../../generated/graphql";
 import { useCartBySecretQuery } from "../hooks";
@@ -15,7 +14,7 @@ import {
     buildProductParameterSelectionMapFromFormValues,
     buildSelectedProductParametersInput,
 } from "../productParameters/utils";
-import { CART_SECRETS_INDEX_KEY, type CartSecretEntry } from "./cartSecrets";
+import { useCartSecrets } from "./cartSecrets";
 import {
     areProductParameterSelectionMapsEqual,
     buildAddToCartButtonClassName,
@@ -28,6 +27,7 @@ import {
     getInitialCartQuantity,
     getParameterDefinitionsForCartItem,
     clampCartQuantity,
+    removeCartSecretForServer,
 } from "./utils";
 import { useCartMutationContext } from "./CartMutationContext";
 import { useCreateCartMutation, useUpdateCartMutation } from "../hooks";
@@ -43,7 +43,7 @@ type SharedAddToCartStateProps = {
 };
 
 export const useAddToCartSharedState = (props: SharedAddToCartStateProps) => {
-    const [cartSecrets] = useLocalStorage<CartSecretEntry[]>(CART_SECRETS_INDEX_KEY, []);
+    const [cartSecrets] = useCartSecrets();
     const cartSecret = React.useMemo(
         () => getCartSecretForServer(cartSecrets, props.serverURL),
         [cartSecrets, props.serverURL],
@@ -120,7 +120,7 @@ export const useAddToCartIncrementFormState = (props: AddToCartIncrementStatePro
     const sharedState = useAddToCartSharedState(props);
     const queryClient = useQueryClient();
     const [messageApi, messageContextHolder] = message.useMessage();
-    const [cartSecrets, setCartSecrets] = useLocalStorage<CartSecretEntry[]>(CART_SECRETS_INDEX_KEY, []);
+    const [cartSecrets, setCartSecrets] = useCartSecrets();
     const createCart = useCreateCartMutation();
     const updateCart = useUpdateCartMutation();
     const { isMutating, setIsMutating } = useCartMutationContext();
@@ -168,7 +168,7 @@ export const useAddToCartIncrementFormState = (props: AddToCartIncrementStatePro
         const createdSecret = result.createCart?.secret;
         if (createdSecret) {
             const nextEntries = [
-                ...(cartSecrets || []).filter((entry) => entry.url !== props.serverURL),
+                ...removeCartSecretForServer(cartSecrets, props.serverURL),
                 {
                     url: props.serverURL,
                     secret: createdSecret,

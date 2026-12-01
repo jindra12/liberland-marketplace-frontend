@@ -16,7 +16,7 @@ export interface LoginSuccessMessageWatcherProps {
 
 export const LoginSuccessMessageWatcher: React.FunctionComponent<LoginSuccessMessageWatcherProps> = (props) => {
     const location = useLocation();
-    const [loginSuccessPending, setLoginSuccessPending] = useSessionStorage<boolean>(
+    const [loginSuccessPending, , removeLoginSuccessPending] = useSessionStorage<boolean>(
         LOGIN_SUCCESS_MESSAGE_STORAGE_KEY,
         false,
     );
@@ -31,8 +31,8 @@ export const LoginSuccessMessageWatcher: React.FunctionComponent<LoginSuccessMes
         }
 
         props.messageApi.success("You were logged in successfully.");
-        setLoginSuccessPending(false);
-    }, [loginSuccessPending, location.pathname, props.messageApi, setLoginSuccessPending]);
+        removeLoginSuccessPending();
+    }, [loginSuccessPending, location.pathname, props.messageApi, removeLoginSuccessPending]);
 
     return null;
 };

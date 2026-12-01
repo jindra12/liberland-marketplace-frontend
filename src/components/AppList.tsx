@@ -107,9 +107,8 @@ export const AppList = <TItem,>(props: AppListProps<TItem>) => {
                             />
                         ) : undefined;
                         const actions = props.renderItem["actions"]?.(item);
-                        const actionContent = [like, actions].filter(Boolean);
                         const wrappedActions =
-                            actionContent.length > 0 ? (
+                            like || actions ? (
                                 <Flex
                                     wrap
                                     justify={md ? "flex-end" : undefined}
@@ -117,7 +116,8 @@ export const AppList = <TItem,>(props: AppListProps<TItem>) => {
                                     gap="12px"
                                     className={`AppList__actions${md ? "" : " AppList__actions--stacked"}`}
                                 >
-                                    {actionContent}
+                                    {like}
+                                    {actions}
                                 </Flex>
                             ) : undefined;
                         const cover = props.renderItem["cover"]?.(item);

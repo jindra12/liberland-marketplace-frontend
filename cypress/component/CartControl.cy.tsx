@@ -3,16 +3,11 @@ import { Flex } from "antd";
 import { MAIN_SERVER_URL, COOP_SERVER_URL } from "../support/component-tests/constants";
 import { mountWithProviders } from "../support/component-tests/direct";
 import { AddToCartButton } from "../../src/components/cart/AddToCartButton";
-import { CART_SECRETS_INDEX_KEY } from "../../src/components/cart/cartSecrets";
+import { CART_SECRETS_INDEX_KEY, parseCartSecrets, readStoredCartSecret } from "../../src/components/cart/cartSecrets";
 
 const mountCartControl = (clearStorage = true) => {
     mountWithProviders(
-        <AddToCartButton
-            productId="product-harbor-lantern"
-            serverURL={MAIN_SERVER_URL}
-            me={[]}
-            hideBuyNowButton
-        />,
+        <AddToCartButton productId="product-harbor-lantern" serverURL={MAIN_SERVER_URL} me={[]} hideBuyNowButton />,
         {
             route: "/cart-control",
             clearStorage,
@@ -107,18 +102,89 @@ describe("cart control", () => {
         });
         mountWithProviders(
             <Flex vertical gap={16}>
-                <AddToCartButton productId="product-harbor-lantern" serverURL={MAIN_SERVER_URL} me={[]} hideBuyNowButton />
-                <AddToCartButton productId="product-coop-toolkit" serverURL={COOP_SERVER_URL} me={[]} hideBuyNowButton />
+                <AddToCartButton
+                    productId="product-harbor-lantern"
+                    serverURL={MAIN_SERVER_URL}
+                    me={[]}
+                    hideBuyNowButton
+                />
+                <AddToCartButton
+                    productId="product-coop-toolkit"
+                    serverURL={COOP_SERVER_URL}
+                    me={[]}
+                    hideBuyNowButton
+                />
             </Flex>,
             {
                 route: "/cart-control",
-                setup: (win) => win.localStorage.setItem(CART_SECRETS_INDEX_KEY, JSON.stringify([
-                    { url: MAIN_SERVER_URL, secret: "alpha-secret" },
-                    { url: COOP_SERVER_URL, secret: "coop-secret" },
-                ])),
+                setup: (win) =>
+                    win.localStorage.setItem(
+                        CART_SECRETS_INDEX_KEY,
+                        JSON.stringify([
+                            { url: MAIN_SERVER_URL, secret: "alpha-secret" },
+                            { url: COOP_SERVER_URL, secret: "coop-secret" },
+                        ]),
+                    ),
             },
         );
         cy.wait(["@mainCartCapability", "@coopCartCapability"]);
         cy.get(".AddToCartButton__compact").first().screenshot("cart-capability-control");
+    });
+
+    it("recovers an entirely malformed saved-cart array and creates a usable cart", () => {
+        mountWithProviders(
+            <AddToCartButton productId="product-harbor-lantern" serverURL={MAIN_SERVER_URL} me={[]} hideBuyNowButton />,
+            {
+                setup: (win) =>
+                    win.localStorage.setItem(
+                        CART_SECRETS_INDEX_KEY,
+                        JSON.stringify([
+                            null,
+                            false,
+                            42,
+                            "invalid",
+                            [],
+                            {},
+                            { url: MAIN_SERVER_URL },
+                            { url: MAIN_SERVER_URL, secret: null },
+                            { url: MAIN_SERVER_URL, secret: 42 },
+                            { url: 42, secret: "invalid-secret" },
+                            { url: "", secret: "invalid-secret" },
+                            { url: MAIN_SERVER_URL, secret: "" },
+                        ]),
+                    ),
+            },
+        );
+        cy.window().then((win) => {
+            expect(parseCartSecrets(win.localStorage.getItem(CART_SECRETS_INDEX_KEY)!)).to.deep.equal([]);
+            expect(readStoredCartSecret(MAIN_SERVER_URL)).to.equal("");
+        });
+        addProductToCart();
+        cy.window().then((win) => {
+            const entries = parseCartSecrets(win.localStorage.getItem(CART_SECRETS_INDEX_KEY)!);
+            expect(entries).to.have.length(1);
+            expect(entries[0].url).to.equal(MAIN_SERVER_URL);
+            expect(entries[0].secret).to.be.a("string").and.not.equal("");
+        });
+    });
+
+    it("treats the whole saved-cart list as empty when one entry is invalid", () => {
+        const stored = JSON.stringify([
+            { url: MAIN_SERVER_URL, secret: "alpha-secret" },
+            { url: COOP_SERVER_URL, secret: "coop-secret" },
+            null,
+        ]);
+        expect(parseCartSecrets(stored)).to.deep.equal([]);
+        mountWithProviders(
+            <AddToCartButton productId="product-harbor-lantern" serverURL={MAIN_SERVER_URL} me={[]} hideBuyNowButton />,
+            {
+                setup: (win) => win.localStorage.setItem(CART_SECRETS_INDEX_KEY, stored),
+            },
+        );
+        cy.get('button[aria-label="Add to cart"]').should("be.visible").and("not.be.disabled");
+        cy.window().then(() => {
+            expect(readStoredCartSecret(MAIN_SERVER_URL)).to.equal("");
+            expect(readStoredCartSecret(COOP_SERVER_URL)).to.equal("");
+        });
     });
 });

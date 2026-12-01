@@ -1,14 +1,29 @@
 import { useNavigate } from "react-router-dom";
 
-import { useMutation } from "@tanstack/react-query";
+import { useMutation, useQuery } from "@tanstack/react-query";
 
-import { useCompanyByIdQuery } from "../hooks";
+import {
+    CompanyByIdDocument,
+    type CompanyByIdQuery,
+    type CompanyByIdQueryVariables,
+} from "../../generated/graphql";
+import { publicGqlPartialFetcher } from "../../publicGqlFetcher";
+import { routes } from "../../routes";
 
 import { createHostedSession } from "./utils";
 
 export const useHostedCheckout = (serverUrl: string, companyId: string, productId: string | null, quantity: number) => {
     const navigate = useNavigate();
-    const company = useCompanyByIdQuery({ id: companyId, url: serverUrl });
+    // Guest checkout stays on the public fetcher: no saved access token, cookies, or analytics.
+    const company = useQuery({
+        queryKey: ["HostedCheckoutRecipient", serverUrl, companyId],
+        queryFn: () =>
+            publicGqlPartialFetcher<CompanyByIdQuery, CompanyByIdQueryVariables>(
+                CompanyByIdDocument,
+                { id: companyId },
+                serverUrl,
+            ),
+    });
     const payment = useMutation({
         mutationFn: (values: { amount?: number }) =>
             createHostedSession(
@@ -20,7 +35,7 @@ export const useHostedCheckout = (serverUrl: string, companyId: string, productI
             ),
         onSuccess: (session) => {
             const query = new URLSearchParams({ serverUrl, session: session.sessionId });
-            navigate(`/pay?${query}`);
+            navigate(`${routes.pay.route}?${query}`);
         },
     });
 

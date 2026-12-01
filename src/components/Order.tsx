@@ -11,7 +11,7 @@ import { useSessionStorage, useTimeout } from "usehooks-ts";
 
 import { routes } from "../routes";
 
-import { CART_SECRETS_INDEX_KEY, CartSecretEntry } from "./cart/cartSecrets";
+import { useCartSecrets } from "./cart/cartSecrets";
 import { CartSummary, useCartItems } from "./cart/useCartItems";
 import { useEndpointContext } from "./EndpointContext";
 import { useCreateOrderMutation, useDeleteCartMutation, useMeUserQuery, useUpdateOrderMutation } from "./hooks";
@@ -37,7 +37,7 @@ const OrderContent: React.FunctionComponent = () => {
         [],
     );
     const [showPaymentSuccess, setShowPaymentSuccess] = React.useState(false);
-    const [, setCartSecrets] = useLocalStorage<CartSecretEntry[]>(CART_SECRETS_INDEX_KEY, []);
+    const [, setCartSecrets] = useCartSecrets();
     const [savedShippingAddress, setSavedShippingAddress] = useLocalStorage<AddressWithEmail | undefined>(
         SAVED_SHIPPING_ADDRESS_STORAGE_KEY,
         undefined,
