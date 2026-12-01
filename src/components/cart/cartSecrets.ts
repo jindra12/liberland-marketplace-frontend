@@ -1,4 +1,5 @@
 import useLocalStorage from "use-local-storage";
+import { z } from "zod";
 
 export const CART_SECRETS_INDEX_KEY = "cart.secrets";
 
@@ -9,10 +10,17 @@ export type CartSecretEntry = {
 
 export const EMPTY_CART_SECRETS: CartSecretEntry[] = [];
 
-/** Saved cart access can be stale or edited by hand; anything other than a list means no saved carts. */
+const cartSecretsSchema = z.array(
+    z.object({
+        url: z.string().min(1),
+        secret: z.string().min(1),
+    }),
+);
+
+/** Treat an invalid saved cart list as empty. */
 export const parseCartSecrets = (stored: string): CartSecretEntry[] => {
-    const parsed = JSON.parse(stored);
-    return Array.isArray(parsed) ? parsed : EMPTY_CART_SECRETS;
+    const result = cartSecretsSchema.safeParse(JSON.parse(stored));
+    return result.success ? result.data : EMPTY_CART_SECRETS;
 };
 
 const CART_SECRETS_STORAGE_OPTIONS = { parser: parseCartSecrets };
