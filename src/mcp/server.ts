@@ -441,6 +441,14 @@ export const createNswapMcpServer = (
         return textResult(await call("delete_entity", args));
     });
 
+    server.registerTool("transfer_company", {
+        description: "Administrators only: transfer a company on the selected backend to another user of that backend, with the products, jobs, and ventures under it that the previous owner created. Published and draft content stay as they are. Requires explicit confirmation.",
+        inputSchema: { ...backendSchema.shape, companyId: z.string().min(1), newOwnerId: z.string().min(1), confirmation: z.literal(true) },
+    }, async (args) => {
+        requireAuthorization(authorization);
+        return textResult(await call("transfer_company", args));
+    });
+
     server.registerTool("like_entity", {
         description: "Like or unlike a company, product, job, venture, identity, post, or comment through the backend MCP server.",
         inputSchema: { ...backendSchema.shape, entity: z.enum(["companies", "products", "jobs", "ventures", "identities", "posts", "comments"]), id: z.string().min(1), liked: z.boolean() },
