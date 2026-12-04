@@ -7,8 +7,11 @@ import { routes } from "../routes";
 import { RouteButton } from "./RouteButton";
 import { SearchButton } from "./SearchButton";
 import { MarketAccordion } from "./splash/MarketAccordion";
+import { useMarketAccordion } from "./splash/useMarketAccordion";
 
 const Splash: React.FunctionComponent = () => {
+    const model = useMarketAccordion();
+
     return (
         <Flex vertical gap={32} className="SplashPage">
             <Flex vertical gap={16} className="SplashPage__hero">
@@ -30,7 +33,7 @@ const Splash: React.FunctionComponent = () => {
                 </Flex>
             </Flex>
             <Flex vertical className="SplashPage__sections">
-                <MarketAccordion />
+                <MarketAccordion model={model} />
             </Flex>
         </Flex>
     );

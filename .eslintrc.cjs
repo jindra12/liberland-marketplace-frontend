@@ -85,6 +85,7 @@ module.exports = {
                 "src/components/Splash.tsx",
                 "src/components/Startups.tsx",
                 "src/components/Syndication.tsx",
+                "src/components/TribeHome.tsx",
                 "src/components/Unsubscribe/*.tsx",
                 "src/components/detail/*.tsx",
                 "src/components/edit/*.tsx",

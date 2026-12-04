@@ -1,0 +1,2 @@
+export const TRIBE_HOME_SECTION_LIMIT = 7;
+export const TRIBE_HOME_POSTS_LIMIT = 20;

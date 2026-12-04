@@ -1,8 +1,38 @@
+import type React from "react";
 import type { ReactNode } from "react";
+
+import type { CompanyCard } from "../cards/CompanyCard";
+import type { IdentityCard } from "../cards/IdentityCard";
+import type { JobCard } from "../cards/JobCard";
+import type { ProductServiceCard } from "../cards/ProductServiceCard";
+import type { StartupCard } from "../cards/StartupCard";
+import type { PostDoc } from "../shared/post/types";
 
 export interface MarketSection {
     key: string;
     title: string;
     route: string;
     body: ReactNode;
+}
+
+export interface MarketSectionData<TItem> {
+    items: TItem[];
+    isLoading: boolean;
+}
+
+export interface MarketPostsData extends MarketSectionData<PostDoc> {
+    hasMore: boolean;
+    loadMore: () => void;
+    refetch: () => void;
+}
+
+/** What the homepage accordion renders, whichever feed (whole marketplace or one tribe) supplies it. */
+export interface MarketAccordionModel {
+    products: MarketSectionData<React.ComponentProps<typeof ProductServiceCard>["items"][number]>;
+    companies: MarketSectionData<React.ComponentProps<typeof CompanyCard>["items"][number]>;
+    jobs: MarketSectionData<React.ComponentProps<typeof JobCard>["items"][number]>;
+    ventures: MarketSectionData<React.ComponentProps<typeof StartupCard>["items"][number]>;
+    tribes: MarketSectionData<React.ComponentProps<typeof IdentityCard>["items"][number]>;
+    posts: MarketPostsData;
+    hasSyndication: boolean;
 }

@@ -25,6 +25,7 @@ const Syndicate = React.lazy(() => import("./components/Syndicate"));
 const Job = React.lazy(() => import("./components/detail/JobDetail"));
 const Company = React.lazy(() => import("./components/detail/CompanyDetail"));
 const Identity = React.lazy(() => import("./components/detail/IdentityDetail"));
+const TribeHome = React.lazy(() => import("./components/TribeHome"));
 const ProductService = React.lazy(() => import("./components/detail/ProductServiceDetail"));
 const Post = React.lazy(() => import("./components/detail/PostDetail"));
 const CommentDetail = React.lazy(() => import("./components/comments/CommentDetail"));
@@ -157,6 +158,13 @@ const Main: React.FunctionComponent = () => {
                                     serverUrlGuard: true,
                                 })}
                                 path={routes.tribes.detail.route}
+                            />
+                            <Route
+                                Component={suspense(TribeHome, {
+                                    trackPage: true,
+                                    serverUrlGuard: true,
+                                })}
+                                path={routes.tribes.home.route}
                             />
                             <Route
                                 Component={suspense(ProductService, {

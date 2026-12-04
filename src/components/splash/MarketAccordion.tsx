@@ -16,58 +16,53 @@ import { AnimatedIn } from "../shared/AnimatedIn/AnimatedIn";
 
 import { MARKET_ACCORDION_POST_SLICES } from "./constants";
 import { SyndicationSection } from "./SyndicationSection";
-import type { MarketSection } from "./types";
-import { useMarketAccordion } from "./useMarketAccordion";
+import type { MarketAccordionModel, MarketSection } from "./types";
 import { isMarketAccordionSectionEnabled } from "./utils";
 
-export const MarketAccordion: React.FunctionComponent = () => {
+type MarketAccordionProps = {
+    model: MarketAccordionModel;
+};
+
+export const MarketAccordion: React.FunctionComponent<MarketAccordionProps> = (props) => {
     const { md } = Grid.useBreakpoint();
-    const model = useMarketAccordion();
+    const model = props.model;
     const sections = [
         {
             key: "products",
             title: "Products",
             route: routes.productsServices.route,
             body: (
-                <ProductServiceCard
-                    items={model.products.data?.Products?.docs || []}
-                    loading={model.products.isLoading}
-                />
+                <ProductServiceCard items={model.products.items} loading={model.products.isLoading} />
             ),
-            enabled: isMarketAccordionSectionEnabled(model.products, model.products.data?.Products?.docs?.length ?? 0),
+            enabled: isMarketAccordionSectionEnabled(model.products, model.products.items.length),
         },
         {
             key: "companies",
             title: "Companies",
             route: routes.companies.route,
-            body: (
-                <CompanyCard items={model.companies.data?.Companies?.docs || []} loading={model.companies.isLoading} />
-            ),
-            enabled: isMarketAccordionSectionEnabled(
-                model.companies,
-                model.companies.data?.Companies?.docs?.length ?? 0,
-            ),
+            body: <CompanyCard items={model.companies.items} loading={model.companies.isLoading} />,
+            enabled: isMarketAccordionSectionEnabled(model.companies, model.companies.items.length),
         },
         {
             key: "jobs",
             title: "Jobs",
             route: routes.jobs.route,
-            body: <JobCard items={model.jobs.data?.Jobs?.docs || []} loading={model.jobs.isLoading} />,
-            enabled: isMarketAccordionSectionEnabled(model.jobs, model.jobs.data?.Jobs?.docs?.length ?? 0),
+            body: <JobCard items={model.jobs.items} loading={model.jobs.isLoading} />,
+            enabled: isMarketAccordionSectionEnabled(model.jobs, model.jobs.items.length),
         },
         {
             key: "ventures",
             title: "Ventures",
             route: routes.ventures.route,
-            body: <StartupCard items={model.ventures.data?.Startups?.docs || []} loading={model.ventures.isLoading} />,
-            enabled: isMarketAccordionSectionEnabled(model.ventures, model.ventures.data?.Startups?.docs?.length ?? 0),
+            body: <StartupCard items={model.ventures.items} loading={model.ventures.isLoading} />,
+            enabled: isMarketAccordionSectionEnabled(model.ventures, model.ventures.items.length),
         },
         {
             key: "tribes",
             title: "Tribes",
             route: routes.tribes.route,
-            body: <IdentityCard items={model.tribes.data?.Identities?.docs || []} loading={model.tribes.isLoading} />,
-            enabled: isMarketAccordionSectionEnabled(model.tribes, model.tribes.data?.Identities?.docs?.length ?? 0),
+            body: <IdentityCard items={model.tribes.items} loading={model.tribes.isLoading} />,
+            enabled: isMarketAccordionSectionEnabled(model.tribes, model.tribes.items.length),
         },
         {
             key: "syndication",
@@ -82,7 +77,7 @@ export const MarketAccordion: React.FunctionComponent = () => {
     const restOffset = postGroups.reduce((offset, group) => offset + group.limit, 0);
     const items = sections.flatMap<MarketSection>((section, index) => {
         const group = postGroups[index];
-        if (!group || !isMarketAccordionSectionEnabled(model.posts, model.postItems.length, group.offset + 1)) {
+        if (!group || !isMarketAccordionSectionEnabled(model.posts, model.posts.items.length, group.offset + 1)) {
             return [section];
         }
 
@@ -94,7 +89,7 @@ export const MarketAccordion: React.FunctionComponent = () => {
                 route: routes.posts.route,
                 body: (
                     <SlicePostList
-                        items={model.postItems}
+                        items={model.posts.items}
                         offset={group.offset}
                         limit={group.limit}
                         loading={model.posts.isLoading}
@@ -104,10 +99,9 @@ export const MarketAccordion: React.FunctionComponent = () => {
             },
         ];
     });
-    const hasMorePosts = Boolean(model.posts.data?.Posts?.hasNextPage);
     const visibleItems = [
         ...items,
-        ...(model.postItems.length > restOffset || model.posts.isLoading || hasMorePosts
+        ...(model.posts.items.length > restOffset || model.posts.isLoading || model.posts.hasMore
             ? [
                   {
                       key: "posts-rest",
@@ -115,10 +109,10 @@ export const MarketAccordion: React.FunctionComponent = () => {
                       route: routes.posts.route,
                       body: (
                           <PostListInternal
-                              items={model.postItems.slice(restOffset)}
-                              hasMore={hasMorePosts}
+                              items={model.posts.items.slice(restOffset)}
+                              hasMore={model.posts.hasMore}
                               loading={model.posts.isLoading}
-                              next={model.loadMorePosts}
+                              next={model.posts.loadMore}
                               refetch={model.posts.refetch}
                               titleHidden
                           />

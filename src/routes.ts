@@ -56,6 +56,11 @@ const tribes = {
         getLink: (identity: Pick<Identity, "id" | "serverURL">) =>
             `/tribes/${identity.id}/${encodeServerUrlSegment(identity.serverURL ?? "")}`,
     },
+    home: {
+        route: "/tribes/:id/:serverUrl/home",
+        getLink: (identity: Pick<Identity, "id" | "serverURL">) =>
+            `/tribes/${identity.id}/${encodeServerUrlSegment(identity.serverURL ?? "")}/home`,
+    },
 };
 
 const productsServices = {

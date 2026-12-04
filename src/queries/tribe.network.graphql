@@ -1,0 +1,25 @@
+query TribeNetwork($tribeId: String!) {
+    TribeNetwork(tribeId: $tribeId) {
+        distance
+        tribe {
+            id
+            isSubscribed
+            serverURL
+            hasLiked
+            name
+            description
+            website
+            likeCount
+            itemCount
+            image {
+                id
+                url
+                alt
+                filename
+                width
+                height
+                mimeType
+            }
+        }
+    }
+}

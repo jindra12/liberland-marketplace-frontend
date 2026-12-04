@@ -7,13 +7,15 @@ import { posts } from "../support/graphqlMock/fixtures/posts";
 import { collection } from "../support/graphqlMock/fixtures/shared";
 import { interceptGraphQLOperation } from "../support/graphqlMock/intercept";
 
-describe("interleaved popular homepage feed", () => {
+describe("interleaved hot homepage feed", () => {
     [390, 1280].forEach((width) => {
         it(`alternates marketplace sections with unique, ranked posts at ${width}px`, () => {
             cy.viewport(width, 1100);
             interceptGraphQLOperation<{ page: number; limit: number; sort: string }>("ListPosts", (request) => {
-                expect(request.body.variables.sort).to.equal("-likeCount");
-                const docs = request.url.startsWith(MAIN_SERVER_URL) ? posts : [];
+                expect(request.body.variables.sort).to.equal("-hotScore");
+                const docs = request.url.startsWith(MAIN_SERVER_URL)
+                    ? posts.map((post) => ({ ...post, hotScore: post.likeCount }))
+                    : [];
                 request.reply({ data: { Posts: collection([...docs].reverse()) } });
             }).as("popularPosts");
             mountWithProviders(
@@ -74,6 +76,7 @@ describe("interleaved popular homepage feed", () => {
             slug: `main-post-${index}`,
             title: `Main post ${index}`,
             likeCount: 100 - index,
+            hotScore: 100 - index,
             heroImage: null,
             content: "Marketplace update",
             meta: null,
@@ -85,11 +88,12 @@ describe("interleaved popular homepage feed", () => {
                 slug: "coop-leading-post",
                 title: "Coop leading post",
                 likeCount: 200,
+                hotScore: 200,
             },
         ];
         interceptGraphQLOperation<{ page: number; limit: number; sort: string }>("ListPosts", (request) => {
             const { page, limit, sort } = request.body.variables;
-            expect(sort).to.equal("-likeCount");
+            expect(sort).to.equal("-hotScore");
             const docs = request.url.startsWith(MAIN_SERVER_URL)
                 ? mainPosts
                 : request.url.startsWith(COOP_SERVER_URL)
