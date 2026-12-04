@@ -97,6 +97,11 @@ describe("posts", () => {
 
             fillFormField("Title", updatedTitle);
             fillFormField("Content", updatedContent);
+            cy.get(".w-md-editor-toolbar").should("have.css", "display", "flex");
+            cy.get(".w-md-editor-text").should("have.css", "padding-top", "10px");
+            assertFormFieldValue("Title", updatedTitle);
+            cy.get(".Publish__postContentField").find(".w-md-editor-text-input").should("have.value", updatedContent);
+            screenshotStep("posts-created-and-updated");
             cy.get(".Publish__form").contains("button", "Publish").click();
 
             cy.wait("@updatePost").then((updateInterception) => {
@@ -106,12 +111,8 @@ describe("posts", () => {
                 expect(updateInterception.request.body.variables.data.content).to.equal(updatedContent);
                 expect(updateInterception.request.body.variables.data.meta.description).to.equal(updatedSeoDescription);
             });
-
-            cy.get(".w-md-editor-toolbar").should("have.css", "display", "flex");
-            cy.get(".w-md-editor-text").should("have.css", "padding-top", "10px");
-            assertFormFieldValue("Title", updatedTitle);
-            cy.get(".Publish__postContentField").find(".w-md-editor-text-input").should("have.value", updatedContent);
-            screenshotStep("posts-created-and-updated");
+            // A successful update resets the form and opens the post, so check navigation, not the reset fields.
+            cy.location("pathname").should("match", new RegExp(`^/posts/${createdId}/[a-f0-9]+$`));
         });
     });
 

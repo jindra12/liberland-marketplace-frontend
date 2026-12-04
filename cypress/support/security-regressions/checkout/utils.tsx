@@ -13,7 +13,13 @@ import type { CartBySecretQuery } from "../../../../src/generated/graphql";
 import { MAIN_SERVER_URL, COOP_SERVER_URL } from "../../component-tests/constants";
 import { buildTestAuthContext } from "../../component-tests/mountBasic";
 
-export const mountCheckoutSecurityFixture = (failure: "later-order" | "cart-delete" | "refresh" | "success") => {
+/** The created order from the main server is waiting in the payment step (cards name the marketplace, not the order id). */
+export const assertCreatedOrderPayment = () => {
+    cy.get(".OrderPaymentOrderCard").should("have.length", 1);
+    cy.contains(".OrderPaymentOrderCard", `Marketplace: ${new URL(MAIN_SERVER_URL).host}`).should("be.visible");
+};
+
+export const mountCheckoutSecurityFixture =(failure: "later-order" | "cart-delete" | "refresh" | "success") => {
     const client = new QueryClient({ defaultOptions: { queries: { retry: false }, mutations: { retry: false } } });
     const servers = failure === "later-order" ? [MAIN_SERVER_URL, COOP_SERVER_URL] : [MAIN_SERVER_URL];
     const reads = { paused: false };
