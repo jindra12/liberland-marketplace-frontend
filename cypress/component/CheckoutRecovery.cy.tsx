@@ -1,4 +1,7 @@
-import { assertCreatedOrderPayment, mountCheckoutSecurityFixture } from "../support/security-regressions/checkout/utils";
+import {
+    assertCreatedOrderPayment,
+    mountCheckoutSecurityFixture,
+} from "../support/security-regressions/checkout/utils";
 
 describe("Checkout recovery and draft retention", { retries: 0 }, () => {
     it("recovers an already-created unpaid order after the checkout component reloads", () => {
@@ -21,6 +24,7 @@ describe("Checkout recovery and draft retention", { retries: 0 }, () => {
             cy.contains("button", "Create order").click();
             cy.wait("@failedCheckout");
             cy.get("@createdOrder").should("have.been.calledOnce");
+            assertCreatedOrderPayment();
         });
     });
 
