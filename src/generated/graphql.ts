@@ -78025,6 +78025,22 @@ export type DislikePostMutationVariables = Exact<{
 
 export type DislikePostMutation = { __typename?: 'Mutation', setLikeState: { __typename?: 'LikeStateMutationResult', collection: LikeableCollectionMutation, hasLiked: boolean, id: string, likeCount: number } };
 
+export type ListHotPostsQueryVariables = Exact<{
+  page?: InputMaybe<Scalars['Int']['input']>;
+  limit?: InputMaybe<Scalars['Int']['input']>;
+  sort?: InputMaybe<Scalars['String']['input']>;
+}>;
+
+
+export type ListHotPostsQuery = { __typename?: 'Query', Posts?: { __typename?: 'Posts', totalDocs: number, limit: number, totalPages: number, page: number, hasPrevPage: boolean, hasNextPage: boolean, prevPage?: number | null, nextPage?: number | null, docs: Array<{ __typename?: 'Post', id: string, serverURL?: string | null, title?: string | null, slug?: string | null, content?: string | null, repost?: string | null, hasLiked?: boolean | null, likeCount?: number | null, hotScore?: number | null, heroImage?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null } | null, meta?: { __typename?: 'Post_Meta', description?: string | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null } | null } | null, company?: { __typename?: 'Company', id: string, serverURL?: string | null, name?: string | null, description?: string | null, cryptoAddresses?: { __typename?: 'Company_CryptoAddresses', chain?: Company_CryptoAddresses_Chain | null, address?: string | null } | null, identity?: { __typename?: 'Identity', id: string, serverURL?: string | null, name: string, description?: string | null } | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null } | null } | null, createdBy?: { __typename?: 'User', id: string, name: string } | null, relatedPosts?: Array<{ __typename?: 'Post_RelatedPosts_Relationship', relationTo?: Post_RelatedPosts_RelationTo | null, value?:
+          | { __typename: 'Company', id: string, name?: string | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null } | null }
+          | { __typename: 'Identity', id: string, identityName: string, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null } | null }
+          | { __typename: 'Job', id: string, title?: string | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null } | null, company?: { __typename?: 'Company', id: string, name?: string | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null } | null } | null }
+          | { __typename: 'Post', id: string, serverURL?: string | null, title?: string | null, slug?: string | null, repost?: string | null, heroImage?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null } | null, company?: { __typename?: 'Company', id: string, name?: string | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null } | null } | null }
+          | { __typename: 'Product', id: string, name?: string | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null } | null, company?: { __typename?: 'Company', id: string, name?: string | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null } | null } | null }
+          | { __typename: 'Startup', id: string, title?: string | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null } | null, company?: { __typename?: 'Company', id: string, name?: string | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null } | null } | null }
+         | null }> | null, categories?: Array<{ __typename?: 'Category', id: string, title: string, slug: string }> | null }> } | null };
+
 export type LikePostMutationVariables = Exact<{
   id: Scalars['String']['input'];
   liked: Scalars['Boolean']['input'];
@@ -78040,7 +78056,7 @@ export type ListPostsQueryVariables = Exact<{
 }>;
 
 
-export type ListPostsQuery = { __typename?: 'Query', Posts?: { __typename?: 'Posts', totalDocs: number, limit: number, totalPages: number, page: number, hasPrevPage: boolean, hasNextPage: boolean, prevPage?: number | null, nextPage?: number | null, docs: Array<{ __typename?: 'Post', id: string, serverURL?: string | null, title?: string | null, slug?: string | null, content?: string | null, repost?: string | null, hasLiked?: boolean | null, likeCount?: number | null, hotScore?: number | null, heroImage?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null } | null, meta?: { __typename?: 'Post_Meta', description?: string | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null } | null } | null, company?: { __typename?: 'Company', id: string, serverURL?: string | null, name?: string | null, description?: string | null, cryptoAddresses?: { __typename?: 'Company_CryptoAddresses', chain?: Company_CryptoAddresses_Chain | null, address?: string | null } | null, identity?: { __typename?: 'Identity', id: string, serverURL?: string | null, name: string, description?: string | null } | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null } | null } | null, createdBy?: { __typename?: 'User', id: string, name: string } | null, relatedPosts?: Array<{ __typename?: 'Post_RelatedPosts_Relationship', relationTo?: Post_RelatedPosts_RelationTo | null, value?:
+export type ListPostsQuery = { __typename?: 'Query', Posts?: { __typename?: 'Posts', totalDocs: number, limit: number, totalPages: number, page: number, hasPrevPage: boolean, hasNextPage: boolean, prevPage?: number | null, nextPage?: number | null, docs: Array<{ __typename?: 'Post', id: string, serverURL?: string | null, title?: string | null, slug?: string | null, content?: string | null, repost?: string | null, hasLiked?: boolean | null, likeCount?: number | null, heroImage?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null } | null, meta?: { __typename?: 'Post_Meta', description?: string | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null } | null } | null, company?: { __typename?: 'Company', id: string, serverURL?: string | null, name?: string | null, description?: string | null, cryptoAddresses?: { __typename?: 'Company_CryptoAddresses', chain?: Company_CryptoAddresses_Chain | null, address?: string | null } | null, identity?: { __typename?: 'Identity', id: string, serverURL?: string | null, name: string, description?: string | null } | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null } | null } | null, createdBy?: { __typename?: 'User', id: string, name: string } | null, relatedPosts?: Array<{ __typename?: 'Post_RelatedPosts_Relationship', relationTo?: Post_RelatedPosts_RelationTo | null, value?:
           | { __typename: 'Company', id: string, name?: string | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null } | null }
           | { __typename: 'Identity', id: string, identityName: string, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null } | null }
           | { __typename: 'Job', id: string, title?: string | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null } | null, company?: { __typename?: 'Company', id: string, name?: string | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null } | null } | null }
@@ -83289,6 +83305,252 @@ export const useDislikePostMutation = <
 
 useDislikePostMutation.fetcher = (variables: DislikePostMutationVariables, options?: RequestInit['headers']) => gqlFetcher<DislikePostMutation, DislikePostMutationVariables>(DislikePostDocument, variables, options);
 
+export const ListHotPostsDocument = `
+    query ListHotPosts($page: Int = 1, $limit: Int = 20, $sort: String = "-contentRankScore") {
+  Posts(draft: false, page: $page, limit: $limit, sort: $sort) {
+    docs {
+      id
+      serverURL
+      title
+      slug
+      content
+      repost
+      heroImage {
+        id
+        url
+        alt
+        filename
+        width
+        height
+        mimeType
+      }
+      meta {
+        description
+        image {
+          id
+          url
+          alt
+          filename
+          width
+          height
+          mimeType
+        }
+      }
+      company {
+        id
+        serverURL
+        name
+        description
+        cryptoAddresses {
+          chain
+          address
+        }
+        identity {
+          id
+          serverURL
+          name
+          description
+        }
+        image {
+          id
+          url
+          alt
+          filename
+          width
+          height
+          mimeType
+        }
+      }
+      createdBy {
+        id
+        name
+      }
+      relatedPosts {
+        relationTo
+        value {
+          ... on Post {
+            __typename
+            id
+            serverURL
+            title
+            slug
+            repost
+            heroImage {
+              id
+              url
+              alt
+              filename
+              width
+              height
+              mimeType
+            }
+            company {
+              id
+              name
+              image {
+                id
+                url
+                alt
+                filename
+                width
+                height
+                mimeType
+              }
+            }
+          }
+          ... on Company {
+            __typename
+            id
+            name
+            image {
+              id
+              url
+              alt
+              filename
+              width
+              height
+              mimeType
+            }
+          }
+          ... on Identity {
+            __typename
+            id
+            identityName: name
+            image {
+              id
+              url
+              alt
+              filename
+              width
+              height
+              mimeType
+            }
+          }
+          ... on Job {
+            __typename
+            id
+            title
+            image {
+              id
+              url
+              alt
+              filename
+              width
+              height
+              mimeType
+            }
+            company {
+              id
+              name
+              image {
+                id
+                url
+                alt
+                filename
+                width
+                height
+                mimeType
+              }
+            }
+          }
+          ... on Product {
+            __typename
+            id
+            name
+            image {
+              id
+              url
+              alt
+              filename
+              width
+              height
+              mimeType
+            }
+            company {
+              id
+              name
+              image {
+                id
+                url
+                alt
+                filename
+                width
+                height
+                mimeType
+              }
+            }
+          }
+          ... on Startup {
+            __typename
+            id
+            title
+            image {
+              id
+              url
+              alt
+              filename
+              width
+              height
+              mimeType
+            }
+            company {
+              id
+              name
+              image {
+                id
+                url
+                alt
+                filename
+                width
+                height
+                mimeType
+              }
+            }
+          }
+        }
+      }
+      categories {
+        id
+        title
+        slug
+      }
+      hasLiked
+      likeCount
+      hotScore
+    }
+    totalDocs
+    limit
+    totalPages
+    page
+    hasPrevPage
+    hasNextPage
+    prevPage
+    nextPage
+  }
+}
+    `;
+
+export const useListHotPostsQuery = <
+      TData = ListHotPostsQuery,
+      TError = unknown
+    >(
+      variables?: ListHotPostsQueryVariables,
+      options?: Omit<UseQueryOptions<ListHotPostsQuery, TError, TData>, 'queryKey'> & { queryKey?: UseQueryOptions<ListHotPostsQuery, TError, TData>['queryKey'] }
+    ) => {
+    
+    return useQuery<ListHotPostsQuery, TError, TData>(
+      {
+    queryKey: variables === undefined ? ['ListHotPosts'] : ['ListHotPosts', variables],
+    queryFn: gqlFetcher<ListHotPostsQuery, ListHotPostsQueryVariables>(ListHotPostsDocument, variables),
+    ...options
+  }
+    )};
+
+useListHotPostsQuery.getKey = (variables?: ListHotPostsQueryVariables) => variables === undefined ? ['ListHotPosts'] : ['ListHotPosts', variables];
+
+
+useListHotPostsQuery.fetcher = (variables?: ListHotPostsQueryVariables, options?: RequestInit['headers']) => gqlFetcher<ListHotPostsQuery, ListHotPostsQueryVariables>(ListHotPostsDocument, variables, options);
+
 export const LikePostDocument = `
     mutation LikePost($id: String!, $liked: Boolean!) {
   setLikeState(collection: posts, id: $id, liked: $liked) {
@@ -83527,7 +83789,6 @@ export const ListPostsDocument = `
       }
       hasLiked
       likeCount
-      hotScore
     }
     totalDocs
     limit

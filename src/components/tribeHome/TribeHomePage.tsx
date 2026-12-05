@@ -2,6 +2,7 @@ import * as React from "react";
 
 import { Flex } from "antd";
 
+import { Loader } from "../Loader";
 import { MarketAccordion } from "../splash/MarketAccordion";
 
 import { TribeHomeHero } from "./TribeHomeHero";
@@ -16,13 +17,17 @@ export const TribeHomePage: React.FunctionComponent<TribeHomePageProps> = (props
     const home = useTribeHome(props.tribeId, props.serverUrl);
 
     return (
-        <Flex vertical gap={32} className="SplashPage TribeHomePage">
-            <TribeHomeHero tribe={home.tribe} loading={home.isLoading} />
-            {home.tribe && (
-                <Flex vertical className="SplashPage__sections">
-                    <MarketAccordion model={home.model} />
+        <Loader query={home.network}>
+            {() => (
+                <Flex vertical gap={32} className="SplashPage TribeHomePage">
+                    <TribeHomeHero tribe={home.tribe} />
+                    {home.tribe && (
+                        <Flex vertical className="SplashPage__sections">
+                            <MarketAccordion model={home.model} />
+                        </Flex>
+                    )}
                 </Flex>
             )}
-        </Flex>
+        </Loader>
     );
 };

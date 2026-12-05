@@ -1,6 +1,6 @@
 import * as React from "react";
 
-import { Empty, Flex, Skeleton, Typography } from "antd";
+import { Empty, Flex, Typography } from "antd";
 
 import { routes } from "../../routes";
 import { RouteButton } from "../RouteButton";
@@ -9,14 +9,9 @@ import type { TribeNetworkTribe } from "./types";
 
 type TribeHomeHeroProps = {
     tribe: TribeNetworkTribe | undefined;
-    loading: boolean;
 };
 
 export const TribeHomeHero: React.FunctionComponent<TribeHomeHeroProps> = (props) => {
-    if (props.loading) {
-        return <Skeleton active paragraph={{ rows: 2 }} className="SplashPage__hero" />;
-    }
-
     if (!props.tribe) {
         return <Empty className="SplashPage__hero" description="This tribe could not be found on its marketplace." />;
     }

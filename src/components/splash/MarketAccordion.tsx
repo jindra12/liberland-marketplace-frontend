@@ -2,7 +2,7 @@ import * as React from "react";
 
 import { Link } from "react-router-dom";
 
-import { Flex, Grid, Typography } from "antd";
+import { Alert, Button, Flex, Grid, Typography } from "antd";
 
 import { routes } from "../../routes";
 import { CompanyCard } from "../cards/CompanyCard";
@@ -29,15 +29,17 @@ export const MarketAccordion: React.FunctionComponent<MarketAccordionProps> = (p
     const sections = [
         {
             key: "products",
+            error: model.products.error,
+            refetch: model.products.refetch,
             title: "Products",
             route: routes.productsServices.route,
-            body: (
-                <ProductServiceCard items={model.products.items} loading={model.products.isLoading} />
-            ),
+            body: <ProductServiceCard items={model.products.items} loading={model.products.isLoading} />,
             enabled: isMarketAccordionSectionEnabled(model.products, model.products.items.length),
         },
         {
             key: "companies",
+            error: model.companies.error,
+            refetch: model.companies.refetch,
             title: "Companies",
             route: routes.companies.route,
             body: <CompanyCard items={model.companies.items} loading={model.companies.isLoading} />,
@@ -45,6 +47,8 @@ export const MarketAccordion: React.FunctionComponent<MarketAccordionProps> = (p
         },
         {
             key: "jobs",
+            error: model.jobs.error,
+            refetch: model.jobs.refetch,
             title: "Jobs",
             route: routes.jobs.route,
             body: <JobCard items={model.jobs.items} loading={model.jobs.isLoading} />,
@@ -52,6 +56,8 @@ export const MarketAccordion: React.FunctionComponent<MarketAccordionProps> = (p
         },
         {
             key: "ventures",
+            error: model.ventures.error,
+            refetch: model.ventures.refetch,
             title: "Ventures",
             route: routes.ventures.route,
             body: <StartupCard items={model.ventures.items} loading={model.ventures.isLoading} />,
@@ -77,7 +83,7 @@ export const MarketAccordion: React.FunctionComponent<MarketAccordionProps> = (p
     const restOffset = postGroups.reduce((offset, group) => offset + group.limit, 0);
     const items = sections.flatMap<MarketSection>((section, index) => {
         const group = postGroups[index];
-        if (!group || !isMarketAccordionSectionEnabled(model.posts, model.posts.items.length, group.offset + 1)) {
+        if (!group || (!model.posts.isLoading && model.posts.items.length <= group.offset)) {
             return [section];
         }
 
@@ -101,10 +107,12 @@ export const MarketAccordion: React.FunctionComponent<MarketAccordionProps> = (p
     });
     const visibleItems = [
         ...items,
-        ...(model.posts.items.length > restOffset || model.posts.isLoading || model.posts.hasMore
+        ...(model.posts.items.length > restOffset || model.posts.isLoading || model.posts.hasMore || model.posts.error
             ? [
                   {
                       key: "posts-rest",
+                      error: model.posts.error,
+                      refetch: model.posts.refetch,
                       title: "Popular posts",
                       route: routes.posts.route,
                       body: (
@@ -149,9 +157,22 @@ export const MarketAccordion: React.FunctionComponent<MarketAccordionProps> = (p
                                     <Typography.Title level={2} className="MarketAccordion__title">
                                         {item.title}
                                     </Typography.Title>
+                                    {model.browseAllLabel && (
+                                        <Typography.Text type="secondary">
+                                            {model.browseAllLabel} {item.title.toLowerCase()}
+                                        </Typography.Text>
+                                    )}
                                 </Link>
                             )}
                         </Flex>
+                        {item.error && (
+                            <Alert
+                                showIcon
+                                type="error"
+                                message={`Could not load ${item.title.toLowerCase()}.`}
+                                action={<Button onClick={item.refetch}>Retry</Button>}
+                            />
+                        )}
                         {item.body}
                     </section>
                 </AnimatedIn>

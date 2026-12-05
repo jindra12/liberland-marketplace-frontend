@@ -13,11 +13,15 @@ export interface MarketSection {
     title: string;
     route: string;
     body: ReactNode;
+    error?: Error | null;
+    refetch?: () => void;
 }
 
 export interface MarketSectionData<TItem> {
     items: TItem[];
     isLoading: boolean;
+    error?: Error | null;
+    refetch?: () => void;
 }
 
 export interface MarketPostsData extends MarketSectionData<PostDoc> {
@@ -35,4 +39,5 @@ export interface MarketAccordionModel {
     tribes: MarketSectionData<React.ComponentProps<typeof IdentityCard>["items"][number]>;
     posts: MarketPostsData;
     hasSyndication: boolean;
+    browseAllLabel?: string;
 }

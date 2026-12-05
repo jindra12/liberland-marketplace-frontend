@@ -1,9 +1,8 @@
-import { ListPostsDocument, useListPostsQuery } from "../../generated/graphql";
 import { useAccumulatedDocs } from "../../hooks/useAccumulatedDocs";
 import { useListPage } from "../../hooks/useListPage";
 import { useEndpointContext } from "../EndpointContext";
 import {
-    enhancedQueryFactory,
+    useHotPostsQuery,
     useListCompaniesQuery,
     useListIdentitiesQuery,
     useListJobsQuery,
@@ -14,8 +13,6 @@ import {
 import { MARKET_ACCORDION_POSTS_QUERY_LIMIT, MARKET_ACCORDION_POSTS_SORT } from "./constants";
 import type { MarketAccordionModel } from "./types";
 import { getHotPosts } from "./utils";
-
-const useHotPostsQuery = enhancedQueryFactory(useListPostsQuery, ListPostsDocument, false);
 
 export const useMarketAccordion = (): MarketAccordionModel => {
     const { page, setPage } = useListPage("homepage-popular-posts");

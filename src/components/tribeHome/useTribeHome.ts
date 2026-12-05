@@ -1,38 +1,17 @@
-import {
-    TribeCompaniesDocument,
-    TribeJobsDocument,
-    TribeNetworkDocument,
-    TribePostsDocument,
-    TribeProductsDocument,
-    TribeStartupsDocument,
-    useTribeCompaniesQuery as useTribeCompaniesQuerySingle,
-    useTribeJobsQuery as useTribeJobsQuerySingle,
-    useTribeNetworkQuery as useTribeNetworkQuerySingle,
-    useTribePostsQuery as useTribePostsQuerySingle,
-    useTribeProductsQuery as useTribeProductsQuerySingle,
-    useTribeStartupsQuery as useTribeStartupsQuerySingle,
-} from "../../generated/graphql";
 import { useAccumulatedDocs } from "../../hooks/useAccumulatedDocs";
 import { useListPage } from "../../hooks/useListPage";
-import { enhancedQueryFactory } from "../hooks";
-import type { MarketAccordionModel } from "../splash/types";
+import {
+    useTribeNetworkQuery,
+    useTribeCompaniesQuery,
+    useTribeJobsQuery,
+    useTribePostsQuery,
+    useTribeProductsQuery,
+    useTribeStartupsQuery,
+} from "../hooks";
 
 import { TRIBE_HOME_POSTS_LIMIT, TRIBE_HOME_SECTION_LIMIT } from "./constants";
-import type { TribeNetworkTribe } from "./types";
+import type { TribeHome } from "./types";
 import { getRankedDocs, getTribeDistances } from "./utils";
-
-const useTribeNetworkQuery = enhancedQueryFactory(useTribeNetworkQuerySingle, TribeNetworkDocument, false);
-const useTribeCompaniesQuery = enhancedQueryFactory(useTribeCompaniesQuerySingle, TribeCompaniesDocument, false);
-const useTribeJobsQuery = enhancedQueryFactory(useTribeJobsQuerySingle, TribeJobsDocument, false);
-const useTribePostsQuery = enhancedQueryFactory(useTribePostsQuerySingle, TribePostsDocument, false);
-const useTribeProductsQuery = enhancedQueryFactory(useTribeProductsQuerySingle, TribeProductsDocument, false);
-const useTribeStartupsQuery = enhancedQueryFactory(useTribeStartupsQuerySingle, TribeStartupsDocument, false);
-
-type TribeHome = {
-    tribe: TribeNetworkTribe | undefined;
-    isLoading: boolean;
-    model: MarketAccordionModel;
-};
 
 /**
  * Tribe IDs and the content linked to them are local to the tribe's own backend,
@@ -41,8 +20,9 @@ type TribeHome = {
 export const useTribeHome = (tribeId: string, serverUrl: string): TribeHome => {
     const network = useTribeNetworkQuery({ tribeId, url: serverUrl });
     const entries = network.data?.TribeNetwork || [];
+    const tribe = entries.find((entry) => entry.distance === 0)?.tribe;
     const tribes = getTribeDistances(tribeId, entries);
-    const feedOptions = { enabled: network.isSuccess };
+    const feedOptions = { enabled: network.isSuccess && Boolean(tribe) };
     const sectionVariables = { tribes, page: 1, limit: TRIBE_HOME_SECTION_LIMIT, url: serverUrl };
     const { page, setPage } = useListPage(`tribe-homepage-posts-${tribeId}`, serverUrl);
     const products = useTribeProductsQuery(sectionVariables, feedOptions);
@@ -54,24 +34,32 @@ export const useTribeHome = (tribeId: string, serverUrl: string): TribeHome => {
     const postItems = useAccumulatedDocs(getRankedDocs(posts.data?.TribePosts?.docs), page);
 
     return {
-        tribe: entries.find((entry) => entry.distance === 0)?.tribe,
-        isLoading: network.isLoading,
+        tribe,
+        network,
         model: {
             products: {
                 items: getRankedDocs(products.data?.TribeProducts?.docs),
                 isLoading: network.isLoading || products.isLoading,
+                error: products.error,
+                refetch: products.refetch,
             },
             companies: {
                 items: getRankedDocs(companies.data?.TribeCompanies?.docs),
                 isLoading: network.isLoading || companies.isLoading,
+                error: companies.error,
+                refetch: companies.refetch,
             },
             jobs: {
                 items: getRankedDocs(jobs.data?.TribeJobs?.docs),
                 isLoading: network.isLoading || jobs.isLoading,
+                error: jobs.error,
+                refetch: jobs.refetch,
             },
             ventures: {
                 items: getRankedDocs(ventures.data?.TribeStartups?.docs),
                 isLoading: network.isLoading || ventures.isLoading,
+                error: ventures.error,
+                refetch: ventures.refetch,
             },
             tribes: {
                 items: entries.filter((entry) => entry.distance > 0).map((entry) => entry.tribe),
@@ -80,11 +68,13 @@ export const useTribeHome = (tribeId: string, serverUrl: string): TribeHome => {
             posts: {
                 items: postItems,
                 isLoading: network.isLoading || posts.isLoading,
+                error: posts.error,
                 hasMore: Boolean(posts.data?.TribePosts?.hasNextPage),
                 loadMore: () => setPage(page + 1),
                 refetch: posts.refetch,
             },
             hasSyndication: false,
+            browseAllLabel: "Browse all marketplace",
         },
     };
 };

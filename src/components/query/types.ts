@@ -2,6 +2,8 @@ import type { MeUserQuery } from "../../generated/graphql";
 
 export type BackendUserQuery = MeUserQuery & { serverURL?: string };
 
+export type GraphQLFailureResponse = { errors?: { message: string }[] };
+
 export type SourceQualifiedEntity = {
     id: string;
     serverURL?: string | null;
