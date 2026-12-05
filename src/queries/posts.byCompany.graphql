@@ -10,8 +10,11 @@ query ListPostsByCompany($companyId: JSON!, $page: Int = 1, $limit: Int = 20, $s
             id
             serverURL
             title
+            content
             slug
             repost
+            publishedAt
+            createdAt
             heroImage {
                 id
                 url

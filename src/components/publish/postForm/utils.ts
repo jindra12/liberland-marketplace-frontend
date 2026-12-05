@@ -1,21 +1,17 @@
-import removeMarkdown from "remove-markdown";
+import { stripMarkdownToText } from "../../../utils/markdown/utils";
 import { normalizeSyndicationUrl } from "../../endpoints/utils";
 
-import {
-    Post_RelatedPosts_RelationTo,
-    Post_RelatedPostsRelationshipInputRelationTo,
-} from "../../../generated/graphql";
+import { Post_RelatedPosts_RelationTo, Post_RelatedPostsRelationshipInputRelationTo } from "../../../generated/graphql";
 
 import type { RelatedTargetSelection } from "../../shared/post/types";
 
-export const validateRelatedTargetSource = async (selection: RelatedTargetSelection | null | undefined, serverURL: string) => {
+export const validateRelatedTargetSource = async (
+    selection: RelatedTargetSelection | null | undefined,
+    serverURL: string,
+) => {
     if (selection?.serverURL && normalizeSyndicationUrl(selection.serverURL) !== normalizeSyndicationUrl(serverURL)) {
         throw new Error("Related content must be on the same server as this post. Choose a result from that server.");
     }
-};
-
-export const stripMarkdownToText = (markdown: string): string => {
-    return removeMarkdown(markdown).replace(/&nbsp;/g, " ");
 };
 
 export const buildSeoDescription = (markdown: string): string => {
