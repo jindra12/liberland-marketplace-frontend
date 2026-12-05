@@ -31,5 +31,9 @@ mutation UpdateProduct($id: String!, $data: mutationProductUpdateInput!, $draft:
             id
             url
         }
+        gallery {
+            id
+            url
+        }
     }
 }

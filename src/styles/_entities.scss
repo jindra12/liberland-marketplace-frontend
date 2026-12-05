@@ -868,3 +868,24 @@
         padding-block: 16px;
     }
 }
+
+.EntityGallery {
+    .EntityGallery__item {
+        width: 88px;
+        height: 88px;
+        border-radius: 8px;
+        overflow: hidden;
+        border: 1px solid var(--market-border);
+
+        @include md {
+            width: 120px;
+            height: 120px;
+        }
+    }
+
+    .EntityGallery__item .EntityGallery__thumbnail {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+}

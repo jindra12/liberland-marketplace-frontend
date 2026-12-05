@@ -15,6 +15,7 @@ import { CompanyProductsServicesList } from "../lists/CompanyProductsServicesLis
 import { CompanyStartupsList } from "../lists/CompanyStartupsList";
 import { Loader } from "../Loader";
 import { RouteButton } from "../RouteButton";
+import { EntityGallery } from "../shared/EntityGallery";
 import { getImage } from "../shared/image/utils";
 
 import { CommonDetail } from "./CommonDetail";
@@ -98,6 +99,10 @@ const CompanyDetail: React.FunctionComponent = () => {
                         }
                         beforeShare={
                             <>
+                                <EntityGallery
+                                    gallery={companyData?.gallery}
+                                    serverURL={companyData?.serverURL ?? routeServerURL}
+                                />
                                 {isOwner && (
                                     <RouteButton
                                         to={routes.companies.edit.getLink(companyData as Company)}

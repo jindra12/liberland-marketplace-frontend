@@ -50,6 +50,7 @@ const EditProduct: React.FunctionComponent = () => {
                                             : undefined,
                                         existingImageUrl: product?.image?.url,
                                         existingImageId: product?.image?.id,
+                                        existingGallery: product?.gallery,
                                     }}
                                     url={routeServerURL}
                                 />

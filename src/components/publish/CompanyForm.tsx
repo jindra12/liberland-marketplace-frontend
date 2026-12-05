@@ -3,6 +3,7 @@ import * as React from "react";
 import { Form, Input, Select } from "antd";
 import type { UploadFile } from "antd/es/upload/interface";
 
+import type { GalleryMedia } from "../../types";
 import { LONG_TEXT_INPUT_MAX_LENGTH, TEXT_INPUT_MAX_LENGTH, buildMaxLengthRule } from "../form/constants";
 import { useCreateCompanyMutation, useListIdentitiesQuery, useUpdateCompanyMutation } from "../hooks";
 
@@ -12,6 +13,7 @@ import type { CryptoAddressesFormValue } from "./CryptoAddressesField/types";
 import { buildCryptoAddressesInput } from "./CryptoAddressesField/utils";
 import { FormNavigationGuard } from "./FormNavigationGuard";
 import { FormSubmitButtons } from "./FormSubmitButtons";
+import { GalleryUploadField } from "./GalleryUploadField";
 import { ImageUploadField } from "./ImageUploadField";
 import { MarkdownEditor } from "./MarkdownEditor";
 import { useEntityForm } from "./useEntityForm";
@@ -28,6 +30,7 @@ interface CompanyFormValues {
     acceptThirdwebDonations?: boolean | null;
     acceptThirdwebPayments?: boolean | null;
     imageFile?: UploadFile[];
+    galleryFiles?: UploadFile[];
 }
 export interface CompanyFormProps {
     mode: "create" | "edit";
@@ -36,6 +39,7 @@ export interface CompanyFormProps {
         id?: string | null;
         existingImageUrl?: string | null;
         existingImageId?: string | null;
+        existingGallery?: GalleryMedia[] | null;
         hasPaymentWebhookSecret?: boolean;
     };
 }
@@ -56,7 +60,7 @@ export const CompanyForm: React.FunctionComponent<CompanyFormProps> = (props) =>
         createMutation,
         updateMutation,
         url: props.url,
-        buildData: (values: CompanyFormValues, imageId) => {
+        buildData: (values: CompanyFormValues, imageId, galleryIds) => {
             return {
                 name: values.name,
                 description: values.description,
@@ -70,6 +74,9 @@ export const CompanyForm: React.FunctionComponent<CompanyFormProps> = (props) =>
                 acceptThirdwebPayments: values.acceptThirdwebPayments,
                 ...(imageId !== undefined && {
                     image: imageId,
+                }),
+                ...(galleryIds !== undefined && {
+                    gallery: galleryIds,
                 }),
             };
         },
@@ -107,6 +114,7 @@ export const CompanyForm: React.FunctionComponent<CompanyFormProps> = (props) =>
                 <MarkdownEditor rows={6} placeholder="Supports Markdown formatting" />
             </Form.Item>
             <ImageUploadField existingImageUrl={props.initialValues?.existingImageUrl} serverUrl={props.url} />
+            <GalleryUploadField existingGallery={props.initialValues?.existingGallery} serverUrl={props.url} />
             <Form.Item
                 name="identity"
                 label="Tribe"

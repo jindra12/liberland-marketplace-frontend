@@ -6,16 +6,8 @@ import type { UploadFile } from "antd/es/upload/interface";
 
 import { getImage } from "../shared/image/utils";
 
-const normFile = (
-    e:
-        | {
-              fileList?: UploadFile[];
-          }
-        | UploadFile[],
-) => {
-    if (Array.isArray(e)) return e;
-    return e?.fileList;
-};
+import { normFile } from "./utils";
+
 interface ImageUploadFieldProps {
     existingImageUrl?: string | null;
     serverUrl: string;
