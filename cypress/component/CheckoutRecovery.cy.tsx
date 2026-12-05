@@ -1,13 +1,16 @@
-import { mountCheckoutSecurityFixture } from "../support/security-regressions/checkout/utils";
+import {
+    assertCreatedOrderPayment,
+    mountCheckoutSecurityFixture,
+} from "../support/security-regressions/checkout/utils";
 
 describe("Checkout recovery and draft retention", { retries: 0 }, () => {
     it("recovers an already-created unpaid order after the checkout component reloads", () => {
         const fixture = mountCheckoutSecurityFixture("success");
         cy.get("#customerEmail").should("have.value", "alice@example.test");
         cy.contains("button", "Create order").click();
-        cy.contains("created-order").should("exist");
+        assertCreatedOrderPayment();
         cy.then(() => fixture.mountAgain());
-        cy.contains("created-order").should("exist");
+        assertCreatedOrderPayment();
     });
     ["later-order", "cart-delete"].forEach((failure) => {
         it(`keeps a created order available for payment after ${failure} fails`, () => {
@@ -17,10 +20,11 @@ describe("Checkout recovery and draft retention", { retries: 0 }, () => {
             cy.wait("@failedCheckout");
             cy.get("@createdOrder").should("have.been.calledOnce");
             cy.contains("button", "Create order").should("not.be.disabled").and("not.have.class", "ant-btn-loading");
-            cy.contains("created-order").should("exist");
+            assertCreatedOrderPayment();
             cy.contains("button", "Create order").click();
             cy.wait("@failedCheckout");
             cy.get("@createdOrder").should("have.been.calledOnce");
+            assertCreatedOrderPayment();
         });
     });
 
