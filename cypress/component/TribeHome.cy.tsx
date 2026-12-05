@@ -11,6 +11,7 @@ describe("tribe homepage", () => {
         it(`shows ranked content and source-qualified links at ${width}px`, () => {
             cy.viewport(width, 1100);
             mountTribeHomeFixture();
+            cy.wait(["@TribeProducts", "@TribeCompanies", "@tribePosts1"]);
             cy.contains("h1", identities[0].name).should("be.visible");
             cy.get('[data-section="products"] a')
                 .filter(
@@ -30,23 +31,27 @@ describe("tribe homepage", () => {
             cy.scrollTo("bottom");
             cy.wait("@tribePosts2");
             cy.contains("Tribe post 21").should("exist");
-            cy.get('[data-section^="posts-"] .ant-list-item-meta-title a').should("have.length", 22);
+            cy.get('[data-section^="posts-"] .PostNews__titleLink').should("have.length", 22);
         });
     });
 
     it("reports a network failure and loads the tribe when retried", () => {
         mountTribeHomeFixture("network");
+        cy.wait("@tribeNetwork");
         cy.contains("button", "Retry").should("be.visible");
         cy.contains("This tribe could not be found").should("not.exist");
         cy.contains("button", "Retry").click();
+        cy.wait("@tribeNetwork");
         cy.contains("h1", identities[0].name).should("be.visible");
     });
 
     it("keeps a failed section visible and retries it without losing other sections", () => {
         mountTribeHomeFixture("products");
+        cy.wait("@TribeProducts");
         cy.get('[data-section="products"]').within(() => {
             cy.contains("Could not load products.").should("be.visible");
             cy.contains("button", "Retry").click();
+            cy.wait("@TribeProducts");
             cy.contains(products[0].name!).should("be.visible");
             cy.contains("Could not load products.").should("not.exist");
         });
@@ -55,6 +60,7 @@ describe("tribe homepage", () => {
 
     it("only displays not found after a successful empty network response", () => {
         mountTribeHomeFixture("missing");
+        cy.wait("@tribeNetwork");
         cy.contains("This tribe could not be found on its marketplace.").should("be.visible");
         cy.contains("button", "Retry").should("not.exist");
     });

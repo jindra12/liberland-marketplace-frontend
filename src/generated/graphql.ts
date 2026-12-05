@@ -9330,6 +9330,7 @@ export type CompaniesDocAccessFields = {
   likeCount?: Maybe<CompaniesDocAccessFields_LikeCount>;
   name?: Maybe<CompaniesDocAccessFields_Name>;
   noAutoPost?: Maybe<CompaniesDocAccessFields_NoAutoPost>;
+  ownershipTransfer?: Maybe<CompaniesDocAccessFields_OwnershipTransfer>;
   paymentWebhookUrl?: Maybe<CompaniesDocAccessFields_PaymentWebhookUrl>;
   phone?: Maybe<CompaniesDocAccessFields_Phone>;
   serverURL?: Maybe<CompaniesDocAccessFields_ServerUrl>;
@@ -10046,6 +10047,34 @@ export type CompaniesDocAccessFields_NoAutoPost_Update = {
   permission: Scalars['Boolean']['output'];
 };
 
+export type CompaniesDocAccessFields_OwnershipTransfer = {
+  __typename?: 'CompaniesDocAccessFields_ownershipTransfer';
+  create?: Maybe<CompaniesDocAccessFields_OwnershipTransfer_Create>;
+  delete?: Maybe<CompaniesDocAccessFields_OwnershipTransfer_Delete>;
+  read?: Maybe<CompaniesDocAccessFields_OwnershipTransfer_Read>;
+  update?: Maybe<CompaniesDocAccessFields_OwnershipTransfer_Update>;
+};
+
+export type CompaniesDocAccessFields_OwnershipTransfer_Create = {
+  __typename?: 'CompaniesDocAccessFields_ownershipTransfer_Create';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type CompaniesDocAccessFields_OwnershipTransfer_Delete = {
+  __typename?: 'CompaniesDocAccessFields_ownershipTransfer_Delete';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type CompaniesDocAccessFields_OwnershipTransfer_Read = {
+  __typename?: 'CompaniesDocAccessFields_ownershipTransfer_Read';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type CompaniesDocAccessFields_OwnershipTransfer_Update = {
+  __typename?: 'CompaniesDocAccessFields_ownershipTransfer_Update';
+  permission: Scalars['Boolean']['output'];
+};
+
 export type CompaniesDocAccessFields_PaymentWebhookUrl = {
   __typename?: 'CompaniesDocAccessFields_paymentWebhookUrl';
   create?: Maybe<CompaniesDocAccessFields_PaymentWebhookUrl_Create>;
@@ -10267,6 +10296,7 @@ export type CompaniesFields = {
   likeCount?: Maybe<CompaniesFields_LikeCount>;
   name?: Maybe<CompaniesFields_Name>;
   noAutoPost?: Maybe<CompaniesFields_NoAutoPost>;
+  ownershipTransfer?: Maybe<CompaniesFields_OwnershipTransfer>;
   paymentWebhookUrl?: Maybe<CompaniesFields_PaymentWebhookUrl>;
   phone?: Maybe<CompaniesFields_Phone>;
   serverURL?: Maybe<CompaniesFields_ServerUrl>;
@@ -10983,6 +11013,34 @@ export type CompaniesFields_NoAutoPost_Update = {
   permission: Scalars['Boolean']['output'];
 };
 
+export type CompaniesFields_OwnershipTransfer = {
+  __typename?: 'CompaniesFields_ownershipTransfer';
+  create?: Maybe<CompaniesFields_OwnershipTransfer_Create>;
+  delete?: Maybe<CompaniesFields_OwnershipTransfer_Delete>;
+  read?: Maybe<CompaniesFields_OwnershipTransfer_Read>;
+  update?: Maybe<CompaniesFields_OwnershipTransfer_Update>;
+};
+
+export type CompaniesFields_OwnershipTransfer_Create = {
+  __typename?: 'CompaniesFields_ownershipTransfer_Create';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type CompaniesFields_OwnershipTransfer_Delete = {
+  __typename?: 'CompaniesFields_ownershipTransfer_Delete';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type CompaniesFields_OwnershipTransfer_Read = {
+  __typename?: 'CompaniesFields_ownershipTransfer_Read';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type CompaniesFields_OwnershipTransfer_Update = {
+  __typename?: 'CompaniesFields_ownershipTransfer_Update';
+  permission: Scalars['Boolean']['output'];
+};
+
 export type CompaniesFields_PaymentWebhookUrl = {
   __typename?: 'CompaniesFields_paymentWebhookUrl';
   create?: Maybe<CompaniesFields_PaymentWebhookUrl_Create>;
@@ -11241,6 +11299,7 @@ export type Company = {
   likeCount?: Maybe<Scalars['Float']['output']>;
   name?: Maybe<Scalars['String']['output']>;
   noAutoPost?: Maybe<Scalars['Boolean']['output']>;
+  ownershipTransfer?: Maybe<Scalars['JSON']['output']>;
   paymentWebhookSecret?: Maybe<Scalars['String']['output']>;
   paymentWebhookUrl?: Maybe<Scalars['String']['output']>;
   phone?: Maybe<Scalars['String']['output']>;
@@ -11716,6 +11775,16 @@ export type CompanyLikesUpdateDocAccess = {
   where?: Maybe<Scalars['JSONObject']['output']>;
 };
 
+export type CompanyOwnershipTransfer = {
+  __typename?: 'CompanyOwnershipTransfer';
+  company?: Maybe<Company>;
+  jobs: Scalars['Int']['output'];
+  newOwner?: Maybe<User>;
+  previousOwner?: Maybe<User>;
+  products: Scalars['Int']['output'];
+  ventures: Scalars['Int']['output'];
+};
+
 export type CompanyPaymentSettings = {
   __typename?: 'CompanyPaymentSettings';
   companyId: Scalars['String']['output'];
@@ -11780,6 +11849,7 @@ export type CompanyVersion_Version = {
   likeCount?: Maybe<Scalars['Float']['output']>;
   name?: Maybe<Scalars['String']['output']>;
   noAutoPost?: Maybe<Scalars['Boolean']['output']>;
+  ownershipTransfer?: Maybe<Scalars['JSON']['output']>;
   paymentWebhookSecret?: Maybe<Scalars['String']['output']>;
   paymentWebhookUrl?: Maybe<Scalars['String']['output']>;
   phone?: Maybe<Scalars['String']['output']>;
@@ -12069,6 +12139,16 @@ export type Company_NoAutoPost_Operator = {
   not_equals?: InputMaybe<Scalars['Boolean']['input']>;
 };
 
+export type Company_OwnershipTransfer_Operator = {
+  contains?: InputMaybe<Scalars['JSON']['input']>;
+  equals?: InputMaybe<Scalars['JSON']['input']>;
+  exists?: InputMaybe<Scalars['Boolean']['input']>;
+  intersects?: InputMaybe<Scalars['JSON']['input']>;
+  like?: InputMaybe<Scalars['JSON']['input']>;
+  not_equals?: InputMaybe<Scalars['JSON']['input']>;
+  within?: InputMaybe<Scalars['JSON']['input']>;
+};
+
 export type Company_PaymentWebhookUrl_Operator = {
   all?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
   contains?: InputMaybe<Scalars['String']['input']>;
@@ -12189,6 +12269,7 @@ export type Company_Where = {
   likeCount?: InputMaybe<Company_LikeCount_Operator>;
   name?: InputMaybe<Company_Name_Operator>;
   noAutoPost?: InputMaybe<Company_NoAutoPost_Operator>;
+  ownershipTransfer?: InputMaybe<Company_OwnershipTransfer_Operator>;
   paymentWebhookUrl?: InputMaybe<Company_PaymentWebhookUrl_Operator>;
   phone?: InputMaybe<Company_Phone_Operator>;
   serverURL?: InputMaybe<Company_ServerUrl_Operator>;
@@ -12226,6 +12307,7 @@ export type Company_Where_And = {
   likeCount?: InputMaybe<Company_LikeCount_Operator>;
   name?: InputMaybe<Company_Name_Operator>;
   noAutoPost?: InputMaybe<Company_NoAutoPost_Operator>;
+  ownershipTransfer?: InputMaybe<Company_OwnershipTransfer_Operator>;
   paymentWebhookUrl?: InputMaybe<Company_PaymentWebhookUrl_Operator>;
   phone?: InputMaybe<Company_Phone_Operator>;
   serverURL?: InputMaybe<Company_ServerUrl_Operator>;
@@ -12263,6 +12345,7 @@ export type Company_Where_Or = {
   likeCount?: InputMaybe<Company_LikeCount_Operator>;
   name?: InputMaybe<Company_Name_Operator>;
   noAutoPost?: InputMaybe<Company_NoAutoPost_Operator>;
+  ownershipTransfer?: InputMaybe<Company_OwnershipTransfer_Operator>;
   paymentWebhookUrl?: InputMaybe<Company_PaymentWebhookUrl_Operator>;
   phone?: InputMaybe<Company_Phone_Operator>;
   serverURL?: InputMaybe<Company_ServerUrl_Operator>;
@@ -27047,6 +27130,7 @@ export type Mutation = {
   setLikeState: LikeStateMutationResult;
   shareRepost: ShareRepostResult;
   trackAnalyticsEvent: AnalyticsTrackResult;
+  transferCompanyOwnership?: Maybe<CompanyOwnershipTransfer>;
   updateAccount?: Maybe<Account>;
   updateAddress?: Maybe<Address>;
   updateAdminInvitation?: Maybe<AdminInvitation>;
@@ -28154,6 +28238,12 @@ export type MutationShareRepostArgs = {
 
 export type MutationTrackAnalyticsEventArgs = {
   input: AnalyticsTrackInput;
+};
+
+
+export type MutationTransferCompanyOwnershipArgs = {
+  id: Scalars['String']['input'];
+  newOwner: Scalars['String']['input'];
 };
 
 
@@ -71134,6 +71224,7 @@ export type MutationCompanyInput = {
   likeCount?: InputMaybe<Scalars['Float']['input']>;
   name: Scalars['String']['input'];
   noAutoPost?: InputMaybe<Scalars['Boolean']['input']>;
+  ownershipTransfer?: InputMaybe<Scalars['JSON']['input']>;
   paymentWebhookSecret?: InputMaybe<Scalars['String']['input']>;
   paymentWebhookUrl?: InputMaybe<Scalars['String']['input']>;
   phone?: InputMaybe<Scalars['String']['input']>;
@@ -71185,6 +71276,7 @@ export type MutationCompanyUpdateInput = {
   likeCount?: InputMaybe<Scalars['Float']['input']>;
   name?: InputMaybe<Scalars['String']['input']>;
   noAutoPost?: InputMaybe<Scalars['Boolean']['input']>;
+  ownershipTransfer?: InputMaybe<Scalars['JSON']['input']>;
   paymentWebhookSecret?: InputMaybe<Scalars['String']['input']>;
   paymentWebhookUrl?: InputMaybe<Scalars['String']['input']>;
   phone?: InputMaybe<Scalars['String']['input']>;
@@ -73944,6 +74036,16 @@ export type VersionsCompany_Version__NoAutoPost_Operator = {
   not_equals?: InputMaybe<Scalars['Boolean']['input']>;
 };
 
+export type VersionsCompany_Version__OwnershipTransfer_Operator = {
+  contains?: InputMaybe<Scalars['JSON']['input']>;
+  equals?: InputMaybe<Scalars['JSON']['input']>;
+  exists?: InputMaybe<Scalars['Boolean']['input']>;
+  intersects?: InputMaybe<Scalars['JSON']['input']>;
+  like?: InputMaybe<Scalars['JSON']['input']>;
+  not_equals?: InputMaybe<Scalars['JSON']['input']>;
+  within?: InputMaybe<Scalars['JSON']['input']>;
+};
+
 export type VersionsCompany_Version__PaymentWebhookSecret_Operator = {
   all?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
   contains?: InputMaybe<Scalars['String']['input']>;
@@ -74078,6 +74180,7 @@ export type VersionsCompany_Where = {
   version__likeCount?: InputMaybe<VersionsCompany_Version__LikeCount_Operator>;
   version__name?: InputMaybe<VersionsCompany_Version__Name_Operator>;
   version__noAutoPost?: InputMaybe<VersionsCompany_Version__NoAutoPost_Operator>;
+  version__ownershipTransfer?: InputMaybe<VersionsCompany_Version__OwnershipTransfer_Operator>;
   version__paymentWebhookSecret?: InputMaybe<VersionsCompany_Version__PaymentWebhookSecret_Operator>;
   version__paymentWebhookUrl?: InputMaybe<VersionsCompany_Version__PaymentWebhookUrl_Operator>;
   version__phone?: InputMaybe<VersionsCompany_Version__Phone_Operator>;
@@ -74121,6 +74224,7 @@ export type VersionsCompany_Where_And = {
   version__likeCount?: InputMaybe<VersionsCompany_Version__LikeCount_Operator>;
   version__name?: InputMaybe<VersionsCompany_Version__Name_Operator>;
   version__noAutoPost?: InputMaybe<VersionsCompany_Version__NoAutoPost_Operator>;
+  version__ownershipTransfer?: InputMaybe<VersionsCompany_Version__OwnershipTransfer_Operator>;
   version__paymentWebhookSecret?: InputMaybe<VersionsCompany_Version__PaymentWebhookSecret_Operator>;
   version__paymentWebhookUrl?: InputMaybe<VersionsCompany_Version__PaymentWebhookUrl_Operator>;
   version__phone?: InputMaybe<VersionsCompany_Version__Phone_Operator>;
@@ -74164,6 +74268,7 @@ export type VersionsCompany_Where_Or = {
   version__likeCount?: InputMaybe<VersionsCompany_Version__LikeCount_Operator>;
   version__name?: InputMaybe<VersionsCompany_Version__Name_Operator>;
   version__noAutoPost?: InputMaybe<VersionsCompany_Version__NoAutoPost_Operator>;
+  version__ownershipTransfer?: InputMaybe<VersionsCompany_Version__OwnershipTransfer_Operator>;
   version__paymentWebhookSecret?: InputMaybe<VersionsCompany_Version__PaymentWebhookSecret_Operator>;
   version__paymentWebhookUrl?: InputMaybe<VersionsCompany_Version__PaymentWebhookUrl_Operator>;
   version__phone?: InputMaybe<VersionsCompany_Version__Phone_Operator>;
@@ -78099,7 +78204,7 @@ export type ListPostsByCompanyQueryVariables = Exact<{
 }>;
 
 
-export type ListPostsByCompanyQuery = { __typename?: 'Query', Posts?: { __typename?: 'Posts', totalDocs: number, limit: number, totalPages: number, page: number, hasPrevPage: boolean, hasNextPage: boolean, prevPage?: number | null, nextPage?: number | null, docs: Array<{ __typename?: 'Post', id: string, serverURL?: string | null, title?: string | null, slug?: string | null, repost?: string | null, hasLiked?: boolean | null, likeCount?: number | null, heroImage?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null } | null, meta?: { __typename?: 'Post_Meta', description?: string | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null } | null } | null, company?: { __typename?: 'Company', id: string, serverURL?: string | null, name?: string | null, description?: string | null, cryptoAddresses?: { __typename?: 'Company_CryptoAddresses', chain?: Company_CryptoAddresses_Chain | null, address?: string | null } | null, identity?: { __typename?: 'Identity', id: string, serverURL?: string | null, name: string, description?: string | null } | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null } | null } | null, createdBy?: { __typename?: 'User', id: string, name: string } | null, relatedPosts?: Array<{ __typename?: 'Post_RelatedPosts_Relationship', relationTo?: Post_RelatedPosts_RelationTo | null, value?:
+export type ListPostsByCompanyQuery = { __typename?: 'Query', Posts?: { __typename?: 'Posts', totalDocs: number, limit: number, totalPages: number, page: number, hasPrevPage: boolean, hasNextPage: boolean, prevPage?: number | null, nextPage?: number | null, docs: Array<{ __typename?: 'Post', id: string, serverURL?: string | null, title?: string | null, content?: string | null, slug?: string | null, repost?: string | null, publishedAt?: any | null, createdAt?: any | null, hasLiked?: boolean | null, likeCount?: number | null, heroImage?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null } | null, meta?: { __typename?: 'Post_Meta', description?: string | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null } | null } | null, company?: { __typename?: 'Company', id: string, serverURL?: string | null, name?: string | null, description?: string | null, cryptoAddresses?: { __typename?: 'Company_CryptoAddresses', chain?: Company_CryptoAddresses_Chain | null, address?: string | null } | null, identity?: { __typename?: 'Identity', id: string, serverURL?: string | null, name: string, description?: string | null } | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null } | null } | null, createdBy?: { __typename?: 'User', id: string, name: string } | null, relatedPosts?: Array<{ __typename?: 'Post_RelatedPosts_Relationship', relationTo?: Post_RelatedPosts_RelationTo | null, value?:
           | { __typename: 'Company', id: string, name?: string | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null } | null }
           | { __typename: 'Identity', id: string, identityName: string, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null } | null }
           | { __typename: 'Job', id: string, title?: string | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null } | null, company?: { __typename?: 'Company', id: string, name?: string | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null } | null } | null }
@@ -78204,7 +78309,7 @@ export type ListHotPostsQueryVariables = Exact<{
 }>;
 
 
-export type ListHotPostsQuery = { __typename?: 'Query', Posts?: { __typename?: 'Posts', totalDocs: number, limit: number, totalPages: number, page: number, hasPrevPage: boolean, hasNextPage: boolean, prevPage?: number | null, nextPage?: number | null, docs: Array<{ __typename?: 'Post', id: string, serverURL?: string | null, title?: string | null, slug?: string | null, content?: string | null, repost?: string | null, hasLiked?: boolean | null, likeCount?: number | null, hotScore?: number | null, heroImage?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null } | null, meta?: { __typename?: 'Post_Meta', description?: string | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null } | null } | null, company?: { __typename?: 'Company', id: string, serverURL?: string | null, name?: string | null, description?: string | null, cryptoAddresses?: { __typename?: 'Company_CryptoAddresses', chain?: Company_CryptoAddresses_Chain | null, address?: string | null } | null, identity?: { __typename?: 'Identity', id: string, serverURL?: string | null, name: string, description?: string | null } | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null } | null } | null, createdBy?: { __typename?: 'User', id: string, name: string } | null, relatedPosts?: Array<{ __typename?: 'Post_RelatedPosts_Relationship', relationTo?: Post_RelatedPosts_RelationTo | null, value?:
+export type ListHotPostsQuery = { __typename?: 'Query', Posts?: { __typename?: 'Posts', totalDocs: number, limit: number, totalPages: number, page: number, hasPrevPage: boolean, hasNextPage: boolean, prevPage?: number | null, nextPage?: number | null, docs: Array<{ __typename?: 'Post', id: string, serverURL?: string | null, title?: string | null, slug?: string | null, content?: string | null, repost?: string | null, publishedAt?: any | null, createdAt?: any | null, hasLiked?: boolean | null, likeCount?: number | null, hotScore?: number | null, heroImage?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null } | null, meta?: { __typename?: 'Post_Meta', description?: string | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null } | null } | null, company?: { __typename?: 'Company', id: string, serverURL?: string | null, name?: string | null, description?: string | null, cryptoAddresses?: { __typename?: 'Company_CryptoAddresses', chain?: Company_CryptoAddresses_Chain | null, address?: string | null } | null, identity?: { __typename?: 'Identity', id: string, serverURL?: string | null, name: string, description?: string | null } | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null } | null } | null, createdBy?: { __typename?: 'User', id: string, name: string } | null, relatedPosts?: Array<{ __typename?: 'Post_RelatedPosts_Relationship', relationTo?: Post_RelatedPosts_RelationTo | null, value?:
           | { __typename: 'Company', id: string, name?: string | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null } | null }
           | { __typename: 'Identity', id: string, identityName: string, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null } | null }
           | { __typename: 'Job', id: string, title?: string | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null } | null, company?: { __typename?: 'Company', id: string, name?: string | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null } | null } | null }
@@ -78228,7 +78333,7 @@ export type ListPostsQueryVariables = Exact<{
 }>;
 
 
-export type ListPostsQuery = { __typename?: 'Query', Posts?: { __typename?: 'Posts', totalDocs: number, limit: number, totalPages: number, page: number, hasPrevPage: boolean, hasNextPage: boolean, prevPage?: number | null, nextPage?: number | null, docs: Array<{ __typename?: 'Post', id: string, serverURL?: string | null, title?: string | null, slug?: string | null, content?: string | null, repost?: string | null, hasLiked?: boolean | null, likeCount?: number | null, heroImage?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null } | null, meta?: { __typename?: 'Post_Meta', description?: string | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null } | null } | null, company?: { __typename?: 'Company', id: string, serverURL?: string | null, name?: string | null, description?: string | null, cryptoAddresses?: { __typename?: 'Company_CryptoAddresses', chain?: Company_CryptoAddresses_Chain | null, address?: string | null } | null, identity?: { __typename?: 'Identity', id: string, serverURL?: string | null, name: string, description?: string | null } | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null } | null } | null, createdBy?: { __typename?: 'User', id: string, name: string } | null, relatedPosts?: Array<{ __typename?: 'Post_RelatedPosts_Relationship', relationTo?: Post_RelatedPosts_RelationTo | null, value?:
+export type ListPostsQuery = { __typename?: 'Query', Posts?: { __typename?: 'Posts', totalDocs: number, limit: number, totalPages: number, page: number, hasPrevPage: boolean, hasNextPage: boolean, prevPage?: number | null, nextPage?: number | null, docs: Array<{ __typename?: 'Post', id: string, serverURL?: string | null, title?: string | null, slug?: string | null, content?: string | null, repost?: string | null, publishedAt?: any | null, createdAt?: any | null, hasLiked?: boolean | null, likeCount?: number | null, heroImage?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null } | null, meta?: { __typename?: 'Post_Meta', description?: string | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null } | null } | null, company?: { __typename?: 'Company', id: string, serverURL?: string | null, name?: string | null, description?: string | null, cryptoAddresses?: { __typename?: 'Company_CryptoAddresses', chain?: Company_CryptoAddresses_Chain | null, address?: string | null } | null, identity?: { __typename?: 'Identity', id: string, serverURL?: string | null, name: string, description?: string | null } | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null } | null } | null, createdBy?: { __typename?: 'User', id: string, name: string } | null, relatedPosts?: Array<{ __typename?: 'Post_RelatedPosts_Relationship', relationTo?: Post_RelatedPosts_RelationTo | null, value?:
           | { __typename: 'Company', id: string, name?: string | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null } | null }
           | { __typename: 'Identity', id: string, identityName: string, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null } | null }
           | { __typename: 'Job', id: string, title?: string | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null } | null, company?: { __typename?: 'Company', id: string, name?: string | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null } | null } | null }
@@ -78615,7 +78720,7 @@ export type TribePostsQueryVariables = Exact<{
 }>;
 
 
-export type TribePostsQuery = { __typename?: 'Query', TribePosts: { __typename?: 'TribeRankedPostsPage', hasNextPage: boolean, limit: number, page: number, totalDocs: number, docs: Array<{ __typename?: 'TribeRankedPosts', distance: number, score: number, doc: { __typename?: 'Post', id: string, serverURL?: string | null, title?: string | null, slug?: string | null, content?: string | null, repost?: string | null, hasLiked?: boolean | null, likeCount?: number | null, hotScore?: number | null, heroImage?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null } | null, meta?: { __typename?: 'Post_Meta', description?: string | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null } | null } | null, company?: { __typename?: 'Company', id: string, serverURL?: string | null, name?: string | null, description?: string | null, cryptoAddresses?: { __typename?: 'Company_CryptoAddresses', chain?: Company_CryptoAddresses_Chain | null, address?: string | null } | null, identity?: { __typename?: 'Identity', id: string, serverURL?: string | null, name: string, description?: string | null } | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null } | null } | null, createdBy?: { __typename?: 'User', id: string, name: string } | null, relatedPosts?: Array<{ __typename?: 'Post_RelatedPosts_Relationship', relationTo?: Post_RelatedPosts_RelationTo | null, value?:
+export type TribePostsQuery = { __typename?: 'Query', TribePosts: { __typename?: 'TribeRankedPostsPage', hasNextPage: boolean, limit: number, page: number, totalDocs: number, docs: Array<{ __typename?: 'TribeRankedPosts', distance: number, score: number, doc: { __typename?: 'Post', id: string, serverURL?: string | null, title?: string | null, slug?: string | null, content?: string | null, repost?: string | null, publishedAt?: any | null, createdAt?: any | null, hasLiked?: boolean | null, likeCount?: number | null, hotScore?: number | null, heroImage?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null } | null, meta?: { __typename?: 'Post_Meta', description?: string | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null } | null } | null, company?: { __typename?: 'Company', id: string, serverURL?: string | null, name?: string | null, description?: string | null, cryptoAddresses?: { __typename?: 'Company_CryptoAddresses', chain?: Company_CryptoAddresses_Chain | null, address?: string | null } | null, identity?: { __typename?: 'Identity', id: string, serverURL?: string | null, name: string, description?: string | null } | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null } | null } | null, createdBy?: { __typename?: 'User', id: string, name: string } | null, relatedPosts?: Array<{ __typename?: 'Post_RelatedPosts_Relationship', relationTo?: Post_RelatedPosts_RelationTo | null, value?:
             | { __typename: 'Company', id: string, name?: string | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null } | null }
             | { __typename: 'Identity', id: string, identityName: string, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null } | null }
             | { __typename: 'Job', id: string, title?: string | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null } | null, company?: { __typename?: 'Company', id: string, name?: string | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null } | null } | null }
@@ -82594,8 +82699,11 @@ export const ListPostsByCompanyDocument = `
       id
       serverURL
       title
+      content
       slug
       repost
+      publishedAt
+      createdAt
       heroImage {
         id
         url
@@ -83505,6 +83613,8 @@ export const ListHotPostsDocument = `
       slug
       content
       repost
+      publishedAt
+      createdAt
       heroImage {
         id
         url
@@ -83778,6 +83888,8 @@ export const ListPostsDocument = `
       slug
       content
       repost
+      publishedAt
+      createdAt
       heroImage {
         id
         url
@@ -86756,6 +86868,8 @@ export const TribePostsDocument = `
         slug
         content
         repost
+        publishedAt
+        createdAt
         heroImage {
           id
           url

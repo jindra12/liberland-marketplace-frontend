@@ -10,6 +10,8 @@ query TribePosts($tribes: [TribeDistanceInput!]!, $page: Int = 1, $limit: Int = 
                 slug
                 content
                 repost
+                publishedAt
+                createdAt
                 heroImage {
                   id
                   url

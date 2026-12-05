@@ -1,4 +1,4 @@
-import { stripMarkdownToText } from "../components/publish/postForm/utils";
+import { stripMarkdownToText } from "../utils/markdown/utils";
 import { SITE_URL } from "../siteUrl";
 import type { PublicPageContent } from "../aiDiscovery/types";
 
@@ -88,12 +88,16 @@ export const buildDetailJsonLd = (
                 },
             ],
         },
-        ...extraJsonLd.map((entity, index) => index === 0 ? {
-            ...entity,
-            "@id": `${SITE_URL}${canonicalPath}`,
-            url: `${SITE_URL}${canonicalPath}`,
-            mainEntityOfPage: { "@id": `${SITE_URL}${canonicalPath}#webpage` },
-        } : entity),
+        ...extraJsonLd.map((entity, index) =>
+            index === 0
+                ? {
+                      ...entity,
+                      "@id": `${SITE_URL}${canonicalPath}`,
+                      url: `${SITE_URL}${canonicalPath}`,
+                      mainEntityOfPage: { "@id": `${SITE_URL}${canonicalPath}#webpage` },
+                  }
+                : entity,
+        ),
     ];
 };
 
@@ -140,7 +144,8 @@ export const buildStandardDetailMetadata = (
         description,
         canonicalPath,
         content: {
-            title: detailLabel, description,
+            title: detailLabel,
+            description,
             items: [{ name: detailLabel, description, url: `${SITE_URL}${canonicalPath}` }],
             links: [{ name: sectionName, url: sectionPath }],
         },
