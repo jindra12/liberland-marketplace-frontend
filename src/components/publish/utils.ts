@@ -1,5 +1,39 @@
 import type { QueryClient } from "@tanstack/react-query";
+import type { UploadFile } from "antd/es/upload/interface";
 import { BACKEND_URL } from "../../gqlFetcher";
+import type { GalleryMedia } from "../../types";
+import { getGalleryImages } from "../shared/image/utils";
+
+export const normFile = (
+    e:
+        | {
+              fileList?: UploadFile[];
+          }
+        | UploadFile[],
+) => {
+    if (Array.isArray(e)) return e;
+    return e?.fileList;
+};
+
+export const buildGalleryFileList = (
+    gallery: GalleryMedia[] | null | undefined,
+    serverUrl: string,
+): UploadFile[] =>
+    getGalleryImages(gallery, serverUrl).map((image) => ({
+        uid: image.id,
+        name: image.alt,
+        status: "done",
+        url: image.src,
+        thumbUrl: image.thumbnailSrc,
+    }));
+
+export const moveFile = (fileList: UploadFile[], from: number, to: number): UploadFile[] => {
+    const remaining = fileList.filter((_, index) => index !== from);
+    return [...remaining.slice(0, to), fileList[from], ...remaining.slice(to)];
+};
+
+export const getUploadPreviewSrc = (file: UploadFile): string =>
+    file.originFileObj ? URL.createObjectURL(file.originFileObj) : file.url || "";
 
 export const invalidatePublishedEntityQueries = async (
     client: QueryClient,

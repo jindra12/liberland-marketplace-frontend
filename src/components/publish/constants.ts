@@ -25,3 +25,6 @@ export const currencyOptions = Object.values(CURRENCIES).map((c) => ({
     value: c.code,
     label: `${c.code} (${c.symbol})`,
 }));
+
+export const GALLERY_FIELD_NAME = "galleryFiles";
+export const GALLERY_MAX_IMAGES = 40;

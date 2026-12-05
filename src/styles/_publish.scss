@@ -249,3 +249,14 @@
         width: 100%;
     }
 }
+
+.Publish__galleryField .GalleryUpload {
+    .ant-upload-list.ant-upload-list-picture-card .ant-upload-list-item-container {
+        height: auto;
+    }
+
+    .ant-upload-list-picture-card .GalleryUpload__item .ant-upload-list-item {
+        height: auto;
+        aspect-ratio: 1 / 1;
+    }
+}

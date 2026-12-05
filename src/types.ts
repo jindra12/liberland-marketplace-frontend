@@ -35,6 +35,19 @@ export type SyndicationDoc = {
 export type SearchScope = "jobs" | "companies" | "identities" | "products" | "startups" | "posts";
 export type SearchOption = { key: string; value: string; id: string; label?: ReactNode; image?: string | null };
 export type DocType = Partial<Identity | Company | Job | Product | Startup>;
+export type GalleryMedia = {
+    id: string;
+    url?: string | null;
+    thumbnailURL?: string | null;
+    alt?: string | null;
+    filename?: string | null;
+};
+export type GalleryImage = {
+    id: string;
+    src: string;
+    thumbnailSrc: string;
+    alt: string;
+};
 export type ImageDoc = {
     __typename?: "Company" | "Identity" | "Job" | "Product" | "Startup";
     image?: { url?: string | null } | null;

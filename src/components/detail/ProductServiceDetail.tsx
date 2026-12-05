@@ -14,6 +14,7 @@ import { useCompanyByIdQuery, useProductByIdQuery } from "../hooks";
 import { Loader } from "../Loader";
 import { RouteButton } from "../RouteButton";
 import { EntityDescription } from "../shared/EntityDescription";
+import { EntityGallery } from "../shared/EntityGallery";
 import { getImage } from "../shared/image/utils";
 import { formatUsdFromCents, isProductPurchasable, parseActionLink } from "../shared/product/utils";
 import { ProductDetailsSummary } from "../shared/ProductDetailsSummary";
@@ -138,6 +139,10 @@ const ProductServiceDetail: React.FunctionComponent = () => {
                         }
                         beforeShare={
                             <>
+                                <EntityGallery
+                                    gallery={product?.gallery}
+                                    serverURL={product?.serverURL ?? routeServerURL}
+                                />
                                 {isOwner && (
                                     <RouteButton
                                         to={routes.productsServices.edit.getLink(product as Product)}

@@ -15,5 +15,9 @@ mutation CreateCompany($data: mutationCompanyInput!, $draft: Boolean!) {
             id
             url
         }
+        gallery {
+            id
+            url
+        }
     }
 }

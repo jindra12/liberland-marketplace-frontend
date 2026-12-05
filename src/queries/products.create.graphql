@@ -31,5 +31,9 @@ mutation CreateProduct($data: mutationProductInput!, $draft: Boolean!) {
             id
             url
         }
+        gallery {
+            id
+            url
+        }
     }
 }

@@ -43,6 +43,7 @@ export type Access = {
   information_requests?: Maybe<Information_RequestsAccess>;
   job_likes?: Maybe<Job_LikesAccess>;
   jobs?: Maybe<JobsAccess>;
+  jwks?: Maybe<JwksAccess>;
   marketplace_payments?: Maybe<Marketplace_PaymentsAccess>;
   media?: Maybe<MediaAccess>;
   notification_subscriptions?: Maybe<Notification_SubscriptionsAccess>;
@@ -2351,6 +2352,7 @@ export type AddressesUpdateDocAccess = {
 export type AdminInvitation = {
   __typename?: 'AdminInvitation';
   createdAt?: Maybe<Scalars['DateTime']['output']>;
+  expiresAt: Scalars['DateTime']['output'];
   id: Scalars['String']['output'];
   role: AdminInvitation_Role;
   token: Scalars['String']['output'];
@@ -2366,6 +2368,16 @@ export enum AdminInvitationUpdate_Role_MutationInput {
 export type AdminInvitation_CreatedAt_Operator = {
   equals?: InputMaybe<Scalars['DateTime']['input']>;
   exists?: InputMaybe<Scalars['Boolean']['input']>;
+  greater_than?: InputMaybe<Scalars['DateTime']['input']>;
+  greater_than_equal?: InputMaybe<Scalars['DateTime']['input']>;
+  less_than?: InputMaybe<Scalars['DateTime']['input']>;
+  less_than_equal?: InputMaybe<Scalars['DateTime']['input']>;
+  like?: InputMaybe<Scalars['DateTime']['input']>;
+  not_equals?: InputMaybe<Scalars['DateTime']['input']>;
+};
+
+export type AdminInvitation_ExpiresAt_Operator = {
+  equals?: InputMaybe<Scalars['DateTime']['input']>;
   greater_than?: InputMaybe<Scalars['DateTime']['input']>;
   greater_than_equal?: InputMaybe<Scalars['DateTime']['input']>;
   less_than?: InputMaybe<Scalars['DateTime']['input']>;
@@ -2444,6 +2456,7 @@ export type AdminInvitation_Where = {
   AND?: InputMaybe<Array<InputMaybe<AdminInvitation_Where_And>>>;
   OR?: InputMaybe<Array<InputMaybe<AdminInvitation_Where_Or>>>;
   createdAt?: InputMaybe<AdminInvitation_CreatedAt_Operator>;
+  expiresAt?: InputMaybe<AdminInvitation_ExpiresAt_Operator>;
   id?: InputMaybe<AdminInvitation_Id_Operator>;
   role?: InputMaybe<AdminInvitation_Role_Operator>;
   token?: InputMaybe<AdminInvitation_Token_Operator>;
@@ -2455,6 +2468,7 @@ export type AdminInvitation_Where_And = {
   AND?: InputMaybe<Array<InputMaybe<AdminInvitation_Where_And>>>;
   OR?: InputMaybe<Array<InputMaybe<AdminInvitation_Where_Or>>>;
   createdAt?: InputMaybe<AdminInvitation_CreatedAt_Operator>;
+  expiresAt?: InputMaybe<AdminInvitation_ExpiresAt_Operator>;
   id?: InputMaybe<AdminInvitation_Id_Operator>;
   role?: InputMaybe<AdminInvitation_Role_Operator>;
   token?: InputMaybe<AdminInvitation_Token_Operator>;
@@ -2466,6 +2480,7 @@ export type AdminInvitation_Where_Or = {
   AND?: InputMaybe<Array<InputMaybe<AdminInvitation_Where_And>>>;
   OR?: InputMaybe<Array<InputMaybe<AdminInvitation_Where_Or>>>;
   createdAt?: InputMaybe<AdminInvitation_CreatedAt_Operator>;
+  expiresAt?: InputMaybe<AdminInvitation_ExpiresAt_Operator>;
   id?: InputMaybe<AdminInvitation_Id_Operator>;
   role?: InputMaybe<AdminInvitation_Role_Operator>;
   token?: InputMaybe<AdminInvitation_Token_Operator>;
@@ -2515,6 +2530,7 @@ export type AdminInvitationsDeleteDocAccess = {
 export type AdminInvitationsDocAccessFields = {
   __typename?: 'AdminInvitationsDocAccessFields';
   createdAt?: Maybe<AdminInvitationsDocAccessFields_CreatedAt>;
+  expiresAt?: Maybe<AdminInvitationsDocAccessFields_ExpiresAt>;
   role?: Maybe<AdminInvitationsDocAccessFields_Role>;
   token?: Maybe<AdminInvitationsDocAccessFields_Token>;
   updatedAt?: Maybe<AdminInvitationsDocAccessFields_UpdatedAt>;
@@ -2546,6 +2562,34 @@ export type AdminInvitationsDocAccessFields_CreatedAt_Read = {
 
 export type AdminInvitationsDocAccessFields_CreatedAt_Update = {
   __typename?: 'AdminInvitationsDocAccessFields_createdAt_Update';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type AdminInvitationsDocAccessFields_ExpiresAt = {
+  __typename?: 'AdminInvitationsDocAccessFields_expiresAt';
+  create?: Maybe<AdminInvitationsDocAccessFields_ExpiresAt_Create>;
+  delete?: Maybe<AdminInvitationsDocAccessFields_ExpiresAt_Delete>;
+  read?: Maybe<AdminInvitationsDocAccessFields_ExpiresAt_Read>;
+  update?: Maybe<AdminInvitationsDocAccessFields_ExpiresAt_Update>;
+};
+
+export type AdminInvitationsDocAccessFields_ExpiresAt_Create = {
+  __typename?: 'AdminInvitationsDocAccessFields_expiresAt_Create';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type AdminInvitationsDocAccessFields_ExpiresAt_Delete = {
+  __typename?: 'AdminInvitationsDocAccessFields_expiresAt_Delete';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type AdminInvitationsDocAccessFields_ExpiresAt_Read = {
+  __typename?: 'AdminInvitationsDocAccessFields_expiresAt_Read';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type AdminInvitationsDocAccessFields_ExpiresAt_Update = {
+  __typename?: 'AdminInvitationsDocAccessFields_expiresAt_Update';
   permission: Scalars['Boolean']['output'];
 };
 
@@ -2664,6 +2708,7 @@ export type AdminInvitationsDocAccessFields_Url_Update = {
 export type AdminInvitationsFields = {
   __typename?: 'AdminInvitationsFields';
   createdAt?: Maybe<AdminInvitationsFields_CreatedAt>;
+  expiresAt?: Maybe<AdminInvitationsFields_ExpiresAt>;
   role?: Maybe<AdminInvitationsFields_Role>;
   token?: Maybe<AdminInvitationsFields_Token>;
   updatedAt?: Maybe<AdminInvitationsFields_UpdatedAt>;
@@ -2695,6 +2740,34 @@ export type AdminInvitationsFields_CreatedAt_Read = {
 
 export type AdminInvitationsFields_CreatedAt_Update = {
   __typename?: 'AdminInvitationsFields_createdAt_Update';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type AdminInvitationsFields_ExpiresAt = {
+  __typename?: 'AdminInvitationsFields_expiresAt';
+  create?: Maybe<AdminInvitationsFields_ExpiresAt_Create>;
+  delete?: Maybe<AdminInvitationsFields_ExpiresAt_Delete>;
+  read?: Maybe<AdminInvitationsFields_ExpiresAt_Read>;
+  update?: Maybe<AdminInvitationsFields_ExpiresAt_Update>;
+};
+
+export type AdminInvitationsFields_ExpiresAt_Create = {
+  __typename?: 'AdminInvitationsFields_expiresAt_Create';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type AdminInvitationsFields_ExpiresAt_Delete = {
+  __typename?: 'AdminInvitationsFields_expiresAt_Delete';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type AdminInvitationsFields_ExpiresAt_Read = {
+  __typename?: 'AdminInvitationsFields_expiresAt_Read';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type AdminInvitationsFields_ExpiresAt_Update = {
+  __typename?: 'AdminInvitationsFields_expiresAt_Update';
   permission: Scalars['Boolean']['output'];
 };
 
@@ -9247,6 +9320,7 @@ export type CompaniesDocAccessFields = {
   description?: Maybe<CompaniesDocAccessFields_Description>;
   disallowedIdentities?: Maybe<CompaniesDocAccessFields_DisallowedIdentities>;
   email?: Maybe<CompaniesDocAccessFields_Email>;
+  gallery?: Maybe<CompaniesDocAccessFields_Gallery>;
   hasLiked?: Maybe<CompaniesDocAccessFields_HasLiked>;
   identity?: Maybe<CompaniesDocAccessFields_Identity>;
   image?: Maybe<CompaniesDocAccessFields_Image>;
@@ -9689,6 +9763,34 @@ export type CompaniesDocAccessFields_Email_Read = {
 
 export type CompaniesDocAccessFields_Email_Update = {
   __typename?: 'CompaniesDocAccessFields_email_Update';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type CompaniesDocAccessFields_Gallery = {
+  __typename?: 'CompaniesDocAccessFields_gallery';
+  create?: Maybe<CompaniesDocAccessFields_Gallery_Create>;
+  delete?: Maybe<CompaniesDocAccessFields_Gallery_Delete>;
+  read?: Maybe<CompaniesDocAccessFields_Gallery_Read>;
+  update?: Maybe<CompaniesDocAccessFields_Gallery_Update>;
+};
+
+export type CompaniesDocAccessFields_Gallery_Create = {
+  __typename?: 'CompaniesDocAccessFields_gallery_Create';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type CompaniesDocAccessFields_Gallery_Delete = {
+  __typename?: 'CompaniesDocAccessFields_gallery_Delete';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type CompaniesDocAccessFields_Gallery_Read = {
+  __typename?: 'CompaniesDocAccessFields_gallery_Read';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type CompaniesDocAccessFields_Gallery_Update = {
+  __typename?: 'CompaniesDocAccessFields_gallery_Update';
   permission: Scalars['Boolean']['output'];
 };
 
@@ -10155,6 +10257,7 @@ export type CompaniesFields = {
   description?: Maybe<CompaniesFields_Description>;
   disallowedIdentities?: Maybe<CompaniesFields_DisallowedIdentities>;
   email?: Maybe<CompaniesFields_Email>;
+  gallery?: Maybe<CompaniesFields_Gallery>;
   hasLiked?: Maybe<CompaniesFields_HasLiked>;
   identity?: Maybe<CompaniesFields_Identity>;
   image?: Maybe<CompaniesFields_Image>;
@@ -10597,6 +10700,34 @@ export type CompaniesFields_Email_Read = {
 
 export type CompaniesFields_Email_Update = {
   __typename?: 'CompaniesFields_email_Update';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type CompaniesFields_Gallery = {
+  __typename?: 'CompaniesFields_gallery';
+  create?: Maybe<CompaniesFields_Gallery_Create>;
+  delete?: Maybe<CompaniesFields_Gallery_Delete>;
+  read?: Maybe<CompaniesFields_Gallery_Read>;
+  update?: Maybe<CompaniesFields_Gallery_Update>;
+};
+
+export type CompaniesFields_Gallery_Create = {
+  __typename?: 'CompaniesFields_gallery_Create';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type CompaniesFields_Gallery_Delete = {
+  __typename?: 'CompaniesFields_gallery_Delete';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type CompaniesFields_Gallery_Read = {
+  __typename?: 'CompaniesFields_gallery_Read';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type CompaniesFields_Gallery_Update = {
+  __typename?: 'CompaniesFields_gallery_Update';
   permission: Scalars['Boolean']['output'];
 };
 
@@ -11099,6 +11230,7 @@ export type Company = {
   description?: Maybe<Scalars['String']['output']>;
   disallowedIdentities?: Maybe<Array<Identity>>;
   email?: Maybe<Scalars['EmailAddress']['output']>;
+  gallery?: Maybe<Array<Media>>;
   hasLiked?: Maybe<Scalars['Boolean']['output']>;
   id: Scalars['String']['output'];
   identity?: Maybe<Identity>;
@@ -11638,6 +11770,7 @@ export type CompanyVersion_Version = {
   description?: Maybe<Scalars['String']['output']>;
   disallowedIdentities?: Maybe<Array<Identity>>;
   email?: Maybe<Scalars['EmailAddress']['output']>;
+  gallery?: Maybe<Array<Media>>;
   hasLiked?: Maybe<Scalars['Boolean']['output']>;
   identity?: Maybe<Identity>;
   image?: Maybe<Media>;
@@ -11844,6 +11977,15 @@ export type Company_Email_Operator = {
   not_in?: InputMaybe<Array<InputMaybe<Scalars['EmailAddress']['input']>>>;
 };
 
+export type Company_Gallery_Operator = {
+  all?: InputMaybe<Array<InputMaybe<Scalars['JSON']['input']>>>;
+  equals?: InputMaybe<Scalars['JSON']['input']>;
+  exists?: InputMaybe<Scalars['Boolean']['input']>;
+  in?: InputMaybe<Array<InputMaybe<Scalars['JSON']['input']>>>;
+  not_equals?: InputMaybe<Scalars['JSON']['input']>;
+  not_in?: InputMaybe<Array<InputMaybe<Scalars['JSON']['input']>>>;
+};
+
 export type Company_HasLiked_Operator = {
   equals?: InputMaybe<Scalars['Boolean']['input']>;
   exists?: InputMaybe<Scalars['Boolean']['input']>;
@@ -12036,6 +12178,7 @@ export type Company_Where = {
   description?: InputMaybe<Company_Description_Operator>;
   disallowedIdentities?: InputMaybe<Company_DisallowedIdentities_Operator>;
   email?: InputMaybe<Company_Email_Operator>;
+  gallery?: InputMaybe<Company_Gallery_Operator>;
   hasLiked?: InputMaybe<Company_HasLiked_Operator>;
   id?: InputMaybe<Company_Id_Operator>;
   identity?: InputMaybe<Company_Identity_Operator>;
@@ -12072,6 +12215,7 @@ export type Company_Where_And = {
   description?: InputMaybe<Company_Description_Operator>;
   disallowedIdentities?: InputMaybe<Company_DisallowedIdentities_Operator>;
   email?: InputMaybe<Company_Email_Operator>;
+  gallery?: InputMaybe<Company_Gallery_Operator>;
   hasLiked?: InputMaybe<Company_HasLiked_Operator>;
   id?: InputMaybe<Company_Id_Operator>;
   identity?: InputMaybe<Company_Identity_Operator>;
@@ -12108,6 +12252,7 @@ export type Company_Where_Or = {
   description?: InputMaybe<Company_Description_Operator>;
   disallowedIdentities?: InputMaybe<Company_DisallowedIdentities_Operator>;
   email?: InputMaybe<Company_Email_Operator>;
+  gallery?: InputMaybe<Company_Gallery_Operator>;
   hasLiked?: InputMaybe<Company_HasLiked_Operator>;
   id?: InputMaybe<Company_Id_Operator>;
   identity?: InputMaybe<Company_Identity_Operator>;
@@ -21050,6 +21195,473 @@ export type JobsUpdateDocAccess = {
   where?: Maybe<Scalars['JSONObject']['output']>;
 };
 
+export type Jwk = {
+  __typename?: 'Jwk';
+  createdAt?: Maybe<Scalars['DateTime']['output']>;
+  expiresAt?: Maybe<Scalars['DateTime']['output']>;
+  id: Scalars['String']['output'];
+  privateKey: Scalars['String']['output'];
+  publicKey: Scalars['String']['output'];
+  updatedAt?: Maybe<Scalars['DateTime']['output']>;
+};
+
+export type Jwk_CreatedAt_Operator = {
+  equals?: InputMaybe<Scalars['DateTime']['input']>;
+  greater_than?: InputMaybe<Scalars['DateTime']['input']>;
+  greater_than_equal?: InputMaybe<Scalars['DateTime']['input']>;
+  less_than?: InputMaybe<Scalars['DateTime']['input']>;
+  less_than_equal?: InputMaybe<Scalars['DateTime']['input']>;
+  like?: InputMaybe<Scalars['DateTime']['input']>;
+  not_equals?: InputMaybe<Scalars['DateTime']['input']>;
+};
+
+export type Jwk_ExpiresAt_Operator = {
+  equals?: InputMaybe<Scalars['DateTime']['input']>;
+  exists?: InputMaybe<Scalars['Boolean']['input']>;
+  greater_than?: InputMaybe<Scalars['DateTime']['input']>;
+  greater_than_equal?: InputMaybe<Scalars['DateTime']['input']>;
+  less_than?: InputMaybe<Scalars['DateTime']['input']>;
+  less_than_equal?: InputMaybe<Scalars['DateTime']['input']>;
+  like?: InputMaybe<Scalars['DateTime']['input']>;
+  not_equals?: InputMaybe<Scalars['DateTime']['input']>;
+};
+
+export type Jwk_Id_Operator = {
+  all?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  contains?: InputMaybe<Scalars['String']['input']>;
+  equals?: InputMaybe<Scalars['String']['input']>;
+  exists?: InputMaybe<Scalars['Boolean']['input']>;
+  in?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  like?: InputMaybe<Scalars['String']['input']>;
+  not_equals?: InputMaybe<Scalars['String']['input']>;
+  not_in?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+};
+
+export type Jwk_PrivateKey_Operator = {
+  all?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  contains?: InputMaybe<Scalars['String']['input']>;
+  equals?: InputMaybe<Scalars['String']['input']>;
+  in?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  like?: InputMaybe<Scalars['String']['input']>;
+  not_equals?: InputMaybe<Scalars['String']['input']>;
+  not_in?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+};
+
+export type Jwk_PublicKey_Operator = {
+  all?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  contains?: InputMaybe<Scalars['String']['input']>;
+  equals?: InputMaybe<Scalars['String']['input']>;
+  in?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  like?: InputMaybe<Scalars['String']['input']>;
+  not_equals?: InputMaybe<Scalars['String']['input']>;
+  not_in?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+};
+
+export type Jwk_UpdatedAt_Operator = {
+  equals?: InputMaybe<Scalars['DateTime']['input']>;
+  exists?: InputMaybe<Scalars['Boolean']['input']>;
+  greater_than?: InputMaybe<Scalars['DateTime']['input']>;
+  greater_than_equal?: InputMaybe<Scalars['DateTime']['input']>;
+  less_than?: InputMaybe<Scalars['DateTime']['input']>;
+  less_than_equal?: InputMaybe<Scalars['DateTime']['input']>;
+  like?: InputMaybe<Scalars['DateTime']['input']>;
+  not_equals?: InputMaybe<Scalars['DateTime']['input']>;
+};
+
+export type Jwk_Where = {
+  AND?: InputMaybe<Array<InputMaybe<Jwk_Where_And>>>;
+  OR?: InputMaybe<Array<InputMaybe<Jwk_Where_Or>>>;
+  createdAt?: InputMaybe<Jwk_CreatedAt_Operator>;
+  expiresAt?: InputMaybe<Jwk_ExpiresAt_Operator>;
+  id?: InputMaybe<Jwk_Id_Operator>;
+  privateKey?: InputMaybe<Jwk_PrivateKey_Operator>;
+  publicKey?: InputMaybe<Jwk_PublicKey_Operator>;
+  updatedAt?: InputMaybe<Jwk_UpdatedAt_Operator>;
+};
+
+export type Jwk_Where_And = {
+  AND?: InputMaybe<Array<InputMaybe<Jwk_Where_And>>>;
+  OR?: InputMaybe<Array<InputMaybe<Jwk_Where_Or>>>;
+  createdAt?: InputMaybe<Jwk_CreatedAt_Operator>;
+  expiresAt?: InputMaybe<Jwk_ExpiresAt_Operator>;
+  id?: InputMaybe<Jwk_Id_Operator>;
+  privateKey?: InputMaybe<Jwk_PrivateKey_Operator>;
+  publicKey?: InputMaybe<Jwk_PublicKey_Operator>;
+  updatedAt?: InputMaybe<Jwk_UpdatedAt_Operator>;
+};
+
+export type Jwk_Where_Or = {
+  AND?: InputMaybe<Array<InputMaybe<Jwk_Where_And>>>;
+  OR?: InputMaybe<Array<InputMaybe<Jwk_Where_Or>>>;
+  createdAt?: InputMaybe<Jwk_CreatedAt_Operator>;
+  expiresAt?: InputMaybe<Jwk_ExpiresAt_Operator>;
+  id?: InputMaybe<Jwk_Id_Operator>;
+  privateKey?: InputMaybe<Jwk_PrivateKey_Operator>;
+  publicKey?: InputMaybe<Jwk_PublicKey_Operator>;
+  updatedAt?: InputMaybe<Jwk_UpdatedAt_Operator>;
+};
+
+export type Jwks = {
+  __typename?: 'Jwks';
+  docs: Array<Jwk>;
+  hasNextPage: Scalars['Boolean']['output'];
+  hasPrevPage: Scalars['Boolean']['output'];
+  limit: Scalars['Int']['output'];
+  nextPage?: Maybe<Scalars['Int']['output']>;
+  offset?: Maybe<Scalars['Int']['output']>;
+  page: Scalars['Int']['output'];
+  pagingCounter: Scalars['Int']['output'];
+  prevPage?: Maybe<Scalars['Int']['output']>;
+  totalDocs: Scalars['Int']['output'];
+  totalPages: Scalars['Int']['output'];
+};
+
+export type JwksCreateAccess = {
+  __typename?: 'JwksCreateAccess';
+  permission: Scalars['Boolean']['output'];
+  where?: Maybe<Scalars['JSONObject']['output']>;
+};
+
+export type JwksCreateDocAccess = {
+  __typename?: 'JwksCreateDocAccess';
+  permission: Scalars['Boolean']['output'];
+  where?: Maybe<Scalars['JSONObject']['output']>;
+};
+
+export type JwksDeleteAccess = {
+  __typename?: 'JwksDeleteAccess';
+  permission: Scalars['Boolean']['output'];
+  where?: Maybe<Scalars['JSONObject']['output']>;
+};
+
+export type JwksDeleteDocAccess = {
+  __typename?: 'JwksDeleteDocAccess';
+  permission: Scalars['Boolean']['output'];
+  where?: Maybe<Scalars['JSONObject']['output']>;
+};
+
+export type JwksDocAccessFields = {
+  __typename?: 'JwksDocAccessFields';
+  createdAt?: Maybe<JwksDocAccessFields_CreatedAt>;
+  expiresAt?: Maybe<JwksDocAccessFields_ExpiresAt>;
+  privateKey?: Maybe<JwksDocAccessFields_PrivateKey>;
+  publicKey?: Maybe<JwksDocAccessFields_PublicKey>;
+  updatedAt?: Maybe<JwksDocAccessFields_UpdatedAt>;
+};
+
+export type JwksDocAccessFields_CreatedAt = {
+  __typename?: 'JwksDocAccessFields_createdAt';
+  create?: Maybe<JwksDocAccessFields_CreatedAt_Create>;
+  delete?: Maybe<JwksDocAccessFields_CreatedAt_Delete>;
+  read?: Maybe<JwksDocAccessFields_CreatedAt_Read>;
+  update?: Maybe<JwksDocAccessFields_CreatedAt_Update>;
+};
+
+export type JwksDocAccessFields_CreatedAt_Create = {
+  __typename?: 'JwksDocAccessFields_createdAt_Create';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type JwksDocAccessFields_CreatedAt_Delete = {
+  __typename?: 'JwksDocAccessFields_createdAt_Delete';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type JwksDocAccessFields_CreatedAt_Read = {
+  __typename?: 'JwksDocAccessFields_createdAt_Read';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type JwksDocAccessFields_CreatedAt_Update = {
+  __typename?: 'JwksDocAccessFields_createdAt_Update';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type JwksDocAccessFields_ExpiresAt = {
+  __typename?: 'JwksDocAccessFields_expiresAt';
+  create?: Maybe<JwksDocAccessFields_ExpiresAt_Create>;
+  delete?: Maybe<JwksDocAccessFields_ExpiresAt_Delete>;
+  read?: Maybe<JwksDocAccessFields_ExpiresAt_Read>;
+  update?: Maybe<JwksDocAccessFields_ExpiresAt_Update>;
+};
+
+export type JwksDocAccessFields_ExpiresAt_Create = {
+  __typename?: 'JwksDocAccessFields_expiresAt_Create';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type JwksDocAccessFields_ExpiresAt_Delete = {
+  __typename?: 'JwksDocAccessFields_expiresAt_Delete';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type JwksDocAccessFields_ExpiresAt_Read = {
+  __typename?: 'JwksDocAccessFields_expiresAt_Read';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type JwksDocAccessFields_ExpiresAt_Update = {
+  __typename?: 'JwksDocAccessFields_expiresAt_Update';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type JwksDocAccessFields_PrivateKey = {
+  __typename?: 'JwksDocAccessFields_privateKey';
+  create?: Maybe<JwksDocAccessFields_PrivateKey_Create>;
+  delete?: Maybe<JwksDocAccessFields_PrivateKey_Delete>;
+  read?: Maybe<JwksDocAccessFields_PrivateKey_Read>;
+  update?: Maybe<JwksDocAccessFields_PrivateKey_Update>;
+};
+
+export type JwksDocAccessFields_PrivateKey_Create = {
+  __typename?: 'JwksDocAccessFields_privateKey_Create';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type JwksDocAccessFields_PrivateKey_Delete = {
+  __typename?: 'JwksDocAccessFields_privateKey_Delete';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type JwksDocAccessFields_PrivateKey_Read = {
+  __typename?: 'JwksDocAccessFields_privateKey_Read';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type JwksDocAccessFields_PrivateKey_Update = {
+  __typename?: 'JwksDocAccessFields_privateKey_Update';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type JwksDocAccessFields_PublicKey = {
+  __typename?: 'JwksDocAccessFields_publicKey';
+  create?: Maybe<JwksDocAccessFields_PublicKey_Create>;
+  delete?: Maybe<JwksDocAccessFields_PublicKey_Delete>;
+  read?: Maybe<JwksDocAccessFields_PublicKey_Read>;
+  update?: Maybe<JwksDocAccessFields_PublicKey_Update>;
+};
+
+export type JwksDocAccessFields_PublicKey_Create = {
+  __typename?: 'JwksDocAccessFields_publicKey_Create';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type JwksDocAccessFields_PublicKey_Delete = {
+  __typename?: 'JwksDocAccessFields_publicKey_Delete';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type JwksDocAccessFields_PublicKey_Read = {
+  __typename?: 'JwksDocAccessFields_publicKey_Read';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type JwksDocAccessFields_PublicKey_Update = {
+  __typename?: 'JwksDocAccessFields_publicKey_Update';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type JwksDocAccessFields_UpdatedAt = {
+  __typename?: 'JwksDocAccessFields_updatedAt';
+  create?: Maybe<JwksDocAccessFields_UpdatedAt_Create>;
+  delete?: Maybe<JwksDocAccessFields_UpdatedAt_Delete>;
+  read?: Maybe<JwksDocAccessFields_UpdatedAt_Read>;
+  update?: Maybe<JwksDocAccessFields_UpdatedAt_Update>;
+};
+
+export type JwksDocAccessFields_UpdatedAt_Create = {
+  __typename?: 'JwksDocAccessFields_updatedAt_Create';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type JwksDocAccessFields_UpdatedAt_Delete = {
+  __typename?: 'JwksDocAccessFields_updatedAt_Delete';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type JwksDocAccessFields_UpdatedAt_Read = {
+  __typename?: 'JwksDocAccessFields_updatedAt_Read';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type JwksDocAccessFields_UpdatedAt_Update = {
+  __typename?: 'JwksDocAccessFields_updatedAt_Update';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type JwksFields = {
+  __typename?: 'JwksFields';
+  createdAt?: Maybe<JwksFields_CreatedAt>;
+  expiresAt?: Maybe<JwksFields_ExpiresAt>;
+  privateKey?: Maybe<JwksFields_PrivateKey>;
+  publicKey?: Maybe<JwksFields_PublicKey>;
+  updatedAt?: Maybe<JwksFields_UpdatedAt>;
+};
+
+export type JwksFields_CreatedAt = {
+  __typename?: 'JwksFields_createdAt';
+  create?: Maybe<JwksFields_CreatedAt_Create>;
+  delete?: Maybe<JwksFields_CreatedAt_Delete>;
+  read?: Maybe<JwksFields_CreatedAt_Read>;
+  update?: Maybe<JwksFields_CreatedAt_Update>;
+};
+
+export type JwksFields_CreatedAt_Create = {
+  __typename?: 'JwksFields_createdAt_Create';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type JwksFields_CreatedAt_Delete = {
+  __typename?: 'JwksFields_createdAt_Delete';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type JwksFields_CreatedAt_Read = {
+  __typename?: 'JwksFields_createdAt_Read';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type JwksFields_CreatedAt_Update = {
+  __typename?: 'JwksFields_createdAt_Update';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type JwksFields_ExpiresAt = {
+  __typename?: 'JwksFields_expiresAt';
+  create?: Maybe<JwksFields_ExpiresAt_Create>;
+  delete?: Maybe<JwksFields_ExpiresAt_Delete>;
+  read?: Maybe<JwksFields_ExpiresAt_Read>;
+  update?: Maybe<JwksFields_ExpiresAt_Update>;
+};
+
+export type JwksFields_ExpiresAt_Create = {
+  __typename?: 'JwksFields_expiresAt_Create';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type JwksFields_ExpiresAt_Delete = {
+  __typename?: 'JwksFields_expiresAt_Delete';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type JwksFields_ExpiresAt_Read = {
+  __typename?: 'JwksFields_expiresAt_Read';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type JwksFields_ExpiresAt_Update = {
+  __typename?: 'JwksFields_expiresAt_Update';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type JwksFields_PrivateKey = {
+  __typename?: 'JwksFields_privateKey';
+  create?: Maybe<JwksFields_PrivateKey_Create>;
+  delete?: Maybe<JwksFields_PrivateKey_Delete>;
+  read?: Maybe<JwksFields_PrivateKey_Read>;
+  update?: Maybe<JwksFields_PrivateKey_Update>;
+};
+
+export type JwksFields_PrivateKey_Create = {
+  __typename?: 'JwksFields_privateKey_Create';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type JwksFields_PrivateKey_Delete = {
+  __typename?: 'JwksFields_privateKey_Delete';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type JwksFields_PrivateKey_Read = {
+  __typename?: 'JwksFields_privateKey_Read';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type JwksFields_PrivateKey_Update = {
+  __typename?: 'JwksFields_privateKey_Update';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type JwksFields_PublicKey = {
+  __typename?: 'JwksFields_publicKey';
+  create?: Maybe<JwksFields_PublicKey_Create>;
+  delete?: Maybe<JwksFields_PublicKey_Delete>;
+  read?: Maybe<JwksFields_PublicKey_Read>;
+  update?: Maybe<JwksFields_PublicKey_Update>;
+};
+
+export type JwksFields_PublicKey_Create = {
+  __typename?: 'JwksFields_publicKey_Create';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type JwksFields_PublicKey_Delete = {
+  __typename?: 'JwksFields_publicKey_Delete';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type JwksFields_PublicKey_Read = {
+  __typename?: 'JwksFields_publicKey_Read';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type JwksFields_PublicKey_Update = {
+  __typename?: 'JwksFields_publicKey_Update';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type JwksFields_UpdatedAt = {
+  __typename?: 'JwksFields_updatedAt';
+  create?: Maybe<JwksFields_UpdatedAt_Create>;
+  delete?: Maybe<JwksFields_UpdatedAt_Delete>;
+  read?: Maybe<JwksFields_UpdatedAt_Read>;
+  update?: Maybe<JwksFields_UpdatedAt_Update>;
+};
+
+export type JwksFields_UpdatedAt_Create = {
+  __typename?: 'JwksFields_updatedAt_Create';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type JwksFields_UpdatedAt_Delete = {
+  __typename?: 'JwksFields_updatedAt_Delete';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type JwksFields_UpdatedAt_Read = {
+  __typename?: 'JwksFields_updatedAt_Read';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type JwksFields_UpdatedAt_Update = {
+  __typename?: 'JwksFields_updatedAt_Update';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type JwksReadAccess = {
+  __typename?: 'JwksReadAccess';
+  permission: Scalars['Boolean']['output'];
+  where?: Maybe<Scalars['JSONObject']['output']>;
+};
+
+export type JwksReadDocAccess = {
+  __typename?: 'JwksReadDocAccess';
+  permission: Scalars['Boolean']['output'];
+  where?: Maybe<Scalars['JSONObject']['output']>;
+};
+
+export type JwksUpdateAccess = {
+  __typename?: 'JwksUpdateAccess';
+  permission: Scalars['Boolean']['output'];
+  where?: Maybe<Scalars['JSONObject']['output']>;
+};
+
+export type JwksUpdateDocAccess = {
+  __typename?: 'JwksUpdateDocAccess';
+  permission: Scalars['Boolean']['output'];
+  where?: Maybe<Scalars['JSONObject']['output']>;
+};
+
 export type LikeStateMutationResult = {
   __typename?: 'LikeStateMutationResult';
   collection: LikeableCollectionMutation;
@@ -26206,6 +26818,7 @@ export type Mutation = {
   createInformationRequest?: Maybe<InformationRequest>;
   createJob?: Maybe<Job>;
   createJobLike?: Maybe<JobLike>;
+  createJwk?: Maybe<Jwk>;
   createMedia?: Maybe<Media>;
   createNotificationSubscription?: Maybe<NotificationSubscription>;
   createOauthAccessToken?: Maybe<OauthAccessToken>;
@@ -26258,6 +26871,7 @@ export type Mutation = {
   deleteInformationRequest?: Maybe<InformationRequest>;
   deleteJob?: Maybe<Job>;
   deleteJobLike?: Maybe<JobLike>;
+  deleteJwk?: Maybe<Jwk>;
   deleteMedia?: Maybe<Media>;
   deleteNotificationSubscription?: Maybe<NotificationSubscription>;
   deleteOauthAccessToken?: Maybe<OauthAccessToken>;
@@ -26309,6 +26923,7 @@ export type Mutation = {
   duplicateInformationRequest?: Maybe<InformationRequest>;
   duplicateJob?: Maybe<Job>;
   duplicateJobLike?: Maybe<JobLike>;
+  duplicateJwk?: Maybe<Jwk>;
   duplicateMedia?: Maybe<Media>;
   duplicateNotificationSubscription?: Maybe<NotificationSubscription>;
   duplicateOauthAccessToken?: Maybe<OauthAccessToken>;
@@ -26380,6 +26995,7 @@ export type Mutation = {
   updateInformationRequest?: Maybe<InformationRequest>;
   updateJob?: Maybe<Job>;
   updateJobLike?: Maybe<JobLike>;
+  updateJwk?: Maybe<Jwk>;
   updateMarketplacePayment?: Maybe<MarketplacePayment>;
   updateMedia?: Maybe<Media>;
   updateNotificationSubscription?: Maybe<NotificationSubscription>;
@@ -26525,6 +27141,12 @@ export type MutationCreateJobArgs = {
 
 export type MutationCreateJobLikeArgs = {
   data: MutationJobLikeInput;
+  draft?: InputMaybe<Scalars['Boolean']['input']>;
+};
+
+
+export type MutationCreateJwkArgs = {
+  data: MutationJwkInput;
   draft?: InputMaybe<Scalars['Boolean']['input']>;
 };
 
@@ -26841,6 +27463,12 @@ export type MutationDeleteJobLikeArgs = {
 };
 
 
+export type MutationDeleteJwkArgs = {
+  id: Scalars['String']['input'];
+  trash?: InputMaybe<Scalars['Boolean']['input']>;
+};
+
+
 export type MutationDeleteMediaArgs = {
   id: Scalars['String']['input'];
   trash?: InputMaybe<Scalars['Boolean']['input']>;
@@ -27143,6 +27771,12 @@ export type MutationDuplicateJobArgs = {
 
 export type MutationDuplicateJobLikeArgs = {
   data: MutationJobLikeInput;
+  id: Scalars['String']['input'];
+};
+
+
+export type MutationDuplicateJwkArgs = {
+  data: MutationJwkInput;
   id: Scalars['String']['input'];
 };
 
@@ -27611,6 +28245,15 @@ export type MutationUpdateJobArgs = {
 export type MutationUpdateJobLikeArgs = {
   autosave?: InputMaybe<Scalars['Boolean']['input']>;
   data: MutationJobLikeUpdateInput;
+  draft?: InputMaybe<Scalars['Boolean']['input']>;
+  id: Scalars['String']['input'];
+  trash?: InputMaybe<Scalars['Boolean']['input']>;
+};
+
+
+export type MutationUpdateJwkArgs = {
+  autosave?: InputMaybe<Scalars['Boolean']['input']>;
+  data: MutationJwkUpdateInput;
   draft?: InputMaybe<Scalars['Boolean']['input']>;
   id: Scalars['String']['input'];
   trash?: InputMaybe<Scalars['Boolean']['input']>;
@@ -40222,6 +40865,7 @@ export enum PayloadLockedDocumentUpdate_DocumentRelationshipInputRelationTo {
   InformationRequests = 'information_requests',
   JobLikes = 'job_likes',
   Jobs = 'jobs',
+  Jwks = 'jwks',
   Media = 'media',
   NotificationSubscriptions = 'notification_subscriptions',
   OauthAccessTokens = 'oauthAccessTokens',
@@ -40263,7 +40907,7 @@ export enum PayloadLockedDocumentUpdate_UserRelationshipInputRelationTo {
   Users = 'users'
 }
 
-export type PayloadLockedDocument_Document = Account | Address | AdminInvitation | Cart | Category | CheckoutSession | Comment | CommentLike | Company | CompanyLike | Form | FormSubmission | Identity | IdentityLike | InformationRequest | Job | JobLike | Media | NotificationSubscription | OauthAccessToken | OauthApplication | OauthConsent | Order | Page | PayloadFolder | PaymentSettlement | PaymentWebhookCredential | Post | PostLike | Product | ProductLike | Redirect | Report | Search | Session | Startup | Subscriber | Syndication | Transaction | User | Variant | VariantOption | VariantType | VentureChainIndex | VentureDeploymentRecovery | VentureLike | Verification;
+export type PayloadLockedDocument_Document = Account | Address | AdminInvitation | Cart | Category | CheckoutSession | Comment | CommentLike | Company | CompanyLike | Form | FormSubmission | Identity | IdentityLike | InformationRequest | Job | JobLike | Jwk | Media | NotificationSubscription | OauthAccessToken | OauthApplication | OauthConsent | Order | Page | PayloadFolder | PaymentSettlement | PaymentWebhookCredential | Post | PostLike | Product | ProductLike | Redirect | Report | Search | Session | Startup | Subscriber | Syndication | Transaction | User | Variant | VariantOption | VariantType | VentureChainIndex | VentureDeploymentRecovery | VentureLike | Verification;
 
 export type PayloadLockedDocument_DocumentRelationshipInput = {
   relationTo?: InputMaybe<PayloadLockedDocument_DocumentRelationshipInputRelationTo>;
@@ -40288,6 +40932,7 @@ export enum PayloadLockedDocument_DocumentRelationshipInputRelationTo {
   InformationRequests = 'information_requests',
   JobLikes = 'job_likes',
   Jobs = 'jobs',
+  Jwks = 'jwks',
   Media = 'media',
   NotificationSubscriptions = 'notification_subscriptions',
   OauthAccessTokens = 'oauthAccessTokens',
@@ -40338,6 +40983,7 @@ export enum PayloadLockedDocument_Document_RelationTo {
   InformationRequests = 'information_requests',
   JobLikes = 'job_likes',
   Jobs = 'jobs',
+  Jwks = 'jwks',
   Media = 'media',
   NotificationSubscriptions = 'notification_subscriptions',
   OauthAccessTokens = 'oauthAccessTokens',
@@ -40431,6 +41077,7 @@ export enum PayloadLockedDocument_Document_Relation_RelationTo {
   InformationRequests = 'information_requests',
   JobLikes = 'job_likes',
   Jobs = 'jobs',
+  Jwks = 'jwks',
   Media = 'media',
   NotificationSubscriptions = 'notification_subscriptions',
   OauthAccessTokens = 'oauthAccessTokens',
@@ -45048,6 +45695,7 @@ export type Product = {
   deletedAt?: Maybe<Scalars['DateTime']['output']>;
   description?: Maybe<Scalars['String']['output']>;
   enableVariants?: Maybe<Scalars['Boolean']['output']>;
+  gallery?: Maybe<Array<Media>>;
   hasLiked?: Maybe<Scalars['Boolean']['output']>;
   id: Scalars['String']['output'];
   image?: Maybe<Media>;
@@ -45602,6 +46250,7 @@ export type ProductVersion_Version = {
   deletedAt?: Maybe<Scalars['DateTime']['output']>;
   description?: Maybe<Scalars['String']['output']>;
   enableVariants?: Maybe<Scalars['Boolean']['output']>;
+  gallery?: Maybe<Array<Media>>;
   hasLiked?: Maybe<Scalars['Boolean']['output']>;
   image?: Maybe<Media>;
   inventory?: Maybe<Scalars['Float']['output']>;
@@ -45877,6 +46526,15 @@ export type Product_EnableVariants_Operator = {
   equals?: InputMaybe<Scalars['Boolean']['input']>;
   exists?: InputMaybe<Scalars['Boolean']['input']>;
   not_equals?: InputMaybe<Scalars['Boolean']['input']>;
+};
+
+export type Product_Gallery_Operator = {
+  all?: InputMaybe<Array<InputMaybe<Scalars['JSON']['input']>>>;
+  equals?: InputMaybe<Scalars['JSON']['input']>;
+  exists?: InputMaybe<Scalars['Boolean']['input']>;
+  in?: InputMaybe<Array<InputMaybe<Scalars['JSON']['input']>>>;
+  not_equals?: InputMaybe<Scalars['JSON']['input']>;
+  not_in?: InputMaybe<Array<InputMaybe<Scalars['JSON']['input']>>>;
 };
 
 export type Product_HasLiked_Operator = {
@@ -46189,6 +46847,7 @@ export type Product_Where = {
   deletedAt?: InputMaybe<Product_DeletedAt_Operator>;
   description?: InputMaybe<Product_Description_Operator>;
   enableVariants?: InputMaybe<Product_EnableVariants_Operator>;
+  gallery?: InputMaybe<Product_Gallery_Operator>;
   hasLiked?: InputMaybe<Product_HasLiked_Operator>;
   id?: InputMaybe<Product_Id_Operator>;
   image?: InputMaybe<Product_Image_Operator>;
@@ -46237,6 +46896,7 @@ export type Product_Where_And = {
   deletedAt?: InputMaybe<Product_DeletedAt_Operator>;
   description?: InputMaybe<Product_Description_Operator>;
   enableVariants?: InputMaybe<Product_EnableVariants_Operator>;
+  gallery?: InputMaybe<Product_Gallery_Operator>;
   hasLiked?: InputMaybe<Product_HasLiked_Operator>;
   id?: InputMaybe<Product_Id_Operator>;
   image?: InputMaybe<Product_Image_Operator>;
@@ -46285,6 +46945,7 @@ export type Product_Where_Or = {
   deletedAt?: InputMaybe<Product_DeletedAt_Operator>;
   description?: InputMaybe<Product_Description_Operator>;
   enableVariants?: InputMaybe<Product_EnableVariants_Operator>;
+  gallery?: InputMaybe<Product_Gallery_Operator>;
   hasLiked?: InputMaybe<Product_HasLiked_Operator>;
   id?: InputMaybe<Product_Id_Operator>;
   image?: InputMaybe<Product_Image_Operator>;
@@ -46370,6 +47031,7 @@ export type ProductsDocAccessFields = {
   deletedAt?: Maybe<ProductsDocAccessFields_DeletedAt>;
   description?: Maybe<ProductsDocAccessFields_Description>;
   enableVariants?: Maybe<ProductsDocAccessFields_EnableVariants>;
+  gallery?: Maybe<ProductsDocAccessFields_Gallery>;
   hasLiked?: Maybe<ProductsDocAccessFields_HasLiked>;
   image?: Maybe<ProductsDocAccessFields_Image>;
   inventory?: Maybe<ProductsDocAccessFields_Inventory>;
@@ -46764,6 +47426,34 @@ export type ProductsDocAccessFields_EnableVariants_Read = {
 
 export type ProductsDocAccessFields_EnableVariants_Update = {
   __typename?: 'ProductsDocAccessFields_enableVariants_Update';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type ProductsDocAccessFields_Gallery = {
+  __typename?: 'ProductsDocAccessFields_gallery';
+  create?: Maybe<ProductsDocAccessFields_Gallery_Create>;
+  delete?: Maybe<ProductsDocAccessFields_Gallery_Delete>;
+  read?: Maybe<ProductsDocAccessFields_Gallery_Read>;
+  update?: Maybe<ProductsDocAccessFields_Gallery_Update>;
+};
+
+export type ProductsDocAccessFields_Gallery_Create = {
+  __typename?: 'ProductsDocAccessFields_gallery_Create';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type ProductsDocAccessFields_Gallery_Delete = {
+  __typename?: 'ProductsDocAccessFields_gallery_Delete';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type ProductsDocAccessFields_Gallery_Read = {
+  __typename?: 'ProductsDocAccessFields_gallery_Read';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type ProductsDocAccessFields_Gallery_Update = {
+  __typename?: 'ProductsDocAccessFields_gallery_Update';
   permission: Scalars['Boolean']['output'];
 };
 
@@ -47757,6 +48447,7 @@ export type ProductsFields = {
   deletedAt?: Maybe<ProductsFields_DeletedAt>;
   description?: Maybe<ProductsFields_Description>;
   enableVariants?: Maybe<ProductsFields_EnableVariants>;
+  gallery?: Maybe<ProductsFields_Gallery>;
   hasLiked?: Maybe<ProductsFields_HasLiked>;
   image?: Maybe<ProductsFields_Image>;
   inventory?: Maybe<ProductsFields_Inventory>;
@@ -48151,6 +48842,34 @@ export type ProductsFields_EnableVariants_Read = {
 
 export type ProductsFields_EnableVariants_Update = {
   __typename?: 'ProductsFields_enableVariants_Update';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type ProductsFields_Gallery = {
+  __typename?: 'ProductsFields_gallery';
+  create?: Maybe<ProductsFields_Gallery_Create>;
+  delete?: Maybe<ProductsFields_Gallery_Delete>;
+  read?: Maybe<ProductsFields_Gallery_Read>;
+  update?: Maybe<ProductsFields_Gallery_Update>;
+};
+
+export type ProductsFields_Gallery_Create = {
+  __typename?: 'ProductsFields_gallery_Create';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type ProductsFields_Gallery_Delete = {
+  __typename?: 'ProductsFields_gallery_Delete';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type ProductsFields_Gallery_Read = {
+  __typename?: 'ProductsFields_gallery_Read';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type ProductsFields_Gallery_Update = {
+  __typename?: 'ProductsFields_gallery_Update';
   permission: Scalars['Boolean']['output'];
 };
 
@@ -49206,6 +49925,8 @@ export type Query = {
   JobLike?: Maybe<JobLike>;
   JobLikes?: Maybe<JobLikes>;
   Jobs?: Maybe<Jobs>;
+  Jwk?: Maybe<Jwk>;
+  Jwks?: Maybe<Jwks>;
   MarketplacePayment?: Maybe<MarketplacePayment>;
   Media?: Maybe<Media>;
   NotificationSubscription?: Maybe<NotificationSubscription>;
@@ -49293,6 +50014,7 @@ export type Query = {
   countInformationRequests?: Maybe<CountInformationRequests>;
   countJobLikes?: Maybe<CountJobLikes>;
   countJobs?: Maybe<CountJobs>;
+  countJwks?: Maybe<CountJwks>;
   countNotificationSubscriptions?: Maybe<CountNotificationSubscriptions>;
   countOauthAccessTokens?: Maybe<CountOauthAccessTokens>;
   countOauthApplications?: Maybe<CountOauthApplications>;
@@ -49346,6 +50068,7 @@ export type Query = {
   docAccessInformationRequest?: Maybe<Information_RequestsDocAccess>;
   docAccessJob?: Maybe<JobsDocAccess>;
   docAccessJobLike?: Maybe<Job_LikesDocAccess>;
+  docAccessJwk?: Maybe<JwksDocAccess>;
   docAccessMarketplacePayment?: Maybe<Marketplace_PaymentsDocAccess>;
   docAccessMedia?: Maybe<MediaDocAccess>;
   docAccessNotificationSubscription?: Maybe<Notification_SubscriptionsDocAccess>;
@@ -49759,6 +50482,26 @@ export type QueryJobsArgs = {
   sort?: InputMaybe<Scalars['String']['input']>;
   trash?: InputMaybe<Scalars['Boolean']['input']>;
   where?: InputMaybe<Job_Where>;
+};
+
+
+export type QueryJwkArgs = {
+  draft?: InputMaybe<Scalars['Boolean']['input']>;
+  id: Scalars['String']['input'];
+  select?: InputMaybe<Scalars['Boolean']['input']>;
+  trash?: InputMaybe<Scalars['Boolean']['input']>;
+};
+
+
+export type QueryJwksArgs = {
+  draft?: InputMaybe<Scalars['Boolean']['input']>;
+  limit?: InputMaybe<Scalars['Int']['input']>;
+  page?: InputMaybe<Scalars['Int']['input']>;
+  pagination?: InputMaybe<Scalars['Boolean']['input']>;
+  select?: InputMaybe<Scalars['Boolean']['input']>;
+  sort?: InputMaybe<Scalars['String']['input']>;
+  trash?: InputMaybe<Scalars['Boolean']['input']>;
+  where?: InputMaybe<Jwk_Where>;
 };
 
 
@@ -50572,6 +51315,13 @@ export type QueryCountJobsArgs = {
 };
 
 
+export type QueryCountJwksArgs = {
+  draft?: InputMaybe<Scalars['Boolean']['input']>;
+  trash?: InputMaybe<Scalars['Boolean']['input']>;
+  where?: InputMaybe<Jwk_Where>;
+};
+
+
 export type QueryCountNotificationSubscriptionsArgs = {
   draft?: InputMaybe<Scalars['Boolean']['input']>;
   trash?: InputMaybe<Scalars['Boolean']['input']>;
@@ -50891,6 +51641,11 @@ export type QueryDocAccessJobArgs = {
 
 
 export type QueryDocAccessJobLikeArgs = {
+  id: Scalars['String']['input'];
+};
+
+
+export type QueryDocAccessJwkArgs = {
   id: Scalars['String']['input'];
 };
 
@@ -69403,6 +70158,11 @@ export type CountJobs = {
   totalDocs?: Maybe<Scalars['Int']['output']>;
 };
 
+export type CountJwks = {
+  __typename?: 'countJwks';
+  totalDocs?: Maybe<Scalars['Int']['output']>;
+};
+
 export type CountNotificationSubscriptions = {
   __typename?: 'countNotificationSubscriptions';
   totalDocs?: Maybe<Scalars['Int']['output']>;
@@ -69729,6 +70489,24 @@ export type JobsDocAccess = {
   update?: Maybe<JobsUpdateDocAccess>;
 };
 
+export type JwksAccess = {
+  __typename?: 'jwksAccess';
+  create?: Maybe<JwksCreateAccess>;
+  delete?: Maybe<JwksDeleteAccess>;
+  fields?: Maybe<JwksFields>;
+  read?: Maybe<JwksReadAccess>;
+  update?: Maybe<JwksUpdateAccess>;
+};
+
+export type JwksDocAccess = {
+  __typename?: 'jwksDocAccess';
+  create?: Maybe<JwksCreateDocAccess>;
+  delete?: Maybe<JwksDeleteDocAccess>;
+  fields?: Maybe<JwksDocAccessFields>;
+  read?: Maybe<JwksReadDocAccess>;
+  update?: Maybe<JwksUpdateDocAccess>;
+};
+
 export type Marketplace_PaymentsAccess = {
   __typename?: 'marketplace_paymentsAccess';
   fields?: Maybe<MarketplacePaymentsFields>;
@@ -69827,6 +70605,7 @@ export type MutationAddressUpdateInput = {
 
 export type MutationAdminInvitationInput = {
   createdAt?: InputMaybe<Scalars['String']['input']>;
+  expiresAt: Scalars['String']['input'];
   role: AdminInvitation_Role_MutationInput;
   token: Scalars['String']['input'];
   updatedAt?: InputMaybe<Scalars['String']['input']>;
@@ -69835,6 +70614,7 @@ export type MutationAdminInvitationInput = {
 
 export type MutationAdminInvitationUpdateInput = {
   createdAt?: InputMaybe<Scalars['String']['input']>;
+  expiresAt?: InputMaybe<Scalars['String']['input']>;
   role?: InputMaybe<AdminInvitationUpdate_Role_MutationInput>;
   token?: InputMaybe<Scalars['String']['input']>;
   updatedAt?: InputMaybe<Scalars['String']['input']>;
@@ -70063,6 +70843,7 @@ export type MutationCompanyInput = {
   description?: InputMaybe<Scalars['String']['input']>;
   disallowedIdentities?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
   email?: InputMaybe<Scalars['String']['input']>;
+  gallery?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
   hasLiked?: InputMaybe<Scalars['Boolean']['input']>;
   identity?: InputMaybe<Scalars['String']['input']>;
   image?: InputMaybe<Scalars['String']['input']>;
@@ -70113,6 +70894,7 @@ export type MutationCompanyUpdateInput = {
   description?: InputMaybe<Scalars['String']['input']>;
   disallowedIdentities?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
   email?: InputMaybe<Scalars['String']['input']>;
+  gallery?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
   hasLiked?: InputMaybe<Scalars['Boolean']['input']>;
   identity?: InputMaybe<Scalars['String']['input']>;
   image?: InputMaybe<Scalars['String']['input']>;
@@ -70430,6 +71212,22 @@ export type MutationJob_SalaryRangeInput = {
   currency?: InputMaybe<Job_SalaryRange_Currency_MutationInput>;
   max?: InputMaybe<Scalars['Float']['input']>;
   min?: InputMaybe<Scalars['Float']['input']>;
+};
+
+export type MutationJwkInput = {
+  createdAt?: InputMaybe<Scalars['String']['input']>;
+  expiresAt?: InputMaybe<Scalars['String']['input']>;
+  privateKey: Scalars['String']['input'];
+  publicKey: Scalars['String']['input'];
+  updatedAt?: InputMaybe<Scalars['String']['input']>;
+};
+
+export type MutationJwkUpdateInput = {
+  createdAt?: InputMaybe<Scalars['String']['input']>;
+  expiresAt?: InputMaybe<Scalars['String']['input']>;
+  privateKey?: InputMaybe<Scalars['String']['input']>;
+  publicKey?: InputMaybe<Scalars['String']['input']>;
+  updatedAt?: InputMaybe<Scalars['String']['input']>;
 };
 
 export type MutationMarketplacePaymentInput = {
@@ -71226,6 +72024,7 @@ export type MutationProductInput = {
   deletedAt?: InputMaybe<Scalars['String']['input']>;
   description?: InputMaybe<Scalars['String']['input']>;
   enableVariants?: InputMaybe<Scalars['Boolean']['input']>;
+  gallery?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
   hasLiked?: InputMaybe<Scalars['Boolean']['input']>;
   image?: InputMaybe<Scalars['String']['input']>;
   inventory?: InputMaybe<Scalars['Float']['input']>;
@@ -71283,6 +72082,7 @@ export type MutationProductUpdateInput = {
   deletedAt?: InputMaybe<Scalars['String']['input']>;
   description?: InputMaybe<Scalars['String']['input']>;
   enableVariants?: InputMaybe<Scalars['Boolean']['input']>;
+  gallery?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
   hasLiked?: InputMaybe<Scalars['Boolean']['input']>;
   image?: InputMaybe<Scalars['String']['input']>;
   inventory?: InputMaybe<Scalars['Float']['input']>;
@@ -72778,6 +73578,15 @@ export type VersionsCompany_Version__Email_Operator = {
   not_in?: InputMaybe<Array<InputMaybe<Scalars['EmailAddress']['input']>>>;
 };
 
+export type VersionsCompany_Version__Gallery_Operator = {
+  all?: InputMaybe<Array<InputMaybe<Scalars['JSON']['input']>>>;
+  equals?: InputMaybe<Scalars['JSON']['input']>;
+  exists?: InputMaybe<Scalars['Boolean']['input']>;
+  in?: InputMaybe<Array<InputMaybe<Scalars['JSON']['input']>>>;
+  not_equals?: InputMaybe<Scalars['JSON']['input']>;
+  not_in?: InputMaybe<Array<InputMaybe<Scalars['JSON']['input']>>>;
+};
+
 export type VersionsCompany_Version__HasLiked_Operator = {
   equals?: InputMaybe<Scalars['Boolean']['input']>;
   exists?: InputMaybe<Scalars['Boolean']['input']>;
@@ -72974,6 +73783,7 @@ export type VersionsCompany_Where = {
   version__description?: InputMaybe<VersionsCompany_Version__Description_Operator>;
   version__disallowedIdentities?: InputMaybe<VersionsCompany_Version__DisallowedIdentities_Operator>;
   version__email?: InputMaybe<VersionsCompany_Version__Email_Operator>;
+  version__gallery?: InputMaybe<VersionsCompany_Version__Gallery_Operator>;
   version__hasLiked?: InputMaybe<VersionsCompany_Version__HasLiked_Operator>;
   version__identity?: InputMaybe<VersionsCompany_Version__Identity_Operator>;
   version__image?: InputMaybe<VersionsCompany_Version__Image_Operator>;
@@ -73016,6 +73826,7 @@ export type VersionsCompany_Where_And = {
   version__description?: InputMaybe<VersionsCompany_Version__Description_Operator>;
   version__disallowedIdentities?: InputMaybe<VersionsCompany_Version__DisallowedIdentities_Operator>;
   version__email?: InputMaybe<VersionsCompany_Version__Email_Operator>;
+  version__gallery?: InputMaybe<VersionsCompany_Version__Gallery_Operator>;
   version__hasLiked?: InputMaybe<VersionsCompany_Version__HasLiked_Operator>;
   version__identity?: InputMaybe<VersionsCompany_Version__Identity_Operator>;
   version__image?: InputMaybe<VersionsCompany_Version__Image_Operator>;
@@ -73058,6 +73869,7 @@ export type VersionsCompany_Where_Or = {
   version__description?: InputMaybe<VersionsCompany_Version__Description_Operator>;
   version__disallowedIdentities?: InputMaybe<VersionsCompany_Version__DisallowedIdentities_Operator>;
   version__email?: InputMaybe<VersionsCompany_Version__Email_Operator>;
+  version__gallery?: InputMaybe<VersionsCompany_Version__Gallery_Operator>;
   version__hasLiked?: InputMaybe<VersionsCompany_Version__HasLiked_Operator>;
   version__identity?: InputMaybe<VersionsCompany_Version__Identity_Operator>;
   version__image?: InputMaybe<VersionsCompany_Version__Image_Operator>;
@@ -74620,6 +75432,15 @@ export type VersionsProduct_Version__EnableVariants_Operator = {
   not_equals?: InputMaybe<Scalars['Boolean']['input']>;
 };
 
+export type VersionsProduct_Version__Gallery_Operator = {
+  all?: InputMaybe<Array<InputMaybe<Scalars['JSON']['input']>>>;
+  equals?: InputMaybe<Scalars['JSON']['input']>;
+  exists?: InputMaybe<Scalars['Boolean']['input']>;
+  in?: InputMaybe<Array<InputMaybe<Scalars['JSON']['input']>>>;
+  not_equals?: InputMaybe<Scalars['JSON']['input']>;
+  not_in?: InputMaybe<Array<InputMaybe<Scalars['JSON']['input']>>>;
+};
+
 export type VersionsProduct_Version__HasLiked_Operator = {
   equals?: InputMaybe<Scalars['Boolean']['input']>;
   exists?: InputMaybe<Scalars['Boolean']['input']>;
@@ -74969,6 +75790,7 @@ export type VersionsProduct_Where = {
   version__deletedAt?: InputMaybe<VersionsProduct_Version__DeletedAt_Operator>;
   version__description?: InputMaybe<VersionsProduct_Version__Description_Operator>;
   version__enableVariants?: InputMaybe<VersionsProduct_Version__EnableVariants_Operator>;
+  version__gallery?: InputMaybe<VersionsProduct_Version__Gallery_Operator>;
   version__hasLiked?: InputMaybe<VersionsProduct_Version__HasLiked_Operator>;
   version__image?: InputMaybe<VersionsProduct_Version__Image_Operator>;
   version__inventory?: InputMaybe<VersionsProduct_Version__Inventory_Operator>;
@@ -75026,6 +75848,7 @@ export type VersionsProduct_Where_And = {
   version__deletedAt?: InputMaybe<VersionsProduct_Version__DeletedAt_Operator>;
   version__description?: InputMaybe<VersionsProduct_Version__Description_Operator>;
   version__enableVariants?: InputMaybe<VersionsProduct_Version__EnableVariants_Operator>;
+  version__gallery?: InputMaybe<VersionsProduct_Version__Gallery_Operator>;
   version__hasLiked?: InputMaybe<VersionsProduct_Version__HasLiked_Operator>;
   version__image?: InputMaybe<VersionsProduct_Version__Image_Operator>;
   version__inventory?: InputMaybe<VersionsProduct_Version__Inventory_Operator>;
@@ -75083,6 +75906,7 @@ export type VersionsProduct_Where_Or = {
   version__deletedAt?: InputMaybe<VersionsProduct_Version__DeletedAt_Operator>;
   version__description?: InputMaybe<VersionsProduct_Version__Description_Operator>;
   version__enableVariants?: InputMaybe<VersionsProduct_Version__EnableVariants_Operator>;
+  version__gallery?: InputMaybe<VersionsProduct_Version__Gallery_Operator>;
   version__hasLiked?: InputMaybe<VersionsProduct_Version__HasLiked_Operator>;
   version__image?: InputMaybe<VersionsProduct_Version__Image_Operator>;
   version__inventory?: InputMaybe<VersionsProduct_Version__Inventory_Operator>;
@@ -76543,7 +77367,7 @@ export type CompanyByIdQueryVariables = Exact<{
 }>;
 
 
-export type CompanyByIdQuery = { __typename?: 'Query', Company?: { __typename?: 'Company', id: string, isSubscribed?: boolean | null, serverURL?: string | null, name?: string | null, acceptThirdwebDonations?: boolean | null, acceptThirdwebPayments?: boolean | null, canAcceptThirdwebDonations?: boolean | null, verification?: Company_Verification | null, isPrivate?: boolean | null, _status?: Company__Status | null, description?: string | null, likeCount?: number | null, website?: string | null, phone?: string | null, email?: any | null, cryptoAddresses?: { __typename?: 'Company_CryptoAddresses', chain?: Company_CryptoAddresses_Chain | null, address?: string | null } | null, allowedIdentities?: Array<{ __typename?: 'Identity', id: string, serverURL?: string | null, name: string, description?: string | null }> | null, disallowedIdentities?: Array<{ __typename?: 'Identity', id: string, serverURL?: string | null, name: string, description?: string | null }> | null, createdBy?: { __typename?: 'User', id: string } | null, identity?: { __typename?: 'Identity', id: string, serverURL?: string | null, name: string, description?: string | null, website?: string | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null } | null } | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null } | null } | null };
+export type CompanyByIdQuery = { __typename?: 'Query', Company?: { __typename?: 'Company', id: string, isSubscribed?: boolean | null, serverURL?: string | null, name?: string | null, acceptThirdwebDonations?: boolean | null, acceptThirdwebPayments?: boolean | null, canAcceptThirdwebDonations?: boolean | null, verification?: Company_Verification | null, isPrivate?: boolean | null, _status?: Company__Status | null, description?: string | null, likeCount?: number | null, website?: string | null, phone?: string | null, email?: any | null, cryptoAddresses?: { __typename?: 'Company_CryptoAddresses', chain?: Company_CryptoAddresses_Chain | null, address?: string | null } | null, allowedIdentities?: Array<{ __typename?: 'Identity', id: string, serverURL?: string | null, name: string, description?: string | null }> | null, disallowedIdentities?: Array<{ __typename?: 'Identity', id: string, serverURL?: string | null, name: string, description?: string | null }> | null, createdBy?: { __typename?: 'User', id: string } | null, identity?: { __typename?: 'Identity', id: string, serverURL?: string | null, name: string, description?: string | null, website?: string | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null } | null } | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null } | null, gallery?: Array<{ __typename?: 'Media', id: string, url?: string | null, thumbnailURL?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null }> | null } | null };
 
 export type ListCompaniesByIdentityQueryVariables = Exact<{
   identityId: Scalars['JSON']['input'];
@@ -76600,7 +77424,7 @@ export type CreateCompanyMutationVariables = Exact<{
 }>;
 
 
-export type CreateCompanyMutation = { __typename?: 'Mutation', createCompany?: { __typename?: 'Company', id: string, name?: string | null, acceptThirdwebDonations?: boolean | null, acceptThirdwebPayments?: boolean | null, verification?: Company_Verification | null, isPrivate?: boolean | null, _status?: Company__Status | null, cryptoAddresses?: { __typename?: 'Company_CryptoAddresses', chain?: Company_CryptoAddresses_Chain | null, address?: string | null } | null, image?: { __typename?: 'Media', id: string, url?: string | null } | null } | null };
+export type CreateCompanyMutation = { __typename?: 'Mutation', createCompany?: { __typename?: 'Company', id: string, name?: string | null, acceptThirdwebDonations?: boolean | null, acceptThirdwebPayments?: boolean | null, verification?: Company_Verification | null, isPrivate?: boolean | null, _status?: Company__Status | null, cryptoAddresses?: { __typename?: 'Company_CryptoAddresses', chain?: Company_CryptoAddresses_Chain | null, address?: string | null } | null, image?: { __typename?: 'Media', id: string, url?: string | null } | null, gallery?: Array<{ __typename?: 'Media', id: string, url?: string | null }> | null } | null };
 
 export type DeleteCompanyMutationVariables = Exact<{
   id: Scalars['String']['input'];
@@ -76657,7 +77481,7 @@ export type UpdateCompanyMutationVariables = Exact<{
 }>;
 
 
-export type UpdateCompanyMutation = { __typename?: 'Mutation', updateCompany?: { __typename?: 'Company', id: string, name?: string | null, acceptThirdwebDonations?: boolean | null, acceptThirdwebPayments?: boolean | null, verification?: Company_Verification | null, isPrivate?: boolean | null, _status?: Company__Status | null, cryptoAddresses?: { __typename?: 'Company_CryptoAddresses', chain?: Company_CryptoAddresses_Chain | null, address?: string | null } | null, image?: { __typename?: 'Media', id: string, url?: string | null } | null } | null };
+export type UpdateCompanyMutation = { __typename?: 'Mutation', updateCompany?: { __typename?: 'Company', id: string, name?: string | null, acceptThirdwebDonations?: boolean | null, acceptThirdwebPayments?: boolean | null, verification?: Company_Verification | null, isPrivate?: boolean | null, _status?: Company__Status | null, cryptoAddresses?: { __typename?: 'Company_CryptoAddresses', chain?: Company_CryptoAddresses_Chain | null, address?: string | null } | null, image?: { __typename?: 'Media', id: string, url?: string | null } | null, gallery?: Array<{ __typename?: 'Media', id: string, url?: string | null }> | null } | null };
 
 export type GenerateCompanyPaymentSecretMutationVariables = Exact<{
   companyId: Scalars['String']['input'];
@@ -77177,7 +78001,7 @@ export type ProductByIdQueryVariables = Exact<{
 }>;
 
 
-export type ProductByIdQuery = { __typename?: 'Query', Product?: { __typename?: 'Product', id: string, isSubscribed?: boolean | null, inventory?: number | null, likeCount?: number | null, enableVariants?: boolean | null, priceInUSDEnabled?: boolean | null, priceInUSD?: number | null, priceInETH?: string | null, priceInSOL?: string | null, priceInTRX?: string | null, serverURL?: string | null, name?: string | null, companyIdentityId?: string | null, _status?: Product__Status | null, description?: string | null, url?: string | null, orderable?: boolean | null, updatedAt?: any | null, createdAt?: any | null, deletedAt?: any | null, variantTypes?: Array<{ __typename?: 'VariantType', id: string, label: string, name: string }> | null, variants?: { __typename?: 'Product_Variants', hasNextPage: boolean, totalDocs?: number | null, docs: Array<{ __typename?: 'Variant', id: string, title?: string | null, inventory?: number | null, priceInUSDEnabled?: boolean | null, priceInUSD?: number | null, options: Array<{ __typename?: 'VariantOption', id: string, label: string, value: string }> }> } | null, parameters?: Array<{ __typename?: 'Product_Parameters', id?: string | null, name?: string | null, values?: Array<{ __typename?: 'Product_Parameters_Values', id?: string | null, key?: string | null, name?: string | null, default?: boolean | null }> | null }> | null, relatedProducts?: Array<{ __typename?: 'Product', id: string, name?: string | null, serverURL?: string | null, isSubscribed?: boolean | null, description?: string | null, likeCount?: number | null, hasLiked?: boolean | null, inventory?: number | null, orderable?: boolean | null, url?: string | null, priceInUSDEnabled?: boolean | null, priceInUSD?: number | null, priceInETH?: string | null, priceInSOL?: string | null, priceInTRX?: string | null, cryptoAddresses?: { __typename?: 'Product_CryptoAddresses', chain?: Product_CryptoAddresses_Chain | null, address?: string | null } | null, parameters?: Array<{ __typename?: 'Product_Parameters', id?: string | null, name?: string | null, values?: Array<{ __typename?: 'Product_Parameters_Values', id?: string | null, key?: string | null, name?: string | null, default?: boolean | null }> | null }> | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null } | null, company?: { __typename?: 'Company', id: string, serverURL?: string | null, name?: string | null, description?: string | null, cryptoAddresses?: { __typename?: 'Company_CryptoAddresses', chain?: Company_CryptoAddresses_Chain | null, address?: string | null } | null, identity?: { __typename?: 'Identity', id: string, serverURL?: string | null, name: string, description?: string | null } | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null } | null } | null }> | null, cryptoAddresses?: { __typename?: 'Product_CryptoAddresses', chain?: Product_CryptoAddresses_Chain | null, address?: string | null } | null, properties?: Array<{ __typename?: 'Product_Properties', id?: string | null, key?: string | null, value?: string | null }> | null, company?: { __typename?: 'Company', id: string, serverURL?: string | null, name?: string | null, description?: string | null, cryptoAddresses?: { __typename?: 'Company_CryptoAddresses', chain?: Company_CryptoAddresses_Chain | null, address?: string | null } | null, createdBy?: { __typename?: 'User', id: string } | null, identity?: { __typename?: 'Identity', id: string, serverURL?: string | null, name: string, description?: string | null } | null, image?: { __typename?: 'Media', id: string, url?: string | null, filename?: string | null, mimeType?: string | null, width?: number | null, height?: number | null } | null } | null, image?: { __typename?: 'Media', id: string, url?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null } | null } | null };
+export type ProductByIdQuery = { __typename?: 'Query', Product?: { __typename?: 'Product', id: string, isSubscribed?: boolean | null, inventory?: number | null, likeCount?: number | null, enableVariants?: boolean | null, priceInUSDEnabled?: boolean | null, priceInUSD?: number | null, priceInETH?: string | null, priceInSOL?: string | null, priceInTRX?: string | null, serverURL?: string | null, name?: string | null, companyIdentityId?: string | null, _status?: Product__Status | null, description?: string | null, url?: string | null, orderable?: boolean | null, updatedAt?: any | null, createdAt?: any | null, deletedAt?: any | null, variantTypes?: Array<{ __typename?: 'VariantType', id: string, label: string, name: string }> | null, variants?: { __typename?: 'Product_Variants', hasNextPage: boolean, totalDocs?: number | null, docs: Array<{ __typename?: 'Variant', id: string, title?: string | null, inventory?: number | null, priceInUSDEnabled?: boolean | null, priceInUSD?: number | null, options: Array<{ __typename?: 'VariantOption', id: string, label: string, value: string }> }> } | null, parameters?: Array<{ __typename?: 'Product_Parameters', id?: string | null, name?: string | null, values?: Array<{ __typename?: 'Product_Parameters_Values', id?: string | null, key?: string | null, name?: string | null, default?: boolean | null }> | null }> | null, relatedProducts?: Array<{ __typename?: 'Product', id: string, name?: string | null, serverURL?: string | null, isSubscribed?: boolean | null, description?: string | null, likeCount?: number | null, hasLiked?: boolean | null, inventory?: number | null, orderable?: boolean | null, url?: string | null, priceInUSDEnabled?: boolean | null, priceInUSD?: number | null, priceInETH?: string | null, priceInSOL?: string | null, priceInTRX?: string | null, cryptoAddresses?: { __typename?: 'Product_CryptoAddresses', chain?: Product_CryptoAddresses_Chain | null, address?: string | null } | null, parameters?: Array<{ __typename?: 'Product_Parameters', id?: string | null, name?: string | null, values?: Array<{ __typename?: 'Product_Parameters_Values', id?: string | null, key?: string | null, name?: string | null, default?: boolean | null }> | null }> | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null } | null, company?: { __typename?: 'Company', id: string, serverURL?: string | null, name?: string | null, description?: string | null, cryptoAddresses?: { __typename?: 'Company_CryptoAddresses', chain?: Company_CryptoAddresses_Chain | null, address?: string | null } | null, identity?: { __typename?: 'Identity', id: string, serverURL?: string | null, name: string, description?: string | null } | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null } | null } | null }> | null, cryptoAddresses?: { __typename?: 'Product_CryptoAddresses', chain?: Product_CryptoAddresses_Chain | null, address?: string | null } | null, properties?: Array<{ __typename?: 'Product_Properties', id?: string | null, key?: string | null, value?: string | null }> | null, company?: { __typename?: 'Company', id: string, serverURL?: string | null, name?: string | null, description?: string | null, cryptoAddresses?: { __typename?: 'Company_CryptoAddresses', chain?: Company_CryptoAddresses_Chain | null, address?: string | null } | null, createdBy?: { __typename?: 'User', id: string } | null, identity?: { __typename?: 'Identity', id: string, serverURL?: string | null, name: string, description?: string | null } | null, image?: { __typename?: 'Media', id: string, url?: string | null, filename?: string | null, mimeType?: string | null, width?: number | null, height?: number | null } | null } | null, image?: { __typename?: 'Media', id: string, url?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null } | null, gallery?: Array<{ __typename?: 'Media', id: string, url?: string | null, thumbnailURL?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null }> | null } | null };
 
 export type CreateProductMutationVariables = Exact<{
   data: MutationProductInput;
@@ -77185,7 +78009,7 @@ export type CreateProductMutationVariables = Exact<{
 }>;
 
 
-export type CreateProductMutation = { __typename?: 'Mutation', createProduct?: { __typename?: 'Product', id: string, name?: string | null, _status?: Product__Status | null, cryptoAddresses?: { __typename?: 'Product_CryptoAddresses', chain?: Product_CryptoAddresses_Chain | null, address?: string | null } | null, properties?: Array<{ __typename?: 'Product_Properties', id?: string | null, key?: string | null, value?: string | null }> | null, parameters?: Array<{ __typename?: 'Product_Parameters', id?: string | null, name?: string | null, values?: Array<{ __typename?: 'Product_Parameters_Values', id?: string | null, key?: string | null, name?: string | null, default?: boolean | null }> | null }> | null, relatedProducts?: Array<{ __typename?: 'Product', id: string, name?: string | null, serverURL?: string | null }> | null, image?: { __typename?: 'Media', id: string, url?: string | null } | null } | null };
+export type CreateProductMutation = { __typename?: 'Mutation', createProduct?: { __typename?: 'Product', id: string, name?: string | null, _status?: Product__Status | null, cryptoAddresses?: { __typename?: 'Product_CryptoAddresses', chain?: Product_CryptoAddresses_Chain | null, address?: string | null } | null, properties?: Array<{ __typename?: 'Product_Properties', id?: string | null, key?: string | null, value?: string | null }> | null, parameters?: Array<{ __typename?: 'Product_Parameters', id?: string | null, name?: string | null, values?: Array<{ __typename?: 'Product_Parameters_Values', id?: string | null, key?: string | null, name?: string | null, default?: boolean | null }> | null }> | null, relatedProducts?: Array<{ __typename?: 'Product', id: string, name?: string | null, serverURL?: string | null }> | null, image?: { __typename?: 'Media', id: string, url?: string | null } | null, gallery?: Array<{ __typename?: 'Media', id: string, url?: string | null }> | null } | null };
 
 export type DeleteProductMutationVariables = Exact<{
   id: Scalars['String']['input'];
@@ -77242,7 +78066,7 @@ export type UpdateProductMutationVariables = Exact<{
 }>;
 
 
-export type UpdateProductMutation = { __typename?: 'Mutation', updateProduct?: { __typename?: 'Product', id: string, name?: string | null, _status?: Product__Status | null, cryptoAddresses?: { __typename?: 'Product_CryptoAddresses', chain?: Product_CryptoAddresses_Chain | null, address?: string | null } | null, properties?: Array<{ __typename?: 'Product_Properties', id?: string | null, key?: string | null, value?: string | null }> | null, parameters?: Array<{ __typename?: 'Product_Parameters', id?: string | null, name?: string | null, values?: Array<{ __typename?: 'Product_Parameters_Values', id?: string | null, key?: string | null, name?: string | null, default?: boolean | null }> | null }> | null, relatedProducts?: Array<{ __typename?: 'Product', id: string, name?: string | null, serverURL?: string | null }> | null, image?: { __typename?: 'Media', id: string, url?: string | null } | null } | null };
+export type UpdateProductMutation = { __typename?: 'Mutation', updateProduct?: { __typename?: 'Product', id: string, name?: string | null, _status?: Product__Status | null, cryptoAddresses?: { __typename?: 'Product_CryptoAddresses', chain?: Product_CryptoAddresses_Chain | null, address?: string | null } | null, properties?: Array<{ __typename?: 'Product_Properties', id?: string | null, key?: string | null, value?: string | null }> | null, parameters?: Array<{ __typename?: 'Product_Parameters', id?: string | null, name?: string | null, values?: Array<{ __typename?: 'Product_Parameters_Values', id?: string | null, key?: string | null, name?: string | null, default?: boolean | null }> | null }> | null, relatedProducts?: Array<{ __typename?: 'Product', id: string, name?: string | null, serverURL?: string | null }> | null, image?: { __typename?: 'Media', id: string, url?: string | null } | null, gallery?: Array<{ __typename?: 'Media', id: string, url?: string | null }> | null } | null };
 
 export type CreateReportMutationVariables = Exact<{
   data: MutationReportInput;
@@ -78401,6 +79225,16 @@ export const CompanyByIdDocument = `
       height
       mimeType
     }
+    gallery {
+      id
+      url
+      thumbnailURL
+      alt
+      filename
+      width
+      height
+      mimeType
+    }
   }
 }
     `;
@@ -78835,6 +79669,10 @@ export const CreateCompanyDocument = `
       id
       url
     }
+    gallery {
+      id
+      url
+    }
   }
 }
     `;
@@ -79141,6 +79979,10 @@ export const UpdateCompanyDocument = `
     }
     _status
     image {
+      id
+      url
+    }
+    gallery {
       id
       url
     }
@@ -83349,6 +84191,16 @@ export const ProductByIdDocument = `
       height
       mimeType
     }
+    gallery {
+      id
+      url
+      thumbnailURL
+      alt
+      filename
+      width
+      height
+      mimeType
+    }
   }
 }
     `;
@@ -83405,6 +84257,10 @@ export const CreateProductDocument = `
       serverURL
     }
     image {
+      id
+      url
+    }
+    gallery {
       id
       url
     }
@@ -83775,6 +84631,10 @@ export const UpdateProductDocument = `
       serverURL
     }
     image {
+      id
+      url
+    }
+    gallery {
       id
       url
     }

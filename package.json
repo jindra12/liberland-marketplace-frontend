@@ -239,6 +239,8 @@
         "test:ct:company:headed": "yarn cypress:run --component --browser chrome --headed --spec cypress/component/CompanyCreateEdit.cy.tsx",
         "test:ct:job": "yarn cypress:run --component --browser chrome --spec cypress/component/JobCreateEdit.cy.tsx",
         "test:ct:job:headed": "yarn cypress:run --component --browser chrome --headed --spec cypress/component/JobCreateEdit.cy.tsx",
+        "test:ct:entity-gallery": "yarn cypress:run --component --browser chrome --spec cypress/component/EntityGallery.cy.tsx",
+        "test:ct:entity-gallery:headed": "yarn cypress:run --component --browser chrome --headed --spec cypress/component/EntityGallery.cy.tsx",
         "test:ct:product": "yarn cypress:run --component --browser chrome --spec cypress/component/ProductCreateEdit.cy.tsx",
         "test:ct:product:headed": "yarn cypress:run --component --browser chrome --headed --spec cypress/component/ProductCreateEdit.cy.tsx",
         "test:ct:product-parameters": "yarn cypress:run --component --browser chrome --spec cypress/component/ProductParametersField.cy.tsx",

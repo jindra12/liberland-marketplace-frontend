@@ -29,3 +29,28 @@ export const resolveImageId = async (
     const doc = await uploadMedia(url, file.originFileObj as File);
     return doc.id;
 };
+
+/**
+ * Resolves the GalleryUploadField fileList into ordered media IDs for the mutation.
+ * Existing gallery entries use their media ID as uid; new files are uploaded one by one in list order.
+ *
+ * Returns undefined when the form has no gallery field.
+ */
+export const resolveGalleryIds = async (
+    url: string,
+    fileList: UploadFile[] | undefined,
+): Promise<string[] | undefined> => {
+    if (!fileList) {
+        return undefined;
+    }
+
+    return fileList.reduce<Promise<string[]>>(async (previous, file) => {
+        const ids = await previous;
+        if (!file.originFileObj) {
+            return [...ids, file.uid];
+        }
+
+        const doc = await uploadMedia(url, file.originFileObj);
+        return [...ids, doc.id];
+    }, Promise.resolve([]));
+};

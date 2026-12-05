@@ -15,5 +15,9 @@ mutation UpdateCompany($id: String!, $data: mutationCompanyUpdateInput!, $draft:
             id
             url
         }
+        gallery {
+            id
+            url
+        }
     }
 }

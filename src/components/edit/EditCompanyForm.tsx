@@ -17,6 +17,7 @@ interface EditCompanyFormProps {
         | "identity"
         | "cryptoAddresses"
         | "image"
+        | "gallery"
         | "acceptThirdwebDonations"
         | "acceptThirdwebPayments"
     >;
@@ -51,6 +52,7 @@ export const EditCompanyForm: React.FunctionComponent<EditCompanyFormProps> = (p
                             : undefined,
                         existingImageUrl: props.company.image?.url,
                         existingImageId: props.company.image?.id,
+                        existingGallery: props.company.gallery,
                     }}
                 />
             )}

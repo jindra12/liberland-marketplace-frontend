@@ -4,6 +4,7 @@ import { DollarOutlined } from "@ant-design/icons";
 import { Checkbox, Form, Input, InputNumber } from "antd";
 import type { UploadFile } from "antd/es/upload/interface";
 
+import type { GalleryMedia } from "../../types";
 import { CompanyField } from "../CompanyField";
 import { LONG_TEXT_INPUT_MAX_LENGTH, TEXT_INPUT_MAX_LENGTH, buildMaxLengthRule } from "../form/constants";
 import { useCreateProductMutation, useUpdateProductMutation } from "../hooks";
@@ -17,6 +18,7 @@ import type { CryptoAddressesFormValue } from "./CryptoAddressesField/types";
 import { buildCryptoAddressesInput } from "./CryptoAddressesField/utils";
 import { FormNavigationGuard } from "./FormNavigationGuard";
 import { FormSubmitButtons } from "./FormSubmitButtons";
+import { GalleryUploadField } from "./GalleryUploadField";
 import { ImageUploadField } from "./ImageUploadField";
 import { MarkdownEditor } from "./MarkdownEditor";
 import { useEntityForm } from "./useEntityForm";
@@ -32,6 +34,7 @@ interface ProductFormValues {
     cryptoAddresses?: CryptoAddressesFormValue | null;
     parameters?: ProductParameterDraft[] | null;
     imageFile?: UploadFile[];
+    galleryFiles?: UploadFile[];
 }
 export interface ProductFormProps {
     mode: "create" | "edit";
@@ -40,6 +43,7 @@ export interface ProductFormProps {
         id?: string | null;
         existingImageUrl?: string | null;
         existingImageId?: string | null;
+        existingGallery?: GalleryMedia[] | null;
     };
 }
 export const ProductForm: React.FunctionComponent<ProductFormProps> = (props) => {
@@ -58,7 +62,7 @@ export const ProductForm: React.FunctionComponent<ProductFormProps> = (props) =>
         createMutation,
         updateMutation,
         url: props.url,
-        buildData: (values: ProductFormValues, imageId) => {
+        buildData: (values: ProductFormValues, imageId, galleryIds) => {
             const parameters = buildProductParametersInput(values.parameters);
 
             return {
@@ -76,6 +80,9 @@ export const ProductForm: React.FunctionComponent<ProductFormProps> = (props) =>
                 orderable: values.orderable,
                 ...(imageId !== undefined && {
                     image: imageId,
+                }),
+                ...(galleryIds !== undefined && {
+                    gallery: galleryIds,
                 }),
             };
         },
@@ -107,6 +114,7 @@ export const ProductForm: React.FunctionComponent<ProductFormProps> = (props) =>
                 <MarkdownEditor rows={6} placeholder="Supports Markdown formatting" />
             </Form.Item>
             <ImageUploadField existingImageUrl={props.initialValues?.existingImageUrl} serverUrl={props.url} />
+            <GalleryUploadField existingGallery={props.initialValues?.existingGallery} serverUrl={props.url} />
             <Form.Item
                 name="priceInUSD"
                 label="Price (USD)"

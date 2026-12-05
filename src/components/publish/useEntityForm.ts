@@ -3,7 +3,7 @@ import { Form, message } from "antd";
 import type { UploadFile } from "antd/es/upload/interface";
 import { useNavigate } from "react-router-dom";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { resolveImageId } from "./useImageUpload";
+import { resolveGalleryIds, resolveImageId } from "./useImageUpload";
 import { encodeServerUrlSegment } from "../../routes";
 import { invalidatePublishedEntityQueries } from "./utils";
 
@@ -22,13 +22,13 @@ interface UseEntityFormConfig<TValues, TCreate, TUpdate, TCreateData, TUpdateDat
         isPending: boolean;
         mutateAsync: (vars: { id: string; data: TUpdateData; draft: boolean; url: string }) => Promise<TUpdate>;
     };
-    buildData: (values: TValues, imageId: string | undefined | null) => object;
+    buildData: (values: TValues, imageId: string | undefined | null, galleryIds: string[] | undefined) => object;
     getCreateId: (result: TCreate) => string | undefined | null;
     getUpdateId: (result: TUpdate) => string | undefined | null;
 }
 
 export const useEntityForm = <
-    TValues extends { imageFile?: UploadFile[] }, TCreate, TUpdate,
+    TValues extends { imageFile?: UploadFile[]; galleryFiles?: UploadFile[] }, TCreate, TUpdate,
     TCreateData extends object = object, TUpdateData extends object = object,
 >(config: UseEntityFormConfig<TValues, TCreate, TUpdate, TCreateData, TUpdateData>) => {
     const navigate = useNavigate();
@@ -39,7 +39,11 @@ export const useEntityForm = <
     const submission = useMutation({
         mutationFn: async (input: { values: TValues; draft: boolean }) => {
             const imageId = await resolveImageId(config.url, input.values.imageFile, config.existingImageId);
-            const data = { ...config.buildData(input.values, imageId), _status: input.draft ? "draft" : "published" };
+            const galleryIds = await resolveGalleryIds(config.url, input.values.galleryFiles);
+            const data = {
+                ...config.buildData(input.values, imageId, galleryIds),
+                _status: input.draft ? "draft" : "published",
+            };
             const variables = { draft: input.draft, url: config.url };
             // Generated create/update enums have distinct types but identical wire values.
             const id = config.mode === "edit" && config.editId

@@ -160,5 +160,15 @@ query ProductById($id: String!, $draft: Boolean = false) {
             height
             mimeType
         }
+        gallery {
+            id
+            url
+            thumbnailURL
+            alt
+            filename
+            width
+            height
+            mimeType
+        }
     }
 }
