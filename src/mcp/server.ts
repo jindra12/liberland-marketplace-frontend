@@ -433,6 +433,21 @@ export const createNswapMcpServer = (
         return textResult(await call("update_entity", args));
     });
 
+    server.registerTool("upload_media", {
+        description: "Upload an image to the owning backend's media library as the signed-in user, then pass the returned id as the image field (heroImage for posts) of create_entity or update_entity on the same backend. Give either sourceUrl, a public http(s) image URL that the backend downloads (up to 10 MB), or base64 with filename and mimeType for small images only, because MCP requests are capped at 256 KB; use sourceUrl for anything larger. The backend accepts JPEG, PNG, WebP, GIF, AVIF and SVG and detects the type from the file content.",
+        inputSchema: {
+            ...backendSchema.shape,
+            sourceUrl: z.url().optional(),
+            base64: z.string().min(1).optional(),
+            filename: z.string().min(1).optional(),
+            mimeType: z.string().min(1).optional(),
+            alt: z.string().optional(),
+        },
+    }, async (args) => {
+        requireAuthorization(authorization);
+        return textResult(await call("upload_media", args));
+    });
+
     server.registerTool("delete_entity", {
         description: "Delete an entity through the owning backend MCP server. Requires explicit confirmation.",
         inputSchema: { ...backendSchema.shape, entity: entitySchema, id: z.string().min(1), confirmation: z.literal(true) },
