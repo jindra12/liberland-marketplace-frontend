@@ -17,6 +17,16 @@ interface GalleryUploadFieldProps {
 export const GalleryUploadField: React.FunctionComponent<GalleryUploadFieldProps> = (props) => {
     const [previewSrc, setPreviewSrc] = React.useState("");
 
+    // Each locally created preview URL owns a browser resource until replaced, closed or unmounted.
+    React.useEffect(
+        () => () => {
+            if (previewSrc.startsWith("blob:")) {
+                URL.revokeObjectURL(previewSrc);
+            }
+        },
+        [previewSrc],
+    );
+
     return (
         <>
             <Form.Item

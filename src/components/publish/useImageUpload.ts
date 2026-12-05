@@ -1,6 +1,22 @@
 import type { UploadFile } from "antd/es/upload/interface";
 import { uploadMedia } from "../../mediaApi";
 
+// Weak keys release the cache when the form's selected files are no longer referenced.
+const uploadedImages = new WeakMap<File, Map<string, string>>();
+
+const uploadImageOnce = async (url: string, file: File): Promise<string> => {
+    const uploads = uploadedImages.get(file) || new Map<string, string>();
+    const existingId = uploads.get(url);
+    if (existingId) {
+        return existingId;
+    }
+
+    const media = await uploadMedia(url, file);
+    uploads.set(url, media.id);
+    uploadedImages.set(file, uploads);
+    return media.id;
+};
+
 /**
  * Resolves a fileList from the ImageUploadField into a media ID for the mutation.
  *
@@ -26,8 +42,7 @@ export const resolveImageId = async (
     }
 
     // New file selected — upload it
-    const doc = await uploadMedia(url, file.originFileObj as File);
-    return doc.id;
+    return uploadImageOnce(url, file.originFileObj as File);
 };
 
 /**
@@ -50,7 +65,6 @@ export const resolveGalleryIds = async (
             return [...ids, file.uid];
         }
 
-        const doc = await uploadMedia(url, file.originFileObj);
-        return [...ids, doc.id];
+        return [...ids, await uploadImageOnce(url, file.originFileObj)];
     }, Promise.resolve([]));
 };
