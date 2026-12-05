@@ -24,6 +24,7 @@ const rankedPage = <T,>(docs: T[], page = 1, limit = 7) => ({
 export const mountTribeHomeFixture = (failure?: "network" | "products" | "missing") => {
     const remaining = { network: failure === "network", products: failure === "products" };
     interceptGraphQLOperation<{ tribeId: string }>("TribeNetwork", (request) => {
+        request.alias = "tribeNetwork";
         expect(request.url).to.equal(`${MAIN_SERVER_URL}/api/graphql`);
         expect(request.body.variables.tribeId).to.equal(identities[0].id);
         if (remaining.network) {
@@ -51,6 +52,7 @@ export const mountTribeHomeFixture = (failure?: "network" | "products" | "missin
     ];
     sections.forEach(({ operation, data }) => {
         interceptGraphQLOperation<{ tribes: { id: string; distance: number }[] }>(operation, (request) => {
+            request.alias = operation;
             expect(request.url).to.equal(`${MAIN_SERVER_URL}/api/graphql`);
             expect(request.body.variables.tribes).to.deep.equal([
                 { id: identities[0].id, distance: 0 },

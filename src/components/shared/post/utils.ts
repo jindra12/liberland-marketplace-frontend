@@ -1,14 +1,7 @@
-import {
-    Post_RelatedPosts_RelationTo,
-    Post_RelatedPostsRelationshipInputRelationTo,
-} from "../../../generated/graphql";
+import { stripMarkdownToText } from "../../../utils/markdown/utils";
+import { Post_RelatedPosts_RelationTo, Post_RelatedPostsRelationshipInputRelationTo } from "../../../generated/graphql";
 
-import type {
-    PostDoc,
-    PostRelatedTarget,
-    RelatedTargetInputSelection,
-    RelatedTargetSelection,
-} from "./types";
+import type { PostDoc, PostRelatedTarget, RelatedTargetInputSelection, RelatedTargetSelection } from "./types";
 
 type RelatedTargetEntity = {
     id: string;
@@ -36,7 +29,9 @@ const toAbsoluteImageUrl = (url: string | null | undefined, serverURL: string | 
     return new URL(url, serverURL).toString();
 };
 
-const getCompanyImageUrl = (company: { image?: { url?: string | null } | null; serverURL?: string | null } | null | undefined): string => {
+const getCompanyImageUrl = (
+    company: { image?: { url?: string | null } | null; serverURL?: string | null } | null | undefined,
+): string => {
     return toAbsoluteImageUrl(company?.image?.url, company?.serverURL);
 };
 
@@ -82,20 +77,11 @@ export const getPostOwnImageUrl = (post?: PostDoc | null): string => {
     return toAbsoluteImageUrl(post.heroImage?.url, post.serverURL || post.company?.serverURL);
 };
 
-const stripMarkdown = (value: string): string => {
-    return value
-        .replace(/!\[[^\]]*\]\([^)]*\)/g, " ")
-        .replace(/\[([^\]]*)\]\([^)]*\)/g, "$1")
-        .replace(/<[^>]+>/g, " ")
-        .replace(/^\s{0,3}#{1,6}\s.*$/gm, " ")
-        .replace(/^\s{0,3}(>|[-*+]|\d+\.)\s+/gm, "")
-        .replace(/[*_`~]+/g, "")
-        .replace(/\s+/g, " ");
-};
-
 /** Plain-text teaser for news lists: the SEO description when set, otherwise the body without markdown. */
 export const getPostExcerpt = (post?: PostDoc | null): string => {
-    return stripMarkdown(post?.meta?.description || post?.content || "").trim();
+    return stripMarkdownToText(post?.meta?.description || post?.content || "")
+        .replace(/\s+/g, " ")
+        .trim();
 };
 
 export const getPostCompanyImageUrl = (post?: PostDoc | null): string => {
@@ -111,13 +97,19 @@ export const getRelatedTargetImageUrl = (related?: PostRelatedTarget | null): st
 
     switch (related.relationTo) {
         case Post_RelatedPosts_RelationTo.Posts:
-            return toAbsoluteImageUrl(relatedValue.heroImage?.url, relatedValue.serverURL) || getCompanyImageUrl(relatedValue.company);
+            return (
+                toAbsoluteImageUrl(relatedValue.heroImage?.url, relatedValue.serverURL) ||
+                getCompanyImageUrl(relatedValue.company)
+            );
         case Post_RelatedPosts_RelationTo.Companies:
             return getCompanyImageUrl(relatedValue);
         case Post_RelatedPosts_RelationTo.Jobs:
         case Post_RelatedPosts_RelationTo.Products:
         case Post_RelatedPosts_RelationTo.Startups:
-            return toAbsoluteImageUrl(relatedValue.image?.url, relatedValue.serverURL) || getCompanyImageUrl(relatedValue.company);
+            return (
+                toAbsoluteImageUrl(relatedValue.image?.url, relatedValue.serverURL) ||
+                getCompanyImageUrl(relatedValue.company)
+            );
         case Post_RelatedPosts_RelationTo.Identities:
             return toAbsoluteImageUrl(relatedValue.image?.url, relatedValue.serverURL);
         default:
@@ -140,7 +132,9 @@ export const getRelatedTargetSelection = (related?: PostRelatedTarget | null): R
     };
 };
 
-export const getRelatedTargetInputSelection = (selection?: RelatedTargetSelection | null): RelatedTargetInputSelection | null => {
+export const getRelatedTargetInputSelection = (
+    selection?: RelatedTargetSelection | null,
+): RelatedTargetInputSelection | null => {
     if (!selection) {
         return null;
     }
