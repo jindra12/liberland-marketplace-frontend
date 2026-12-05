@@ -283,7 +283,6 @@ import {
 import { combineResult, deepMergeConcatArrays, mergeBackendUsers } from "./query/utils";
 import { useSortContent } from "./SortContentBySelect/useSortContent";
 import { withResponseSource } from "./query/provenanceUtils";
-import { fetchHotPosts } from "./splash/utils";
 
 export type GeneratedUseQueryHook<TQueryFnData, TVariables> = (<TData = TQueryFnData, TError = unknown>(
     variables: TVariables,
@@ -366,7 +365,6 @@ export const enhancedQueryFactory = <TQueryFnData, TVariables extends object | u
     config: {
         mergeAction?: (a: TQueryFnData, b: TQueryFnData) => TResult;
         anonymizer?: (vars: TVariables) => TVariables;
-        fetcher?: typeof gqlFetcher<TQueryFnData, TVariables>;
     } = {},
 ) => {
     const mergeAction = config.mergeAction || deepMergeConcatArrays;
@@ -386,7 +384,7 @@ export const enhancedQueryFactory = <TQueryFnData, TVariables extends object | u
             queries: urls.map((url) => ({
                 queryKey: [...useHook.getKey(queryVariables), url],
                 queryFn: async () => {
-                    const data = await (config.fetcher || gqlFetcher<TQueryFnData, TVariables>)(
+                    const data = await gqlFetcher<TQueryFnData, TVariables>(
                         query,
                         queryVariables,
                         options,
@@ -595,9 +593,7 @@ export const useListPostCommentRepliesQuery = enhancedQueryFactory(
     false,
 );
 export const useListPostsQuery = enhancedQueryFactory(useListPostsQuerySingle, ListPostsDocument, true);
-export const useHotPostsQuery = enhancedQueryFactory(useListHotPostsQuerySingle, ListHotPostsDocument, false, {
-    fetcher: fetchHotPosts,
-});
+export const useHotPostsQuery = enhancedQueryFactory(useListHotPostsQuerySingle, ListHotPostsDocument, false);
 export const useTribeNetworkQuery = enhancedQueryFactory(useTribeNetworkQuerySingle, TribeNetworkDocument, false);
 export const useTribeCompaniesQuery = enhancedQueryFactory(useTribeCompaniesQuerySingle, TribeCompaniesDocument, false);
 export const useTribeJobsQuery = enhancedQueryFactory(useTribeJobsQuerySingle, TribeJobsDocument, false);

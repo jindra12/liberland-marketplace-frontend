@@ -8,39 +8,6 @@ import { collection } from "../support/graphqlMock/fixtures/shared";
 import { interceptGraphQLOperation } from "../support/graphqlMock/intercept";
 
 describe("interleaved hot homepage feed", () => {
-    it("keeps posts from an older syndicated schema alongside hot-ranked posts", () => {
-        interceptGraphQLOperation<{ sort: string }>("ListHotPosts", (request) => {
-            if (request.url.startsWith(COOP_SERVER_URL)) {
-                request.reply({
-                    statusCode: 400,
-                    body: { data: null, errors: [{ message: 'Cannot query field "hotScore" on type "Post".' }] },
-                });
-                return;
-            }
-            request.reply({ data: { Posts: collection([{ ...posts[0], hotScore: 200 }]) } });
-        });
-        interceptGraphQLOperation<{ sort: string }>("ListPosts", (request) => {
-            request.alias = "legacyPosts";
-            expect(request.url).to.equal(`${COOP_SERVER_URL}/api/graphql`);
-            expect(request.body.query).not.to.contain("hotScore");
-            expect(request.body.variables.sort).to.equal("-likeCount");
-            request.reply({ data: { Posts: collection([{ ...posts[1], title: "Legacy marketplace post" }]) } });
-        });
-        mountWithProviders(<Splash />, {
-            route: "/",
-            setup: (win) =>
-                win.localStorage.setItem(
-                    "endpoints.urls",
-                    JSON.stringify([
-                        { value: MAIN_SERVER_URL, name: "Main", enabled: true },
-                        { value: COOP_SERVER_URL, name: "Coop", enabled: true },
-                    ]),
-                ),
-        });
-        cy.wait("@legacyPosts").its("response.body.data.Posts.docs.0.title").should("eq", "Legacy marketplace post");
-        cy.contains('[data-section^="posts-"] .ant-list-item-meta-title a', "Legacy marketplace post").should("exist");
-        cy.contains('[data-section^="posts-"] .ant-list-item-meta-title a', posts[0].title!).should("exist");
-    });
     [390, 1280].forEach((width) => {
         it(`alternates marketplace sections with unique, ranked posts at ${width}px`, () => {
             cy.viewport(width, 1100);

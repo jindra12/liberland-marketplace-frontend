@@ -148,6 +148,7 @@ manager is `yarn`.
 - Use one component per file by default. If a component family needs to stay together, put those component files in a single CamelCase folder.
 - Never use the `function` keyword for React components. Use `export const Component: React.FunctionComponent<ComponentProps> = (props) => {}`. If a component has no props, use `export const Component: React.FunctionComponent = () => {}`.
 - When a component uses `React.FunctionComponent` or other React namespace types, import React normally with `import React from "react";` rather than `import type * as React from "react";`.
+- Do not add backward compatibility, legacy-schema fallbacks, or backports without a concrete, verified need, such as existing data incompatibility. Do not support hypothetical older servers or versions. Use the current supported schema and implementation by default.
 - Do not add compatibility shim files, fallback re-export files, or similar workaround files when the correct fix is to update imports or references directly. Do not add random shims or loader hacks for broken packages; fix them through supported configuration, documented dependencies, or an approved patch instead.
 - Do not import `IncomingMessage` or `ServerResponse` from `node:http` in shared test helpers; use tiny local request/response shapes instead so browser-facing code stays decoupled from Node HTTP typings.
 - Do not edit `src/components/hooks.ts` unless the user explicitly asks for changes there.
