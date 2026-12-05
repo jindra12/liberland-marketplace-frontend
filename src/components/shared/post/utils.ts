@@ -73,6 +73,31 @@ export const getPostHeroImageUrl = (post?: PostDoc | null): string => {
     return relatedImage || "";
 };
 
+/** The post's own picture only, without the related-entity or company-logo fallbacks. */
+export const getPostOwnImageUrl = (post?: PostDoc | null): string => {
+    if (!post) {
+        return "";
+    }
+
+    return toAbsoluteImageUrl(post.heroImage?.url, post.serverURL || post.company?.serverURL);
+};
+
+const stripMarkdown = (value: string): string => {
+    return value
+        .replace(/!\[[^\]]*\]\([^)]*\)/g, " ")
+        .replace(/\[([^\]]*)\]\([^)]*\)/g, "$1")
+        .replace(/<[^>]+>/g, " ")
+        .replace(/^\s{0,3}#{1,6}\s.*$/gm, " ")
+        .replace(/^\s{0,3}(>|[-*+]|\d+\.)\s+/gm, "")
+        .replace(/[*_`~]+/g, "")
+        .replace(/\s+/g, " ");
+};
+
+/** Plain-text teaser for news lists: the SEO description when set, otherwise the body without markdown. */
+export const getPostExcerpt = (post?: PostDoc | null): string => {
+    return stripMarkdown(post?.meta?.description || post?.content || "").trim();
+};
+
 export const getPostCompanyImageUrl = (post?: PostDoc | null): string => {
     return getCompanyImageUrl(post?.company);
 };

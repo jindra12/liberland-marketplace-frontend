@@ -30,7 +30,7 @@ describe("tribe homepage", () => {
             cy.scrollTo("bottom");
             cy.wait("@tribePosts2");
             cy.contains("Tribe post 21").should("exist");
-            cy.get('[data-section^="posts-"] .ant-list-item-meta-title a').should("have.length", 22);
+            cy.get('[data-section^="posts-"] .PostNews__titleLink').should("have.length", 22);
         });
     });
 

@@ -32,10 +32,10 @@ describe("interleaved hot homepage feed", () => {
             cy.get('[data-section="posts-firstMiddle"] .ant-list-item').should("have.length", 3);
             cy.get('[data-section="posts-secondMiddle"] .ant-list-item').should("have.length", 2);
             cy.get('[data-section="posts-thirdMiddle"] .ant-list-item').should("have.length", 4);
-            cy.get('[data-section="posts-top"] .ant-list-item-meta-title a')
+            cy.get('[data-section="posts-top"] .PostNews__titleLink')
                 .first()
                 .should("have.text", "Harbor Operations Digest");
-            cy.get('[data-section^="posts-"] .ant-list-item-meta-title a').should(($links) => {
+            cy.get('[data-section^="posts-"] .PostNews__titleLink').should(($links) => {
                 const urls = $links.toArray().map((link) => link.getAttribute("href"));
                 expect(new Set(urls).size).to.equal(urls.length);
                 expect(urls).to.have.length(posts.length);
@@ -128,13 +128,13 @@ describe("interleaved hot homepage feed", () => {
                     ),
             },
         );
-        cy.get('[data-section="posts-top"] .ant-list-item-meta-title a')
+        cy.get('[data-section="posts-top"] .PostNews__titleLink')
             .first()
             .should("have.text", "Coop leading post");
         cy.scrollTo("bottom");
         cy.wait("@postPage2");
         cy.get('[data-section="posts-rest"]').contains("Main post 23").should("exist");
-        cy.get('[data-section^="posts-"] .ant-list-item-meta-title a').should(($links) => {
+        cy.get('[data-section^="posts-"] .PostNews__titleLink').should(($links) => {
             const urls = $links.toArray().map((link) => link.getAttribute("href"));
             expect(new Set(urls).size).to.equal(25);
             expect(urls).to.have.length(25);

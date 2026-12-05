@@ -7,6 +7,8 @@ query ListPosts($page: Int = 1, $limit: Int = 20, $sort: String = "-contentRankS
       slug
       content
       repost
+      publishedAt
+      createdAt
       heroImage {
         id
         url

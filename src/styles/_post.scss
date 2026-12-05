@@ -1,37 +1,25 @@
-.PostList__body {
-    display: flex;
-    flex-direction: column;
-    gap: 14px;
-    margin-top: 16px;
-}
-
-.PostList .AppList__cardItem {
+/* Plain rows split by a rule, like a news index, instead of the boxed cards other lists use. */
+.PostList .InfinityScroll .ant-list-item {
     width: 100%;
     max-width: 940px;
-    margin-inline: auto;
-    display: flex;
-    justify-content: center;
+    margin: 0;
+    padding: 20px 0;
+    border: 0;
+    border-bottom: 1px solid var(--market-border);
+    border-radius: 0;
+    background: transparent;
 }
 
-.PostList .ant-list-item:not(.AppList__cardItem) {
-    width: 100%;
-    max-width: 940px;
-    margin-inline: auto;
+.PostList .InfinityScroll .ant-list-item:last-child {
+    border-bottom: 0;
+}
+
+.PostList .ant-list-item-meta {
+    display: none;
 }
 
 .AppList__card .ant-card-cover {
     margin: 0;
-}
-
-.PostList .AppList__card {
-    width: 100%;
-    border: 0;
-    box-shadow: none;
-    background: transparent;
-}
-
-.PostList .AppList__card .ant-card-body {
-    padding: 0;
 }
 
 .AppList__cardCover {
@@ -40,24 +28,121 @@
     overflow: hidden;
 }
 
-.AppList__cardCover .PostList__coverLink,
-.AppList__cardCover .PostList__coverImage,
-.AppList__cardCover .ant-image,
-.AppList__cardCover .PostList__coverImage .ant-image-img {
+/* News rows: headline, two-line teaser, source and date, optional picture on the right. */
+.PostNews {
+    width: 100%;
+}
+
+.PostNews__text {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+.PostNews__titleLink {
+    width: fit-content;
+    color: var(--market-text);
+}
+
+.PostNews__title.ant-typography {
+    margin: 0;
+    color: var(--market-text);
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+.PostNews__titleLink:hover .PostNews__title.ant-typography,
+.PostNews__titleLink:focus-visible .PostNews__title.ant-typography {
+    color: var(--market-link);
+}
+
+.PostNews__excerpt.ant-typography {
+    margin: 0;
+    color: var(--market-muted);
+    font-size: 14px;
+    line-height: 1.55;
+}
+
+.PostNews__meta {
+    color: var(--market-muted);
+    font-size: 13px;
+    line-height: 1.4;
+}
+
+.PostNews__meta {
+    width: 100%;
+    min-width: 0;
+    white-space: nowrap;
+}
+
+.PostNews__source {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    color: var(--market-muted);
+}
+
+.PostNews__separator.ant-typography,
+.PostNews__date.ant-typography,
+.PostNews__like {
+    flex: 0 0 auto;
+}
+
+.PostNews__source:hover,
+.PostNews__source:focus-visible {
+    color: var(--market-text);
+}
+
+.PostNews__separator.ant-typography,
+.PostNews__date.ant-typography {
+    color: var(--market-muted);
+    font-size: 13px;
+}
+
+.PostNews__like {
+    margin-inline-start: auto;
+}
+
+.PostNews__like.ant-btn {
+    padding-inline: 4px;
+}
+
+.PostNews__thumbLink {
+    flex: 0 0 auto;
+    display: block;
+    width: 80px;
+    height: 60px;
+    overflow: hidden;
+    border-radius: 6px;
+    background: var(--market-raised);
+}
+
+.PostNews__thumbLink .ant-image,
+.PostNews__thumb.ant-image-img,
+.PostNews__thumbLink .ant-image-img {
     display: block;
     width: 100%;
     height: 100%;
-}
-
-.PostList__coverLink {
-    padding-bottom: 25px;
-}
-
-.AppList__cardCover .PostList__coverImage .ant-image-img {
     object-fit: cover;
     object-position: center;
 }
 
+@include md {
+    .PostNews__title.ant-typography {
+        font-size: 22px;
+    }
+
+    .PostNews__excerpt.ant-typography {
+        font-size: 15px;
+    }
+
+    .PostNews__thumbLink {
+        width: 128px;
+        height: 96px;
+    }
+}
+
+/* Post search results still use the older card pieces. */
 .PostList__companyAvatarLink {
     display: block;
     width: 112px;
@@ -75,28 +160,6 @@
     display: block;
     width: 100%;
     height: 100%;
-}
-
-.PostList__companyAvatar--mobile {
-    width: 32px !important;
-    height: 32px !important;
-}
-
-.PostList__companyInlineLink--mobile {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    width: fit-content;
-    min-width: 0;
-    margin-top: 4px;
-}
-
-.PostList__companyName--mobile {
-    min-width: 0;
-    color: var(--ant-color-text);
-    font-size: 14px;
-    line-height: 1.2;
-    white-space: nowrap;
 }
 
 .PostList__companyAvatar .ant-image-img {
@@ -139,19 +202,4 @@
 
 .PostList__repostLink {
     width: fit-content;
-}
-
-.PostList__actionsRow {
-    width: 100%;
-}
-
-@include md-min {
-    .PostList__actionsRow {
-        align-items: stretch;
-    }
-
-    .PostList__body {
-        gap: 12px;
-        margin-top: 14px;
-    }
 }

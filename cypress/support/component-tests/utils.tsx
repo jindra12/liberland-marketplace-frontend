@@ -699,14 +699,9 @@ export const goToList = (goal: ListGoal) => {
     });
     if (goal.trigger === "Posts") {
         cy.get("body").then(($body) => {
-            const avatarImgs = $body.find(".AppList .PostList__companyAvatar img");
-            if (avatarImgs.length > 0) {
-                expect(avatarImgs[0].getAttribute("src") || "").to.contain("preview-image.png");
-            }
-
-            const coverImgs = $body.find(".AppList .PostList__coverImage img");
-            if (coverImgs.length > 0) {
-                expect(coverImgs[0].getAttribute("src") || "").to.contain("nswap-hero-bg.svg");
+            const thumbnailImgs = $body.find(".AppList .PostNews__thumbLink img");
+            if (thumbnailImgs.length > 0) {
+                expect(thumbnailImgs[0].getAttribute("src") || "").to.contain("nswap-hero-bg.svg");
             }
         });
     }
