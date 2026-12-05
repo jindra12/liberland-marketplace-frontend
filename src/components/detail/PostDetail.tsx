@@ -40,6 +40,8 @@ const PostDetail: React.FunctionComponent = () => {
         try {
             await deleteMutation.mutateAsync({ id: postId });
             await queryClient.invalidateQueries({ queryKey: ["ListPosts"] });
+            await queryClient.invalidateQueries({ queryKey: ["ListHotPosts"] });
+            await queryClient.invalidateQueries({ queryKey: ["TribePosts"] });
             message.success("Post deleted");
             navigate(routes.posts.route);
         } catch (error) {

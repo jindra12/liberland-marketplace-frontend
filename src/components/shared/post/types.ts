@@ -1,11 +1,11 @@
 import type {
-    ListPostsQuery,
+    ListHotPostsQuery,
     Post_RelatedPosts_RelationTo,
     Post_RelatedPostsRelationshipInputRelationTo,
     Post_RelatedPosts_Relationship,
 } from "../../../generated/graphql";
 
-export type PostDoc = NonNullable<NonNullable<ListPostsQuery["Posts"]>["docs"]>[number];
+export type PostDoc = NonNullable<NonNullable<ListHotPostsQuery["Posts"]>["docs"]>[number];
 export type PostRelatedTarget = NonNullable<PostDoc["relatedPosts"]>[number];
 
 export type RelatedTargetSelection = {

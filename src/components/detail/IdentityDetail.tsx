@@ -2,7 +2,7 @@ import * as React from "react";
 
 import { useParams } from "react-router-dom";
 
-import { GlobalOutlined } from "@ant-design/icons";
+import { GlobalOutlined, HomeOutlined } from "@ant-design/icons";
 import { Avatar, Button, Divider, Flex, Space, Typography } from "antd";
 
 import { Identity } from "../../generated/graphql";
@@ -10,6 +10,7 @@ import { decodeServerUrlSegment, routes } from "../../routes";
 import { useIdentityByIdQuery } from "../hooks";
 import { Loader } from "../Loader";
 import { Markdown } from "../Markdown";
+import { RouteButton } from "../RouteButton";
 import { getImage } from "../shared/image/utils";
 
 import { CommonDetail } from "./CommonDetail";
@@ -64,6 +65,17 @@ const IdentityDetail: React.FunctionComponent = () => {
                                             <GlobalOutlined /> {data.Identity.website}
                                         </Button>
                                     )}
+                                    <RouteButton
+                                        to={routes.tribes.home.getLink({
+                                            id: data.Identity?.id ?? id!,
+                                            serverURL: currentServerURL,
+                                        })}
+                                        size="large"
+                                        icon={<HomeOutlined />}
+                                        className="IdentityDetail__homeLink"
+                                    >
+                                        Tribe homepage
+                                    </RouteButton>
                                     <IdentitySyndicationLink serverURL={currentServerURL} />
                                 </Flex>
                                 {(data.Identity?.website || currentServerURL) && (

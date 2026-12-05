@@ -131,6 +131,20 @@ import {
     useLikePostMutation as useLikePostMutationSingle,
     ListPostsDocument,
     useListPostsQuery as useListPostsQuerySingle,
+    ListHotPostsDocument,
+    useListHotPostsQuery as useListHotPostsQuerySingle,
+    TribeCompaniesDocument,
+    TribeJobsDocument,
+    TribeNetworkDocument,
+    TribePostsDocument,
+    TribeProductsDocument,
+    TribeStartupsDocument,
+    useTribeCompaniesQuery as useTribeCompaniesQuerySingle,
+    useTribeJobsQuery as useTribeJobsQuerySingle,
+    useTribeNetworkQuery as useTribeNetworkQuerySingle,
+    useTribePostsQuery as useTribePostsQuerySingle,
+    useTribeProductsQuery as useTribeProductsQuerySingle,
+    useTribeStartupsQuery as useTribeStartupsQuerySingle,
     ListPostsByCompanyDocument,
     useListPostsByCompanyQuery as useListPostsByCompanyQuerySingle,
     SearchPostsDocument,
@@ -348,9 +362,12 @@ export const enhancedQueryFactory = <TQueryFnData, TVariables extends object | u
     useHook: GeneratedUseQueryHook<TQueryFnData, TVariables>,
     query: string,
     hasSort: boolean,
-    mergeAction: (a: TQueryFnData, b: TQueryFnData) => TResult = deepMergeConcatArrays,
-    anonymizer?: (vars: TVariables) => TVariables,
+    config: {
+        mergeAction?: (a: TQueryFnData, b: TQueryFnData) => TResult;
+        anonymizer?: (vars: TVariables) => TVariables;
+    } = {},
 ) => {
+    const mergeAction = config.mergeAction || deepMergeConcatArrays;
     return (
         variables?: QueryVariablesWithUrl<TVariables>,
         params?: Omit<UseQueryOptions, "queryKey" | "queryFn">,
@@ -372,7 +389,7 @@ export const enhancedQueryFactory = <TQueryFnData, TVariables extends object | u
                         queryVariables,
                         options,
                         url,
-                        anonymizer,
+                        config.anonymizer,
                     )();
                     return withResponseSource(data, url);
                 },
@@ -427,13 +444,9 @@ export const useListCompaniesByCreatorQuery = enhancedQueryFactory(
     ListCompaniesByCreatorDocument,
     true,
 );
-export const useCartBySecretQuery = enhancedQueryFactory(
-    useCartBySecretQuerySingle,
-    CartBySecretDocument,
-    false,
-    undefined,
-    anonymizeCartBySecretVariables,
-);
+export const useCartBySecretQuery = enhancedQueryFactory(useCartBySecretQuerySingle, CartBySecretDocument, false, {
+    anonymizer: anonymizeCartBySecretVariables,
+});
 export const useCompanyByIdQuery = enhancedQueryFactory(useCompanyByIdQuerySingle, CompanyByIdDocument, false);
 export const useListCompaniesByIdentityQuery = enhancedQueryFactory(
     useListCompaniesByIdentityQuerySingle,
@@ -580,13 +593,22 @@ export const useListPostCommentRepliesQuery = enhancedQueryFactory(
     false,
 );
 export const useListPostsQuery = enhancedQueryFactory(useListPostsQuerySingle, ListPostsDocument, true);
+export const useHotPostsQuery = enhancedQueryFactory(useListHotPostsQuerySingle, ListHotPostsDocument, false);
+export const useTribeNetworkQuery = enhancedQueryFactory(useTribeNetworkQuerySingle, TribeNetworkDocument, false);
+export const useTribeCompaniesQuery = enhancedQueryFactory(useTribeCompaniesQuerySingle, TribeCompaniesDocument, false);
+export const useTribeJobsQuery = enhancedQueryFactory(useTribeJobsQuerySingle, TribeJobsDocument, false);
+export const useTribePostsQuery = enhancedQueryFactory(useTribePostsQuerySingle, TribePostsDocument, false);
+export const useTribeProductsQuery = enhancedQueryFactory(useTribeProductsQuerySingle, TribeProductsDocument, false);
+export const useTribeStartupsQuery = enhancedQueryFactory(useTribeStartupsQuerySingle, TribeStartupsDocument, false);
 export const useListPostsByCompanyQuery = enhancedQueryFactory(
     useListPostsByCompanyQuerySingle,
     ListPostsByCompanyDocument,
     true,
 );
 export const useSearchPostsQuery = enhancedQueryFactory(useSearchPostsQuerySingle, SearchPostsDocument, true);
-export const useMeUserQuery = enhancedQueryFactory(useMeUserQuerySingle, MeUserDocument, false, mergeBackendUsers);
+export const useMeUserQuery = enhancedQueryFactory(useMeUserQuerySingle, MeUserDocument, false, {
+    mergeAction: mergeBackendUsers,
+});
 export const usePermissionsQuery = enhancedQueryFactory(usePermissionsQuerySingle, PermissionsDocument, false);
 export const useCreateCompanyMutation = enhancedMutationFactory(
     useCreateCompanyMutationSingle,

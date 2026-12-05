@@ -1,0 +1,87 @@
+query TribeProducts($tribes: [TribeDistanceInput!]!, $page: Int = 1, $limit: Int = 20) {
+    TribeProducts(tribes: $tribes, page: $page, limit: $limit) {
+        docs {
+            distance
+            score
+            doc {
+                id
+                isSubscribed
+                serverURL
+                name
+                inventory
+                description
+                hasLiked
+                likeCount
+                cryptoAddresses {
+                    chain
+                    address
+                }
+                url
+                orderable
+                priceInUSDEnabled
+                priceInUSD
+                priceInETH
+                priceInSOL
+                priceInTRX
+                properties {
+                    id
+                    key
+                    value
+                }
+                parameters {
+                    id
+                    name
+                    values {
+                        id
+                        key
+                        name
+                        default
+                    }
+                }
+                relatedProducts {
+                    id
+                    name
+                    serverURL
+                }
+                image {
+                    id
+                    url
+                    alt
+                    filename
+                    width
+                    height
+                    mimeType
+                }
+                company {
+                    id
+                    serverURL
+                    name
+                    description
+                    cryptoAddresses {
+                        chain
+                        address
+                    }
+                    identity {
+                        id
+                        serverURL
+                        name
+                        description
+                    }
+                    image {
+                        id
+                        url
+                        alt
+                        filename
+                        width
+                        height
+                        mimeType
+                    }
+                }
+            }
+        }
+        hasNextPage
+        limit
+        page
+        totalDocs
+    }
+}

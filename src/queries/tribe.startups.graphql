@@ -1,0 +1,67 @@
+query TribeStartups($tribes: [TribeDistanceInput!]!, $page: Int = 1, $limit: Int = 20) {
+    TribeStartups(tribes: $tribes, page: $page, limit: $limit) {
+        docs {
+            distance
+            score
+            doc {
+                id
+                isSubscribed
+                serverURL
+                title
+                description
+                hasLiked
+                likeCount
+                stage
+                lookingFor
+                alreadyHave
+                fundsNeeded {
+                    amount
+                    currency
+                }
+                company {
+                    id
+                    serverURL
+                    name
+                    cryptoAddresses {
+                        chain
+                        address
+                    }
+                    email
+                }
+                identity {
+                    id
+                    serverURL
+                    name
+                    description
+                    image {
+                        id
+                        url
+                        alt
+                        filename
+                        width
+                        height
+                        mimeType
+                    }
+                }
+                image {
+                    id
+                    url
+                    alt
+                    filename
+                    width
+                    height
+                    mimeType
+                }
+                involvedUsers {
+                    id
+                    name
+                    email
+                }
+            }
+        }
+        hasNextPage
+        limit
+        page
+        totalDocs
+    }
+}
