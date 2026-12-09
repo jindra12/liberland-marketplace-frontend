@@ -464,6 +464,24 @@ export const createNswapMcpServer = (
         return textResult(await call("transfer_company", args));
     });
 
+    server.registerTool("publish_ai_reposts", {
+        description: "Administrators only: publish company news reposts that you found on the selected backend, in place of its scheduled OpenAI discovery. List the companies first (list_entities companies with where noAutoPost not_equals true), find one recent public source per company, and write a factual title and a 1-3 sentence summary for each. The backend re-checks every item the way its scheduled run does: the URL must be on the company's own website or an allowed news or social domain, the page must be readable and published within maxAgeDays (default 7; publishedAt is used only when the page itself has no date), and its title, description or URL must name the company. Posts are published as the backend's AI bot user, with the page's image. Each result is created (with postId) or skipped with a reason: company-not-found, company-opted-out, source-not-allowed, source-unreadable, undated, too-old, not-about-company or duplicate.",
+        inputSchema: {
+            ...backendSchema.shape,
+            items: z.array(z.object({
+                companyId: z.string().min(1),
+                url: z.url(),
+                title: z.string().min(1).max(140),
+                description: z.string().min(1).max(400),
+                publishedAt: z.string().optional(),
+            })).min(1).max(50),
+            maxAgeDays: z.number().int().min(1).max(60).optional(),
+        },
+    }, async (args) => {
+        requireAuthorization(authorization);
+        return textResult(await call("publish_ai_reposts", args));
+    });
+
     server.registerTool("like_entity", {
         description: "Like or unlike a company, product, job, venture, identity, post, or comment through the backend MCP server.",
         inputSchema: { ...backendSchema.shape, entity: z.enum(["companies", "products", "jobs", "ventures", "identities", "posts", "comments"]), id: z.string().min(1), liked: z.boolean() },
