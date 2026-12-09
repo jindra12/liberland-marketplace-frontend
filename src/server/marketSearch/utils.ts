@@ -259,7 +259,7 @@ export const buildMarketSearchJson = (result: MarketSearchResult) => ({
               tribe: {
                   id: result.tribe.id,
                   name: result.tribe.name,
-                  url: buildDetailUrl("/tribes", result.tribe.id, result.tribe.serverURL),
+                  url: `${SITE_URL}${routes.tribes.home.getLink(result.tribe)}`,
               },
               semantics:
                   "inScope holds results whose company or listing belongs to this tribe; otherTribes holds the rest. Tribe affiliation is not a claim of physical location or legal incorporation.",

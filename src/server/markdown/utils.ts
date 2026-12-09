@@ -60,7 +60,10 @@ export const buildPageMarkdown = (metadata: {
             ]),
             ...(content?.links || []).map((page): Paragraph => {
                 const url = new URL(page.url, SITE_URL);
-                url.searchParams.set("format", "markdown");
+                // A link that names its own format, such as the JSON API, keeps it.
+                if (!url.searchParams.has("format")) {
+                    url.searchParams.set("format", "markdown");
+                }
                 return { type: "paragraph", children: [link(page.name, url.href)] };
             }),
             { type: "heading", depth: 2, children: [{ type: "text", value: "Search and navigation" }] },

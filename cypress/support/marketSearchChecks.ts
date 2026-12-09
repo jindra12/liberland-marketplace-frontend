@@ -116,6 +116,12 @@ export const marketSearchChecks = {
             assert.equal(json.scope.tribe?.name, "Liberland");
             assert.deepEqual(json.totals, { inScope: 2, otherTribes: 2 });
             assert.match(json.page, /\/home\?q=sponsian$/);
+            assert.match(json.scope.tribe?.url ?? "", /\/tribes\/liberland-id\/68747470733a2f2f74726962652e6578616d706c65\/home$/);
+
+            const { BACKEND_URL } = await import("../../src/backendUrl");
+            const { SITE_URL } = await import("../../src/siteUrl");
+            const onDefault = buildMarketSearchJson({ ...result, tribe: { ...liberland, serverURL: BACKEND_URL } });
+            assert.equal(onDefault.scope.tribe?.url, `${SITE_URL}/tribes/liberland`, "The tribe links to its readable homepage");
 
             const graph = buildMarketSearchJsonLd(result) as {
                 "@type": string;
@@ -186,6 +192,11 @@ export const marketSearchChecks = {
             const markdown = buildPageMarkdown({ canonicalPath: page.props.canonicalPath, content: page.props.content });
             assert.match(markdown, /## Companies in Liberland/);
             assert.match(markdown, /### \[Sponsian lending\]/);
+            const jsonLink = markdown.match(/\[Same search as JSON\]\(([^)]+)\)/)?.[1] ?? "";
+            assert.match(jsonLink, /\/api\/search\?/);
+            assert.match(jsonLink, /format=json/, "The JSON link keeps format=json in markdown");
+            assert.doesNotMatch(jsonLink, /format=markdown/);
+            assert.match(markdown, /\[Browse all tribes\]\([^)]+\/tribes\?format=markdown\)/, "Other links still ask for markdown");
         }),
     marketSearchApi: async () =>
         withSearchBackend(async () => {
