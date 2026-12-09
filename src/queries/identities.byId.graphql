@@ -3,6 +3,7 @@ query IdentityById($id: String!) {
         id
         isSubscribed
         serverURL
+        slug
         name
         description
         website

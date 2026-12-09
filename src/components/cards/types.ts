@@ -6,15 +6,20 @@ export type SplashCardItemProps = {
     id: string;
     detailPath: string;
     title: React.ReactNode;
+    /** Photo across the top of the card (products). */
+    cover?: React.ReactNode;
+    /** Logo or initial beside the title. */
     avatar?: React.ReactNode;
+    /** Price, tribe and similar tags, shown on the like button's row. */
+    meta?: React.ReactNode;
     liked?: boolean | null;
     likeCount?: number | null;
     serverURL?: string | null;
-    likeActions?: {
+    likeActions: {
         likeMutation: LikeMutation;
         dislikeMutation: DislikeMutation;
     };
-    actions?: React.ReactNode[];
+    actions: React.ReactNode;
     children?: React.ReactNode;
 };
 

@@ -20,7 +20,9 @@ import { EndpointContextProvider } from "./EndpointContext";
 import { EndpointPendingActionHost } from "./EndpointPendingActionHost";
 import { SyndicationNsfwService } from "./endpoints/SyndicationNsfwService";
 import { AppErrorBoundary } from "./ErrorBoundary/AppErrorBoundary";
+import { NavigationOriginProvider } from "./navigationOrigin/NavigationOriginContext";
 import { RouteScrollToTop } from "./RouteScrollToTop";
+import { TribeContextProvider } from "./tribeContext/TribeContext";
 
 export interface AppProvidersProps {
     children: React.ReactNode;
@@ -43,11 +45,17 @@ export const AppProviders: React.FunctionComponent<AppProvidersProps> = (props) 
                                             <AppErrorBoundary>
                                                 <AppRouteTitle />
                                                 <RouteScrollToTop>
-                                                    <CartMutationProvider>
-                                                        <SyndicationNsfwService>
-                                                            <DisclaimersService>{props.children}</DisclaimersService>
-                                                        </SyndicationNsfwService>
-                                                    </CartMutationProvider>
+                                                    <NavigationOriginProvider>
+                                                        <TribeContextProvider>
+                                                            <CartMutationProvider>
+                                                                <SyndicationNsfwService>
+                                                                    <DisclaimersService>
+                                                                        {props.children}
+                                                                    </DisclaimersService>
+                                                                </SyndicationNsfwService>
+                                                            </CartMutationProvider>
+                                                        </TribeContextProvider>
+                                                    </NavigationOriginProvider>
                                                 </RouteScrollToTop>
                                             </AppErrorBoundary>
                                         </AntProvider>

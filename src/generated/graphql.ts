@@ -15949,6 +15949,7 @@ export type IdentitiesDocAccessFields = {
   likeCount?: Maybe<IdentitiesDocAccessFields_LikeCount>;
   name?: Maybe<IdentitiesDocAccessFields_Name>;
   serverURL?: Maybe<IdentitiesDocAccessFields_ServerUrl>;
+  slug?: Maybe<IdentitiesDocAccessFields_Slug>;
   subscriberCount?: Maybe<IdentitiesDocAccessFields_SubscriberCount>;
   updatedAt?: Maybe<IdentitiesDocAccessFields_UpdatedAt>;
   website?: Maybe<IdentitiesDocAccessFields_Website>;
@@ -16374,6 +16375,34 @@ export type IdentitiesDocAccessFields_ServerUrl_Update = {
   permission: Scalars['Boolean']['output'];
 };
 
+export type IdentitiesDocAccessFields_Slug = {
+  __typename?: 'IdentitiesDocAccessFields_slug';
+  create?: Maybe<IdentitiesDocAccessFields_Slug_Create>;
+  delete?: Maybe<IdentitiesDocAccessFields_Slug_Delete>;
+  read?: Maybe<IdentitiesDocAccessFields_Slug_Read>;
+  update?: Maybe<IdentitiesDocAccessFields_Slug_Update>;
+};
+
+export type IdentitiesDocAccessFields_Slug_Create = {
+  __typename?: 'IdentitiesDocAccessFields_slug_Create';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type IdentitiesDocAccessFields_Slug_Delete = {
+  __typename?: 'IdentitiesDocAccessFields_slug_Delete';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type IdentitiesDocAccessFields_Slug_Read = {
+  __typename?: 'IdentitiesDocAccessFields_slug_Read';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type IdentitiesDocAccessFields_Slug_Update = {
+  __typename?: 'IdentitiesDocAccessFields_slug_Update';
+  permission: Scalars['Boolean']['output'];
+};
+
 export type IdentitiesDocAccessFields_SubscriberCount = {
   __typename?: 'IdentitiesDocAccessFields_subscriberCount';
   create?: Maybe<IdentitiesDocAccessFields_SubscriberCount_Create>;
@@ -16475,6 +16504,7 @@ export type IdentitiesFields = {
   likeCount?: Maybe<IdentitiesFields_LikeCount>;
   name?: Maybe<IdentitiesFields_Name>;
   serverURL?: Maybe<IdentitiesFields_ServerUrl>;
+  slug?: Maybe<IdentitiesFields_Slug>;
   subscriberCount?: Maybe<IdentitiesFields_SubscriberCount>;
   updatedAt?: Maybe<IdentitiesFields_UpdatedAt>;
   website?: Maybe<IdentitiesFields_Website>;
@@ -16900,6 +16930,34 @@ export type IdentitiesFields_ServerUrl_Update = {
   permission: Scalars['Boolean']['output'];
 };
 
+export type IdentitiesFields_Slug = {
+  __typename?: 'IdentitiesFields_slug';
+  create?: Maybe<IdentitiesFields_Slug_Create>;
+  delete?: Maybe<IdentitiesFields_Slug_Delete>;
+  read?: Maybe<IdentitiesFields_Slug_Read>;
+  update?: Maybe<IdentitiesFields_Slug_Update>;
+};
+
+export type IdentitiesFields_Slug_Create = {
+  __typename?: 'IdentitiesFields_slug_Create';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type IdentitiesFields_Slug_Delete = {
+  __typename?: 'IdentitiesFields_slug_Delete';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type IdentitiesFields_Slug_Read = {
+  __typename?: 'IdentitiesFields_slug_Read';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type IdentitiesFields_Slug_Update = {
+  __typename?: 'IdentitiesFields_slug_Update';
+  permission: Scalars['Boolean']['output'];
+};
+
 export type IdentitiesFields_SubscriberCount = {
   __typename?: 'IdentitiesFields_subscriberCount';
   create?: Maybe<IdentitiesFields_SubscriberCount_Create>;
@@ -17025,6 +17083,7 @@ export type Identity = {
   likeCount?: Maybe<Scalars['Float']['output']>;
   name: Scalars['String']['output'];
   serverURL?: Maybe<Scalars['String']['output']>;
+  slug?: Maybe<Scalars['String']['output']>;
   subscriberCount?: Maybe<Scalars['Float']['output']>;
   updatedAt?: Maybe<Scalars['DateTime']['output']>;
   website?: Maybe<Scalars['String']['output']>;
@@ -17634,6 +17693,17 @@ export type Identity_ServerUrl_Operator = {
   not_in?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
 };
 
+export type Identity_Slug_Operator = {
+  all?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  contains?: InputMaybe<Scalars['String']['input']>;
+  equals?: InputMaybe<Scalars['String']['input']>;
+  exists?: InputMaybe<Scalars['Boolean']['input']>;
+  in?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  like?: InputMaybe<Scalars['String']['input']>;
+  not_equals?: InputMaybe<Scalars['String']['input']>;
+  not_in?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+};
+
 export type Identity_SubscriberCount_Operator = {
   equals?: InputMaybe<Scalars['Float']['input']>;
   exists?: InputMaybe<Scalars['Boolean']['input']>;
@@ -17684,6 +17754,7 @@ export type Identity_Where = {
   likeCount?: InputMaybe<Identity_LikeCount_Operator>;
   name?: InputMaybe<Identity_Name_Operator>;
   serverURL?: InputMaybe<Identity_ServerUrl_Operator>;
+  slug?: InputMaybe<Identity_Slug_Operator>;
   subscriberCount?: InputMaybe<Identity_SubscriberCount_Operator>;
   updatedAt?: InputMaybe<Identity_UpdatedAt_Operator>;
   website?: InputMaybe<Identity_Website_Operator>;
@@ -17707,6 +17778,7 @@ export type Identity_Where_And = {
   likeCount?: InputMaybe<Identity_LikeCount_Operator>;
   name?: InputMaybe<Identity_Name_Operator>;
   serverURL?: InputMaybe<Identity_ServerUrl_Operator>;
+  slug?: InputMaybe<Identity_Slug_Operator>;
   subscriberCount?: InputMaybe<Identity_SubscriberCount_Operator>;
   updatedAt?: InputMaybe<Identity_UpdatedAt_Operator>;
   website?: InputMaybe<Identity_Website_Operator>;
@@ -17730,6 +17802,7 @@ export type Identity_Where_Or = {
   likeCount?: InputMaybe<Identity_LikeCount_Operator>;
   name?: InputMaybe<Identity_Name_Operator>;
   serverURL?: InputMaybe<Identity_ServerUrl_Operator>;
+  slug?: InputMaybe<Identity_Slug_Operator>;
   subscriberCount?: InputMaybe<Identity_SubscriberCount_Operator>;
   updatedAt?: InputMaybe<Identity_UpdatedAt_Operator>;
   website?: InputMaybe<Identity_Website_Operator>;
@@ -71432,6 +71505,7 @@ export type MutationIdentityInput = {
   likeCount?: InputMaybe<Scalars['Float']['input']>;
   name: Scalars['String']['input'];
   serverURL?: InputMaybe<Scalars['String']['input']>;
+  slug?: InputMaybe<Scalars['String']['input']>;
   subscriberCount?: InputMaybe<Scalars['Float']['input']>;
   updatedAt?: InputMaybe<Scalars['String']['input']>;
   website?: InputMaybe<Scalars['String']['input']>;
@@ -71468,6 +71542,7 @@ export type MutationIdentityUpdateInput = {
   likeCount?: InputMaybe<Scalars['Float']['input']>;
   name?: InputMaybe<Scalars['String']['input']>;
   serverURL?: InputMaybe<Scalars['String']['input']>;
+  slug?: InputMaybe<Scalars['String']['input']>;
   subscriberCount?: InputMaybe<Scalars['Float']['input']>;
   updatedAt?: InputMaybe<Scalars['String']['input']>;
   website?: InputMaybe<Scalars['String']['input']>;
@@ -77943,7 +78018,14 @@ export type IdentityByIdQueryVariables = Exact<{
 }>;
 
 
-export type IdentityByIdQuery = { __typename?: 'Query', Identity?: { __typename?: 'Identity', id: string, isSubscribed?: boolean | null, serverURL?: string | null, name: string, description?: string | null, website?: string | null, likeCount?: number | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null } | null } | null };
+export type IdentityByIdQuery = { __typename?: 'Query', Identity?: { __typename?: 'Identity', id: string, isSubscribed?: boolean | null, serverURL?: string | null, slug?: string | null, name: string, description?: string | null, website?: string | null, likeCount?: number | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null } | null } | null };
+
+export type IdentityBySlugQueryVariables = Exact<{
+  slug: Scalars['String']['input'];
+}>;
+
+
+export type IdentityBySlugQuery = { __typename?: 'Query', Identities?: { __typename?: 'Identities', docs: Array<{ __typename?: 'Identity', id: string, serverURL?: string | null, slug?: string | null, name: string }> } | null };
 
 export type DislikeIdentityMutationVariables = Exact<{
   id: Scalars['String']['input'];
@@ -77967,7 +78049,7 @@ export type ListIdentitiesQueryVariables = Exact<{
 }>;
 
 
-export type ListIdentitiesQuery = { __typename?: 'Query', Identities?: { __typename?: 'Identities', totalDocs: number, limit: number, totalPages: number, page: number, hasPrevPage: boolean, hasNextPage: boolean, prevPage?: number | null, nextPage?: number | null, docs: Array<{ __typename?: 'Identity', id: string, isSubscribed?: boolean | null, serverURL?: string | null, hasLiked?: boolean | null, name: string, description?: string | null, website?: string | null, likeCount?: number | null, itemCount?: number | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null } | null }> } | null };
+export type ListIdentitiesQuery = { __typename?: 'Query', Identities?: { __typename?: 'Identities', totalDocs: number, limit: number, totalPages: number, page: number, hasPrevPage: boolean, hasNextPage: boolean, prevPage?: number | null, nextPage?: number | null, docs: Array<{ __typename?: 'Identity', id: string, isSubscribed?: boolean | null, serverURL?: string | null, slug?: string | null, hasLiked?: boolean | null, name: string, description?: string | null, website?: string | null, likeCount?: number | null, itemCount?: number | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null } | null }> } | null };
 
 export type SearchIdentitiesQueryVariables = Exact<{
   searchTerm: Scalars['String']['input'];
@@ -78711,7 +78793,7 @@ export type TribeNetworkQueryVariables = Exact<{
 }>;
 
 
-export type TribeNetworkQuery = { __typename?: 'Query', TribeNetwork: Array<{ __typename?: 'TribeNetworkEntry', distance: number, tribe: { __typename?: 'Identity', id: string, isSubscribed?: boolean | null, serverURL?: string | null, hasLiked?: boolean | null, name: string, description?: string | null, website?: string | null, likeCount?: number | null, itemCount?: number | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null } | null } }> };
+export type TribeNetworkQuery = { __typename?: 'Query', TribeNetwork: Array<{ __typename?: 'TribeNetworkEntry', distance: number, tribe: { __typename?: 'Identity', id: string, isSubscribed?: boolean | null, serverURL?: string | null, slug?: string | null, hasLiked?: boolean | null, name: string, description?: string | null, website?: string | null, likeCount?: number | null, itemCount?: number | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null } | null } }> };
 
 export type TribePostsQueryVariables = Exact<{
   tribes: Array<TribeDistanceInput> | TribeDistanceInput;
@@ -80763,6 +80845,7 @@ export const IdentityByIdDocument = `
     id
     isSubscribed
     serverURL
+    slug
     name
     description
     website
@@ -80800,6 +80883,40 @@ useIdentityByIdQuery.getKey = (variables: IdentityByIdQueryVariables) => ['Ident
 
 
 useIdentityByIdQuery.fetcher = (variables: IdentityByIdQueryVariables, options?: RequestInit['headers']) => gqlFetcher<IdentityByIdQuery, IdentityByIdQueryVariables>(IdentityByIdDocument, variables, options);
+
+export const IdentityBySlugDocument = `
+    query IdentityBySlug($slug: String!) {
+  Identities(draft: false, limit: 1, where: {slug: {equals: $slug}}) {
+    docs {
+      id
+      serverURL
+      slug
+      name
+    }
+  }
+}
+    `;
+
+export const useIdentityBySlugQuery = <
+      TData = IdentityBySlugQuery,
+      TError = unknown
+    >(
+      variables: IdentityBySlugQueryVariables,
+      options?: Omit<UseQueryOptions<IdentityBySlugQuery, TError, TData>, 'queryKey'> & { queryKey?: UseQueryOptions<IdentityBySlugQuery, TError, TData>['queryKey'] }
+    ) => {
+    
+    return useQuery<IdentityBySlugQuery, TError, TData>(
+      {
+    queryKey: ['IdentityBySlug', variables],
+    queryFn: gqlFetcher<IdentityBySlugQuery, IdentityBySlugQueryVariables>(IdentityBySlugDocument, variables),
+    ...options
+  }
+    )};
+
+useIdentityBySlugQuery.getKey = (variables: IdentityBySlugQueryVariables) => ['IdentityBySlug', variables];
+
+
+useIdentityBySlugQuery.fetcher = (variables: IdentityBySlugQueryVariables, options?: RequestInit['headers']) => gqlFetcher<IdentityBySlugQuery, IdentityBySlugQueryVariables>(IdentityBySlugDocument, variables, options);
 
 export const DislikeIdentityDocument = `
     mutation DislikeIdentity($id: String!) {
@@ -80862,6 +80979,7 @@ export const ListIdentitiesDocument = `
       id
       isSubscribed
       serverURL
+      slug
       hasLiked
       name
       description
@@ -86814,6 +86932,7 @@ export const TribeNetworkDocument = `
       id
       isSubscribed
       serverURL
+      slug
       hasLiked
       name
       description

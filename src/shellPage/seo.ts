@@ -1,4 +1,5 @@
 import { SECTION_LINKS, SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "./constants";
+import { marketSearchActions } from "../marketSearch/utils";
 import { tribeSearchActions } from "../tribeSearch/utils";
 import { buildPaginationLinks } from "./utils";
 import { buildListingRelationships } from "../detailMetadata/utils";
@@ -47,7 +48,7 @@ const buildWebsiteJsonLd = (canonicalPath: string): Record<string, unknown>[] =>
             name: SITE_NAME,
             url: SITE_URL,
             description: SITE_DESCRIPTION,
-            potentialAction: tribeSearchActions(),
+            potentialAction: [...marketSearchActions(), ...tribeSearchActions()],
         },
         {
             "@context": "https://schema.org",
@@ -364,16 +365,6 @@ export const SEO_BY_ROUTE: Record<string, SeoConfig> = {
             "/tribes",
             "Identity groups and their related marketplace listings.",
             ["tribes", "identities", "communities", "network profiles"],
-        ),
-    },
-    "/tribes/[id]": {
-        title: "Tribe profile | NSwap",
-        description: "View a tribe profile and associated companies, jobs, products/services, and ventures.",
-        buildJsonLd: buildDetailJsonLd(
-            "Tribes",
-            "/tribes",
-            "Tribe profile detail",
-            "Detail page for one tribe/identity.",
         ),
     },
     "/products-services": {

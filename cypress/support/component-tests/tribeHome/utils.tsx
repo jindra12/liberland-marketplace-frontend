@@ -1,3 +1,4 @@
+import { TribeContextProvider } from "../../../../src/components/tribeContext/TribeContext";
 import { TribeHomePage } from "../../../../src/components/tribeHome/TribeHomePage";
 import { MAIN_SERVER_URL } from "../constants";
 import { mountWithProviders } from "../direct";
@@ -78,5 +79,52 @@ export const mountTribeHomeFixture = (failure?: "network" | "products" | "missin
             data: { TribePosts: rankedPage(tribePosts, request.body.variables.page, request.body.variables.limit) },
         });
     });
-    mountWithProviders(<TribeHomePage tribeId={identities[0].id} serverUrl={MAIN_SERVER_URL} />);
+    mountWithProviders(
+        <TribeContextProvider>
+            <TribeHomePage tribeId={identities[0].id} serverUrl={MAIN_SERVER_URL} />
+        </TribeContextProvider>,
+    );
+};
+
+const searchPage = (relationTo: string, docs: object[]) => ({
+    Searches: {
+        docs: docs.map((value, index) => ({
+            id: `search-${relationTo}-${index}`,
+            title: `Search ${relationTo} ${index}`,
+            priority: 0,
+            doc: { relationTo, value },
+        })),
+        totalDocs: docs.length,
+        limit: 20,
+        totalPages: 1,
+        page: 1,
+        hasPrevPage: false,
+        hasNextPage: false,
+        prevPage: null,
+        nextPage: null,
+    },
+});
+
+/** Every category answers the homepage search; companies return another tribe's match before this tribe's. */
+export const interceptMarketSearch = () => {
+    const results: Record<string, { relationTo: string; docs: object[] }> = {
+        SearchProducts: { relationTo: "products", docs: [] },
+        SearchCompanies: {
+            relationTo: "companies",
+            docs: [
+                { __typename: "Company", ...companies[1] },
+                { __typename: "Company", ...companies[0] },
+            ],
+        },
+        SearchJobs: { relationTo: "jobs", docs: [] },
+        SearchStartups: { relationTo: "startups", docs: [] },
+        SearchIdentities: { relationTo: "identities", docs: [{ __typename: "Identity", ...identities[0] }] },
+        SearchPosts: { relationTo: "posts", docs: [] },
+    };
+    Object.entries(results).forEach(([operation, result]) => {
+        interceptGraphQLOperation<{ searchTerm: string }>(operation, (request) => {
+            request.alias = operation;
+            request.reply({ data: searchPage(result.relationTo, result.docs) });
+        });
+    });
 };

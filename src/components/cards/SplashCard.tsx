@@ -8,7 +8,7 @@ import type { SplashCardProps } from "./types";
 
 export const SplashCard = <TItem extends { id: string }>(props: SplashCardProps<TItem>) => {
     const screens = Grid.useBreakpoint();
-    const slidesToShow = Math.min(props.items.length, screens.xl ? 3 : 2);
+    const slidesToShow = screens.xl ? 3 : 2;
 
     return (
         <div className={`SplashEntityCard ${props.className}`}>
@@ -21,10 +21,23 @@ export const SplashCard = <TItem extends { id: string }>(props: SplashCardProps<
                             </AnimatedIn>
                         ))}
                     </Flex>
+                ) : props.items.length <= slidesToShow ? (
+                    <div
+                        className={[
+                            "SplashEntityCard__grid",
+                            screens.xl ? "SplashEntityCard__grid--three" : "SplashEntityCard__grid--two",
+                        ].join(" ")}
+                    >
+                        {props.items.map((item) => (
+                            <AnimatedIn key={item.id} className="SplashEntityCard__gridItem">
+                                {props.renderItem(item)}
+                            </AnimatedIn>
+                        ))}
+                    </div>
                 ) : (
                     <Carousel
                         dots={false}
-                        arrows={props.items.length > slidesToShow}
+                        arrows
                         infinite={false}
                         draggable
                         pauseOnHover
@@ -44,9 +57,9 @@ export const SplashCard = <TItem extends { id: string }>(props: SplashCardProps<
                             {
                                 breakpoint: 991,
                                 settings: {
-                                    slidesToShow: Math.min(props.items.length, 2),
+                                    slidesToShow: 2,
                                     slidesToScroll: 1,
-                                    arrows: props.items.length > 2,
+                                    arrows: true,
                                 },
                             },
                         ]}

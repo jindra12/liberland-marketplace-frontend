@@ -2,6 +2,7 @@ import * as React from "react";
 
 import { Link } from "react-router-dom";
 
+import { ArrowRightOutlined } from "@ant-design/icons";
 import { Alert, Button, Flex, Grid, Typography } from "antd";
 
 import { routes } from "../../routes";
@@ -12,7 +13,10 @@ import { ProductServiceCard } from "../cards/ProductServiceCard";
 import { StartupCard } from "../cards/StartupCard";
 import { PostListInternal } from "../lists/PostListInternal";
 import { SlicePostList } from "../lists/SlicePostList";
+import { RouteButton } from "../RouteButton";
 import { AnimatedIn } from "../shared/AnimatedIn/AnimatedIn";
+import { useTribeContext } from "../tribeContext/TribeContext";
+import { withTribeScope } from "../tribeContext/utils";
 
 import { MARKET_ACCORDION_POST_SLICES } from "./constants";
 import { SyndicationSection } from "./SyndicationSection";
@@ -25,6 +29,7 @@ type MarketAccordionProps = {
 
 export const MarketAccordion: React.FunctionComponent<MarketAccordionProps> = (props) => {
     const { md } = Grid.useBreakpoint();
+    const { activeTribe } = useTribeContext();
     const model = props.model;
     const sections = [
         {
@@ -140,8 +145,10 @@ export const MarketAccordion: React.FunctionComponent<MarketAccordionProps> = (p
                         data-section={item.key}
                     >
                         <Flex
-                            vertical
                             gap={12}
+                            align="center"
+                            justify="space-between"
+                            wrap
                             className={md ? "MarketAccordion__header" : "MarketAccordionMobile__header"}
                         >
                             {/* Later post groups keep a screen-reader heading but no invisible, focusable link. */}
@@ -150,19 +157,27 @@ export const MarketAccordion: React.FunctionComponent<MarketAccordionProps> = (p
                                     {item.title}
                                 </Typography.Title>
                             ) : (
-                                <Link
-                                    to={item.route}
-                                    className={`MarketAccordion__titleLink MarketAccordion__titleLink--${item.key.startsWith("posts-") ? "posts" : item.key}`}
-                                >
-                                    <Typography.Title level={2} className="MarketAccordion__title">
-                                        {item.title}
-                                    </Typography.Title>
-                                    {model.browseAllLabel && (
-                                        <Typography.Text type="secondary">
-                                            {model.browseAllLabel} {item.title.toLowerCase()}
-                                        </Typography.Text>
+                                <>
+                                    <Link
+                                        to={withTribeScope(item.route, activeTribe)}
+                                        className={`MarketAccordion__titleLink MarketAccordion__titleLink--${item.key.startsWith("posts-") ? "posts" : item.key}`}
+                                    >
+                                        <Typography.Title level={2} className="MarketAccordion__title">
+                                            {item.title}
+                                        </Typography.Title>
+                                    </Link>
+                                    {model.showBrowseAll && (
+                                        <RouteButton
+                                            to={withTribeScope(item.route, activeTribe)}
+                                            icon={<ArrowRightOutlined />}
+                                            iconPosition="end"
+                                            className="MarketAccordion__browseAll"
+                                            aria-label={`Browse all ${item.title.toLowerCase()}`}
+                                        >
+                                            Browse all
+                                        </RouteButton>
                                     )}
-                                </Link>
+                                </>
                             )}
                         </Flex>
                         {item.error && (

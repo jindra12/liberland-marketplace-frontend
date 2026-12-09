@@ -130,7 +130,8 @@ export const tribeSearchChecks = {
         assert.match(html, /href="\/tribes"/);
         TRIBE_ENTITIES.forEach((entity) => assert(html.includes(`/api/search/tribe?entity=${entity}&amp;tribe=Liberland&amp;format=json`)));
         assert.match(html, /aria-hidden="true"/);
-        assert.equal((html.match(/tabindex="-1"/g) || []).length, 6);
+        assert.equal((html.match(/tabindex="-1"/g) || []).length, 7);
+        assert(html.includes("/api/search?q=coffee&amp;format=json"));
         assert(!html.includes("display:none"));
         return true;
     },

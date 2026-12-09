@@ -1,5 +1,4 @@
 import * as React from "react";
-import { useSearchParams } from "react-router-dom";
 import { Button, Divider, Typography } from "antd";
 import { IdentityFilter } from "../components/IdentityFilter";
 import { getSourceQualifiedEntityKey } from "../components/query/utils";
@@ -18,9 +17,8 @@ interface UseTribeFilterOptions<TItem> {
 export const useIdentityFilter = <TItem extends SourceQualifiedEntity>(options: UseTribeFilterOptions<TItem>) => {
     const { allItems, hasNextPage, getIdentityIds, isLoading, isFetching, page, setPage } = options;
 
-    const [searchParams] = useSearchParams();
-    const tribeParam = searchParams.get("tribe");
-    const [selectedIdentityIds, setSelectedIdentityIds] = React.useState<string[]>(tribeParam ? [tribeParam] : []);
+    // `?tribe=` belongs to tribe-first lists; this filter only narrows the list shown on screen.
+    const [selectedIdentityIds, setSelectedIdentityIds] = React.useState<string[]>([]);
 
     const isTribeFiltered = selectedIdentityIds.length > 0;
 

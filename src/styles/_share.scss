@@ -1,40 +1,3 @@
-.ShareSection {
-    width: 100%;
-}
-
-.ShareSection--mobile {
-    align-items: stretch;
-}
-
-.ShareSection__label {
-    color: var(--market-muted);
-    font-size: 13px;
-    font-weight: 600;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-}
-
-.ShareSection__buttons {
-    justify-content: flex-end;
-}
-
-.ShareSection__actions {
-    width: 100%;
-    justify-content: flex-end;
-}
-
-.ShareSection__iconButton {
-    display: inline-flex;
-    border-radius: 8px;
-    transition:
-        transform 0.18s ease,
-        filter 0.18s ease;
-}
-
-.ShareSection__iconButton:hover {
-    filter: brightness(1.04);
-}
-
 .ShareSection__reportButton.ant-btn {
     display: inline-flex;
     align-items: center;
@@ -57,47 +20,14 @@
         background 0.18s ease;
 }
 
-.ShareSection__repostButton.ant-btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 40px;
-    min-width: 40px;
-    height: 40px;
-    padding: 0;
-    border-radius: 8px;
-    border: 1px solid rgba(24, 144, 255, 0.32);
-    background: var(--market-raised);
-    color: var(--market-text);
-    box-shadow: none;
-    transition:
-        transform 0.18s ease,
-        filter 0.18s ease,
-        box-shadow 0.18s ease,
-        color 0.18s ease,
-        background 0.18s ease;
-}
-
 .ShareSection__reportButton.ant-btn .anticon {
     font-size: 17px;
-}
-
-.ShareSection__repostButton.ant-btn .anticon {
-    font-size: 17px;
-    color: inherit;
 }
 
 .ShareSection__reportButton.ant-btn:hover,
 .ShareSection__reportButton.ant-btn:focus-visible {
     color: #ffb2c1;
     background: var(--market-surface);
-    box-shadow: none;
-}
-
-.ShareSection__repostButton.ant-btn:hover,
-.ShareSection__repostButton.ant-btn:focus-visible {
-    color: var(--market-text);
-    background: var(--market-raised);
     box-shadow: none;
 }
 
@@ -111,68 +41,6 @@
 
 .SubscribeButton__modalCopy {
     margin-bottom: 16px;
-}
-
-.ShareSection__nativeButton.ant-btn {
-    min-width: 124px;
-    font-weight: 600;
-}
-
-.ShareSection__mobileActions.ant-space-compact {
-    width: 100%;
-}
-
-.ShareSection__mobileActions.ant-space-compact > * {
-    flex: 1 1 0;
-}
-
-.ShareSection__mobileActions .ant-btn {
-    width: 100%;
-    justify-content: center;
-}
-
-.ShareSection__mobileButton.ant-btn {
-    width: 100%;
-    justify-content: center;
-}
-
-.ShareSection__mobileReportRow {
-    width: 100%;
-}
-
-.ListShareDetailButtons--stacked {
-    width: 100%;
-    align-items: stretch;
-}
-
-.ListShareDetailButtons--stacked .ListShareDetailButtons__button {
-    width: 100%;
-}
-
-.ListShareDetailButtons--stacked .ant-btn {
-    justify-content: center;
-}
-
-.ListShareDetailButtons--compact.ant-space-compact {
-    width: 100%;
-}
-
-.ListShareDetailButtons--compact.ant-space-compact > * {
-    flex: 1 1 0;
-}
-
-.ListShareDetailButtons--compact .ant-btn {
-    width: 100%;
-    justify-content: center;
-}
-
-.SplashEntityCard__actionGroup {
-    justify-content: flex-end;
-}
-
-.SplashEntityCard__inlineActions {
-    width: auto;
-    margin-top: 0;
 }
 
 .rws-backdrop {
@@ -228,48 +96,10 @@
 }
 
 @include md-min {
-    .ShareSection {
-        align-items: flex-start !important;
-    }
-
-    .ShareSection__buttons {
-        justify-content: flex-start;
-    }
-
-    .ShareSection__actions {
-        justify-content: flex-start;
-    }
-
     .ShareSection__reportButton.ant-btn {
         width: 40px;
         min-width: 40px;
         height: 40px;
-    }
-
-    .ShareSection__repostButton.ant-btn {
-        width: 40px;
-        min-width: 40px;
-        height: 40px;
-    }
-
-    .SplashEntityCard__actionGroup {
-        justify-content: flex-start;
-    }
-
-    .SplashEntityCard--products .ant-list-item-action,
-    .SplashEntityCard--products .ant-list-item-action > li {
-        display: flex;
-        justify-content: center;
-    }
-
-    .SplashEntityCard--products .SplashEntityCard__actionGroup.ant-space {
-        max-width: 100%;
-        align-items: center;
-    }
-
-    .SplashEntityCard--products .SplashEntityCard__actionGroup.ant-space .ant-space-item {
-        min-width: 0;
-        max-width: 100%;
     }
 
     .rws-icons {

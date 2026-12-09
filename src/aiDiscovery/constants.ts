@@ -5,6 +5,12 @@ export const AI_DISCOVERY_GUIDES = [
     { path: "/LLM.txt", name: "Detailed guide for AI readers", type: "text/plain" },
 ];
 
+/** One search across every category; the same results render at /?q= and, within a tribe, its homepage ?q=. */
+export const AI_DISCOVERY_SEARCH_EXAMPLE = {
+    path: "/api/search?q=coffee&format=json",
+    name: "Search every category for coffee",
+};
+
 export const AI_DISCOVERY_EXAMPLES = [
     { entity: "companies", name: "Find Liberland-affiliated companies" },
     { entity: "products", name: "Find Liberland-affiliated products and services" },

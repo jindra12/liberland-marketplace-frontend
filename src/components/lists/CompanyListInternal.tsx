@@ -2,15 +2,15 @@ import * as React from "react";
 
 import { Link } from "react-router-dom";
 
-import { UseQueryResult } from "@tanstack/react-query";
-
-import { Avatar, Flex } from "antd";
+import { Flex } from "antd";
 
 import { Company, ListCompaniesByIdentityQuery, ListCompaniesQuery } from "../../generated/graphql";
 import { useAccumulatedDocs } from "../../hooks/useAccumulatedDocs";
 import { useIdentityFilter } from "../../hooks/useIdentityFilter";
 import { routes } from "../../routes";
 import { AppList } from "../AppList";
+import { EntityCardMeta } from "../cards/EntityCardMeta";
+import { EntityThumb } from "../cards/EntityThumb";
 import { useDislikeCompanyMutation, useLikeCompanyMutation } from "../hooks";
 import { getSourceQualifiedEntityKey } from "../query/utils";
 import { ListShareDetailButtons } from "../share/ListShareDetailButtons";
@@ -18,8 +18,12 @@ import { CompanyContactLinks } from "../shared/CompanyContactLinks";
 import { EntityDescription } from "../shared/EntityDescription";
 import { getImage } from "../shared/image/utils";
 
-export interface CompanyListInternalProps {
-    query: UseQueryResult<ListCompaniesQuery | ListCompaniesByIdentityQuery, unknown>;
+import type { ListPage, ListQueryState, ListSectionProps } from "./types";
+
+type CompanyListItem = NonNullable<(ListCompaniesQuery | ListCompaniesByIdentityQuery)["Companies"]>["docs"][number];
+
+export interface CompanyListInternalProps extends ListSectionProps {
+    query: ListQueryState<{ Companies?: ListPage<CompanyListItem> | null }>;
     setPage: (page: number) => void;
     page: number;
 }
@@ -51,23 +55,25 @@ export const CompanyListInternal: React.FunctionComponent<CompanyListInternalPro
             next={() => props.setPage(props.page + 1)}
             refetch={props.query.refetch}
             loading={props.query.isLoading && allItems.length === 0}
-            title="Companies"
-            filters={filterNode}
-            endMessage={endMessage}
+            title={props.title ?? "Companies"}
+            titleHidden={props.titleHidden}
+            filters={props.filters ?? filterNode}
+            endMessage={props.endMessage ?? endMessage}
+            emptyText={props.emptyText}
             likeActions={{
                 likeMutation,
                 dislikeMutation,
             }}
+            layout="grid"
             renderItem={{
                 title: (company) => (
                     <Flex justify="space-between" align="center" wrap>
                         <Link to={routes.companies.detail.getLink(company as Company)}>{company.name}</Link>
                     </Flex>
                 ),
+                meta: (company) => <EntityCardMeta identity={company.identity} serverURL={company.serverURL} />,
                 actions: (company) => (
-                    <Flex wrap gap={8} className="EntityList__actionsRow CompanyList__actionsRow">
-                        <ListShareDetailButtons
-                            compact
+                    <ListShareDetailButtons
                             detailPath={routes.companies.detail.getLink(company as Company)}
                             title={company.name}
                             text={`Check out ${company.name} on NSwap.`}
@@ -78,21 +84,17 @@ export const CompanyListInternal: React.FunctionComponent<CompanyListInternalPro
                                 isSubscribed: company.isSubscribed,
                             }}
                         />
-                    </Flex>
                 ),
-                avatar: (company) =>
-                    company.image?.url ? (
-                        <Link to={routes.companies.detail.getLink(company as Company)}>
-                            <Avatar shape="square" size={80} src={getImage(company)} className="EntityList__avatar" />
-                        </Link>
-                    ) : undefined,
+                avatar: (company) => (
+                    <EntityThumb
+                        to={routes.companies.detail.getLink(company as Company)}
+                        src={getImage(company)}
+                        name={company.name || "Company"}
+                    />
+                ),
                 body: (company) => (
                     <Flex vertical gap={8} className="EntityList__body CompanyList__body">
-                        <EntityDescription
-                            description={company.description}
-                            identity={company.identity}
-                            serverURL={company.serverURL}
-                        />
+                        <EntityDescription description={company.description} />
                         {company.website && (
                             <CompanyContactLinks
                                 website={company.website}

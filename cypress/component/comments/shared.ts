@@ -189,6 +189,7 @@ export const openShareAndCommentDetail = (viewport: ViewportConfig) => {
         .within(() => {
             cy.contains("button", "Share").click({ force: true });
         });
+    cy.contains(".ShareMenu__popover button", "Copy link").click();
 
     cy.get("@expectedShareUrl").then((expectedShareUrl) => {
         cy.get("@clipboardWriteText").should("have.been.calledOnce");

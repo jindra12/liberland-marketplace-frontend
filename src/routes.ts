@@ -2,6 +2,7 @@ import type { Comment, Company, Identity, Job, Post, Product, Startup } from "./
 import type { URL } from "./types";
 
 import type { PostRelatedTarget } from "./components/shared/post/types";
+import { isDefaultBackendUrl } from "./backendUrl";
 
 export const encodeServerUrlSegment = (value: string) => {
     return Buffer.from(value, "utf8").toString("hex");
@@ -48,17 +49,32 @@ const companies = {
     },
 };
 
+type TribeLinkTarget = Pick<Identity, "id" | "serverURL"> & { slug?: string | null };
+
+/** The readable tribe homepage path (/tribes/liberland), when the tribe lives on the default backend and has a slug. */
+export const getTribeSlugPath = (identity: TribeLinkTarget): string | undefined =>
+    identity.slug && isDefaultBackendUrl(identity.serverURL) ? `/tribes/${encodeURIComponent(identity.slug)}` : undefined;
+
+/** The readable tribe profile path (/tribes/liberland/detail), under the same conditions as the homepage path. */
+export const getTribeSlugDetailPath = (identity: TribeLinkTarget): string | undefined => {
+    const homePath = getTribeSlugPath(identity);
+    return homePath ? `${homePath}/detail` : undefined;
+};
+
 const tribes = {
     route: "/tribes",
     getLink: () => "/tribes",
     detail: {
         route: "/tribes/:id/:serverUrl",
-        getLink: (identity: Pick<Identity, "id" | "serverURL">) =>
-            `/tribes/${identity.id}/${encodeServerUrlSegment(identity.serverURL ?? "")}`,
+        slugRoute: "/tribes/:slug/detail",
+        getLink: (identity: TribeLinkTarget) =>
+            getTribeSlugDetailPath(identity) ?? `/tribes/${identity.id}/${encodeServerUrlSegment(identity.serverURL ?? "")}`,
     },
     home: {
         route: "/tribes/:id/:serverUrl/home",
-        getLink: (identity: Pick<Identity, "id" | "serverURL">) =>
+        slugRoute: "/tribes/:slug",
+        getLink: (identity: TribeLinkTarget) =>
+            getTribeSlugPath(identity) ??
             `/tribes/${identity.id}/${encodeServerUrlSegment(identity.serverURL ?? "")}/home`,
     },
 };

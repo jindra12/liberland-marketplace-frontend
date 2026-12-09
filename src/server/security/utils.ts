@@ -39,6 +39,8 @@ export const normalizePublicBackendUrl = (value: string): string => {
     return normalizeUrl(backendUrlSchema.parse(value).href, BACKEND_URL_NORMALIZATION_OPTIONS);
 };
 
+export const isPublicBackendUrl = (value: string): boolean => backendUrlSchema.safeParse(value).success;
+
 export const publicBackendFetch: typeof fetch = async (input, init) => {
     const request = new Request(input, init);
     const signal = AbortSignal.any([request.signal, AbortSignal.timeout(BACKEND_TIMEOUT_MS)]);

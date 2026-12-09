@@ -1,0 +1,10 @@
+query IdentityBySlug($slug: String!) {
+    Identities(draft: false, limit: 1, where: { slug: { equals: $slug } }) {
+        docs {
+            id
+            serverURL
+            slug
+            name
+        }
+    }
+}

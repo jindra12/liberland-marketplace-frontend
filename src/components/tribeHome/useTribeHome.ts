@@ -74,7 +74,7 @@ export const useTribeHome = (tribeId: string, serverUrl: string): TribeHome => {
                 refetch: posts.refetch,
             },
             hasSyndication: false,
-            browseAllLabel: "Browse all marketplace",
+            showBrowseAll: true,
         },
     };
 };

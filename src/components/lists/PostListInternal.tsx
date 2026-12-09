@@ -17,6 +17,8 @@ export interface PostListInternalProps {
     emptyText?: React.ReactNode;
     scrollableTarget?: string;
     titleHidden?: boolean;
+    title?: string;
+    filters?: React.ReactNode;
 }
 
 export const PostListInternal: React.FunctionComponent<PostListInternalProps> = (props) => {
@@ -31,7 +33,8 @@ export const PostListInternal: React.FunctionComponent<PostListInternalProps> = 
             next={props.next}
             refetch={props.refetch}
             loading={Boolean(props.loading) && props.items.length === 0}
-            title="Posts"
+            title={props.title ?? "Posts"}
+            filters={props.filters}
             emptyText={props.emptyText}
             endMessage={props.endMessage}
             scrollableTarget={props.scrollableTarget}

@@ -2,31 +2,20 @@ import * as React from "react";
 
 import InfiniteScroll from "react-infinite-scroll-component";
 
-import { Divider, Flex, Spin, Typography, message } from "antd";
+import { Divider, Flex, Spin, Typography } from "antd";
 
 import {
     ENTITY_COMMENTS_DEFAULT_PLACEHOLDER,
     ENTITY_COMMENTS_EDIT_PLACEHOLDER,
     ENTITY_COMMENTS_REPLY_PLACEHOLDER,
 } from "../../constants";
-import { Comment } from "../../generated/graphql";
 
 import { CommentCard } from "./CommentCard";
 import { CommentCreateComposer } from "./CommentCreateComposer";
 import { CommentRepliesList } from "./CommentRepliesList";
 import type { EntityCommentsSectionDisplayProps } from "./types";
-import { copyCommentLink } from "./utils";
 
 export const EntityCommentsSectionDisplay: React.FunctionComponent<EntityCommentsSectionDisplayProps> = (props) => {
-    const handleShare = async (comment: Comment) => {
-        try {
-            await copyCommentLink(comment);
-            message.success("Comment link copied");
-        } catch (error) {
-            console.error("Failed to copy comment link", error);
-        }
-    };
-
     if (props.isLoading) {
         return (
             <Flex justify="center" align="center" className="EntityCommentsSection">
@@ -95,7 +84,6 @@ export const EntityCommentsSectionDisplay: React.FunctionComponent<EntityComment
                             onDeleteAction={props.onDeleteAction}
                             onEditAction={props.onEditAction}
                             onReplyAction={props.onReplyAction}
-                            onShare={handleShare}
                         >
                             <CommentRepliesList
                                 parentCommentId={comment.id}
@@ -108,7 +96,6 @@ export const EntityCommentsSectionDisplay: React.FunctionComponent<EntityComment
                                 onDeleteAction={props.onDeleteAction}
                                 onEditAction={props.onEditAction}
                                 onReplyAction={props.onReplyAction}
-                                onShare={handleShare}
                             />
                         </CommentCard>
                     ))}

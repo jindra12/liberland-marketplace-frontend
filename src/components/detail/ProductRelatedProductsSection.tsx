@@ -1,6 +1,6 @@
 import * as React from "react";
 
-import { Typography } from "antd";
+import { Divider, Typography } from "antd";
 
 import type { ListProductsByCompanyQuery, ProductByIdQuery } from "../../generated/graphql";
 import { ProductServiceCard } from "../cards/ProductServiceCard";
@@ -38,6 +38,7 @@ export const ProductRelatedProductsSection: React.FunctionComponent<ProductRelat
 
     return (
         <>
+            <Divider />
             <Typography.Title level={4}>Related products</Typography.Title>
             <ProductServiceCard items={items} loading={companyProductsQuery.isLoading && relatedProducts.length < 5} />
         </>

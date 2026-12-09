@@ -40,7 +40,8 @@ describe("marketplace visual hierarchy", () => {
                 { route: "/" },
             );
             cy.contains("h1", "Marketplace").should("be.visible");
-            cy.contains(".SplashPage__heroActions", "Search marketplace").should("be.visible");
+            cy.get(".MarketSearch__bar input").should("be.visible");
+            cy.get(".SplashPage__hero").children().first().should("have.class", "MarketSearch__bar");
             cy.get(".SplashPage__heroActions a").should("have.length", 5);
             cy.get(".SplashEntityCard__itemCard").should("exist");
             cy.get(".SplashEntityCard__itemCard")
@@ -58,7 +59,7 @@ describe("marketplace visual hierarchy", () => {
                 .should(($button) => {
                     expect($button[0].getBoundingClientRect().width).to.be.lessThan(140);
                 });
-            cy.contains("button", "Search marketplace")
+            cy.contains(".MarketSearch__bar button", "Search")
                 .focus()
                 .should("have.css", "outline-style", "solid")
                 .and("have.css", "background-image", "none")

@@ -45,6 +45,7 @@ export const buildApiCatalog = () => ({
                     title: "Public GET marketplace records",
                 },
                 { href: buildSiteUrl("/api/marketplace/servers"), title: "Public GET syndicated-server discovery" },
+                { href: buildSiteUrl("/api/search"), title: "Public search across every category, optionally within one tribe" },
                 { href: buildSiteUrl("/api/search/tribe"), title: "Public affiliation and service search" },
                 {
                     href: buildSiteUrl("/api/syndication/ai/search"),

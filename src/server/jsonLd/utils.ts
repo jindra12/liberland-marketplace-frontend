@@ -9,6 +9,7 @@ import type { JsonLdPageMetadata, JsonLdResponse } from "./types";
 import { buildPageMarkdown, wantsMarkdown } from "../markdown/utils";
 import { AGENT_DISCOVERY_LINKS } from "../../agentDiscovery/constants";
 import { fetchHomepageMetadata } from "../homepage/utils";
+import { readMarketSearchQuery } from "../marketSearch/utils";
 
 export const jsonLdPageResponse = <T extends JsonLdPageMetadata>(
     metadata: T,
@@ -69,7 +70,7 @@ export const createPublicShellPageProps = (route: "/" | "/syndication"): GetServ
     return async (context) => {
         if (route === "/") {
             return jsonLdPageResponse(
-                await fetchHomepageMetadata(),
+                await fetchHomepageMetadata(readMarketSearchQuery(context.query)),
                 context.query,
                 context.res,
                 context.req.headers.accept,

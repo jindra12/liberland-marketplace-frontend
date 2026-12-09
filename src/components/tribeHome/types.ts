@@ -15,3 +15,6 @@ export type TribeHome = {
     network: UseQueryResult<TribeNetworkQuery, Error>;
     model: MarketAccordionModel;
 };
+
+/** Which page a readable tribe address (/tribes/:slug or /tribes/:slug/detail) shows. */
+export type TribeSlugPageKind = "home" | "detail";

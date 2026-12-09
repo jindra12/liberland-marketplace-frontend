@@ -67,7 +67,6 @@ const CommentDetail: React.FunctionComponent = () => {
                         onDeleteAction={commentDetailState.onDeleteAction}
                         onEditAction={commentDetailState.onEditAction}
                         onReplyAction={commentDetailState.onReplyAction}
-                        onShare={commentDetailState.handleShare}
                     >
                         <CommentRepliesList
                             parentCommentId={commentDetailState.comment.id}
@@ -80,7 +79,6 @@ const CommentDetail: React.FunctionComponent = () => {
                             onDeleteAction={commentDetailState.onDeleteAction}
                             onEditAction={commentDetailState.onEditAction}
                             onReplyAction={commentDetailState.onReplyAction}
-                            onShare={commentDetailState.handleShare}
                         />
                     </CommentCard>
                 }
