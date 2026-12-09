@@ -302,6 +302,8 @@
         "test:ct:syndicate": "yarn cypress:run --component --browser chrome --spec cypress/component/Syndicate.cy.tsx",
         "test:ct:syndicate:headed": "yarn cypress:run --component --browser chrome --headed --spec cypress/component/Syndicate.cy.tsx",
         "test:ct:posts": "yarn cypress:run --component --browser chrome --spec cypress/component/Posts.cy.tsx",
+        "test:ct:post-news": "yarn cypress:run --component --browser chrome --spec cypress/component/PostNews.cy.tsx",
+        "test:ct:post-news:headed": "yarn cypress:run --component --browser chrome --headed --spec cypress/component/PostNews.cy.tsx",
         "test:ct:posts:headed": "yarn cypress:run --component --browser chrome --headed --spec cypress/component/Posts.cy.tsx",
         "test:ct:comments-manage-desktop": "yarn cypress:run --component --browser chrome --spec cypress/component/Comments.manage.desktop.cy.tsx",
         "test:ct:comments-manage-desktop:headed": "yarn cypress:run --component --browser chrome --headed --spec cypress/component/Comments.manage.desktop.cy.tsx",
