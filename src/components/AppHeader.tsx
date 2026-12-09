@@ -18,6 +18,9 @@ import { MobileDrawer } from "./MobileDrawer";
 import { getSelectedKeys } from "./MobileDrawer/utils";
 import { OrderHeaderButton } from "./orderList/OrderHeaderButton";
 import { useOrderSummary } from "./orderList/useOrderSummary";
+import { useTribeContext } from "./tribeContext/TribeContext";
+import { TribeScopeTag } from "./tribeContext/TribeScopeTag";
+import { withTribeScope } from "./tribeContext/utils";
 
 const { Header } = Layout;
 const { useBreakpoint } = Grid;
@@ -42,6 +45,7 @@ export const AppHeader: React.FunctionComponent = () => {
     const navigate = useNavigate();
     const { totalQuantity } = useCartItems();
     const orderSummary = useOrderSummary(auth.isAuthenticated);
+    const { activeTribe } = useTribeContext();
 
     const [drawerOpen, setDrawerOpen] = React.useState(false);
 
@@ -81,12 +85,12 @@ export const AppHeader: React.FunctionComponent = () => {
             desktopItems.map((item) => ({
                 key: item.key,
                 label: (
-                    <Link to={item.key} className="AppHeader__menuLink">
+                    <Link to={withTribeScope(item.key, activeTribe)} className="AppHeader__menuLink">
                         {item.label}
                     </Link>
                 ),
             })),
-        [desktopItems],
+        [activeTribe, desktopItems],
     );
 
     return (
@@ -103,6 +107,7 @@ export const AppHeader: React.FunctionComponent = () => {
                     />
                     <span className="AppHeader__name">NSwap</span>
                 </Link>
+                <TribeScopeTag className="AppHeader__tribeTag" />
 
                 {xl ? (
                     <>

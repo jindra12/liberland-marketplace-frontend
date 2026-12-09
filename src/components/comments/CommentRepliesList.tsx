@@ -41,7 +41,6 @@ export const CommentRepliesList: React.FunctionComponent<CommentRepliesListProps
                         onDeleteAction={props.onDeleteAction}
                         onEditAction={props.onEditAction}
                         onReplyAction={props.onReplyAction}
-                        onShare={props.onShare}
                     >
                         <CommentRepliesList
                             parentCommentId={reply.id}
@@ -55,7 +54,6 @@ export const CommentRepliesList: React.FunctionComponent<CommentRepliesListProps
                             onDeleteAction={props.onDeleteAction}
                             onEditAction={props.onEditAction}
                             onReplyAction={props.onReplyAction}
-                            onShare={props.onShare}
                         />
                     </CommentCard>
                 ))}

@@ -25,6 +25,8 @@ export interface PostListInternalProps {
     emptyText?: React.ReactNode;
     scrollableTarget?: string;
     titleHidden?: boolean;
+    title?: string;
+    filters?: React.ReactNode;
 }
 
 export const PostListInternal: React.FunctionComponent<PostListInternalProps> = (props) => {
@@ -40,7 +42,8 @@ export const PostListInternal: React.FunctionComponent<PostListInternalProps> = 
             next={props.next}
             refetch={props.refetch}
             loading={Boolean(props.loading) && props.items.length === 0}
-            title="Posts"
+            title={props.title ?? "Posts"}
+            filters={props.filters}
             likeActions={{
                 likeMutation,
                 dislikeMutation,
@@ -122,7 +125,6 @@ export const PostListInternal: React.FunctionComponent<PostListInternalProps> = 
                     ) : (
                         <Flex vertical gap="12px" className="EntityList__actionsRow PostList__actionsRow">
                             <ListShareDetailButtons
-                                compact
                                 detailPath={routes.posts.detail.getLink(post as Post)}
                                 title={post.title}
                                 text={`Check out ${post.title} on NSwap.`}

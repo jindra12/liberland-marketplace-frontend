@@ -9330,6 +9330,7 @@ export type CompaniesDocAccessFields = {
   likeCount?: Maybe<CompaniesDocAccessFields_LikeCount>;
   name?: Maybe<CompaniesDocAccessFields_Name>;
   noAutoPost?: Maybe<CompaniesDocAccessFields_NoAutoPost>;
+  ownershipTransfer?: Maybe<CompaniesDocAccessFields_OwnershipTransfer>;
   paymentWebhookUrl?: Maybe<CompaniesDocAccessFields_PaymentWebhookUrl>;
   phone?: Maybe<CompaniesDocAccessFields_Phone>;
   serverURL?: Maybe<CompaniesDocAccessFields_ServerUrl>;
@@ -10046,6 +10047,34 @@ export type CompaniesDocAccessFields_NoAutoPost_Update = {
   permission: Scalars['Boolean']['output'];
 };
 
+export type CompaniesDocAccessFields_OwnershipTransfer = {
+  __typename?: 'CompaniesDocAccessFields_ownershipTransfer';
+  create?: Maybe<CompaniesDocAccessFields_OwnershipTransfer_Create>;
+  delete?: Maybe<CompaniesDocAccessFields_OwnershipTransfer_Delete>;
+  read?: Maybe<CompaniesDocAccessFields_OwnershipTransfer_Read>;
+  update?: Maybe<CompaniesDocAccessFields_OwnershipTransfer_Update>;
+};
+
+export type CompaniesDocAccessFields_OwnershipTransfer_Create = {
+  __typename?: 'CompaniesDocAccessFields_ownershipTransfer_Create';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type CompaniesDocAccessFields_OwnershipTransfer_Delete = {
+  __typename?: 'CompaniesDocAccessFields_ownershipTransfer_Delete';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type CompaniesDocAccessFields_OwnershipTransfer_Read = {
+  __typename?: 'CompaniesDocAccessFields_ownershipTransfer_Read';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type CompaniesDocAccessFields_OwnershipTransfer_Update = {
+  __typename?: 'CompaniesDocAccessFields_ownershipTransfer_Update';
+  permission: Scalars['Boolean']['output'];
+};
+
 export type CompaniesDocAccessFields_PaymentWebhookUrl = {
   __typename?: 'CompaniesDocAccessFields_paymentWebhookUrl';
   create?: Maybe<CompaniesDocAccessFields_PaymentWebhookUrl_Create>;
@@ -10267,6 +10296,7 @@ export type CompaniesFields = {
   likeCount?: Maybe<CompaniesFields_LikeCount>;
   name?: Maybe<CompaniesFields_Name>;
   noAutoPost?: Maybe<CompaniesFields_NoAutoPost>;
+  ownershipTransfer?: Maybe<CompaniesFields_OwnershipTransfer>;
   paymentWebhookUrl?: Maybe<CompaniesFields_PaymentWebhookUrl>;
   phone?: Maybe<CompaniesFields_Phone>;
   serverURL?: Maybe<CompaniesFields_ServerUrl>;
@@ -10983,6 +11013,34 @@ export type CompaniesFields_NoAutoPost_Update = {
   permission: Scalars['Boolean']['output'];
 };
 
+export type CompaniesFields_OwnershipTransfer = {
+  __typename?: 'CompaniesFields_ownershipTransfer';
+  create?: Maybe<CompaniesFields_OwnershipTransfer_Create>;
+  delete?: Maybe<CompaniesFields_OwnershipTransfer_Delete>;
+  read?: Maybe<CompaniesFields_OwnershipTransfer_Read>;
+  update?: Maybe<CompaniesFields_OwnershipTransfer_Update>;
+};
+
+export type CompaniesFields_OwnershipTransfer_Create = {
+  __typename?: 'CompaniesFields_ownershipTransfer_Create';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type CompaniesFields_OwnershipTransfer_Delete = {
+  __typename?: 'CompaniesFields_ownershipTransfer_Delete';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type CompaniesFields_OwnershipTransfer_Read = {
+  __typename?: 'CompaniesFields_ownershipTransfer_Read';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type CompaniesFields_OwnershipTransfer_Update = {
+  __typename?: 'CompaniesFields_ownershipTransfer_Update';
+  permission: Scalars['Boolean']['output'];
+};
+
 export type CompaniesFields_PaymentWebhookUrl = {
   __typename?: 'CompaniesFields_paymentWebhookUrl';
   create?: Maybe<CompaniesFields_PaymentWebhookUrl_Create>;
@@ -11241,6 +11299,7 @@ export type Company = {
   likeCount?: Maybe<Scalars['Float']['output']>;
   name?: Maybe<Scalars['String']['output']>;
   noAutoPost?: Maybe<Scalars['Boolean']['output']>;
+  ownershipTransfer?: Maybe<Scalars['JSON']['output']>;
   paymentWebhookSecret?: Maybe<Scalars['String']['output']>;
   paymentWebhookUrl?: Maybe<Scalars['String']['output']>;
   phone?: Maybe<Scalars['String']['output']>;
@@ -11716,6 +11775,16 @@ export type CompanyLikesUpdateDocAccess = {
   where?: Maybe<Scalars['JSONObject']['output']>;
 };
 
+export type CompanyOwnershipTransfer = {
+  __typename?: 'CompanyOwnershipTransfer';
+  company?: Maybe<Company>;
+  jobs: Scalars['Int']['output'];
+  newOwner?: Maybe<User>;
+  previousOwner?: Maybe<User>;
+  products: Scalars['Int']['output'];
+  ventures: Scalars['Int']['output'];
+};
+
 export type CompanyPaymentSettings = {
   __typename?: 'CompanyPaymentSettings';
   companyId: Scalars['String']['output'];
@@ -11780,6 +11849,7 @@ export type CompanyVersion_Version = {
   likeCount?: Maybe<Scalars['Float']['output']>;
   name?: Maybe<Scalars['String']['output']>;
   noAutoPost?: Maybe<Scalars['Boolean']['output']>;
+  ownershipTransfer?: Maybe<Scalars['JSON']['output']>;
   paymentWebhookSecret?: Maybe<Scalars['String']['output']>;
   paymentWebhookUrl?: Maybe<Scalars['String']['output']>;
   phone?: Maybe<Scalars['String']['output']>;
@@ -12069,6 +12139,16 @@ export type Company_NoAutoPost_Operator = {
   not_equals?: InputMaybe<Scalars['Boolean']['input']>;
 };
 
+export type Company_OwnershipTransfer_Operator = {
+  contains?: InputMaybe<Scalars['JSON']['input']>;
+  equals?: InputMaybe<Scalars['JSON']['input']>;
+  exists?: InputMaybe<Scalars['Boolean']['input']>;
+  intersects?: InputMaybe<Scalars['JSON']['input']>;
+  like?: InputMaybe<Scalars['JSON']['input']>;
+  not_equals?: InputMaybe<Scalars['JSON']['input']>;
+  within?: InputMaybe<Scalars['JSON']['input']>;
+};
+
 export type Company_PaymentWebhookUrl_Operator = {
   all?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
   contains?: InputMaybe<Scalars['String']['input']>;
@@ -12189,6 +12269,7 @@ export type Company_Where = {
   likeCount?: InputMaybe<Company_LikeCount_Operator>;
   name?: InputMaybe<Company_Name_Operator>;
   noAutoPost?: InputMaybe<Company_NoAutoPost_Operator>;
+  ownershipTransfer?: InputMaybe<Company_OwnershipTransfer_Operator>;
   paymentWebhookUrl?: InputMaybe<Company_PaymentWebhookUrl_Operator>;
   phone?: InputMaybe<Company_Phone_Operator>;
   serverURL?: InputMaybe<Company_ServerUrl_Operator>;
@@ -12226,6 +12307,7 @@ export type Company_Where_And = {
   likeCount?: InputMaybe<Company_LikeCount_Operator>;
   name?: InputMaybe<Company_Name_Operator>;
   noAutoPost?: InputMaybe<Company_NoAutoPost_Operator>;
+  ownershipTransfer?: InputMaybe<Company_OwnershipTransfer_Operator>;
   paymentWebhookUrl?: InputMaybe<Company_PaymentWebhookUrl_Operator>;
   phone?: InputMaybe<Company_Phone_Operator>;
   serverURL?: InputMaybe<Company_ServerUrl_Operator>;
@@ -12263,6 +12345,7 @@ export type Company_Where_Or = {
   likeCount?: InputMaybe<Company_LikeCount_Operator>;
   name?: InputMaybe<Company_Name_Operator>;
   noAutoPost?: InputMaybe<Company_NoAutoPost_Operator>;
+  ownershipTransfer?: InputMaybe<Company_OwnershipTransfer_Operator>;
   paymentWebhookUrl?: InputMaybe<Company_PaymentWebhookUrl_Operator>;
   phone?: InputMaybe<Company_Phone_Operator>;
   serverURL?: InputMaybe<Company_ServerUrl_Operator>;
@@ -15866,6 +15949,7 @@ export type IdentitiesDocAccessFields = {
   likeCount?: Maybe<IdentitiesDocAccessFields_LikeCount>;
   name?: Maybe<IdentitiesDocAccessFields_Name>;
   serverURL?: Maybe<IdentitiesDocAccessFields_ServerUrl>;
+  slug?: Maybe<IdentitiesDocAccessFields_Slug>;
   subscriberCount?: Maybe<IdentitiesDocAccessFields_SubscriberCount>;
   updatedAt?: Maybe<IdentitiesDocAccessFields_UpdatedAt>;
   website?: Maybe<IdentitiesDocAccessFields_Website>;
@@ -16291,6 +16375,34 @@ export type IdentitiesDocAccessFields_ServerUrl_Update = {
   permission: Scalars['Boolean']['output'];
 };
 
+export type IdentitiesDocAccessFields_Slug = {
+  __typename?: 'IdentitiesDocAccessFields_slug';
+  create?: Maybe<IdentitiesDocAccessFields_Slug_Create>;
+  delete?: Maybe<IdentitiesDocAccessFields_Slug_Delete>;
+  read?: Maybe<IdentitiesDocAccessFields_Slug_Read>;
+  update?: Maybe<IdentitiesDocAccessFields_Slug_Update>;
+};
+
+export type IdentitiesDocAccessFields_Slug_Create = {
+  __typename?: 'IdentitiesDocAccessFields_slug_Create';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type IdentitiesDocAccessFields_Slug_Delete = {
+  __typename?: 'IdentitiesDocAccessFields_slug_Delete';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type IdentitiesDocAccessFields_Slug_Read = {
+  __typename?: 'IdentitiesDocAccessFields_slug_Read';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type IdentitiesDocAccessFields_Slug_Update = {
+  __typename?: 'IdentitiesDocAccessFields_slug_Update';
+  permission: Scalars['Boolean']['output'];
+};
+
 export type IdentitiesDocAccessFields_SubscriberCount = {
   __typename?: 'IdentitiesDocAccessFields_subscriberCount';
   create?: Maybe<IdentitiesDocAccessFields_SubscriberCount_Create>;
@@ -16392,6 +16504,7 @@ export type IdentitiesFields = {
   likeCount?: Maybe<IdentitiesFields_LikeCount>;
   name?: Maybe<IdentitiesFields_Name>;
   serverURL?: Maybe<IdentitiesFields_ServerUrl>;
+  slug?: Maybe<IdentitiesFields_Slug>;
   subscriberCount?: Maybe<IdentitiesFields_SubscriberCount>;
   updatedAt?: Maybe<IdentitiesFields_UpdatedAt>;
   website?: Maybe<IdentitiesFields_Website>;
@@ -16817,6 +16930,34 @@ export type IdentitiesFields_ServerUrl_Update = {
   permission: Scalars['Boolean']['output'];
 };
 
+export type IdentitiesFields_Slug = {
+  __typename?: 'IdentitiesFields_slug';
+  create?: Maybe<IdentitiesFields_Slug_Create>;
+  delete?: Maybe<IdentitiesFields_Slug_Delete>;
+  read?: Maybe<IdentitiesFields_Slug_Read>;
+  update?: Maybe<IdentitiesFields_Slug_Update>;
+};
+
+export type IdentitiesFields_Slug_Create = {
+  __typename?: 'IdentitiesFields_slug_Create';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type IdentitiesFields_Slug_Delete = {
+  __typename?: 'IdentitiesFields_slug_Delete';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type IdentitiesFields_Slug_Read = {
+  __typename?: 'IdentitiesFields_slug_Read';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type IdentitiesFields_Slug_Update = {
+  __typename?: 'IdentitiesFields_slug_Update';
+  permission: Scalars['Boolean']['output'];
+};
+
 export type IdentitiesFields_SubscriberCount = {
   __typename?: 'IdentitiesFields_subscriberCount';
   create?: Maybe<IdentitiesFields_SubscriberCount_Create>;
@@ -16942,6 +17083,7 @@ export type Identity = {
   likeCount?: Maybe<Scalars['Float']['output']>;
   name: Scalars['String']['output'];
   serverURL?: Maybe<Scalars['String']['output']>;
+  slug?: Maybe<Scalars['String']['output']>;
   subscriberCount?: Maybe<Scalars['Float']['output']>;
   updatedAt?: Maybe<Scalars['DateTime']['output']>;
   website?: Maybe<Scalars['String']['output']>;
@@ -17551,6 +17693,17 @@ export type Identity_ServerUrl_Operator = {
   not_in?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
 };
 
+export type Identity_Slug_Operator = {
+  all?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  contains?: InputMaybe<Scalars['String']['input']>;
+  equals?: InputMaybe<Scalars['String']['input']>;
+  exists?: InputMaybe<Scalars['Boolean']['input']>;
+  in?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  like?: InputMaybe<Scalars['String']['input']>;
+  not_equals?: InputMaybe<Scalars['String']['input']>;
+  not_in?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+};
+
 export type Identity_SubscriberCount_Operator = {
   equals?: InputMaybe<Scalars['Float']['input']>;
   exists?: InputMaybe<Scalars['Boolean']['input']>;
@@ -17601,6 +17754,7 @@ export type Identity_Where = {
   likeCount?: InputMaybe<Identity_LikeCount_Operator>;
   name?: InputMaybe<Identity_Name_Operator>;
   serverURL?: InputMaybe<Identity_ServerUrl_Operator>;
+  slug?: InputMaybe<Identity_Slug_Operator>;
   subscriberCount?: InputMaybe<Identity_SubscriberCount_Operator>;
   updatedAt?: InputMaybe<Identity_UpdatedAt_Operator>;
   website?: InputMaybe<Identity_Website_Operator>;
@@ -17624,6 +17778,7 @@ export type Identity_Where_And = {
   likeCount?: InputMaybe<Identity_LikeCount_Operator>;
   name?: InputMaybe<Identity_Name_Operator>;
   serverURL?: InputMaybe<Identity_ServerUrl_Operator>;
+  slug?: InputMaybe<Identity_Slug_Operator>;
   subscriberCount?: InputMaybe<Identity_SubscriberCount_Operator>;
   updatedAt?: InputMaybe<Identity_UpdatedAt_Operator>;
   website?: InputMaybe<Identity_Website_Operator>;
@@ -17647,6 +17802,7 @@ export type Identity_Where_Or = {
   likeCount?: InputMaybe<Identity_LikeCount_Operator>;
   name?: InputMaybe<Identity_Name_Operator>;
   serverURL?: InputMaybe<Identity_ServerUrl_Operator>;
+  slug?: InputMaybe<Identity_Slug_Operator>;
   subscriberCount?: InputMaybe<Identity_SubscriberCount_Operator>;
   updatedAt?: InputMaybe<Identity_UpdatedAt_Operator>;
   website?: InputMaybe<Identity_Website_Operator>;
@@ -27047,6 +27203,7 @@ export type Mutation = {
   setLikeState: LikeStateMutationResult;
   shareRepost: ShareRepostResult;
   trackAnalyticsEvent: AnalyticsTrackResult;
+  transferCompanyOwnership?: Maybe<CompanyOwnershipTransfer>;
   updateAccount?: Maybe<Account>;
   updateAddress?: Maybe<Address>;
   updateAdminInvitation?: Maybe<AdminInvitation>;
@@ -28154,6 +28311,12 @@ export type MutationShareRepostArgs = {
 
 export type MutationTrackAnalyticsEventArgs = {
   input: AnalyticsTrackInput;
+};
+
+
+export type MutationTransferCompanyOwnershipArgs = {
+  id: Scalars['String']['input'];
+  newOwner: Scalars['String']['input'];
 };
 
 
@@ -71134,6 +71297,7 @@ export type MutationCompanyInput = {
   likeCount?: InputMaybe<Scalars['Float']['input']>;
   name: Scalars['String']['input'];
   noAutoPost?: InputMaybe<Scalars['Boolean']['input']>;
+  ownershipTransfer?: InputMaybe<Scalars['JSON']['input']>;
   paymentWebhookSecret?: InputMaybe<Scalars['String']['input']>;
   paymentWebhookUrl?: InputMaybe<Scalars['String']['input']>;
   phone?: InputMaybe<Scalars['String']['input']>;
@@ -71185,6 +71349,7 @@ export type MutationCompanyUpdateInput = {
   likeCount?: InputMaybe<Scalars['Float']['input']>;
   name?: InputMaybe<Scalars['String']['input']>;
   noAutoPost?: InputMaybe<Scalars['Boolean']['input']>;
+  ownershipTransfer?: InputMaybe<Scalars['JSON']['input']>;
   paymentWebhookSecret?: InputMaybe<Scalars['String']['input']>;
   paymentWebhookUrl?: InputMaybe<Scalars['String']['input']>;
   phone?: InputMaybe<Scalars['String']['input']>;
@@ -71340,6 +71505,7 @@ export type MutationIdentityInput = {
   likeCount?: InputMaybe<Scalars['Float']['input']>;
   name: Scalars['String']['input'];
   serverURL?: InputMaybe<Scalars['String']['input']>;
+  slug?: InputMaybe<Scalars['String']['input']>;
   subscriberCount?: InputMaybe<Scalars['Float']['input']>;
   updatedAt?: InputMaybe<Scalars['String']['input']>;
   website?: InputMaybe<Scalars['String']['input']>;
@@ -71376,6 +71542,7 @@ export type MutationIdentityUpdateInput = {
   likeCount?: InputMaybe<Scalars['Float']['input']>;
   name?: InputMaybe<Scalars['String']['input']>;
   serverURL?: InputMaybe<Scalars['String']['input']>;
+  slug?: InputMaybe<Scalars['String']['input']>;
   subscriberCount?: InputMaybe<Scalars['Float']['input']>;
   updatedAt?: InputMaybe<Scalars['String']['input']>;
   website?: InputMaybe<Scalars['String']['input']>;
@@ -73944,6 +74111,16 @@ export type VersionsCompany_Version__NoAutoPost_Operator = {
   not_equals?: InputMaybe<Scalars['Boolean']['input']>;
 };
 
+export type VersionsCompany_Version__OwnershipTransfer_Operator = {
+  contains?: InputMaybe<Scalars['JSON']['input']>;
+  equals?: InputMaybe<Scalars['JSON']['input']>;
+  exists?: InputMaybe<Scalars['Boolean']['input']>;
+  intersects?: InputMaybe<Scalars['JSON']['input']>;
+  like?: InputMaybe<Scalars['JSON']['input']>;
+  not_equals?: InputMaybe<Scalars['JSON']['input']>;
+  within?: InputMaybe<Scalars['JSON']['input']>;
+};
+
 export type VersionsCompany_Version__PaymentWebhookSecret_Operator = {
   all?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
   contains?: InputMaybe<Scalars['String']['input']>;
@@ -74078,6 +74255,7 @@ export type VersionsCompany_Where = {
   version__likeCount?: InputMaybe<VersionsCompany_Version__LikeCount_Operator>;
   version__name?: InputMaybe<VersionsCompany_Version__Name_Operator>;
   version__noAutoPost?: InputMaybe<VersionsCompany_Version__NoAutoPost_Operator>;
+  version__ownershipTransfer?: InputMaybe<VersionsCompany_Version__OwnershipTransfer_Operator>;
   version__paymentWebhookSecret?: InputMaybe<VersionsCompany_Version__PaymentWebhookSecret_Operator>;
   version__paymentWebhookUrl?: InputMaybe<VersionsCompany_Version__PaymentWebhookUrl_Operator>;
   version__phone?: InputMaybe<VersionsCompany_Version__Phone_Operator>;
@@ -74121,6 +74299,7 @@ export type VersionsCompany_Where_And = {
   version__likeCount?: InputMaybe<VersionsCompany_Version__LikeCount_Operator>;
   version__name?: InputMaybe<VersionsCompany_Version__Name_Operator>;
   version__noAutoPost?: InputMaybe<VersionsCompany_Version__NoAutoPost_Operator>;
+  version__ownershipTransfer?: InputMaybe<VersionsCompany_Version__OwnershipTransfer_Operator>;
   version__paymentWebhookSecret?: InputMaybe<VersionsCompany_Version__PaymentWebhookSecret_Operator>;
   version__paymentWebhookUrl?: InputMaybe<VersionsCompany_Version__PaymentWebhookUrl_Operator>;
   version__phone?: InputMaybe<VersionsCompany_Version__Phone_Operator>;
@@ -74164,6 +74343,7 @@ export type VersionsCompany_Where_Or = {
   version__likeCount?: InputMaybe<VersionsCompany_Version__LikeCount_Operator>;
   version__name?: InputMaybe<VersionsCompany_Version__Name_Operator>;
   version__noAutoPost?: InputMaybe<VersionsCompany_Version__NoAutoPost_Operator>;
+  version__ownershipTransfer?: InputMaybe<VersionsCompany_Version__OwnershipTransfer_Operator>;
   version__paymentWebhookSecret?: InputMaybe<VersionsCompany_Version__PaymentWebhookSecret_Operator>;
   version__paymentWebhookUrl?: InputMaybe<VersionsCompany_Version__PaymentWebhookUrl_Operator>;
   version__phone?: InputMaybe<VersionsCompany_Version__Phone_Operator>;
@@ -77838,7 +78018,14 @@ export type IdentityByIdQueryVariables = Exact<{
 }>;
 
 
-export type IdentityByIdQuery = { __typename?: 'Query', Identity?: { __typename?: 'Identity', id: string, isSubscribed?: boolean | null, serverURL?: string | null, name: string, description?: string | null, website?: string | null, likeCount?: number | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null } | null } | null };
+export type IdentityByIdQuery = { __typename?: 'Query', Identity?: { __typename?: 'Identity', id: string, isSubscribed?: boolean | null, serverURL?: string | null, slug?: string | null, name: string, description?: string | null, website?: string | null, likeCount?: number | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null } | null } | null };
+
+export type IdentityBySlugQueryVariables = Exact<{
+  slug: Scalars['String']['input'];
+}>;
+
+
+export type IdentityBySlugQuery = { __typename?: 'Query', Identities?: { __typename?: 'Identities', docs: Array<{ __typename?: 'Identity', id: string, serverURL?: string | null, slug?: string | null, name: string }> } | null };
 
 export type DislikeIdentityMutationVariables = Exact<{
   id: Scalars['String']['input'];
@@ -77862,7 +78049,7 @@ export type ListIdentitiesQueryVariables = Exact<{
 }>;
 
 
-export type ListIdentitiesQuery = { __typename?: 'Query', Identities?: { __typename?: 'Identities', totalDocs: number, limit: number, totalPages: number, page: number, hasPrevPage: boolean, hasNextPage: boolean, prevPage?: number | null, nextPage?: number | null, docs: Array<{ __typename?: 'Identity', id: string, isSubscribed?: boolean | null, serverURL?: string | null, hasLiked?: boolean | null, name: string, description?: string | null, website?: string | null, likeCount?: number | null, itemCount?: number | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null } | null }> } | null };
+export type ListIdentitiesQuery = { __typename?: 'Query', Identities?: { __typename?: 'Identities', totalDocs: number, limit: number, totalPages: number, page: number, hasPrevPage: boolean, hasNextPage: boolean, prevPage?: number | null, nextPage?: number | null, docs: Array<{ __typename?: 'Identity', id: string, isSubscribed?: boolean | null, serverURL?: string | null, slug?: string | null, hasLiked?: boolean | null, name: string, description?: string | null, website?: string | null, likeCount?: number | null, itemCount?: number | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null } | null }> } | null };
 
 export type SearchIdentitiesQueryVariables = Exact<{
   searchTerm: Scalars['String']['input'];
@@ -78606,7 +78793,7 @@ export type TribeNetworkQueryVariables = Exact<{
 }>;
 
 
-export type TribeNetworkQuery = { __typename?: 'Query', TribeNetwork: Array<{ __typename?: 'TribeNetworkEntry', distance: number, tribe: { __typename?: 'Identity', id: string, isSubscribed?: boolean | null, serverURL?: string | null, hasLiked?: boolean | null, name: string, description?: string | null, website?: string | null, likeCount?: number | null, itemCount?: number | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null } | null } }> };
+export type TribeNetworkQuery = { __typename?: 'Query', TribeNetwork: Array<{ __typename?: 'TribeNetworkEntry', distance: number, tribe: { __typename?: 'Identity', id: string, isSubscribed?: boolean | null, serverURL?: string | null, slug?: string | null, hasLiked?: boolean | null, name: string, description?: string | null, website?: string | null, likeCount?: number | null, itemCount?: number | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null } | null } }> };
 
 export type TribePostsQueryVariables = Exact<{
   tribes: Array<TribeDistanceInput> | TribeDistanceInput;
@@ -80658,6 +80845,7 @@ export const IdentityByIdDocument = `
     id
     isSubscribed
     serverURL
+    slug
     name
     description
     website
@@ -80695,6 +80883,40 @@ useIdentityByIdQuery.getKey = (variables: IdentityByIdQueryVariables) => ['Ident
 
 
 useIdentityByIdQuery.fetcher = (variables: IdentityByIdQueryVariables, options?: RequestInit['headers']) => gqlFetcher<IdentityByIdQuery, IdentityByIdQueryVariables>(IdentityByIdDocument, variables, options);
+
+export const IdentityBySlugDocument = `
+    query IdentityBySlug($slug: String!) {
+  Identities(draft: false, limit: 1, where: {slug: {equals: $slug}}) {
+    docs {
+      id
+      serverURL
+      slug
+      name
+    }
+  }
+}
+    `;
+
+export const useIdentityBySlugQuery = <
+      TData = IdentityBySlugQuery,
+      TError = unknown
+    >(
+      variables: IdentityBySlugQueryVariables,
+      options?: Omit<UseQueryOptions<IdentityBySlugQuery, TError, TData>, 'queryKey'> & { queryKey?: UseQueryOptions<IdentityBySlugQuery, TError, TData>['queryKey'] }
+    ) => {
+    
+    return useQuery<IdentityBySlugQuery, TError, TData>(
+      {
+    queryKey: ['IdentityBySlug', variables],
+    queryFn: gqlFetcher<IdentityBySlugQuery, IdentityBySlugQueryVariables>(IdentityBySlugDocument, variables),
+    ...options
+  }
+    )};
+
+useIdentityBySlugQuery.getKey = (variables: IdentityBySlugQueryVariables) => ['IdentityBySlug', variables];
+
+
+useIdentityBySlugQuery.fetcher = (variables: IdentityBySlugQueryVariables, options?: RequestInit['headers']) => gqlFetcher<IdentityBySlugQuery, IdentityBySlugQueryVariables>(IdentityBySlugDocument, variables, options);
 
 export const DislikeIdentityDocument = `
     mutation DislikeIdentity($id: String!) {
@@ -80757,6 +80979,7 @@ export const ListIdentitiesDocument = `
       id
       isSubscribed
       serverURL
+      slug
       hasLiked
       name
       description
@@ -86702,6 +86925,7 @@ export const TribeNetworkDocument = `
       id
       isSubscribed
       serverURL
+      slug
       hasLiked
       name
       description

@@ -18,11 +18,10 @@ export const ShareRepostAction: React.FunctionComponent<ShareRepostActionProps> 
             <EndpointAuthAction defaultAuthUrl={state.serverURL}>
                 {({ runWithAuthOrLogin }) => (
                     <Button
-                        type="primary"
-                        shape="circle"
+                        type="text"
                         aria-label="Repost content"
                         icon={<RetweetOutlined />}
-                        className={["ShareSection__repostButton", props.className].filter(Boolean).join(" ")}
+                        className={props.className}
                         disabled={state.disabled}
                         onClick={async (event) => {
                             event.preventDefault();
@@ -30,7 +29,9 @@ export const ShareRepostAction: React.FunctionComponent<ShareRepostActionProps> 
                                 await state.openRepost();
                             });
                         }}
-                    />
+                    >
+                        Repost
+                    </Button>
                 )}
             </EndpointAuthAction>
             <Modal

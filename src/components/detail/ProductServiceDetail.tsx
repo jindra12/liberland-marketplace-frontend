@@ -2,7 +2,7 @@ import * as React from "react";
 
 import { useParams } from "react-router-dom";
 
-import { DollarOutlined, EditOutlined, ShoppingOutlined } from "@ant-design/icons";
+import { EditOutlined, ShoppingOutlined } from "@ant-design/icons";
 import { Avatar, Button, Descriptions, Divider, Flex, Grid, Tag, Typography } from "antd";
 
 import { Comment_ReplyPostRelationshipInputRelationTo, Company, Product } from "../../generated/graphql";
@@ -62,22 +62,30 @@ const ProductServiceDetail: React.FunctionComponent = () => {
                 const orderLink = parseActionLink(product?.url);
                 const shareTitle = product?.name ?? "Product";
                 const shareText = `Check out ${shareTitle} on NSwap.`;
-                const purchaseControl = product?.id ? (
-                    canPurchase ? (
-                        <AddToCartButtonGuard
-                            block
-                            productId={product.id}
-                            serverURL={product.serverURL ?? routeServerURL}
-                            size={md ? "large" : "middle"}
-                            maxAvailable={inventoryCount}
-                            parameters={product.parameters}
-                        />
-                    ) : orderNowLink ? (
-                        <Button block type="primary" href={orderNowLink} size={md ? "large" : "middle"}>
+                const renderPurchaseControl = (block: boolean) => {
+                    if (!product?.id) {
+                        return null;
+                    }
+
+                    if (canPurchase) {
+                        return (
+                            <AddToCartButtonGuard
+                                block={block}
+                                productId={product.id}
+                                serverURL={product.serverURL ?? routeServerURL}
+                                size="large"
+                                maxAvailable={inventoryCount}
+                                parameters={product.parameters}
+                            />
+                        );
+                    }
+
+                    return orderNowLink ? (
+                        <Button block={block} type="primary" href={orderNowLink} size="large">
                             Order Now!
                         </Button>
-                    ) : null
-                ) : null;
+                    ) : null;
+                };
 
                 return (
                     <CommonDetail
@@ -99,41 +107,34 @@ const ProductServiceDetail: React.FunctionComponent = () => {
                                 : undefined
                         }
                         header={
-                            <Flex gap="32px" align="center" wrap className="EntityDetail__header">
-                                {imageSrc && <Avatar shape="circle" size={md ? 120 : 72} src={imageSrc} />}
-                                <Flex flex={1} vertical className="EntityDetail__headerBody">
-                                    <Typography.Title level={1} className="EntityDetail__title">
+                            <Flex gap={md ? 28 : 16} align="start" className="EntityDetail__header ProductDetail__hero">
+                                <Avatar
+                                    shape="square"
+                                    size={md ? 168 : 96}
+                                    src={imageSrc || undefined}
+                                    alt={shareTitle}
+                                    className="ProductDetail__heroImage"
+                                >
+                                    {shareTitle.charAt(0).toUpperCase()}
+                                </Avatar>
+                                <Flex flex={1} vertical gap={10} className="EntityDetail__headerBody">
+                                    <ProductDetailsSummary company={product?.company} />
+                                    <Typography.Title level={1} className="EntityDetail__title ProductDetail__title">
                                         {product?.name}
                                     </Typography.Title>
-                                    <div className="ProductDetail__summary">
-                                        <ProductDetailsSummary company={product?.company} />
-                                    </div>
                                     {product?.id && (
-                                        <div className="ProductDetail__purchaseSection">
-                                            <Flex gap="8px" wrap className="ProductDetail__purchaseMeta">
-                                                {price && (
-                                                    <Tag color="success" icon={<DollarOutlined />}>
-                                                        {`Price: ${price}`}
-                                                    </Tag>
-                                                )}
-                                                {inventory && (
-                                                    <Tag icon={<ShoppingOutlined />}>Inventory: {inventory}</Tag>
-                                                )}
-                                                <CartItemCount
-                                                    productId={product.id}
-                                                    serverURL={product.serverURL ?? routeServerURL}
-                                                />
-                                            </Flex>
-                                            {purchaseControl && (
-                                                <>
-                                                    <Divider className="ProductDetail__purchaseDivider" />
-                                                    <div className="ProductDetail__purchaseControl">
-                                                        {purchaseControl}
-                                                    </div>
-                                                </>
+                                        <Flex gap={12} align="center" wrap className="ProductDetail__purchaseMeta">
+                                            {price && (
+                                                <Typography.Text className="ProductDetail__price">{`$${price}`}</Typography.Text>
                                             )}
-                                        </div>
+                                            {inventory && <Tag icon={<ShoppingOutlined />}>Inventory: {inventory}</Tag>}
+                                            <CartItemCount
+                                                productId={product.id}
+                                                serverURL={product.serverURL ?? routeServerURL}
+                                            />
+                                        </Flex>
                                     )}
+                                    {renderPurchaseControl(!md)}
                                 </Flex>
                             </Flex>
                         }
@@ -182,29 +183,18 @@ const ProductServiceDetail: React.FunctionComponent = () => {
                                     </>
                                 )}
                                 {product?.id && product.company?.id && (
-                                    <>
-                                        <Divider />
-                                        <ProductRelatedProductsSection product={product} />
-                                    </>
+                                    <ProductRelatedProductsSection product={product} />
                                 )}
-                                {(orderLink || product?.company?.id) && (
-                                    <>
-                                        <Divider />
-                                        <Flex wrap gap="12px">
-                                            {orderLink && (
-                                                <Button type="primary" href={orderLink}>
-                                                    Visit Website
-                                                </Button>
-                                            )}
-                                            {product?.company?.id && (
-                                                <RouteButton
-                                                    to={routes.companies.detail.getLink(product.company as Company)}
-                                                >
-                                                    View company
-                                                </RouteButton>
-                                            )}
-                                        </Flex>
-                                    </>
+                            </>
+                        }
+                        actions={
+                            <>
+                                {renderPurchaseControl(false)}
+                                {orderLink && <Button href={orderLink}>Visit Website</Button>}
+                                {product?.company?.id && (
+                                    <RouteButton to={routes.companies.detail.getLink(product.company as Company)}>
+                                        View company
+                                    </RouteButton>
                                 )}
                             </>
                         }

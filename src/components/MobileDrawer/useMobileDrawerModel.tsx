@@ -6,6 +6,8 @@ import { Link, useLocation, useNavigate } from "react-router-dom";
 import { routes } from "../../routes";
 import { useCartItems } from "../cart/useCartItems";
 import { useEndpointContext } from "../EndpointContext";
+import { useTribeContext } from "../tribeContext/TribeContext";
+import { withTribeScope } from "../tribeContext/utils";
 
 import { mobileDrawerBaseItems } from "./constants";
 import type { MobileDrawerModel } from "./types";
@@ -17,13 +19,14 @@ export const useMobileDrawerModel = (onClose: () => void): MobileDrawerModel => 
     const auth = useAuth();
     const { urls } = useEndpointContext();
     const { totalQuantity } = useCartItems();
+    const { activeTribe } = useTribeContext();
 
     const drawerItems = totalQuantity > 0 ? [...mobileDrawerBaseItems, { key: routes.cart.route, label: "Cart" }] : mobileDrawerBaseItems;
     const selectedKeys = getSelectedKeys(location.pathname, drawerItems);
     const menuItems = drawerItems.map((item) => ({
         key: item.key,
         label: (
-            <Link to={item.key} className="AppHeader__drawerMenuLink" onClick={onClose}>
+            <Link to={withTribeScope(item.key, activeTribe)} className="AppHeader__drawerMenuLink" onClick={onClose}>
                 {item.label}
             </Link>
         ),

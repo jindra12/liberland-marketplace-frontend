@@ -60,22 +60,33 @@ const IdentityDetail: React.FunctionComponent = () => {
                         beforeShare={
                             <>
                                 <Flex vertical gap={12} align="flex-start">
-                                    {data.Identity?.website && (
-                                        <Button type="primary" href={data.Identity.website} target="_blank" rel="noreferrer">
-                                            <GlobalOutlined /> {data.Identity.website}
-                                        </Button>
-                                    )}
-                                    <RouteButton
-                                        to={routes.tribes.home.getLink({
-                                            id: data.Identity?.id ?? id!,
-                                            serverURL: currentServerURL,
-                                        })}
-                                        size="large"
-                                        icon={<HomeOutlined />}
-                                        className="IdentityDetail__homeLink"
-                                    >
-                                        Tribe homepage
-                                    </RouteButton>
+                                    <Flex gap={12} align="center" wrap className="IdentityDetail__links">
+                                        <RouteButton
+                                            to={routes.tribes.home.getLink({
+                                                id: data.Identity?.id ?? id!,
+                                                serverURL: currentServerURL,
+                                                slug: data.Identity?.slug,
+                                            })}
+                                            type="primary"
+                                            size="large"
+                                            icon={<HomeOutlined />}
+                                            className="IdentityDetail__homeLink"
+                                        >
+                                            Tribe homepage
+                                        </RouteButton>
+                                        {data.Identity?.website && (
+                                            <Button
+                                                size="large"
+                                                href={data.Identity.website}
+                                                target="_blank"
+                                                rel="noreferrer"
+                                                icon={<GlobalOutlined />}
+                                                className="IdentityDetail__website"
+                                            >
+                                                {data.Identity.website}
+                                            </Button>
+                                        )}
+                                    </Flex>
                                     <IdentitySyndicationLink serverURL={currentServerURL} />
                                 </Flex>
                                 {(data.Identity?.website || currentServerURL) && (

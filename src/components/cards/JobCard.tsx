@@ -1,8 +1,6 @@
 import * as React from "react";
 
-import { Link } from "react-router-dom";
-
-import { Avatar, Space, Tag } from "antd";
+import { Tag } from "antd";
 
 import { Job, ListJobsQuery } from "../../generated/graphql";
 import { routes } from "../../routes";
@@ -11,6 +9,8 @@ import { EntityDescription } from "../shared/EntityDescription";
 import { getImage } from "../shared/image/utils";
 import { formatEmploymentType, formatSalary } from "../shared/job/utils";
 
+import { EntityCardMeta } from "./EntityCardMeta";
+import { EntityThumb } from "./EntityThumb";
 import { SplashCard } from "./SplashCard";
 import { SplashCardItem } from "./SplashCardItem";
 import { SplashShareDetailActionRow } from "./SplashShareDetailActionRow";
@@ -31,53 +31,39 @@ export const JobCard: React.FunctionComponent<JobCardProps> = (props) => {
             items={props.items}
             loading={props.loading}
             renderItem={(job) => {
+                const title = job.title || "Job";
                 const employmentType = formatEmploymentType(job.employmentType);
                 const salary = formatSalary(job.salaryRange?.min, job.salaryRange?.max, job.salaryRange?.currency);
-                const imageSrc = getImage(job) || getImage(job.company);
                 const detailPath = routes.jobs.detail.getLink(job as Job);
 
                 return (
                     <SplashCardItem
                         id={job.id}
                         detailPath={detailPath}
-                        title={job.title || "Job"}
+                        title={title}
                         avatar={
-                            imageSrc ? (
-                                <Link to={detailPath}>
-                                    <Avatar
-                                        shape="square"
-                                        size={80}
-                                        src={imageSrc}
-                                        className="SplashEntityCard__avatar"
-                                    />
-                                </Link>
-                            ) : null
+                            <EntityThumb to={detailPath} src={getImage(job) || getImage(job.company)} name={title} />
+                        }
+                        meta={
+                            <>
+                                {salary && <Tag color="gold">{salary}</Tag>}
+                                {employmentType && <Tag>{employmentType}</Tag>}
+                                <EntityCardMeta identity={job.company?.identity} serverURL={job.serverURL} />
+                            </>
                         }
                         liked={job.hasLiked}
                         likeCount={job.likeCount}
                         serverURL={job.serverURL}
-                        likeActions={{
-                            likeMutation,
-                            dislikeMutation,
-                        }}
-                        actions={[
+                        likeActions={{ likeMutation, dislikeMutation }}
+                        actions={
                             <SplashShareDetailActionRow
-                                key={`job-actions-${job.id}`}
                                 detailPath={detailPath}
-                                title={job.title || "Job"}
+                                title={title}
                                 text={`Check out ${job.title} on NSwap.`}
-                            />,
-                        ]}
+                            />
+                        }
                     >
-                        <Space size={[6, 6]} wrap className="SplashEntityCard__meta">
-                            {employmentType && <Tag>{employmentType}</Tag>}
-                            {salary && <Tag color="gold">{salary}</Tag>}
-                        </Space>
-                        <EntityDescription
-                            description={job.description}
-                            identity={job.company?.identity}
-                            serverURL={job.serverURL}
-                        />
+                        <EntityDescription description={job.description} />
                     </SplashCardItem>
                 );
             }}

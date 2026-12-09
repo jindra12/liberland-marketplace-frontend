@@ -48,5 +48,4 @@ export const createCommentInteractionFixture = (serverUrl: string) =>
         onDeleteAction: cy.stub().resolves(),
         onEditAction: cy.stub().resolves(),
         onReplyAction: cy.stub().resolves(),
-        onShare: cy.stub(),
     }) satisfies CommentCardProps;

@@ -39,5 +39,6 @@ export interface MarketAccordionModel {
     tribes: MarketSectionData<React.ComponentProps<typeof IdentityCard>["items"][number]>;
     posts: MarketPostsData;
     hasSyndication: boolean;
-    browseAllLabel?: string;
+    /** Adds a "Browse all" button beside each section heading. */
+    showBrowseAll?: boolean;
 }

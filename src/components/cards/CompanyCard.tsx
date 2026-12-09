@@ -1,8 +1,6 @@
 import * as React from "react";
 
-import { Link } from "react-router-dom";
-
-import { Avatar, Space, Typography } from "antd";
+import { Typography } from "antd";
 
 import { Company, ListCompaniesQuery } from "../../generated/graphql";
 import { routes } from "../../routes";
@@ -10,6 +8,8 @@ import { useDislikeCompanyMutation, useLikeCompanyMutation } from "../hooks";
 import { EntityDescription } from "../shared/EntityDescription";
 import { getImage } from "../shared/image/utils";
 
+import { EntityCardMeta } from "./EntityCardMeta";
+import { EntityThumb } from "./EntityThumb";
 import { SplashCard } from "./SplashCard";
 import { SplashCardItem } from "./SplashCardItem";
 import { SplashShareDetailActionRow } from "./SplashShareDetailActionRow";
@@ -30,54 +30,38 @@ export const CompanyCard: React.FunctionComponent<CompanyCardProps> = (props) =>
             items={props.items}
             loading={props.loading}
             renderItem={(company) => {
-                const imageSrc = getImage(company);
+                const name = company.name || "Company";
                 const detailPath = routes.companies.detail.getLink(company as Company);
 
                 return (
                     <SplashCardItem
                         id={company.id}
                         detailPath={detailPath}
-                        title={company.name || "Company"}
-                        avatar={
-                            imageSrc ? (
-                                <Link to={detailPath}>
-                                    <Avatar
-                                        shape="square"
-                                        size={80}
-                                        src={imageSrc}
-                                        className="SplashEntityCard__avatar"
-                                    />
-                                </Link>
-                            ) : null
+                        title={name}
+                        avatar={<EntityThumb to={detailPath} src={getImage(company)} name={name} />}
+                        meta={
+                            <>
+                                <EntityCardMeta identity={company.identity} serverURL={company.serverURL} />
+                                {company.website && (
+                                    <Typography.Link href={company.website} target="_blank" rel="noreferrer">
+                                        Website
+                                    </Typography.Link>
+                                )}
+                            </>
                         }
                         liked={company.hasLiked}
                         likeCount={company.likeCount}
                         serverURL={company.serverURL}
-                        likeActions={{
-                            likeMutation,
-                            dislikeMutation,
-                        }}
-                        actions={[
+                        likeActions={{ likeMutation, dislikeMutation }}
+                        actions={
                             <SplashShareDetailActionRow
-                                key={`company-actions-${company.id}`}
                                 detailPath={detailPath}
-                                title={company.name || "Company"}
+                                title={name}
                                 text={`Check out ${company.name} on NSwap.`}
-                            />,
-                        ]}
+                            />
+                        }
                     >
-                        <Space size={[6, 6]} wrap className="SplashEntityCard__meta">
-                            {company.website && (
-                                <Typography.Link href={company.website} target="_blank" rel="noreferrer">
-                                    Website
-                                </Typography.Link>
-                            )}
-                        </Space>
-                        <EntityDescription
-                            description={company.description}
-                            identity={company.identity}
-                            serverURL={company.serverURL}
-                        />
+                        <EntityDescription description={company.description} />
                     </SplashCardItem>
                 );
             }}

@@ -366,16 +366,6 @@ export const SEO_BY_ROUTE: Record<string, SeoConfig> = {
             ["tribes", "identities", "communities", "network profiles"],
         ),
     },
-    "/tribes/[id]": {
-        title: "Tribe profile | NSwap",
-        description: "View a tribe profile and associated companies, jobs, products/services, and ventures.",
-        buildJsonLd: buildDetailJsonLd(
-            "Tribes",
-            "/tribes",
-            "Tribe profile detail",
-            "Detail page for one tribe/identity.",
-        ),
-    },
     "/products-services": {
         title: "Products and services | NSwap",
         description: buildCollectionDescription(

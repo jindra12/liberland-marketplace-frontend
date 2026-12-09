@@ -3,8 +3,11 @@ import * as React from "react";
 import { useAccumulatedDocs } from "../../hooks/useAccumulatedDocs";
 import { useListPage } from "../../hooks/useListPage";
 import { useListPostsQuery } from "../hooks";
+import { CollectionListSkeleton } from "../LoadingSkeleton/CollectionListSkeleton";
+import { useListTribe } from "../tribeContext/useListTribe";
 
 import { PostListInternal } from "./PostListInternal";
+import { TribeFirstPostList } from "./TribeFirstLists";
 
 export interface PostListProps {
     offset?: number;
@@ -12,7 +15,7 @@ export interface PostListProps {
     titleHidden?: boolean;
 }
 
-export const PostList: React.FunctionComponent<PostListProps> = (props) => {
+const AllPostsList: React.FunctionComponent<PostListProps> = (props) => {
     const { page, setPage } = useListPage();
     const query = useListPostsQuery({
         limit: 20,
@@ -33,4 +36,15 @@ export const PostList: React.FunctionComponent<PostListProps> = (props) => {
             />
         </div>
     );
+};
+
+/** Inside a tribe (`?tribe=`), the tribe's own items come first and the other tribes' follow. */
+export const PostList: React.FunctionComponent<PostListProps> = (props) => {
+    const { tribe, isResolving } = useListTribe();
+
+    if (isResolving) {
+        return <CollectionListSkeleton />;
+    }
+
+    return tribe ? <TribeFirstPostList tribe={tribe} /> : <AllPostsList {...props} />;
 };

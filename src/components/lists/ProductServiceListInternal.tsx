@@ -4,8 +4,7 @@ import { Link } from "react-router-dom";
 
 import { UseQueryResult } from "@tanstack/react-query";
 
-import { DollarOutlined } from "@ant-design/icons";
-import { Avatar, Button, Divider, Flex, Grid, Tag } from "antd";
+import { Button } from "antd";
 
 import {
     ListProductsByCompanyQuery,
@@ -17,6 +16,8 @@ import { useAccumulatedDocs } from "../../hooks/useAccumulatedDocs";
 import { useIdentityFilter } from "../../hooks/useIdentityFilter";
 import { routes } from "../../routes";
 import { AppList } from "../AppList";
+import { EntityCardMeta } from "../cards/EntityCardMeta";
+import { EntityCover } from "../cards/EntityCover";
 import { AddToCartButtonGuard } from "../cart/AddToCartButtonGuard";
 import { CartItemCount } from "../cart/CartItemCount";
 import { useDislikeProductMutation, useLikeProductMutation } from "../hooks";
@@ -25,6 +26,8 @@ import { ListShareDetailButtons } from "../share/ListShareDetailButtons";
 import { EntityDescription } from "../shared/EntityDescription";
 import { getImage } from "../shared/image/utils";
 import { formatUsdFromCents, isProductPurchasable, parseActionLink } from "../shared/product/utils";
+
+import type { ListSectionProps } from "./types";
 
 type ProductListQuery = ListProductsQuery | ListProductsByCompanyQuery | ListProductsByIdentityQuery;
 type ProductListItem =
@@ -48,20 +51,15 @@ type ProductListSourceStatic = {
     refetch: () => void | Promise<unknown>;
 };
 
-type ProductServiceListInternalProps = {
-    title?: string;
+type ProductServiceListInternalProps = ListSectionProps & {
     showOrderNowFallback?: boolean;
     hideIdentityFilter?: boolean;
     hideBuyNowButton?: boolean;
-    endMessage?: React.ReactNode;
 } & (ProductListSourceQuery | ProductListSourceStatic);
 
 export const ProductServiceListInternal: React.FunctionComponent<ProductServiceListInternalProps> = (props) => {
-    const screens = Grid.useBreakpoint();
     const likeMutation = useLikeProductMutation();
     const dislikeMutation = useDislikeProductMutation();
-    const addToCartSize = screens.lg ? "large" : "middle";
-    const isMobile = !screens.md;
     const showOrderNowFallback = props.showOrderNowFallback ?? true;
     const isLoading = props.source === "query" ? props.query.isLoading : props.isLoading;
     const refetch = props.source === "query" ? props.query.refetch : props.refetch;
@@ -85,7 +83,7 @@ export const ProductServiceListInternal: React.FunctionComponent<ProductServiceL
         setPage: props.setPage,
     });
 
-    const filterValue = props.hideIdentityFilter ? undefined : filterNode;
+    const filterValue = props.filters ?? (props.hideIdentityFilter ? undefined : filterNode);
 
     return (
         <AppList
@@ -98,125 +96,73 @@ export const ProductServiceListInternal: React.FunctionComponent<ProductServiceL
             refetch={handleRefetch}
             loading={isLoading}
             title={props.title || "Products / Services"}
+            titleHidden={props.titleHidden}
+            emptyText={props.emptyText}
             filters={filterValue}
             endMessage={props.endMessage ?? endMessage}
             likeActions={{
                 likeMutation,
                 dislikeMutation,
             }}
+            layout="grid"
             renderItem={{
-                title: (product) => (
-                    <Flex justify="space-between" align="center" wrap>
-                        <Link to={routes.productsServices.detail.getLink(product as Product)}>{product.name}</Link>
-                    </Flex>
+                cover: (product) => (
+                    <EntityCover
+                        to={routes.productsServices.detail.getLink(product as Product)}
+                        src={getImage(product)}
+                        fallbackSrc={getImage(product.company)}
+                        name={product.name || "Product"}
+                    />
                 ),
-                actions: (product) => {
-                    const detailHref = routes.productsServices.detail.getLink(product as Product);
-                    const orderNowLink = parseActionLink(product.url);
-                    const canPurchase = isProductPurchasable(product);
-                    const purchaseControl = canPurchase ? (
-                        <AddToCartButtonGuard
-                            productId={product.id}
-                            serverURL={product.serverURL!}
-                            block={isMobile}
-                            hideBuyNowButton={props.hideBuyNowButton}
-                            size={addToCartSize}
-                            maxAvailable={product.inventory}
-                            parameters={product.parameters}
+                title: (product) => (
+                    <Link to={routes.productsServices.detail.getLink(product as Product)}>{product.name}</Link>
+                ),
+                description: (product) => <EntityDescription description={product.description} />,
+                meta: (product) => (
+                    <>
+                        <EntityCardMeta
+                            price={product.priceInUSDEnabled ? formatUsdFromCents(product.priceInUSD) : null}
+                            identity={product.company?.identity}
+                            serverURL={product.serverURL}
                         />
-                    ) : showOrderNowFallback && orderNowLink ? (
-                        <Button type="primary" size={addToCartSize} href={orderNowLink} block={isMobile}>
+                        <CartItemCount productId={product.id} serverURL={product.serverURL!} />
+                    </>
+                ),
+                body: (product) => {
+                    const orderNowLink = parseActionLink(product.url);
+
+                    if (isProductPurchasable(product)) {
+                        return (
+                            <AddToCartButtonGuard
+                                productId={product.id}
+                                serverURL={product.serverURL!}
+                                block
+                                hideBuyNowButton={props.hideBuyNowButton}
+                                maxAvailable={product.inventory}
+                                parameters={product.parameters}
+                            />
+                        );
+                    }
+
+                    return showOrderNowFallback && orderNowLink ? (
+                        <Button type="primary" href={orderNowLink} block>
                             Order Now!
                         </Button>
                     ) : null;
-
-                    return isMobile ? (
-                        <Flex vertical gap="12px" className="ProductList__actionsRow">
-                            <Flex vertical gap="8px" className="ProductList__metaColumn">
-                                {product.priceInUSDEnabled &&
-                                    product.priceInUSD !== null &&
-                                    product.priceInUSD !== undefined && (
-                                        <Tag color="success" icon={<DollarOutlined />}>
-                                            {`Price: ${formatUsdFromCents(product.priceInUSD)}`}
-                                        </Tag>
-                                    )}
-                                <CartItemCount productId={product.id} serverURL={product.serverURL!} />
-                            </Flex>
-                            {purchaseControl ? (
-                                <div className="ProductList__purchaseControl">{purchaseControl}</div>
-                            ) : null}
-                            <ListShareDetailButtons
-                                compact
-                                detailPath={detailHref}
-                                title={product.name}
-                                text={`Check out ${product.name} on NSwap.`}
-                                size={addToCartSize}
-                                subscriptionTarget={{
-                                    collection: "products",
-                                    targetID: product.id,
-                                    serverURL: product.serverURL,
-                                    isSubscribed: product.isSubscribed,
-                                }}
-                            />
-                        </Flex>
-                    ) : (
-                        <Flex
-                            align="center"
-                            justify="space-between"
-                            gap="16px"
-                            wrap
-                            className="ProductList__actionsRow"
-                        >
-                            <Flex vertical gap="8px" className="ProductList__metaColumn">
-                                {product.priceInUSDEnabled &&
-                                    product.priceInUSD !== null &&
-                                    product.priceInUSD !== undefined && (
-                                        <Tag color="success" icon={<DollarOutlined />}>
-                                            {`Price: ${formatUsdFromCents(product.priceInUSD)}`}
-                                        </Tag>
-                                    )}
-                                <CartItemCount productId={product.id} serverURL={product.serverURL!} />
-                            </Flex>
-                            {purchaseControl ? <Divider className="ProductList__mobileDivider" /> : null}
-                            <Flex gap="12px" wrap justify="flex-end" className="ProductList__controls">
-                                <ListShareDetailButtons
-                                    detailPath={detailHref}
-                                    title={product.name}
-                                    text={`Check out ${product.name} on NSwap.`}
-                                    size={addToCartSize}
-                                    subscriptionTarget={{
-                                        collection: "products",
-                                        targetID: product.id,
-                                        serverURL: product.serverURL,
-                                        isSubscribed: product.isSubscribed,
-                                    }}
-                                />
-                                {purchaseControl ? (
-                                    <div className="ProductList__purchaseControl">{purchaseControl}</div>
-                                ) : null}
-                            </Flex>
-                        </Flex>
-                    );
                 },
-                avatar: (product) =>
-                    product.image?.url ? (
-                        <Link to={routes.productsServices.detail.getLink(product as Product)}>
-                            <Avatar
-                                shape="square"
-                                size={80}
-                                src={getImage(product) || getImage(product.company)}
-                                className="EntityList__avatar"
-                            />
-                        </Link>
-                    ) : undefined,
-                description: (product) => (
-                    <EntityDescription
-                        description={product.description}
-                        identity={product.company?.identity}
-                        serverURL={product.serverURL}
+                actions: (product) => (
+                    <ListShareDetailButtons
+                        detailPath={routes.productsServices.detail.getLink(product as Product)}
+                        title={product.name}
+                        text={`Check out ${product.name} on NSwap.`}
+                        subscriptionTarget={{
+                            collection: "products",
+                            targetID: product.id,
+                            serverURL: product.serverURL,
+                            isSubscribed: product.isSubscribed,
+                        }}
                     />
                 ),
-                body: () => null,
             }}
         />
     );

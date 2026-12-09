@@ -52,6 +52,8 @@ import {
     useLikeCompanyMutation as useLikeCompanyMutationSingle,
     IdentityByIdDocument,
     useIdentityByIdQuery as useIdentityByIdQuerySingle,
+    IdentityBySlugDocument,
+    useIdentityBySlugQuery as useIdentityBySlugQuerySingle,
     DislikeIdentityDocument,
     useDislikeIdentityMutation as useDislikeIdentityMutationSingle,
     EntityImageUrlsDocument,
@@ -475,6 +477,7 @@ export const useSearchCompaniesQuery = enhancedQueryFactory(
     true,
 );
 export const useIdentityByIdQuery = enhancedQueryFactory(useIdentityByIdQuerySingle, IdentityByIdDocument, false);
+export const useIdentityBySlugQuery = enhancedQueryFactory(useIdentityBySlugQuerySingle, IdentityBySlugDocument, false);
 export const useEntityImageUrlsQuery = enhancedQueryFactory(
     useEntityImageUrlsQuerySingle,
     EntityImageUrlsDocument,

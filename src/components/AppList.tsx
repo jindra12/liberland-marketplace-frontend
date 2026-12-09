@@ -22,7 +22,10 @@ export interface AppListProps<TItem> {
     items: TItem[];
     loadedCount?: number;
     renderItem: Partial<
-        Record<"title" | "extra" | "avatar" | "cover" | "description" | "body" | "actions" | "like", (item: TItem) => React.ReactNode>
+        Record<
+            "title" | "extra" | "avatar" | "cover" | "description" | "meta" | "body" | "actions" | "like",
+            (item: TItem) => React.ReactNode
+        >
     >;
     hasMore: boolean;
     refetch: () => void;
@@ -35,6 +38,8 @@ export interface AppListProps<TItem> {
     endMessage?: React.ReactNode;
     scrollableTarget?: string;
     titleHidden?: boolean;
+    /** "grid" shows each item as a compact card in a responsive grid; the default is a full-width row list. */
+    layout?: "grid" | "list";
     likeActions?: {
         likeMutation: LikeMutation;
         dislikeMutation: DislikeMutation;
@@ -73,6 +78,7 @@ export const AppList = <TItem,>(props: AppListProps<TItem>) => {
         >
             <List
                 itemLayout="vertical"
+                className={props.layout === "grid" ? "AppList--grid" : undefined}
                 dataSource={props.items}
                 rowKey={props.rowKey}
                 size="large"
@@ -121,6 +127,45 @@ export const AppList = <TItem,>(props: AppListProps<TItem>) => {
                                 </Flex>
                             ) : undefined;
                         const cover = props.renderItem["cover"]?.(item);
+
+                        if (props.layout === "grid") {
+                            return (
+                                <List.Item className="AppList__gridItem">
+                                    <AnimatedIn className="AppList__itemReveal">
+                                        <Card
+                                            className="EntityCard"
+                                            cover={cover ? <div className="EntityCard__cover">{cover}</div> : undefined}
+                                        >
+                                            <Flex vertical gap={12} className="EntityCard__body">
+                                                <List.Item.Meta
+                                                    title={props.renderItem["title"]?.(item)}
+                                                    description={props.renderItem["description"]?.(item)}
+                                                    avatar={props.renderItem["avatar"]?.(item)}
+                                                />
+                                                {props.renderItem["body"]?.(item)}
+                                                <Flex
+                                                    align="center"
+                                                    justify="space-between"
+                                                    gap={8}
+                                                    className="EntityCard__metaRow"
+                                                >
+                                                    <Flex align="center" gap={8} wrap className="EntityCard__meta">
+                                                        {props.renderItem["meta"]?.(item)}
+                                                    </Flex>
+                                                    {like}
+                                                </Flex>
+                                                {actions && (
+                                                    <Flex align="center" gap={8} wrap className="EntityCard__footer">
+                                                        {actions}
+                                                    </Flex>
+                                                )}
+                                            </Flex>
+                                        </Card>
+                                    </AnimatedIn>
+                                </List.Item>
+                            );
+                        }
+
                         const itemContent = (
                             <>
                                 {props.renderItem["extra"]?.(item)}

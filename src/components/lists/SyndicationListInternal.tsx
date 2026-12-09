@@ -21,7 +21,7 @@ import {
 import { TEXT_INPUT_MAX_LENGTH } from "../form/constants";
 import { Markdown } from "../Markdown";
 import { RouteButton } from "../RouteButton";
-import { NativeShareButton } from "../share/NativeShareButton";
+import { ShareMenu } from "../share/ShareMenu";
 import { SyndicationNsfwTag } from "../shared/SyndicationNsfwTag";
 
 const byPriority = (entry: URL) => {
@@ -161,12 +161,11 @@ export const SyndicationListInternal: React.FunctionComponent = () => {
                     actions: (entry) =>
                         md ? (
                             <Flex wrap gap="16px" align="center" justify="flex-end" className="EntityList__actionsRow">
-                                <NativeShareButton
-                                    path={routes.syndication.detail.getLink(entry)}
+                                <ShareMenu
+                                    url={`${window.location.origin}${routes.syndication.detail.getLink(entry)}`}
                                     title={getSyndicationName(entry)}
                                     text={`Check out ${getSyndicationName(entry)} on NSwap.`}
                                     size="large"
-                                    className="NativeShareButton"
                                 />
                                 <Button
                                     size="large"
@@ -188,12 +187,11 @@ export const SyndicationListInternal: React.FunctionComponent = () => {
                         ) : (
                             <Flex vertical gap="12px" className="EntityList__actionsRow SyndicationList__actionsRow">
                                 <Space.Compact block className="SyndicationList__compactActions">
-                                    <NativeShareButton
-                                        path={routes.syndication.detail.getLink(entry)}
+                                    <ShareMenu
+                                        url={`${window.location.origin}${routes.syndication.detail.getLink(entry)}`}
                                         title={getSyndicationName(entry)}
                                         text={`Check out ${getSyndicationName(entry)} on NSwap.`}
                                         size="large"
-                                        className="NativeShareButton"
                                     />
                                     <RouteButton
                                         to={routes.syndication.detail.getLink(entry)}

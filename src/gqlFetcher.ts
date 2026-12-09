@@ -3,6 +3,7 @@ import { appAnalytics } from "./components/analytics/analytics";
 import { readStoredAuthUser } from "./components/auth/utils";
 import { CART_SECRET_HEADER } from "./components/cart/constants";
 import { getCartRequestSecret } from "./components/cart/utils";
+import { BACKEND_URL } from "./backendUrl";
 
 type GQLError = { message: string };
 
@@ -20,7 +21,7 @@ const normalizeAndReduce = (options?: RequestInit["headers"]) => {
     return reduceOptions(Object.entries(options || {}));
 };
 
-export const BACKEND_URL = process.env.REACT_APP_BACKEND_URL || "https://backend.nswap.io";
+export { BACKEND_URL };
 
 const getCurrentRoute = () => window.location.pathname;
 

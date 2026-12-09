@@ -3,7 +3,7 @@ import * as React from "react";
 import { Divider, Flex, Tabs } from "antd";
 
 import { DetailPageTracker } from "../analytics/DetailPageTracker";
-import { DetailShareSection } from "../share/DetailShareSection";
+import { ShareMenu } from "../share/ShareMenu";
 import { AnimatedIn } from "../shared/AnimatedIn/AnimatedIn";
 
 import { DetailBackButton } from "./DetailBackButton";
@@ -27,13 +27,18 @@ export const CommonDetail: React.FunctionComponent<CommonDetailProps> = (props) 
                 {props.header}
                 {props.beforeShare}
                 <Divider />
-                <DetailShareSection
-                    title={props.shareTitle}
-                    text={props.shareText}
-                    serverURL={props.serverURL}
-                    subscriptionTarget={props.subscriptionTarget}
-                    reportPath={props.reportPath}
-                />
+                <Flex wrap gap={12} align="center" className="EntityDetail__actions">
+                    {props.actions}
+                    <ShareMenu
+                        title={props.shareTitle}
+                        text={props.shareText}
+                        url={window.location.href}
+                        serverURL={props.serverURL}
+                        subscriptionTarget={props.subscriptionTarget}
+                        repostLink={window.location.href}
+                        reportPath={props.reportPath}
+                    />
+                </Flex>
                 {hasSections && <Divider />}
                 {hasMultipleSections ? (
                     <Tabs

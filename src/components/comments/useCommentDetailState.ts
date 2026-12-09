@@ -2,7 +2,7 @@ import { useAuth } from "react-oidc-context";
 
 import { useQueryClient } from "@tanstack/react-query";
 
-import type { Comment, Comment_ReplyPostRelationshipInputRelationTo } from "../../generated/graphql";
+import type { Comment_ReplyPostRelationshipInputRelationTo } from "../../generated/graphql";
 import type { CommentByIdQuery } from "../../generated/graphql";
 import type { AuthProfile } from "../../types";
 import type { DislikeMutation, LikeMutation } from "../shared/Like/types";
@@ -11,7 +11,6 @@ import { useCommentByIdQuery } from "../hooks";
 import type { CommentCurrentUser } from "./types";
 import { useCommentThreadState } from "./useCommentThreadState";
 import { useCommentActions } from "./useCommentActions";
-import { copyCommentLink } from "./utils";
 
 type UseCommentDetailStateArgs = {
     commentId: string;
@@ -28,7 +27,6 @@ type CommentDetailState = {
     onDeleteAction: ReturnType<typeof useCommentActions>["onDeleteAction"];
     onEditAction: ReturnType<typeof useCommentActions>["onEditAction"];
     onReplyAction: ReturnType<typeof useCommentActions>["onReplyAction"];
-    handleShare: (comment: Comment) => Promise<void>;
 };
 
 export const useCommentDetailState = (args: UseCommentDetailStateArgs): CommentDetailState => {
@@ -61,14 +59,6 @@ export const useCommentDetailState = (args: UseCommentDetailStateArgs): CommentD
         url: args.serverURL ?? comment?.serverUrl,
     });
 
-    const handleShare = async (comment: Comment) => {
-        try {
-            await copyCommentLink(comment);
-        } catch (error) {
-            console.error("Failed to copy comment link", error);
-        }
-    };
-
     return {
         comment,
         currentUser,
@@ -79,6 +69,5 @@ export const useCommentDetailState = (args: UseCommentDetailStateArgs): CommentD
         onDeleteAction: commentActions.onDeleteAction,
         onEditAction: commentActions.onEditAction,
         onReplyAction: commentActions.onReplyAction,
-        handleShare,
     };
 };

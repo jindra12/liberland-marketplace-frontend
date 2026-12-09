@@ -3,7 +3,7 @@ import * as React from "react";
 import { Flex } from "antd";
 
 import { RouteButton } from "../RouteButton";
-import { NativeShareButton } from "../share/NativeShareButton";
+import { ShareMenu } from "../share/ShareMenu";
 
 type SplashShareDetailActionRowProps = {
     detailPath: string;
@@ -12,16 +12,16 @@ type SplashShareDetailActionRowProps = {
 };
 export const SplashShareDetailActionRow: React.FunctionComponent<SplashShareDetailActionRowProps> = (props) => {
     return (
-        <Flex wrap gap={8} className="SplashEntityCard__inlineActions SplashEntityCard__actionGroup">
-            <RouteButton to={props.detailPath} type="primary">
+        <Flex gap={4} align="center" className="SplashEntityCard__inlineActions">
+            <RouteButton to={props.detailPath} type="primary" size="small">
                 Details
             </RouteButton>
-            <NativeShareButton
-                path={props.detailPath}
+            <ShareMenu
+                url={`${window.location.origin}${props.detailPath}`}
                 title={props.title}
                 text={props.text}
+                size="small"
                 type="text"
-                className="NativeShareButton"
             />
         </Flex>
     );

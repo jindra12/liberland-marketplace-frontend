@@ -5,12 +5,15 @@ import { Flex, Typography } from "antd";
 import { routes } from "../routes";
 
 import { RouteButton } from "./RouteButton";
-import { SearchButton } from "./SearchButton";
 import { MarketAccordion } from "./splash/MarketAccordion";
+import { MarketSearchBar } from "./splash/MarketSearchBar";
+import { MarketSearchResults } from "./splash/MarketSearchResults";
 import { useMarketAccordion } from "./splash/useMarketAccordion";
+import { useMarketSearchTerm } from "./splash/useMarketSearch";
 
 const Splash: React.FunctionComponent = () => {
     const model = useMarketAccordion();
+    const { term } = useMarketSearchTerm();
 
     return (
         <Flex vertical gap={32} className="SplashPage">
@@ -23,8 +26,8 @@ const Splash: React.FunctionComponent = () => {
                         Browse products, companies, jobs and ventures across tribes.
                     </Typography.Paragraph>
                 </Flex>
+                <MarketSearchBar placeholder="Search products, companies, jobs, ventures, posts and tribes" />
                 <Flex gap={8} wrap className="SplashPage__heroActions">
-                    <SearchButton type="primary">Search marketplace</SearchButton>
                     <RouteButton to={routes.productsServices.route}>Products and services</RouteButton>
                     <RouteButton to={routes.companies.route}>Companies</RouteButton>
                     <RouteButton to={routes.jobs.route}>Jobs</RouteButton>
@@ -33,7 +36,7 @@ const Splash: React.FunctionComponent = () => {
                 </Flex>
             </Flex>
             <Flex vertical className="SplashPage__sections">
-                <MarketAccordion model={model} />
+                {term ? <MarketSearchResults /> : <MarketAccordion model={model} />}
             </Flex>
         </Flex>
     );

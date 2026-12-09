@@ -1,7 +1,7 @@
 import { routes } from "../../src/routes";
 import { MAIN_SERVER_URL } from "../support/component-tests/constants";
 import { screenshotStep } from "../support/component-tests/direct";
-import { mountTribeHomeFixture } from "../support/component-tests/tribeHome/utils";
+import { interceptMarketSearch, mountTribeHomeFixture } from "../support/component-tests/tribeHome/utils";
 import { companies } from "../support/graphqlMock/fixtures/companies";
 import { identities } from "../support/graphqlMock/fixtures/identities";
 import { products } from "../support/graphqlMock/fixtures/catalog";
@@ -25,13 +25,40 @@ describe("tribe homepage", () => {
                 "href",
                 routes.tribes.detail.getLink({ ...identities[0], serverURL: MAIN_SERVER_URL }),
             );
-            cy.contains("Browse all marketplace products").should("be.visible");
+            cy.get(".TribeHomePage__heroImage img").should("have.attr", "src").and("not.be.empty");
+            cy.contains("Browse all marketplace").should("not.exist");
+            cy.get('[data-section="products"] .MarketAccordion__browseAll')
+                .should("be.visible")
+                .and("have.attr", "href")
+                .and("match", /^\/products-services\?tribe=/);
             screenshotStep(`tribe-homepage-${width}`, "viewport");
             cy.scrollTo("bottom");
             cy.wait("@tribePosts2");
             cy.contains("Tribe post 21").should("exist");
             cy.get('[data-section^="posts-"] .ant-list-item-meta-title a').should("have.length", 22);
         });
+    });
+
+    it("searches every category and lists the tribe's own results first", () => {
+        interceptMarketSearch();
+        mountTribeHomeFixture();
+        cy.contains("h1", identities[0].name).should("be.visible");
+        cy.get(".MarketSearch__bar input").type("a{enter}");
+        cy.wait(["@SearchProducts", "@SearchCompanies", "@SearchJobs", "@SearchStartups", "@SearchIdentities", "@SearchPosts"]);
+        cy.location("search").should("contain", "q=a");
+        cy.contains("h2", "Results for").should("be.visible");
+        cy.get('[data-section="search-companies"] .SplashEntityCard__itemLink')
+            .first()
+            .should("have.text", companies[0].name);
+        cy.get('[data-section="search-companies"] .SplashEntityCard__itemLink')
+            .last()
+            .should("have.text", companies[1].name);
+        cy.get('[data-section="search-tribes"]').should("contain.text", identities[0].name);
+        cy.get('[data-section="search-products"]').should("not.exist");
+        screenshotStep("tribe-homepage-search", "viewport");
+        cy.contains("button", "Clear search").click();
+        cy.location("search").should("not.contain", "q=");
+        cy.get('[data-section="products"]').should("exist");
     });
 
     it("reports a network failure and loads the tribe when retried", () => {
@@ -55,7 +82,7 @@ describe("tribe homepage", () => {
 
     it("only displays not found after a successful empty network response", () => {
         mountTribeHomeFixture("missing");
-        cy.contains("This tribe could not be found on its marketplace.").should("be.visible");
+        cy.contains("This tribe could not be found.").should("be.visible");
         cy.contains("button", "Retry").should("not.exist");
     });
 });

@@ -2,6 +2,7 @@ import type { Comment, Company, Identity, Job, Post, Product, Startup } from "./
 import type { URL } from "./types";
 
 import type { PostRelatedTarget } from "./components/shared/post/types";
+import { isDefaultBackendUrl } from "./backendUrl";
 
 export const encodeServerUrlSegment = (value: string) => {
     return Buffer.from(value, "utf8").toString("hex");
@@ -48,6 +49,12 @@ const companies = {
     },
 };
 
+type TribeLinkTarget = Pick<Identity, "id" | "serverURL"> & { slug?: string | null };
+
+/** The readable tribe homepage path, when the tribe lives on the default backend and has a slug. */
+export const getTribeSlugPath = (identity: TribeLinkTarget): string | undefined =>
+    identity.slug && isDefaultBackendUrl(identity.serverURL) ? `/tribes/${encodeURIComponent(identity.slug)}/home` : undefined;
+
 const tribes = {
     route: "/tribes",
     getLink: () => "/tribes",
@@ -58,7 +65,9 @@ const tribes = {
     },
     home: {
         route: "/tribes/:id/:serverUrl/home",
-        getLink: (identity: Pick<Identity, "id" | "serverURL">) =>
+        slugRoute: "/tribes/:slug/home",
+        getLink: (identity: TribeLinkTarget) =>
+            getTribeSlugPath(identity) ??
             `/tribes/${identity.id}/${encodeServerUrlSegment(identity.serverURL ?? "")}/home`,
     },
 };

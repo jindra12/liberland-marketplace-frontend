@@ -92,6 +92,34 @@
     margin-bottom: 16px;
 }
 
+.MarketAccordion__browseAll {
+    flex-shrink: 0;
+}
+
+.TribeHomePage__heroImage {
+    flex-shrink: 0;
+}
+
+.TribeHomePage__heroCopy {
+    min-width: 0;
+}
+
+.MarketSearch__bar {
+    width: min(720px, 100%);
+}
+
+.MarketSearch__results,
+.MarketSearch__section {
+    width: 100%;
+    min-width: 0;
+}
+
+.MarketSearch__sectionTitle.ant-typography {
+    margin: 0 0 12px;
+    font-size: 20px;
+    color: var(--market-text);
+}
+
 .MarketAccordion__titleLink {
     color: var(--market-text);
     text-decoration: none;
@@ -153,75 +181,21 @@
 }
 
 .SplashEntityCard__carouselSlide {
-    min-height: 230px;
     height: 100%;
     padding-inline: 6px;
-}
-
-.SplashEntityCard__itemCard.ant-card {
-    height: 100%;
-    border: 1px solid var(--market-border);
-    border-radius: 8px;
-    background: var(--market-surface);
-    box-shadow: none;
-}
-
-.SplashEntityCard__itemCard .ant-card-body {
-    height: 100%;
-    padding: 16px;
-}
-
-.SplashEntityCard__itemBody,
-.SplashEntityCard__itemHeading {
-    height: 100%;
-    min-width: 0;
 }
 
 .SplashEntityCard__itemHeader {
     min-width: 0;
 }
 
-.SplashEntityCard__itemHeading {
+.SplashEntityCard__itemTitle.ant-typography {
     flex: 1;
-}
-
-.SplashEntityCard__itemTitle.ant-typography,
-.SplashEntityCard__itemLink {
-    color: var(--market-text);
+    min-width: 0;
     margin: 0;
-    font-size: 20px;
+    font-size: 17px;
     font-weight: 600;
     line-height: 1.35;
-}
-
-.SplashEntityCard__itemLink {
-    display: -webkit-box;
-    -webkit-line-clamp: 2;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
-}
-
-.SplashEntityCard__avatar {
-    flex-shrink: 0;
-    border-radius: 6px;
-}
-
-.SplashEntityCard__meta {
-    margin-top: 4px;
-    font-size: 14px;
-}
-
-.SplashEntityCard__actions {
-    margin-top: auto;
-    width: 100%;
-}
-
-.SplashEntityCard__inlineActions {
-    margin-left: auto;
-}
-
-.SplashEntityCard__actionGroup .ant-btn {
-    min-height: 32px;
 }
 
 @include md-min {
@@ -239,9 +213,5 @@
         &__syndicationGrid {
             grid-template-columns: 1fr;
         }
-    }
-
-    .SplashEntityCard__itemCard .ant-card-body {
-        padding: 16px;
     }
 }

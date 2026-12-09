@@ -6,6 +6,8 @@ export type ReportActionProps = {
     serverURL?: string | null;
     className?: string;
     size?: ButtonProps["size"];
+    /** Visible text beside the icon; without it the button is icon-only. */
+    label?: string;
 };
 
 export type ReportFormValues = {

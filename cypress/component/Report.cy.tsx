@@ -65,8 +65,18 @@ const waitForMeUserRequest = () => {
     });
 };
 
+/** Report lives in the detail page's Share menu; open the menu first when it is closed. */
+const getReportButton = () => {
+    cy.get(".EntityDetail__actions .ShareMenu__trigger").then(($trigger) => {
+        if ($trigger.attr("aria-expanded") !== "true") {
+            cy.wrap($trigger).click();
+        }
+    });
+    return cy.get('.ShareMenu__popover button[aria-label="Report content"]');
+};
+
 const openReportModal = () => {
-    cy.get(".ShareSection").find('button[aria-label="Report content"]').should("be.visible").click();
+    getReportButton().should("be.visible").click();
     cy.contains(".ant-modal", "Report content").should("be.visible");
 };
 
@@ -93,7 +103,7 @@ const runAuthenticatedDesktopFlow = () => {
         "Dock Foreman",
     );
     waitForMeUserRequest();
-    cy.get(".ShareSection").find('button[aria-label="Report content"]').should("be.visible").and("not.be.disabled");
+    getReportButton().should("be.visible").and("not.be.disabled");
     openReportModal();
     screenshotStep("report-submit-desktop-modal");
     fillReportReasonAndSubmit();
@@ -103,7 +113,7 @@ const runAuthenticatedDesktopFlow = () => {
         expect(interception.request.body.variables).to.deep.equal(CREATE_REPORT_VARIABLES);
     });
     waitForMeUserReportedLinks([REPORT_ROUTE]);
-    cy.get(".ShareSection").find('button[aria-label="Report content"]').should("be.disabled");
+    getReportButton().should("be.disabled");
     screenshotStep("report-submit-desktop-disabled-after-submit");
 };
 
@@ -123,7 +133,7 @@ const runAuthenticatedMobileFlow = () => {
         "Dock Foreman",
     );
     waitForMeUserRequest();
-    cy.get(".ShareSection").find('button[aria-label="Report content"]').should("be.visible").and("not.be.disabled");
+    getReportButton().should("be.visible").and("not.be.disabled");
     openReportModal();
     screenshotStep("report-submit-mobile-modal");
     fillReportReasonAndSubmit();
@@ -133,7 +143,7 @@ const runAuthenticatedMobileFlow = () => {
         expect(interception.request.body.variables).to.deep.equal(CREATE_REPORT_VARIABLES);
     });
     waitForMeUserReportedLinks([REPORT_ROUTE]);
-    cy.get(".ShareSection").find('button[aria-label="Report content"]').should("be.disabled");
+    getReportButton().should("be.disabled");
     screenshotStep("report-submit-mobile-disabled-after-submit");
 };
 
@@ -156,7 +166,7 @@ const runDisabledDesktopFlow = () => {
         "Dock Foreman",
     );
     waitForMeUserReportedLinks([REPORT_ROUTE]);
-    cy.get(".ShareSection").find('button[aria-label="Report content"]').should("be.visible").and("be.disabled");
+    getReportButton().should("be.visible").and("be.disabled");
     screenshotStep("report-disabled-desktop");
 };
 
@@ -179,7 +189,7 @@ const runDisabledMobileFlow = () => {
         "Dock Foreman",
     );
     waitForMeUserReportedLinks([REPORT_ROUTE]);
-    cy.get(".ShareSection").find('button[aria-label="Report content"]').should("be.visible").and("be.disabled");
+    getReportButton().should("be.visible").and("be.disabled");
     screenshotStep("report-disabled-mobile");
 };
 
@@ -196,9 +206,9 @@ const runAnonymousDesktopFlow = (signinRedirect: sinon.SinonStub) => {
         "coop-job-dock-foreman",
         "Dock Foreman",
     );
-    cy.get(".ShareSection").find('button[aria-label="Report content"]').should("be.visible").and("not.be.disabled");
+    getReportButton().should("be.visible").and("not.be.disabled");
     screenshotStep("report-anonymous-desktop-button");
-    cy.get(".ShareSection").find('button[aria-label="Report content"]').click();
+    getReportButton().click();
     cy.wrap(signinRedirect).should("have.been.calledOnce");
     cy.get(".ant-modal").should("not.exist");
 };
@@ -216,9 +226,9 @@ const runAnonymousMobileFlow = (signinRedirect: sinon.SinonStub) => {
         "coop-job-dock-foreman",
         "Dock Foreman",
     );
-    cy.get(".ShareSection").find('button[aria-label="Report content"]').should("be.visible").and("not.be.disabled");
+    getReportButton().should("be.visible").and("not.be.disabled");
     screenshotStep("report-anonymous-mobile-button");
-    cy.get(".ShareSection").find('button[aria-label="Report content"]').click();
+    getReportButton().click();
     cy.wrap(signinRedirect).should("have.been.calledOnce");
     cy.get(".ant-modal").should("not.exist");
 };

@@ -5,6 +5,7 @@ query TribeNetwork($tribeId: String!) {
             id
             isSubscribed
             serverURL
+            slug
             hasLiked
             name
             description

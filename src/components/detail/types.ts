@@ -16,6 +16,8 @@ export type CommonDetailProps = {
     backLabel: string;
     header?: ReactNode;
     beforeShare?: ReactNode;
+    /** Buttons shown on the same row as the share menu, e.g. "Visit Website" and "View company". */
+    actions?: ReactNode;
     sections?: CommonDetailSection[];
     afterSections?: ReactNode;
     shareTitle: string;

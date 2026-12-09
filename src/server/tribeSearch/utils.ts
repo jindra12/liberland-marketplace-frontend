@@ -47,6 +47,19 @@ export const fetchListedTribe = async (
     return { Identity: tribes.find((tribe) => tribe.id === variables.id) };
 };
 
+/** Readable tribe homepages (/tribes/:slug) name a tribe on the default backend by its slug. */
+export const fetchListedTribeBySlug = async (
+    variables: { slug: string },
+    serverUrl = process.env.REACT_APP_BACKEND_URL,
+): Promise<IdentityByIdQuery> => {
+    if (!serverUrl) {
+        throw new Error("REACT_APP_BACKEND_URL is required.");
+    }
+    const tribes = await fetchTribes(normalizePublicBackendUrl(serverUrl));
+    const slug = variables.slug.toLowerCase();
+    return { Identity: tribes.find((tribe) => tribe.slug === slug) };
+};
+
 const resolveTribe = async (input: TribeSearchInput, serverUrl: string): Promise<TribeReference> => {
     // Legacy tribes can be listed and filtered by ID even when their by-ID resolver fails.
     const tribes = await fetchTribes(serverUrl);

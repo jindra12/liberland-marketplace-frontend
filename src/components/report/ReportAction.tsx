@@ -24,7 +24,7 @@ export const ReportAction: React.FunctionComponent<ReportActionProps> = (props) 
                         type="text"
                         aria-label="Report content"
                         icon={<ExclamationCircleOutlined />}
-                        className={["ShareSection__reportButton", props.className].filter(Boolean).join(" ")}
+                        className={[!props.label && "ShareSection__reportButton", props.className].filter(Boolean).join(" ")}
                         size={props.size}
                         disabled={state.disabled}
                         onClick={async (event) => {
@@ -40,7 +40,9 @@ export const ReportAction: React.FunctionComponent<ReportActionProps> = (props) 
                                 },
                             );
                         }}
-                    />
+                    >
+                        {props.label}
+                    </Button>
                 )}
             </EndpointAuthAction>
             <Modal

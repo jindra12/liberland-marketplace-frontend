@@ -5,7 +5,6 @@ import {
     DownOutlined,
     EditOutlined,
     MessageOutlined,
-    ShareAltOutlined,
     UpOutlined,
 } from "@ant-design/icons";
 import { Avatar, Button, Flex, message, Popconfirm, Typography } from "antd";
@@ -13,7 +12,7 @@ import { Avatar, Button, Flex, message, Popconfirm, Typography } from "antd";
 import { Comment } from "../../generated/graphql";
 import { routes } from "../../routes";
 import { EndpointAuthAction } from "../EndpointAuthAction/EndpointAuthAction";
-import { ReportAction } from "../report/ReportAction";
+import { ShareMenu } from "../share/ShareMenu";
 import { AnimatedIn } from "../shared/AnimatedIn/AnimatedIn";
 import { Like } from "../shared/Like/Like";
 
@@ -105,19 +104,14 @@ export const CommentCard: React.FunctionComponent<React.PropsWithChildren<Commen
                         </Button>
                     )}
                 </EndpointAuthAction>
-                <Button
-                    type="text"
-                    onClick={() => props.onShare(props.comment as Comment)}
-                    className="CommentCard__actionBtn"
-                    aria-label="Share"
-                >
-                    <ShareAltOutlined className="CommentCard__actionIcon" />
-                    <span className="CommentCard__actionLabel">Share</span>
-                </Button>
-                <ReportAction
-                    contentLink={routes.comments.detail.getLink(props.comment as Comment)}
+                <ShareMenu
+                    title="Comment"
+                    text="Check out this comment on NSwap."
+                    url={`${window.location.origin}${routes.comments.detail.getLink(props.comment as Comment)}`}
                     serverURL={props.comment.serverUrl}
+                    reportPath={routes.comments.detail.getLink(props.comment as Comment)}
                     size="small"
+                    type="text"
                     className="CommentCard__actionBtn"
                 />
                 {hasReplies && (

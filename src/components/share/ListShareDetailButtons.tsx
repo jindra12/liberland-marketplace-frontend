@@ -5,8 +5,7 @@ import type { ButtonProps } from "antd";
 
 import { RouteButton } from "../RouteButton";
 
-import { NativeShareButton } from "./NativeShareButton";
-import { SubscribeButton } from "./SubscribeButton/SubscribeButton";
+import { ShareMenu } from "./ShareMenu";
 import type { SubscriptionTarget } from "./SubscribeButton/types";
 
 type ListShareDetailButtonsProps = {
@@ -14,13 +13,12 @@ type ListShareDetailButtonsProps = {
     title?: string | null;
     text: string;
     size?: ButtonProps["size"];
-    compact?: boolean;
     subscriptionTarget?: SubscriptionTarget | null;
 };
 
 export const ListShareDetailButtons: React.FunctionComponent<ListShareDetailButtonsProps> = (props) => {
     return (
-        <Flex wrap align="center" gap={props.compact ? 8 : 12} className="ListShareDetailButtons">
+        <Flex wrap align="center" gap={8} className="ListShareDetailButtons">
             <RouteButton
                 to={props.detailPath}
                 type="primary"
@@ -29,17 +27,14 @@ export const ListShareDetailButtons: React.FunctionComponent<ListShareDetailButt
             >
                 Details
             </RouteButton>
-            <NativeShareButton
-                path={props.detailPath}
-                title={props.title}
+            <ShareMenu
+                url={`${window.location.origin}${props.detailPath}`}
+                title={props.title || props.text}
                 text={props.text}
                 size={props.size || "middle"}
                 type="text"
-                className="NativeShareButton"
+                subscriptionTarget={props.subscriptionTarget}
             />
-            {props.subscriptionTarget ? (
-                <SubscribeButton {...props.subscriptionTarget} size={props.size || "middle"} type="text" />
-            ) : null}
         </Flex>
     );
 };

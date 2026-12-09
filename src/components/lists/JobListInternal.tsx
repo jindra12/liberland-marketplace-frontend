@@ -2,9 +2,7 @@ import * as React from "react";
 
 import { Link } from "react-router-dom";
 
-import { UseQueryResult } from "@tanstack/react-query";
-
-import { Avatar, Flex, Grid } from "antd";
+import { Flex } from "antd";
 
 import { Job, ListJobsByCompanyQuery, ListJobsByIdentityQuery, ListJobsQuery } from "../../generated/graphql";
 import { useAccumulatedDocs } from "../../hooks/useAccumulatedDocs";
@@ -12,6 +10,8 @@ import { useIdentityFilter } from "../../hooks/useIdentityFilter";
 import { routes } from "../../routes";
 import { AppList } from "../AppList";
 import { ApplyButton } from "../ApplyButton";
+import { EntityCardMeta } from "../cards/EntityCardMeta";
+import { EntityThumb } from "../cards/EntityThumb";
 import { useDislikeJobMutation, useLikeJobMutation } from "../hooks";
 import { getSourceQualifiedEntityKey } from "../query/utils";
 import { ListShareDetailButtons } from "../share/ListShareDetailButtons";
@@ -21,15 +21,18 @@ import { formatEmploymentType, formatSalary } from "../shared/job/utils";
 import { getJobMeta } from "../shared/jobDerived";
 import { JobDetailsSummary } from "../shared/JobDetailsSummary";
 
-export interface JobListInternalProps {
-    query: UseQueryResult<ListJobsByCompanyQuery | ListJobsByIdentityQuery | ListJobsQuery, unknown>;
+import type { ListPage, ListQueryState, ListSectionProps } from "./types";
+
+type JobListItem = NonNullable<(ListJobsByCompanyQuery | ListJobsByIdentityQuery | ListJobsQuery)["Jobs"]>["docs"][number];
+
+export interface JobListInternalProps extends ListSectionProps {
+    query: ListQueryState<{ Jobs?: ListPage<JobListItem> | null }>;
     setPage: (page: number) => void;
     page: number;
     limited?: boolean;
 }
 
 export const JobListInternal: React.FunctionComponent<JobListInternalProps> = (props) => {
-    const { md } = Grid.useBreakpoint();
     const likeMutation = useLikeJobMutation();
     const dislikeMutation = useDislikeJobMutation();
     const allItems = useAccumulatedDocs(props.query.data?.Jobs?.docs, props.page);
@@ -54,36 +57,33 @@ export const JobListInternal: React.FunctionComponent<JobListInternalProps> = (p
             fetching={props.query.isFetching}
             hasMore={hasMore}
             items={items}
-            title="Jobs"
+            title={props.title ?? "Jobs"}
+            titleHidden={props.titleHidden}
             next={() => props.setPage(props.page + 1)}
             loading={props.query.isLoading && allItems.length === 0}
             refetch={props.query.refetch}
-            filters={filterNode}
-            endMessage={endMessage}
+            filters={props.filters ?? filterNode}
+            endMessage={props.endMessage ?? endMessage}
+            emptyText={props.emptyText}
             likeActions={{
                 likeMutation,
                 dislikeMutation,
             }}
+            layout="grid"
             renderItem={{
                 title: (job) => (
                     <Flex justify="space-between" align="center" wrap>
                         <Link to={routes.jobs.detail.getLink(job as Job)}>{job.title}</Link>
                     </Flex>
                 ),
-                avatar: (job) => {
-                    const imageSrc = getImage(job) || getImage(job.company);
-                    return imageSrc ? (
-                        <Link to={routes.jobs.detail.getLink(job as Job)}>
-                            <Avatar
-                                shape="square"
-                                size={80}
-                                src={imageSrc}
-                                alt={job.title || ""}
-                                className="EntityList__avatar"
-                            />
-                        </Link>
-                    ) : undefined;
-                },
+                avatar: (job) => (
+                    <EntityThumb
+                        to={routes.jobs.detail.getLink(job as Job)}
+                        src={getImage(job) || getImage(job.company)}
+                        name={job.title || "Job"}
+                    />
+                ),
+                meta: (job) => <EntityCardMeta identity={job.company?.identity} serverURL={job.serverURL} />,
                 body: (job) => {
                     const salary = formatSalary(job.salaryRange?.min, job.salaryRange?.max, job.salaryRange?.currency);
                     const { bounty, positions } = getJobMeta(job);
@@ -105,47 +105,26 @@ export const JobListInternal: React.FunctionComponent<JobListInternalProps> = (p
                                 showCompanyIcon
                                 metaSize={[8, 4]}
                             />
-                            <EntityDescription
-                                description={job.description}
-                                identity={job.company?.identity}
-                                serverURL={job.serverURL}
-                            />
+                            <EntityDescription description={job.description} />
                         </div>
                     );
                 },
-                actions: (job) =>
-                    md ? (
-                        <Flex wrap gap="32px" align="center" justify="flex-end" className="EntityList__actionsRow">
-                            <ListShareDetailButtons
-                                detailPath={routes.jobs.detail.getLink(job as Job)}
-                                title={job.title}
-                                text={`Check out ${job.title} on NSwap.`}
-                                subscriptionTarget={{
-                                    collection: "jobs",
-                                    targetID: job.id,
-                                    serverURL: job.serverURL,
-                                    isSubscribed: job.isSubscribed,
-                                }}
-                            />
-                            <ApplyButton url={job.applyUrl} />
-                        </Flex>
-                    ) : (
-                        <Flex vertical gap="12px" className="EntityList__actionsRow JobList__actionsRow">
-                            <ListShareDetailButtons
-                                compact
-                                detailPath={routes.jobs.detail.getLink(job as Job)}
-                                title={job.title}
-                                text={`Check out ${job.title} on NSwap.`}
-                                subscriptionTarget={{
-                                    collection: "jobs",
-                                    targetID: job.id,
-                                    serverURL: job.serverURL,
-                                    isSubscribed: job.isSubscribed,
-                                }}
-                            />
-                            <ApplyButton url={job.applyUrl} block />
-                        </Flex>
-                    ),
+                actions: (job) => (
+                    <>
+                        <ListShareDetailButtons
+                            detailPath={routes.jobs.detail.getLink(job as Job)}
+                            title={job.title}
+                            text={`Check out ${job.title} on NSwap.`}
+                            subscriptionTarget={{
+                                collection: "jobs",
+                                targetID: job.id,
+                                serverURL: job.serverURL,
+                                isSubscribed: job.isSubscribed,
+                            }}
+                        />
+                        <ApplyButton url={job.applyUrl} />
+                    </>
+                ),
             }}
         />
     );

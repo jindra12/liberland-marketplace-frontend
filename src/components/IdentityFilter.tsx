@@ -1,7 +1,5 @@
 import * as React from "react";
 
-import { useSearchParams } from "react-router-dom";
-
 import { Select, Spin, Typography } from "antd";
 import type { LabeledValue } from "antd/es/select";
 
@@ -20,13 +18,8 @@ type SelectedIdentity = {
 };
 
 export const IdentityFilter: React.FunctionComponent<IdentityFilterProps> = (props) => {
-    const [searchParams] = useSearchParams();
     const [searchTerm, setSearchTerm] = React.useState("");
-    const [selectedIdentities, setSelectedIdentities] = React.useState<SelectedIdentity[]>(() => {
-        const tribe = searchParams.get("tribe");
-
-        return tribe ? [{ label: tribe, value: tribe }] : [];
-    });
+    const [selectedIdentities, setSelectedIdentities] = React.useState<SelectedIdentity[]>([]);
     const query = useSearchIdentitiesQuery(
         {
             limit: 5,

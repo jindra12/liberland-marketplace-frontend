@@ -4,12 +4,13 @@ import { Link } from "react-router-dom";
 
 import type { UseQueryResult } from "@tanstack/react-query";
 
-import { Alert, List, Skeleton, Tabs } from "antd";
+import { Alert, Avatar, List, Skeleton, Tabs } from "antd";
 
 import type { Job, ListJobsByCompanyQuery, ListProductsByCompanyQuery, Product } from "../../../generated/graphql";
 import { routes } from "../../../routes";
 import { getSourceQualifiedEntityKey } from "../../query/utils";
 import { EntityDescription } from "../../shared/EntityDescription";
+import { getImage } from "../../shared/image/utils";
 
 interface CompanyOverviewListingsProps {
     jobs: UseQueryResult<ListJobsByCompanyQuery>;
@@ -34,6 +35,19 @@ export const CompanyOverviewListings: React.FunctionComponent<CompanyOverviewLis
                               renderItem={(product) => (
                                   <List.Item>
                                       <List.Item.Meta
+                                          avatar={
+                                              getImage(product) ? (
+                                                  <Link to={routes.productsServices.detail.getLink(product as Product)}>
+                                                      <Avatar
+                                                          shape="square"
+                                                          size={64}
+                                                          src={getImage(product)}
+                                                          alt={product.image?.alt || product.name || "Product"}
+                                                          className="CompanyOverview__productImage"
+                                                      />
+                                                  </Link>
+                                              ) : undefined
+                                          }
                                           title={
                                               <Link to={routes.productsServices.detail.getLink(product as Product)}>
                                                   {product.name}

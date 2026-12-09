@@ -77,8 +77,8 @@ const jobDetail: TourDefinition = {
         buildTourDescriptor("Job details", "This page shows the full role description and who posted it.", ".JobDetail__title"),
         buildTourDescriptor(
             "Share or subscribe",
-            "Use the share strip to copy the link or share the role elsewhere.",
-            ".ShareSection",
+            "Use the Share menu to copy the link or share the role elsewhere.",
+            ".EntityDetail__actions",
             "left",
         ),
         buildTourDescriptor(
@@ -90,7 +90,7 @@ const jobDetail: TourDefinition = {
     ],
     mobile: [
         buildTourDescriptor("Job details", "This page shows the full role description and who posted it.", ".JobDetail__title"),
-        buildTourDescriptor("Share or subscribe", "The share tools are grouped below the main content on mobile.", ".ShareSection", "top"),
+        buildTourDescriptor("Share or subscribe", "Use the Share menu to copy the link, share it or subscribe.", ".EntityDetail__actions", "top"),
     ],
 };
 
@@ -115,7 +115,7 @@ const companyDetail: TourDefinition = {
     requiresAuth: false,
     desktop: [
         buildTourDescriptor("Company profile", "This page shows the company story and its public details.", ".CompanyDetail__header"),
-        buildTourDescriptor("Share or subscribe", "Use the share strip to copy or send this company page.", ".ShareSection", "left"),
+        buildTourDescriptor("Share or subscribe", "Use the Share menu to copy or send this company page.", ".EntityDetail__actions", "left"),
         buildTourDescriptor("Related content", "Switch tabs to jobs, products, ventures, posts, or discussion.", ".EntityDetail__tabs", "top"),
     ],
     mobile: [
@@ -145,7 +145,7 @@ const tribeDetail: TourDefinition = {
     requiresAuth: false,
     desktop: [
         buildTourDescriptor("Tribe profile", "This page shows the identity and the listings tied to it.", ".IdentityDetail .EntityDetail__title"),
-        buildTourDescriptor("Share this tribe", "Use the share tools if you want to send the identity page to someone else.", ".ShareSection", "left"),
+        buildTourDescriptor("Share this tribe", "Use the Share menu if you want to send the identity page to someone else.", ".EntityDetail__actions", "left"),
         buildTourDescriptor("Browse connected content", "Switch between products, jobs, companies, and ventures here.", ".EntityDetail__tabs", "top"),
     ],
     mobile: [
@@ -174,12 +174,12 @@ const productDetail: TourDefinition = {
     route: routes.productsServices.detail.route,
     requiresAuth: false,
     desktop: [
-        buildTourDescriptor("Product detail", "This page shows the product summary, seller context, and purchase actions.", ".ProductDetail__purchaseSection"),
+        buildTourDescriptor("Product detail", "This page shows the product summary, seller context, and purchase actions.", ".ProductDetail__hero"),
         buildTourDescriptor("Like or share", "Use the like button or share strip to react quickly.", ".LikeButton", "right"),
         buildTourDescriptor("Comments", "Open the discussion area to ask questions or leave feedback.", ".EntityCommentsSection", "top"),
     ],
     mobile: [
-        buildTourDescriptor("Product detail", "This page shows the product summary, seller context, and purchase actions.", ".ProductDetail__purchaseSection"),
+        buildTourDescriptor("Product detail", "This page shows the product summary, seller context, and purchase actions.", ".ProductDetail__hero"),
         buildTourDescriptor("Comments", "The comments area sits below the product story on mobile.", ".EntityCommentsSection", "top"),
     ],
 };
@@ -206,11 +206,11 @@ const postDetail: TourDefinition = {
     desktop: [
         buildTourDescriptor("Post detail", "Read the full post, open related content, and see the discussion.", ".EntityDetail__title"),
         buildTourDescriptor("Like the post", "The like button sits near the top of the post actions.", '.LikeButton[aria-label="Like post"]', "right"),
-        buildTourDescriptor("Share and discuss", "Share this post or move to comments from the same page.", ".ShareSection", "left"),
+        buildTourDescriptor("Share and discuss", "Share this post or move to comments from the same page.", ".EntityDetail__actions", "left"),
     ],
     mobile: [
         buildTourDescriptor("Post detail", "Read the full post, open related content, and see the discussion.", ".EntityDetail__title"),
-        buildTourDescriptor("Share and discuss", "The share strip and comments appear below the post content on mobile.", ".ShareSection", "top"),
+        buildTourDescriptor("Share and discuss", "The Share menu and comments appear below the post content on mobile.", ".EntityDetail__actions", "top"),
     ],
 };
 
@@ -241,7 +241,7 @@ const ventureDetail: TourDefinition = {
             ".StartupDetail__joinAction",
             "right",
         ),
-        buildTourDescriptor("Share and discuss", "Use the share section and discussion tab to spread the idea.", ".ShareSection", "left"),
+        buildTourDescriptor("Share and discuss", "Use the Share menu and discussion tab to spread the idea.", ".EntityDetail__actions", "left"),
     ],
     mobile: [
         buildTourDescriptor("Venture detail", "This page shows the venture pitch, resources, and discussion.", ".StartupDetail"),
