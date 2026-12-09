@@ -29,6 +29,13 @@ export type DetailPageConfig<TData, TVariables extends object | undefined, TEnti
     fetchAdditionalData?: FetchAdditionalDetailData<TEntity, TExtra>;
     buildMetadata: (entity: TEntity, canonicalPath: string, extraData?: TExtra) => DetailPageMetadata;
     buildCanonicalPath: (params: DetailRouteParams, encodedServerUrl: string) => string;
+    /** Adjusts the page for its query string, e.g. a tribe homepage's `?q=` search. */
+    enrichMetadata?: (
+        metadata: DetailPageMetadata,
+        entity: TEntity,
+        query: Record<string, string | string[] | undefined>,
+        serverUrl: string,
+    ) => Promise<DetailPageMetadata>;
 };
 
 export type CollectionRoute = "/companies" | "/tribes" | "/jobs" | "/products-services" | "/ventures" | "/posts";

@@ -23,6 +23,7 @@ export const TribeHomeHero: React.FunctionComponent<TribeHomeHeroProps> = (props
 
     return (
         <Flex vertical gap={16} className="SplashPage__hero TribeHomePage__hero">
+            <MarketSearchBar placeholder={`Search ${props.tribe.name}`} />
             <Flex gap={16} align="center">
                 <Avatar
                     shape="circle"
@@ -42,7 +43,6 @@ export const TribeHomeHero: React.FunctionComponent<TribeHomeHeroProps> = (props
                     </Typography.Paragraph>
                 </Flex>
             </Flex>
-            <MarketSearchBar placeholder={`Search ${props.tribe.name} and all other tribes`} />
             <Flex gap={8} wrap className="SplashPage__heroActions">
                 <RouteButton type="primary" to={routes.tribes.detail.getLink(props.tribe)}>
                     Tribe details

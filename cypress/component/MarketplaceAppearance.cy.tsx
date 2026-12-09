@@ -41,6 +41,7 @@ describe("marketplace visual hierarchy", () => {
             );
             cy.contains("h1", "Marketplace").should("be.visible");
             cy.get(".MarketSearch__bar input").should("be.visible");
+            cy.get(".SplashPage__hero").children().first().should("have.class", "MarketSearch__bar");
             cy.get(".SplashPage__heroActions a").should("have.length", 5);
             cy.get(".SplashEntityCard__itemCard").should("exist");
             cy.get(".SplashEntityCard__itemCard")

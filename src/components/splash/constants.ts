@@ -10,9 +10,3 @@ export const MARKET_ACCORDION_POST_SLICES = [
     { key: "thirdMiddle", offset: 8, limit: 4, className: "MarketAccordion__postSection--thirdMiddle" },
     { key: "fourthMiddle", offset: 12, limit: 3, className: "MarketAccordion__postSection--fourthMiddle" },
 ] as const;
-
-/** URL parameter holding the homepage search, so back from a result returns to the same results. */
-export const MARKET_SEARCH_PARAM = "q";
-
-/** Results per category; each category is its own query fanned out across backends. */
-export const MARKET_SEARCH_LIMIT = 20;

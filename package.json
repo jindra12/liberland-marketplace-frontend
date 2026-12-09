@@ -144,6 +144,8 @@
         "test:ct:jsonld:headed": "yarn cypress:run --component --browser chrome --headed --spec cypress/component/JsonLd.cy.tsx",
         "test:ct:sitemaps": "yarn cypress:run --component --browser chrome --spec cypress/component/Sitemaps.cy.tsx",
         "test:ct:sitemaps:headed": "yarn cypress:run --component --browser chrome --headed --spec cypress/component/Sitemaps.cy.tsx",
+        "test:ct:market-search": "yarn cypress:run --component --browser chrome --spec cypress/component/MarketSearch.cy.tsx",
+        "test:ct:market-search:headed": "yarn cypress:run --component --browser chrome --headed --spec cypress/component/MarketSearch.cy.tsx",
         "test:ct:tribe-search": "yarn cypress:run --component --browser chrome --spec cypress/component/TribeSearch.cy.tsx",
         "test:ct:tribe-search:headed": "yarn cypress:run --component --browser chrome --headed --spec cypress/component/TribeSearch.cy.tsx",
         "test:ct:security": "yarn cypress:run --component --browser chrome --spec cypress/component/Security.cy.tsx",

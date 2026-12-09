@@ -1,0 +1,230 @@
+import assert from "node:assert/strict";
+import dns from "node:dns";
+import { readFileSync } from "node:fs";
+import { syncBuiltinESMExports } from "node:module";
+import { mock } from "node:test";
+import { createMocks } from "node-mocks-http";
+import type { GetServerSidePropsContext, NextApiRequest, NextApiResponse } from "next";
+import {
+    ListIdentitiesDocument,
+    SearchCompaniesDocument,
+    SearchIdentitiesDocument,
+    SearchJobsDocument,
+    SearchPostsDocument,
+    SearchProductsDocument,
+    SearchStartupsDocument,
+} from "../../src/generated/graphql";
+
+const source = "https://tribe.example";
+const defaultBackend = "https://backend.nswap.io";
+const liberland = { id: "liberland-id", name: "Liberland", serverURL: source, slug: "liberland" };
+const otherTribe = { id: "other-id", name: "Other tribe", serverURL: source };
+
+const searchPage = (relationTo: string, docs: object[]) => ({
+    Searches: {
+        docs: docs.map((value) => ({ title: "", priority: 0, doc: { relationTo, value } })),
+        totalDocs: docs.length,
+        hasNextPage: false,
+    },
+});
+
+const company = (id: string, name: string, identity: object) => ({ id, serverURL: source, name, description: `${name} company`, identity });
+
+/** Products and companies match in Liberland and elsewhere, jobs fail, tribes match only another tribe. */
+const searchResponses = (serverURL: string): Record<string, object> => ({
+    [SearchProductsDocument]: searchPage("products", [
+        { id: "p-own", serverURL, name: "Sponsian lending", description: "Own   product", company: company("c-own", "Sponsian Studios", { ...liberland, serverURL }) },
+        { id: "p-other", serverURL, name: "Sponsian elsewhere", description: "Other product", company: company("c-other", "Elsewhere", { ...otherTribe, serverURL }) },
+    ]),
+    // The search index can list one record twice.
+    [SearchCompaniesDocument]: searchPage("companies", [
+        { ...company("c-own", "Sponsian Studios", { ...liberland, serverURL }), serverURL },
+        { ...company("c-own", "Sponsian Studios", { ...liberland, serverURL }), serverURL },
+    ]),
+    [SearchStartupsDocument]: searchPage("startups", []),
+    [SearchPostsDocument]: searchPage("posts", []),
+    [SearchIdentitiesDocument]: searchPage("identities", [{ ...otherTribe, serverURL, name: "Sponsian tribe", description: "Not Liberland" }]),
+    [ListIdentitiesDocument]: { Identities: { docs: [{ ...liberland, serverURL }, { ...otherTribe, serverURL }], hasNextPage: false } },
+});
+
+type SearchRequest = { query: string; variables: { searchTerm?: string; limit?: number } };
+
+const withSearchBackend = async (check: (requests: SearchRequest[]) => Promise<void>) => {
+    const requests: SearchRequest[] = [];
+    const lookup = mock.method(dns.promises, "lookup", async () => [{ address: "8.8.8.8", family: 4 }]);
+    syncBuiltinESMExports();
+    const fetchMock = mock.method(globalThis, "fetch", async (input: string | URL | Request, init?: RequestInit) => {
+        const request = new Request(input, init);
+        const origin = new URL(request.url).origin;
+        assert(origin === source || origin === defaultBackend, `Unexpected backend ${origin}`);
+        assert.equal(request.headers.get("authorization"), null);
+        const body = (await request.json()) as SearchRequest;
+        requests.push(body);
+        if (body.query === SearchJobsDocument) {
+            return Response.json({ errors: [{ message: "Jobs search is down" }] });
+        }
+        const data = searchResponses(origin)[body.query];
+        return data ? Response.json({ data }) : Response.json({ errors: [{ message: "Not part of this check" }] });
+    });
+    try {
+        await check(requests);
+    } finally {
+        fetchMock.mock.restore();
+        lookup.mock.restore();
+        syncBuiltinESMExports();
+    }
+    return true;
+};
+
+export const marketSearchChecks = {
+    marketSearchScoped: async () =>
+        withSearchBackend(async (requests) => {
+            const { fetchMarketSearch, buildMarketSearchContent, buildMarketSearchJson, buildMarketSearchJsonLd } =
+                await import("../../src/server/marketSearch/utils");
+            const result = await fetchMarketSearch("sponsian", liberland, source);
+            const searches = requests.filter((request) => request.variables.searchTerm !== undefined);
+            assert.equal(searches.length, 6, "One search per category");
+            searches.forEach((request) => {
+                assert.equal(request.variables.searchTerm, "sponsian");
+                assert.equal(request.variables.limit, 40);
+            });
+            const byKey = Object.fromEntries(result.categories.map((category) => [category.key, category]));
+            assert.deepEqual(byKey.products.inScope.map((item) => item.name), ["Sponsian lending"]);
+            assert.deepEqual(byKey.products.otherTribes.map((item) => item.name), ["Sponsian elsewhere"]);
+            assert.equal(byKey.products.inScope[0].description, "Own product");
+            assert.deepEqual(byKey.products.inScope[0].tribe?.name, "Liberland");
+            assert.match(byKey.products.inScope[0].url, /\/products-services\/p-own\/68747470733a2f2f74726962652e6578616d706c65$/);
+            assert.deepEqual(byKey.companies.inScope.map((item) => item.name), ["Sponsian Studios"]);
+            assert.equal(byKey.jobs.failed, true, "A failed category is reported, never shown as empty");
+            assert.deepEqual(byKey.tribes.inScope, []);
+            assert.deepEqual(byKey.tribes.otherTribes.map((item) => item.name), ["Sponsian tribe"]);
+
+            const content = buildMarketSearchContent(result);
+            assert.deepEqual(
+                content.sections?.map((section) => section.title),
+                [
+                    "Products / Services in Liberland",
+                    "Companies in Liberland",
+                    "More results from other tribes: Products / Services",
+                    "More results from other tribes: Tribes",
+                ],
+            );
+            assert.match(content.description, /2 results in Liberland for “sponsian”, then 2 more from other tribes/);
+            assert.match(content.description, /Searching Jobs failed; that is not an empty result/);
+
+            const json = buildMarketSearchJson(result);
+            assert.equal(json.scope.tribe?.name, "Liberland");
+            assert.deepEqual(json.totals, { inScope: 2, otherTribes: 2 });
+            assert.match(json.page, /\/home\?q=sponsian$/);
+
+            const graph = buildMarketSearchJsonLd(result) as {
+                "@type": string;
+                mainEntity: { numberOfItems: number; itemListElement: Array<{ item: { name: string } }> };
+                hasPart: Array<{ name: string; numberOfItems: number }>;
+                potentialAction: { target: { urlTemplate: string } };
+            };
+            assert.equal(graph["@type"], "SearchResultsPage");
+            assert.equal(graph.mainEntity.numberOfItems, 2);
+            assert.equal(graph.mainEntity.itemListElement[0].item.name, "Sponsian lending");
+            assert.equal(graph.hasPart[0].name, "More results from other tribes");
+            assert.equal(graph.hasPart[0].numberOfItems, 2);
+            assert.match(graph.potentialAction.target.urlTemplate, /\/home\?q=\{search_term_string\}$/);
+
+            const everywhere = await fetchMarketSearch("sponsian", undefined, source);
+            const products = everywhere.categories.find((category) => category.key === "products");
+            assert.equal(products?.inScope.length, 2, "Without a tribe every result is in scope");
+            assert.equal(products?.otherTribes.length, 0);
+        }),
+    marketSearchPages: async () =>
+        withSearchBackend(async () => {
+            const React = await import("react");
+            const { renderToStaticMarkup } = await import("react-dom/server");
+            const { PublicContent } = await import("../../src/aiDiscovery/PublicContent");
+            const { buildPageMarkdown } = await import("../../src/server/markdown/utils");
+            const { fetchHomepageMetadata } = await import("../../src/server/homepage/utils");
+            const { getTribeHomeByIdProps } = await import("../../src/server/tribeHomePage");
+            const { encodeServerUrlSegment } = await import("../../src/routes");
+            const { readMarketSearchQuery } = await import("../../src/server/marketSearch/utils");
+            const { SEO_BY_ROUTE } = await import("../../src/shellPage/seo");
+
+            assert.equal(readMarketSearchQuery({ q: "  sponsian " }), "sponsian");
+            assert.equal(readMarketSearchQuery({ q: ["a", "b"] }), undefined);
+            assert.equal(readMarketSearchQuery({ q: "   " }), undefined);
+
+            const website = JSON.stringify(SEO_BY_ROUTE["/"].buildJsonLd?.("/"));
+            assert(website.includes("/?q={search_term_string}"), "The homepage advertises its search");
+            assert(website.includes("/api/search?q={search_term_string}&format=json"));
+
+            const homepage = await fetchHomepageMetadata("sponsian", source);
+            assert.equal(homepage.canonicalPath, "/?q=sponsian");
+            assert.match(homepage.title, /Search results for “sponsian”/);
+            assert(homepage.jsonLd.some((entry) => entry["@type"] === "SearchResultsPage"));
+            assert(homepage.jsonLd.some((entry) => entry["@type"] === "WebSite"), "Site metadata stays on a search page");
+            assert.deepEqual(
+                homepage.content?.sections?.map((section) => section.title),
+                ["Products / Services", "Companies", "Tribes"],
+            );
+
+            const { req, res } = createMocks<NextApiRequest, NextApiResponse>({ method: "GET" });
+            const context: GetServerSidePropsContext<{ id: string; serverUrl: string }> = {
+                params: { id: liberland.id, serverUrl: encodeServerUrlSegment(source) },
+                query: { q: "sponsian" },
+                req,
+                res,
+                resolvedUrl: "/tribes/liberland-id/home?q=sponsian",
+            };
+            const page = (await getTribeHomeByIdProps(context)) as {
+                props: { canonicalPath: string; title: string; jsonLd: Array<Record<string, unknown>>; content?: Parameters<typeof PublicContent>[0]["content"] };
+            };
+            assert.match(page.props.canonicalPath, /\/home\?q=sponsian$/);
+            assert.match(page.props.title, /Search results in Liberland for “sponsian”/);
+            assert(page.props.jsonLd.some((entry) => entry["@type"] === "SearchResultsPage"));
+            assert(JSON.stringify(page.props.jsonLd).includes("/home?q={search_term_string}"));
+            const html = renderToStaticMarkup(React.createElement(PublicContent, { content: page.props.content! }));
+            assert(html.indexOf("Products / Services in Liberland") < html.indexOf("More results from other tribes"));
+            assert(html.includes("Sponsian lending") && html.includes("Sponsian elsewhere"));
+            const markdown = buildPageMarkdown({ canonicalPath: page.props.canonicalPath, content: page.props.content });
+            assert.match(markdown, /## Companies in Liberland/);
+            assert.match(markdown, /### \[Sponsian lending\]/);
+        }),
+    marketSearchApi: async () =>
+        withSearchBackend(async () => {
+            const { default: handler } = await import("../../src/pages/api/search");
+            const guide = readFileSync("public/llms.txt", "utf8");
+            const endpoint = guide.match(/https:\/\/[^\s]+\/api\/search\?q=sponsian&tribe=liberland&format=json/);
+            assert(endpoint, "Start from llms.txt");
+            assert(guide.includes("https://nswap.io/?q=sponsian"));
+            assert(guide.includes("https://nswap.io/tribes/liberland/home?q=sponsian"));
+
+            const scoped = createMocks<NextApiRequest, NextApiResponse>({
+                method: "GET",
+                query: { ...Object.fromEntries(new URL(endpoint[0]).searchParams), serverUrl: source },
+            });
+            await handler(scoped.req, scoped.res);
+            assert.equal(scoped.res.statusCode, 200);
+            const body = JSON.parse(scoped.res._getData()) as {
+                scope: { tribe: { name: string } };
+                categories: Array<{ category: string; failed: boolean; inScope: Array<{ name: string }>; otherTribes: Array<{ name: string }> }>;
+            };
+            assert.equal(body.scope.tribe.name, "Liberland");
+            const products = body.categories.find((category) => category.category === "products");
+            assert.deepEqual(products?.inScope.map((item) => item.name), ["Sponsian lending"]);
+            assert.deepEqual(products?.otherTribes.map((item) => item.name), ["Sponsian elsewhere"]);
+            assert.equal(body.categories.find((category) => category.category === "jobs")?.failed, true);
+
+            const privateSource = createMocks<NextApiRequest, NextApiResponse>({
+                method: "GET",
+                query: { q: "sponsian", serverUrl: "https://127.0.0.1" },
+            });
+            await handler(privateSource.req, privateSource.res);
+            assert.equal(privateSource.res.statusCode, 400, "Private backends are refused before any request");
+
+            const missing = createMocks<NextApiRequest, NextApiResponse>({ method: "GET", query: {} });
+            await handler(missing.req, missing.res);
+            assert.equal(missing.res.statusCode, 400);
+
+            const unknown = createMocks<NextApiRequest, NextApiResponse>({ method: "GET", query: { q: "sponsian", tribe: "Atlantis", serverUrl: source } });
+            await handler(unknown.req, unknown.res);
+            assert.equal(unknown.res.statusCode, 404);
+        }),
+};

@@ -150,6 +150,24 @@ application. Pagination links use the page query parameter, for example:
 
 ## Search and discovery
 
+### Search every category at once
+
+The homepage search box, also on every tribe homepage, searches products and
+services, companies, jobs, ventures, posts and tribes together by name or title.
+Each search has a URL, and its results are server-rendered into the page HTML,
+the JSON-LD (`SearchResultsPage`) and the markdown representation:
+
+- https://nswap.io/?q=sponsian searches every tribe.
+- https://nswap.io/tribes/liberland/home?q=sponsian lists Liberland's results
+  first, then "More results from other tribes".
+- https://nswap.io/api/search?q=sponsian&format=json returns the same as JSON.
+  Add `tribe=liberland` (slug, tribe ID or exact name) to split each category
+  into `inScope` (the tribe's own results) and `otherTribes`.
+
+The homepage and each tribe homepage advertise these as schema.org SearchAction
+entry points with the `search_term_string` placeholder. A category with
+`failed: true` could not be searched; never treat it as zero results.
+
 ### Tribe-filtered discovery: companies, products/services, and jobs
 
 No login, MCP, JavaScript execution, or AI credits are required:

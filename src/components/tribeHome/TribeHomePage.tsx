@@ -25,6 +25,9 @@ export const TribeHomePage: React.FunctionComponent<TribeHomePageProps> = (props
     const { setActiveTribe } = useTribeContext();
     const { term } = useMarketSearchTerm();
     const tribe = home.tribe;
+    const searchScope = tribe
+        ? { id: tribe.id, serverURL: tribe.serverURL || props.serverUrl, name: tribe.name, slug: tribe.slug }
+        : undefined;
     const slugPath = tribe ? getTribeSlugPath({ ...tribe, serverURL: tribe.serverURL || props.serverUrl }) : undefined;
 
     // Visiting a tribe's homepage enters it: top-level links then list its items first.
@@ -46,7 +49,11 @@ export const TribeHomePage: React.FunctionComponent<TribeHomePageProps> = (props
                     <TribeHomeHero tribe={tribe} />
                     {tribe && (
                         <Flex vertical className="SplashPage__sections">
-                            {term ? <MarketSearchResults /> : <MarketAccordion model={home.model} />}
+                            {term ? (
+                                <MarketSearchResults tribe={searchScope} />
+                            ) : (
+                                <MarketAccordion model={home.model} />
+                            )}
                         </Flex>
                     )}
                 </Flex>

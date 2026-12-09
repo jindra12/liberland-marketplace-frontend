@@ -37,12 +37,13 @@ export const createDetailPageProps = <TData, TVariables extends object | undefin
             }
 
             const extraData = await fetchOptionalDetailData(config.fetchAdditionalData, entity, params, serverUrl);
+            const metadata = config.buildMetadata(
+                entity,
+                config.buildCanonicalPath(params, encodeServerUrlSegment(serverUrl)),
+                extraData,
+            );
             return jsonLdPageResponse(
-                config.buildMetadata(
-                    entity,
-                    config.buildCanonicalPath(params, encodeServerUrlSegment(serverUrl)),
-                    extraData,
-                ),
+                config.enrichMetadata ? await config.enrichMetadata(metadata, entity, context.query, serverUrl) : metadata,
                 context.query,
                 context.res,
                 context.req.headers.accept,

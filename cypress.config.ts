@@ -5,6 +5,7 @@ import { format } from "prettier";
 import type { GraphQLRequestLogPayload } from "./cypress/support/graphqlMock/types";
 import { securityChecks } from "./cypress/support/securityChecks";
 import { tribeSearchChecks } from "./cypress/support/tribeSearchChecks";
+import { marketSearchChecks } from "./cypress/support/marketSearchChecks";
 import { sitemapChecks } from "./cypress/support/sitemapChecks";
 import { jsonLdChecks } from "./cypress/support/jsonLdChecks";
 import { publicDiscoveryChecks } from "./cypress/support/publicDiscoveryChecks";
@@ -97,6 +98,7 @@ export default defineConfig({
             on("task", {
                 ...securityChecks,
                 ...tribeSearchChecks,
+                ...marketSearchChecks,
                 ...sitemapChecks,
                 ...jsonLdChecks,
                 ...publicDiscoveryChecks,

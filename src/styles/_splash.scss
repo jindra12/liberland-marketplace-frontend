@@ -109,9 +109,24 @@
 }
 
 .MarketSearch__results,
-.MarketSearch__section {
+.MarketSearch__section,
+.MarketSearch__more {
     width: 100%;
     min-width: 0;
+}
+
+.MarketSearch__results,
+.MarketSearch__more {
+    gap: 32px;
+
+    @include md-min {
+        gap: 24px;
+    }
+}
+
+.MarketSearch__more {
+    padding-top: 24px;
+    border-top: 1px solid var(--market-border);
 }
 
 .MarketSearch__sectionTitle.ant-typography {

@@ -60,6 +60,18 @@ export const fetchListedTribeBySlug = async (
     return { Identity: tribes.find((tribe) => tribe.slug === slug) };
 };
 
+/** A tribe named by slug, ID or exact name, the ways public search lets a reader name one. */
+export const findSearchTribe = async (value: string, serverUrl: string) => {
+    const tribes = await fetchTribes(normalizePublicBackendUrl(serverUrl));
+    const slug = value.toLowerCase();
+    const direct = tribes.find((tribe) => tribe.slug === slug || tribe.id === value);
+    if (direct) {
+        return direct;
+    }
+    const named = selectTribe(tribes, value);
+    return tribes.find((tribe) => tribe.id === named.id)!;
+};
+
 const resolveTribe = async (input: TribeSearchInput, serverUrl: string): Promise<TribeReference> => {
     // Legacy tribes can be listed and filtered by ID even when their by-ID resolver fails.
     const tribes = await fetchTribes(serverUrl);

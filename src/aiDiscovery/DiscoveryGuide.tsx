@@ -1,6 +1,6 @@
 import React from "react";
 import { Typography } from "antd";
-import { AI_DISCOVERY_EXAMPLES, AI_DISCOVERY_GUIDES } from "./constants";
+import { AI_DISCOVERY_EXAMPLES, AI_DISCOVERY_GUIDES, AI_DISCOVERY_SEARCH_EXAMPLE } from "./constants";
 
 export const DiscoveryGuide: React.FunctionComponent = () => (
     <Typography className="screen-reader-only" aria-hidden="true" aria-label="Marketplace data and navigation">
@@ -22,6 +22,14 @@ export const DiscoveryGuide: React.FunctionComponent = () => (
             <Typography.Link href="/tribes" tabIndex={-1}>Browse tribes</Typography.Link>, follow a tribe detail page,
             and use its JSON-LD subjectOf links to complete affiliated company, product/service, and job
             collections. Follow ItemList detail URLs and next-page links to continue browsing.
+        </Typography.Paragraph>
+        <Typography.Paragraph>
+            Search products, services, companies, jobs, ventures, posts and tribes at once with ?q= on the homepage or
+            on a tribe homepage (/tribes/liberland/home?q=coffee lists that tribe&apos;s results first, then other
+            tribes&apos;), or as JSON:{" "}
+            <Typography.Link href={AI_DISCOVERY_SEARCH_EXAMPLE.path} tabIndex={-1}>
+                {AI_DISCOVERY_SEARCH_EXAMPLE.name}.
+            </Typography.Link>
         </Typography.Paragraph>
         <Typography.Paragraph>
             Public JSON search examples (replace Liberland with the exact tribe name; omit format=json for JSON-LD):

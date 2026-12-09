@@ -1,7 +1,7 @@
 import Negotiator from "negotiator";
 import { toMarkdown } from "mdast-util-to-markdown";
 import type { Link, Paragraph, RootContent } from "mdast";
-import type { PublicPageContent } from "../../aiDiscovery/types";
+import type { PublicPageContent, PublicPageItem } from "../../aiDiscovery/types";
 import { SITE_URL } from "../../siteUrl";
 import { AGENT_DISCOVERY_LINKS } from "../../agentDiscovery/constants";
 import { isWebsiteUrl } from "../../aiDiscovery/utils";
@@ -9,8 +9,8 @@ import { isWebsiteUrl } from "../../aiDiscovery/utils";
 const paragraph = (text: string): Paragraph => ({ type: "paragraph", children: [{ type: "text", value: text }] });
 const link = (name: string, url: string): Link => ({ type: "link", url, children: [{ type: "text", value: name }] });
 
-const listingMarkdown = (item: PublicPageContent["items"][number]): RootContent[] => [
-    { type: "heading", depth: 2, children: [link(item.name, item.url)] },
+const listingMarkdown = (item: PublicPageItem, depth: 2 | 3 = 2): RootContent[] => [
+    { type: "heading", depth, children: [link(item.name, item.url)] },
     paragraph(item.description),
     ...(item.affiliation
         ? [
@@ -53,7 +53,11 @@ export const buildPageMarkdown = (metadata: {
             },
             paragraph(content?.description || metadata.description || "Syndicated marketplace discovery."),
             { type: "paragraph", children: [link("Canonical page", canonicalUrl)] },
-            ...(content?.items || []).flatMap(listingMarkdown),
+            ...(content?.items || []).flatMap((item) => listingMarkdown(item)),
+            ...(content?.sections || []).flatMap((section): RootContent[] => [
+                { type: "heading", depth: 2, children: [{ type: "text", value: section.title }] },
+                ...section.items.flatMap((item) => listingMarkdown(item, 3)),
+            ]),
             ...(content?.links || []).map((page): Paragraph => {
                 const url = new URL(page.url, SITE_URL);
                 url.searchParams.set("format", "markdown");

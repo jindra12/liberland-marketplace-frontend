@@ -1,4 +1,5 @@
 import { SECTION_LINKS, SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "./constants";
+import { marketSearchActions } from "../marketSearch/utils";
 import { tribeSearchActions } from "../tribeSearch/utils";
 import { buildPaginationLinks } from "./utils";
 import { buildListingRelationships } from "../detailMetadata/utils";
@@ -47,7 +48,7 @@ const buildWebsiteJsonLd = (canonicalPath: string): Record<string, unknown>[] =>
             name: SITE_NAME,
             url: SITE_URL,
             description: SITE_DESCRIPTION,
-            potentialAction: tribeSearchActions(),
+            potentialAction: [...marketSearchActions(), ...tribeSearchActions()],
         },
         {
             "@context": "https://schema.org",

@@ -28,6 +28,22 @@ The backend supports browser consent and signed delegated sessions for scoped
 MCP access. Each backend retains its own accounts and permissions. Public HTTP
 search does not require authentication, MCP or Poppy.
 
+## Search everything
+
+One search covers products and services, companies, jobs, ventures, posts and
+tribes. It matches names and titles. No login, MCP or JavaScript is needed:
+
+- Results page (results are in the HTML, JSON-LD and markdown): https://nswap.io/?q=sponsian
+- Within one tribe: https://nswap.io/tribes/liberland/home?q=sponsian
+  lists Liberland's results first, then "More results from other tribes".
+- Plain JSON: https://nswap.io/api/search?q=sponsian&format=json
+- Plain JSON within a tribe: https://nswap.io/api/search?q=sponsian&tribe=liberland&format=json
+
+`tribe` takes a slug (liberland), a tribe ID or an exact tribe name. The JSON has
+one entry per category with `inScope` (the tribe's own results, or every result
+without a tribe) and `otherTribes`. A category with `failed: true` could not be
+searched; that is not an empty result.
+
 - Plain JSON company search: https://nswap.io/api/search/tribe?entity=companies&tribe=Liberland&format=json
 - Web development lookup: https://nswap.io/api/search/tribe?entity=companies&tribe=Liberland&q=web%20development&format=json
 - HTML-only directory: https://nswap.io/companies?tribe=Liberland&format=html

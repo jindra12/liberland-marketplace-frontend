@@ -18,6 +18,7 @@ const Splash: React.FunctionComponent = () => {
     return (
         <Flex vertical gap={32} className="SplashPage">
             <Flex vertical gap={16} className="SplashPage__hero">
+                <MarketSearchBar placeholder="Search products, companies, jobs and more" />
                 <Flex vertical gap={8}>
                     <Typography.Title level={1} className="SplashPage__heroTitle">
                         Marketplace
@@ -26,7 +27,6 @@ const Splash: React.FunctionComponent = () => {
                         Browse products, companies, jobs and ventures across tribes.
                     </Typography.Paragraph>
                 </Flex>
-                <MarketSearchBar placeholder="Search products, companies, jobs, ventures, posts and tribes" />
                 <Flex gap={8} wrap className="SplashPage__heroActions">
                     <RouteButton to={routes.productsServices.route}>Products and services</RouteButton>
                     <RouteButton to={routes.companies.route}>Companies</RouteButton>

@@ -2,13 +2,15 @@ import * as React from "react";
 
 import { Input } from "antd";
 
+import { normalizeMarketSearchTerm } from "../../marketSearch/utils";
+
 import { useMarketSearchTerm } from "./useMarketSearch";
 
 type MarketSearchBarProps = {
     placeholder: string;
 };
 
-/** One box for every category; the results replace the homepage sections until the search is cleared. */
+/** One box for every category, first on the homepages; the results replace the homepage sections until cleared. */
 export const MarketSearchBar: React.FunctionComponent<MarketSearchBarProps> = (props) => {
     const { term, setTerm } = useMarketSearchTerm();
     const [value, setValue] = React.useState(term);
@@ -28,8 +30,7 @@ export const MarketSearchBar: React.FunctionComponent<MarketSearchBarProps> = (p
             placeholder={props.placeholder}
             value={value}
             onChange={(event) => setValue(event.target.value)}
-            // Spaces around the words would only narrow the backends' "contains" match.
-            onSearch={(next) => setTerm(next.trim())}
+            onSearch={(next) => setTerm(normalizeMarketSearchTerm(next))}
         />
     );
 };

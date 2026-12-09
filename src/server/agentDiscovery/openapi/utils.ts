@@ -1,4 +1,5 @@
 import { SITE_URL } from "../../../siteUrl";
+import { MARKET_SEARCH_QUERY_MAX_LENGTH } from "../../../marketSearch/constants";
 import { TRIBE_ENTITIES } from "../../../tribeSearch/constants";
 import type { OpenAPIV3_1 } from "openapi-types";
 import { buildPublicMarketplacePaths } from "../../publicMarketplace/openapi";
@@ -29,6 +30,53 @@ export const buildOpenApiDocument = (): OpenAPIV3_1.Document => ({
     externalDocs: { url: `${SITE_URL}/LLM.txt` },
     paths: {
         ...buildPublicMarketplacePaths(),
+        "/api/search": {
+            get: {
+                operationId: "searchEverything",
+                summary: "Search products/services, companies, jobs, ventures, posts and tribes at once",
+                description:
+                    "Matches names and titles on the default backend, the same search as the homepage box. With tribe, each category lists that tribe's results in inScope and other tribes' results in otherTribes. The same results are server-rendered as HTML, JSON-LD and markdown at /?q=… and /tribes/<slug>/home?q=…. A category with failed=true could not be searched; that is not an empty result.",
+                parameters: [
+                    queryParameter("q", "Words to find in names and titles", {
+                        type: "string",
+                        minLength: 1,
+                        maxLength: MARKET_SEARCH_QUERY_MAX_LENGTH,
+                    }, true),
+                    queryParameter("tribe", "Tribe slug (e.g. liberland), ID or exact name; omit to search every tribe", {
+                        type: "string",
+                        minLength: 1,
+                        maxLength: MARKET_SEARCH_QUERY_MAX_LENGTH,
+                    }),
+                    queryParameter("serverUrl", "Public HTTPS backend to search; omit for the default backend", {
+                        type: "string",
+                        format: "uri",
+                    }),
+                    queryParameter("format", "Always JSON", { type: "string", enum: ["json"], default: "json" }),
+                ],
+                responses: {
+                    "200": {
+                        description: "Results per category, split into inScope and otherTribes.",
+                        content: { "application/json": { schema: { type: "object" } } },
+                    },
+                    ...Object.fromEntries(
+                        [
+                            { code: 400, description: "Invalid input" },
+                            { code: 404, description: "Unknown tribe" },
+                            { code: 409, description: "Ambiguous tribe name" },
+                            { code: 429, description: "Rate limited; inspect Retry-After" },
+                            { code: 502, description: "Backend failed, not an empty result" },
+                            { code: 503, description: "Capacity reached" },
+                        ].map((error) => [
+                            String(error.code),
+                            {
+                                description: error.description,
+                                content: { "application/json": { schema: { $ref: "#/components/schemas/Error" } } },
+                            },
+                        ]),
+                    ),
+                },
+            },
+        },
         "/api/search/tribe": {
             get: {
                 operationId: "searchByTribe",
