@@ -85,7 +85,7 @@ const resolveTribe = async (input: TribeSearchInput, serverUrl: string): Promise
     return selectTribe(tribes, input.tribe!);
 };
 
-const fetchTribeListing = async (
+export const fetchTribeListing = async (
     input: TribeSearchInput,
     tribeId: string,
     serverUrl: string,

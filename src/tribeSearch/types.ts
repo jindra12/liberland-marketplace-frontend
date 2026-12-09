@@ -46,3 +46,9 @@ export type TribeListing = {
     totalDocs: number;
     hasNextPage: boolean;
 };
+
+/** A tribe homepage's first page of one category; null when the backend could not list it. */
+export type TribeHomeListing = {
+    entity: TribeEntity;
+    listing: TribeListing | null;
+};

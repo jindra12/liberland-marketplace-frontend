@@ -194,7 +194,7 @@ export const marketSearchChecks = {
             const endpoint = guide.match(/https:\/\/[^\s]+\/api\/search\?q=sponsian&tribe=liberland&format=json/);
             assert(endpoint, "Start from llms.txt");
             assert(guide.includes("https://nswap.io/?q=sponsian"));
-            assert(guide.includes("https://nswap.io/tribes/liberland/home?q=sponsian"));
+            assert(guide.includes("https://nswap.io/tribes/liberland?q=sponsian"));
 
             const scoped = createMocks<NextApiRequest, NextApiResponse>({
                 method: "GET",

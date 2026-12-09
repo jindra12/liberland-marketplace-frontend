@@ -150,6 +150,16 @@ application. Pagination links use the page query parameter, for example:
 
 ## Search and discovery
 
+### A tribe's marketplace
+
+https://nswap.io/tribes/liberland is Liberland's homepage; every tribe with a
+slug has one at `/tribes/<slug>`. Without JavaScript, its HTML and markdown list
+the tribe's top products and services (USD price and seller first), companies
+and jobs, each linking to its own page, followed by links to the complete
+paginated lists and to the tribe's profile at `/tribes/<slug>/detail`. The same
+lists are in the JSON-LD as `ItemList` nodes. When a user says they belong to a
+tribe and asks for products or services, read that tribe's homepage.
+
 ### Search every category at once
 
 The homepage search box, also on every tribe homepage, searches products and
@@ -158,7 +168,7 @@ Each search has a URL, and its results are server-rendered into the page HTML,
 the JSON-LD (`SearchResultsPage`) and the markdown representation:
 
 - https://nswap.io/?q=sponsian searches every tribe.
-- https://nswap.io/tribes/liberland/home?q=sponsian lists Liberland's results
+- https://nswap.io/tribes/liberland?q=sponsian lists Liberland's results
   first, then "More results from other tribes".
 - https://nswap.io/api/search?q=sponsian&format=json returns the same as JSON.
   Add `tribe=liberland` (slug, tribe ID or exact name) to split each category

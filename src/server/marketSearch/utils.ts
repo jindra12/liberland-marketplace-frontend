@@ -79,17 +79,20 @@ const fetchCategoryDocs = async (
     }
 };
 
-const truncate = (value: string) =>
-    value.length > MARKET_SEARCH_DESCRIPTION_MAX_LENGTH
-        ? `${value.slice(0, MARKET_SEARCH_DESCRIPTION_MAX_LENGTH - 1).trimEnd()}…`
-        : value;
+/** One line of plain text, short enough to scan in a list. */
+export const summarizeDescription = (value: string) => {
+    const text = normalizeWhitespace(value);
+    return text.length > MARKET_SEARCH_DESCRIPTION_MAX_LENGTH
+        ? `${text.slice(0, MARKET_SEARCH_DESCRIPTION_MAX_LENGTH - 1).trimEnd()}…`
+        : text;
+};
 
 const toItem = (category: MarketSearchCategory, doc: MarketSearchSource, serverUrl: string): MarketSearchItem => {
     const source = doc.serverURL || doc.company?.serverURL || serverUrl;
     const identity = category.key === "tribes" ? undefined : doc.identity || doc.company?.identity;
     return {
         name: doc.name || doc.title || category.label,
-        description: truncate(normalizeWhitespace(doc.description || doc.meta?.description || "")),
+        description: summarizeDescription(doc.description || doc.meta?.description || ""),
         url: buildDetailUrl(category.path, doc.id, source),
         serverUrl: source,
         ...(identity?.name

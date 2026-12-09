@@ -4,18 +4,24 @@ import { Result } from "antd";
 
 import { BACKEND_URL } from "../../backendUrl";
 import { routes } from "../../routes";
+import { IdentityDetailView } from "../detail/identityDetail/IdentityDetailView";
 import { useIdentityBySlugQuery } from "../hooks";
 import { Loader } from "../Loader";
 import { RouteButton } from "../RouteButton";
 
 import { TribeHomePage } from "./TribeHomePage";
+import type { TribeSlugPageKind } from "./types";
 
-type TribeSlugHomePageProps = {
+type TribeSlugPageProps = {
     slug: string;
+    page: TribeSlugPageKind;
 };
 
-/** Readable tribe homepages (/tribes/liberland) name a tribe on the default backend by its slug. */
-export const TribeSlugHomePage: React.FunctionComponent<TribeSlugHomePageProps> = (props) => {
+/**
+ * Readable tribe addresses name a tribe on the default backend by its slug:
+ * /tribes/liberland is its homepage and /tribes/liberland/detail its profile.
+ */
+export const TribeSlugPage: React.FunctionComponent<TribeSlugPageProps> = (props) => {
     // Slugs are lowercase; a mistyped capital still finds the tribe, which then redirects to its exact address.
     const query = useIdentityBySlugQuery({ slug: props.slug.toLowerCase(), url: BACKEND_URL });
 
@@ -24,6 +30,9 @@ export const TribeSlugHomePage: React.FunctionComponent<TribeSlugHomePageProps> 
             {(data) => {
                 const tribe = data.Identities?.docs?.[0];
 
+                if (tribe && props.page === "detail") {
+                    return <IdentityDetailView tribeId={tribe.id} serverUrl={tribe.serverURL || BACKEND_URL} />;
+                }
                 return tribe ? (
                     <TribeHomePage tribeId={tribe.id} serverUrl={tribe.serverURL || BACKEND_URL} />
                 ) : (

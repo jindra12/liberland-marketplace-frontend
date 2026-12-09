@@ -6,6 +6,7 @@ import type { GraphQLRequestLogPayload } from "./cypress/support/graphqlMock/typ
 import { securityChecks } from "./cypress/support/securityChecks";
 import { tribeSearchChecks } from "./cypress/support/tribeSearchChecks";
 import { marketSearchChecks } from "./cypress/support/marketSearchChecks";
+import { tribeHomeChecks } from "./cypress/support/tribeHomeChecks";
 import { sitemapChecks } from "./cypress/support/sitemapChecks";
 import { jsonLdChecks } from "./cypress/support/jsonLdChecks";
 import { publicDiscoveryChecks } from "./cypress/support/publicDiscoveryChecks";
@@ -99,6 +100,7 @@ export default defineConfig({
                 ...securityChecks,
                 ...tribeSearchChecks,
                 ...marketSearchChecks,
+                ...tribeHomeChecks,
                 ...sitemapChecks,
                 ...jsonLdChecks,
                 ...publicDiscoveryChecks,

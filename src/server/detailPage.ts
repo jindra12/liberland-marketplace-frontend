@@ -1,4 +1,5 @@
 import type { GetServerSideProps } from "next";
+import { BACKEND_URL } from "../backendUrl";
 import type { DetailPageMetadata } from "../detailMetadata/shared";
 import { decodeServerUrlSegment } from "../routes";
 import { normalizePublicBackendUrl } from "./security/utils";
@@ -67,3 +68,11 @@ export const createDetailPageProps = <TData, TVariables extends object | undefin
         }
     };
 };
+
+/** Readable routes such as /tribes/:slug carry no backend segment: they always name the default backend. */
+export const onDefaultBackend =
+    (
+        getProps: GetServerSideProps<DetailPageMetadata, DetailRouteParams>,
+    ): GetServerSideProps<DetailPageMetadata, DetailRouteParams> =>
+    (context) =>
+        getProps({ ...context, params: { id: context.params?.id, serverUrl: encodeServerUrlSegment(BACKEND_URL) } });

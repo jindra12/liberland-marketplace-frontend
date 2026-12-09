@@ -41,7 +41,7 @@ export const splitByTribe = <TDoc extends MarketSearchDoc>(
 /** Spaces around the words would only narrow the backends' "contains" match. */
 export const normalizeMarketSearchTerm = (value: string) => value.trim();
 
-/** `/?q=…` or `/tribes/liberland/home?q=…`: the page a search is shown on. */
+/** `/?q=…` or `/tribes/liberland?q=…`: the page a search is shown on. */
 export const buildMarketSearchPath = (basePath: string, term: string) => {
     const params = new URLSearchParams({ [MARKET_SEARCH_PARAM]: term });
     return `${basePath}?${params.toString()}`;

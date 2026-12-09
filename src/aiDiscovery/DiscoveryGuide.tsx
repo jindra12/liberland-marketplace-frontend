@@ -24,8 +24,10 @@ export const DiscoveryGuide: React.FunctionComponent = () => (
             collections. Follow ItemList detail URLs and next-page links to continue browsing.
         </Typography.Paragraph>
         <Typography.Paragraph>
-            Search products, services, companies, jobs, ventures, posts and tribes at once with ?q= on the homepage or
-            on a tribe homepage (/tribes/liberland/home?q=coffee lists that tribe&apos;s results first, then other
+            A tribe homepage such as /tribes/liberland lists the tribe&apos;s top products and services, companies and
+            jobs. Search products, services, companies, jobs, ventures, posts and tribes at once with ?q= on the
+            homepage or
+            on a tribe homepage (/tribes/liberland?q=coffee lists that tribe&apos;s results first, then other
             tribes&apos;), or as JSON:{" "}
             <Typography.Link href={AI_DISCOVERY_SEARCH_EXAMPLE.path} tabIndex={-1}>
                 {AI_DISCOVERY_SEARCH_EXAMPLE.name}.

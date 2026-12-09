@@ -35,7 +35,7 @@ export const buildOpenApiDocument = (): OpenAPIV3_1.Document => ({
                 operationId: "searchEverything",
                 summary: "Search products/services, companies, jobs, ventures, posts and tribes at once",
                 description:
-                    "Matches names and titles on the default backend, the same search as the homepage box. With tribe, each category lists that tribe's results in inScope and other tribes' results in otherTribes. The same results are server-rendered as HTML, JSON-LD and markdown at /?q=… and /tribes/<slug>/home?q=…. A category with failed=true could not be searched; that is not an empty result.",
+                    "Matches names and titles on the default backend, the same search as the homepage box. With tribe, each category lists that tribe's results in inScope and other tribes' results in otherTribes. The same results are server-rendered as HTML, JSON-LD and markdown at /?q=… and /tribes/<slug>?q=…. A category with failed=true could not be searched; that is not an empty result.",
                 parameters: [
                     queryParameter("q", "Words to find in names and titles", {
                         type: "string",

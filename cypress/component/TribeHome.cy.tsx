@@ -91,6 +91,10 @@ describe("tribe homepage", () => {
         cy.get('[data-section="companies"]').should("contain.text", companies[0].name);
     });
 
+    it("lists the tribe's products, companies and jobs for readers without JavaScript", () => {
+        cy.task("tribeHomeListings").should("equal", true);
+    });
+
     it("only displays not found after a successful empty network response", () => {
         mountTribeHomeFixture("missing");
         cy.wait("@tribeNetwork");

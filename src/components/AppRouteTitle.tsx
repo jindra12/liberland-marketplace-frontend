@@ -19,6 +19,7 @@ const routeTitles: Array<{ path: string; title: string }> = [
     { path: routes.tribes.home.route, title: "Tribe Homepage" },
     { path: routes.tribes.home.slugRoute, title: "Tribe Homepage" },
     { path: routes.tribes.detail.route, title: "Tribe" },
+    { path: routes.tribes.detail.slugRoute, title: "Tribe" },
     { path: routes.productsServices.detail.route, title: "Product / Service" },
     { path: routes.comments.detail.route, title: "Comment" },
     { path: routes.syndication.detail.route, title: "Syndication Detail" },
