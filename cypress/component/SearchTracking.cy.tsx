@@ -103,6 +103,18 @@ describe("search demand tracking", () => {
         });
     });
 
+    it("leaves out the search the page loaded with, which the server recorded", () => {
+        stubSearchBackend([tribeResult("coffee-guild", "Coffee Guild")]);
+        cy.window().then((win) => {
+            const loaded = `${win.location.origin}${win.location.pathname}?q=Coffee%20Beans`;
+            cy.stub(win.performance, "getEntriesByType").callThrough().withArgs("navigation").returns([{ name: loaded }]);
+        });
+        cy.spy(appAnalytics, "track").as("track");
+        mountWithProviders(<MarketSearchResults />, { route: "/?q=Coffee%20Beans" });
+        cy.contains("Coffee Guild").should("be.visible");
+        cy.get("@track").should("not.have.been.calledWith", "search");
+    });
+
     it("does not record a failed search as one that found nothing", () => {
         stubSearchBackend([tribeResult("coffee-guild", "Coffee Guild")], true);
         cy.spy(appAnalytics, "track").as("track");

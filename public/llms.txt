@@ -44,7 +44,8 @@ profile is at https://nswap.io/tribes/<slug>/detail.
 ## Search everything
 
 One search covers products and services, companies, jobs, ventures, posts and
-tribes. It matches names and titles. No login, MCP or JavaScript is needed:
+tribes. It finds listings holding every word in their name, description or
+categories, most relevant first. No login, MCP or JavaScript is needed:
 
 - Results page (results are in the HTML, JSON-LD and markdown): https://nswap.io/?q=sponsian
 - Within one tribe: https://nswap.io/tribes/liberterra?q=coffee

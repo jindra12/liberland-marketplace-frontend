@@ -1,6 +1,7 @@
 import { fetchHomepageProducts } from "../../collectionMetadata";
 import { SEO_BY_ROUTE } from "../../shellPage/seo";
 import { buildSiteUrl } from "../../siteUrl";
+import type { MarketSearchResult } from "../marketSearch/types";
 import { fetchMarketSearch, withMarketSearchResults } from "../marketSearch/utils";
 import type { CollectionPageProps } from "../types";
 
@@ -9,16 +10,26 @@ const fetchHomepageSearchMetadata = async (
     query: string,
     metadata: CollectionPageProps,
     serverUrl?: string,
+    trackSearch?: (result: MarketSearchResult) => Promise<void>,
 ): Promise<CollectionPageProps> => {
     try {
-        return withMarketSearchResults(metadata, await fetchMarketSearch(query, undefined, serverUrl));
+        const result = await fetchMarketSearch(query, undefined, serverUrl);
+        if (trackSearch) {
+            await trackSearch(result);
+        }
+        return withMarketSearchResults(metadata, result);
     } catch (error) {
         console.error("Homepage search unavailable", error);
         return metadata;
     }
 };
 
-export const fetchHomepageMetadata = async (query?: string, serverUrl?: string): Promise<CollectionPageProps> => {
+/** `trackSearch` records a `?q=` search the page ran; checks and tools that only read the page leave it out. */
+export const fetchHomepageMetadata = async (
+    query?: string,
+    serverUrl?: string,
+    trackSearch?: (result: MarketSearchResult) => Promise<void>,
+): Promise<CollectionPageProps> => {
     const seo = SEO_BY_ROUTE["/"];
     const metadata: CollectionPageProps = {
         title: seo.title,
@@ -29,7 +40,7 @@ export const fetchHomepageMetadata = async (query?: string, serverUrl?: string):
         extraLinks: [],
     };
     if (query) {
-        return fetchHomepageSearchMetadata(query, metadata, serverUrl);
+        return fetchHomepageSearchMetadata(query, metadata, serverUrl, trackSearch);
     }
     try {
         const products = await fetchHomepageProducts();

@@ -1,3 +1,4 @@
+import type { IncomingMessage } from "node:http";
 import type { DetailPageMetadata } from "../detailMetadata/shared";
 import type { PublicPageContent } from "../aiDiscovery/types";
 
@@ -38,6 +39,8 @@ export type DetailPageConfig<TData, TVariables extends object | undefined, TEnti
         entity: TEntity,
         query: Record<string, string | string[] | undefined>,
         serverUrl: string,
+        /** The page request, for recording a search the page runs. */
+        request: IncomingMessage,
     ) => Promise<DetailPageMetadata>;
 };
 

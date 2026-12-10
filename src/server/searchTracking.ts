@@ -1,17 +1,26 @@
 import { createHash } from "node:crypto";
+import type { IncomingMessage } from "node:http";
 
 import { TrackAnalyticsEventDocument } from "../generated/graphql";
 import type { TrackAnalyticsEventMutation, TrackAnalyticsEventMutationVariables } from "../generated/graphql";
 
+import type { MarketSearchResult } from "./marketSearch/types";
+import { getClientRateLimitKey } from "./security/rateLimits";
 import { fetchServerQuery } from "./utils";
 
 /** The backend's search event type and longest stored query. */
 export const SEARCH_EVENT_TYPE = "search";
 const SEARCH_QUERY_MAX_LENGTH = 200;
 const SEARCH_TRACKING_TIMEOUT_MS = 1500;
+/** The tool name of a search a page ran while the server built it. */
+export const PAGE_SEARCH_TOOL = "search_page";
+/** Search engines and AI crawlers index pages; nobody is searching. */
+const CRAWLER_PATTERN = /bot|crawl|spider|slurp|facebookexternalhit/i;
+/** A chatbot fetching a page for a person, such as ChatGPT-User or Claude-User, is that person searching. */
+const PERSON_FETCHER_PATTERN = /-user\b/i;
 
 export type ServerSearchEvent = {
-    source: "mcp" | "api" | "a2a";
+    source: "web" | "mcp" | "api" | "a2a";
     /** The tool, endpoint or skill that ran the search. */
     tool: string;
     query: string;
@@ -114,5 +123,31 @@ export const trackTribeSearch = async (
         tribe: result.tribe.name,
         entity: result.input.entity,
         resultCount: countSearchResults(result.listing),
+    });
+};
+
+export const isCrawlerRequest = (userAgent: string | undefined) =>
+    Boolean(userAgent && CRAWLER_PATTERN.test(userAgent) && !PERSON_FETCHER_PATTERN.test(userAgent));
+
+/** Results in every category: the tribe's market's and other tribes'. */
+export const countMarketSearchResults = (result: MarketSearchResult) =>
+    result.categories.reduce((total, category) => total + category.inScope.length + category.otherTribes.length, 0);
+
+/**
+ * Records a search a page ran while the server built it, `/?q=` or a tribe homepage's `?q=`. A chatbot reading the
+ * page never runs its JavaScript, so this is the only record of its search; the browser skips the search it loaded
+ * with, so a person is not counted twice. Crawlers and searches that failed in every category are not recorded.
+ */
+export const trackPageSearch = async (request: IncomingMessage, result: MarketSearchResult) => {
+    if (isCrawlerRequest(request.headers["user-agent"]) || result.categories.every((category) => category.failed)) {
+        return;
+    }
+    await trackServerSearch({
+        source: "web",
+        tool: PAGE_SEARCH_TOOL,
+        query: result.query,
+        resultCount: countMarketSearchResults(result),
+        ...(result.tribe ? { tribe: result.tribe.name } : {}),
+        clientKey: getClientRateLimitKey(request),
     });
 };

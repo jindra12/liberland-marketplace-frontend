@@ -127,7 +127,49 @@ const withMcpClient = async (check: (client: Client) => Promise<void>) => {
     }
 };
 
+const failingSearchBackend: SearchBackend = async () => Response.json({ errors: [{ message: "Search is down" }] });
+
+/** Opens `/?q=coffee beans` as the given reader would, recording the search the page runs. */
+const openSearchPage = async (userAgent: string) => {
+    const { fetchHomepageMetadata } = await import("../../src/server/homepage/utils");
+    const { trackPageSearch } = await import("../../src/server/searchTracking");
+    const { req } = createMocks<NextApiRequest, NextApiResponse>({ method: "GET", headers: { "user-agent": userAgent } });
+    return fetchHomepageMetadata("coffee beans", source, (result) => trackPageSearch(req, result));
+};
+
 export const searchTrackingChecks = {
+    searchTrackingPage: async () => {
+        const { PAGE_SEARCH_TOOL } = await import("../../src/server/searchTracking");
+        await withSearchBackends(
+            async (request) => {
+                assert.equal(request.url, `${source}/api/graphql`);
+                const body = (await request.json()) as { query: string };
+                return Response.json({ data: searchPage(body.query.includes("relationTo: products") ? [product] : []) });
+            },
+            async (tracked) => {
+                const page = await openSearchPage("Mozilla/5.0 (compatible; ChatGPT-User/1.0; +https://openai.com/bot)");
+                assert(JSON.stringify(page.jsonLd).includes("Coffee beans"), "The page still shows its results");
+                assert.equal(tracked.length, 1, "A chatbot reading the page for a person is searching");
+                assert.deepEqual(tracked[0].metadata, {
+                    source: "web",
+                    tool: PAGE_SEARCH_TOOL,
+                    query: "coffee beans",
+                    resultCount: 1,
+                });
+                assert.match(tracked[0].distinctId, /^agent_[0-9a-f]{24}$/);
+                await openSearchPage("Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)");
+                await openSearchPage("Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; GPTBot/1.2)");
+                assert.equal(tracked.length, 1, "Crawlers indexing the page are not searching");
+                await openSearchPage("Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/131.0 Safari/537.36");
+                assert.equal(tracked.length, 2, "A person loading the page is searching");
+            },
+        );
+        return withSearchBackends(failingSearchBackend, async (tracked) => {
+            await openSearchPage("Mozilla/5.0 (compatible; Claude-User/1.0)");
+            assert.equal(tracked.length, 0, "A search that failed everywhere is not one that found nothing");
+        });
+    },
+
     searchTrackingMcp: async () =>
         withSearchBackends(searchBackend, async (tracked) =>
             withMcpClient(async (client) => {

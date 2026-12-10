@@ -9,7 +9,7 @@ import { checkRequestLimit, getClientRateLimitKey } from "../../../server/securi
 import { isPublicBackendUrl } from "../../../server/security/utils";
 import { tribeSearchFailure } from "../../../server/tribeSearch/results/utils";
 import { findSearchTribe } from "../../../server/tribeSearch/utils";
-import { trackServerSearch } from "../../../server/searchTracking";
+import { countMarketSearchResults, trackServerSearch } from "../../../server/searchTracking";
 
 /** GET /api/search?q=…[&tribe=…]: every category at once, as plain JSON. */
 const handler = async (request: NextApiRequest, response: NextApiResponse) => {
@@ -59,10 +59,7 @@ const handler = async (request: NextApiRequest, response: NextApiResponse) => {
                 tool: "GET /api/search",
                 query: result.query,
                 tribe: result.tribe?.name,
-                resultCount: result.categories.reduce(
-                    (total, category) => total + category.inScope.length + category.otherTribes.length,
-                    0,
-                ),
+                resultCount: countMarketSearchResults(result),
                 clientKey,
             });
         }
