@@ -119,7 +119,7 @@ export const agentAuthChecks = {
                 assert.equal(request.url, card.supportedInterfaces[0].url);
                 assert.equal(request.headers.get("A2A-Version"), "1.0");
                 assert.equal(request.headers.get("Authorization"), null);
-                const result = await createSearchAgentTransport().handle(
+                const result = await createSearchAgentTransport("agent-auth-check").handle(
                     await request.text(),
                     new ServerCallContext({ requestedVersion: "1.0" }),
                 );

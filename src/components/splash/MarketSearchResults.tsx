@@ -7,6 +7,7 @@ import type { ActiveTribe } from "../tribeContext/types";
 
 import { MarketSearchSectionList } from "./MarketSearchSectionList";
 import { useMarketSearch, useMarketSearchTerm } from "./useMarketSearch";
+import { useTrackMarketSearch } from "./useTrackMarketSearch";
 import { getMarketSearchSections } from "./utils";
 
 type MarketSearchResultsProps = {
@@ -24,6 +25,8 @@ export const MarketSearchResults: React.FunctionComponent<MarketSearchResultsPro
     const otherSections = results.others
         ? getMarketSearchSections(results.others).filter((section) => section.count > 0)
         : [];
+    // The other tribes' sections come from the same queries, so the tribe's own sections carry loading and errors.
+    useTrackMarketSearch(term, props.tribe, [...ownSections, ...otherSections]);
     const emptyText = props.tribe
         ? `Nothing in ${props.tribe.name} matches “${term}”.`
         : `Nothing matches “${term}”.`;

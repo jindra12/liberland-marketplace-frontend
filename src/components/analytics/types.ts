@@ -38,7 +38,24 @@ export type AnalyticsRuntimeErrorTrackPayload = {
     };
 };
 
-export type AnalyticsTrackPayload = AnalyticsGraphqlTrackPayload | AnalyticsRuntimeErrorTrackPayload;
+/** One search on the site, for the admin search demand report; `resultCount` 0 marks demand nothing met. */
+export type AnalyticsSearchTrackPayload = {
+    event: "search";
+    options?: AnalyticsEventOptions;
+    properties: {
+        query: string;
+        source: "web";
+        tool: string;
+        resultCount: number;
+        tribe?: string;
+        route?: string;
+    };
+};
+
+export type AnalyticsTrackPayload =
+    | AnalyticsGraphqlTrackPayload
+    | AnalyticsRuntimeErrorTrackPayload
+    | AnalyticsSearchTrackPayload;
 
 export type AnalyticsMutationEvent = {
     metadata?: Record<string, unknown>;

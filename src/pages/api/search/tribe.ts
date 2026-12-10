@@ -6,6 +6,7 @@ import { buildTribeListingMetadata } from "../../../tribeSearch/utils";
 import { buildTribeJsonResponse, tribeSearchFailure } from "../../../server/tribeSearch/results/utils";
 import { checkRequestLimit, getClientRateLimitKey } from "../../../server/security/rateLimits";
 import { acquireRequestSlot } from "../../../server/security/limits";
+import { trackTribeSearch } from "../../../server/searchTracking";
 
 const handler = async (request: NextApiRequest, response: NextApiResponse) => {
     response.setHeader("Cache-Control", "no-store");
@@ -20,7 +21,8 @@ const handler = async (request: NextApiRequest, response: NextApiResponse) => {
         response.status(400).json({ code: "INVALID_REQUEST", error: parsed.error.message });
         return;
     }
-    const retryAfter = await checkRequestLimit(getClientRateLimitKey(request));
+    const clientKey = getClientRateLimitKey(request);
+    const retryAfter = await checkRequestLimit(clientKey);
     if (retryAfter) {
         response.setHeader("Retry-After", retryAfter);
         response.status(429).json({ code: "RATE_LIMITED", error: "Request limit reached." });
@@ -33,6 +35,7 @@ const handler = async (request: NextApiRequest, response: NextApiResponse) => {
     }
     try {
         const result = await fetchTribeSearchResult(parsed.data);
+        await trackTribeSearch(result, { source: "api", tool: "GET /api/search/tribe", clientKey });
         response.setHeader("Cache-Control", "public, max-age=60, stale-if-error=300");
         if (parsed.data.format === "json") {
             const body = buildTribeJsonResponse(result);

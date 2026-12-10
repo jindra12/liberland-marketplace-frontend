@@ -11,6 +11,7 @@ import { MAX_TOOL_INPUT_ELEMENTS, REQUEST_TIMEOUT_MS } from "../server/security/
 import { checkSearchQuota } from "../server/security/rateLimits";
 import { MCP_IDENTITY } from "../agentDiscovery/constants";
 import { findBackendEntitiesByTribe, findByTribeSchema } from "./tribeSearch/utils";
+import { countSearchResults, searchFailedEverywhere, trackServerSearch } from "../server/searchTracking";
 
 const entitySchema = z.enum(MCP_ENTITIES);
 const requiredBackendSchema = z.object({ serverUrl: z.url() });
@@ -128,14 +129,27 @@ export const createNswapMcpServer = (
     }, async (args) => {
         const input = findByTribeSchema.parse(args);
         const servers = resolveSessionServers(authorization, input.serverUrl, selectedServerUrl);
-        return textResult(await Promise.all(servers.map(async (serverUrl) => {
+        const results = await Promise.all(servers.map(async (serverUrl) => {
             try {
                 return { serverUrl, result: await findBackendEntitiesByTribe(input, serverUrl, signal) };
             } catch (error) {
                 console.error("MCP tribe search failed", serverUrl, error);
                 return { serverUrl, error: error instanceof Error ? error.message : "Tribe search failed." };
             }
-        })));
+        }));
+        const tribeName = input.tribe || results.flatMap((item) => (item.result ? [item.result.tribe.name] : []))[0];
+        if (input.page === 1 && tribeName && !searchFailedEverywhere(results)) {
+            await trackServerSearch({
+                source: "mcp",
+                tool: "find_by_tribe",
+                query: tribeName,
+                tribe: tribeName,
+                entity: input.entity,
+                resultCount: countSearchResults(results),
+                clientKey,
+            });
+        }
+        return textResult(results);
     });
 
     server.registerTool("search_rag", {
@@ -148,14 +162,24 @@ export const createNswapMcpServer = (
         if (retryAfter) {
             throw new Error(`AI search quota reached. Retry in ${retryAfter} seconds.`);
         }
-        return textResult(await Promise.all(servers.map(async (serverUrl) => {
+        const results = await Promise.all(servers.map(async (serverUrl) => {
             try {
                 return { serverUrl, result: await searchBackendRag(serverUrl, scopedAuthorization, args.query, args.limit, signal) };
             } catch (error) {
                 console.error("MCP semantic search failed", serverUrl, error);
                 return { serverUrl, error: error instanceof Error ? error.message : "Semantic search failed." };
             }
-        })));
+        }));
+        if (!searchFailedEverywhere(results)) {
+            await trackServerSearch({
+                source: "mcp",
+                tool: "search_rag",
+                query: args.query,
+                resultCount: countSearchResults(results),
+                clientKey,
+            });
+        }
+        return textResult(results);
     });
 
     server.registerTool("compare_products", {
@@ -343,8 +367,20 @@ export const createNswapMcpServer = (
             where: z.record(z.string(), z.unknown()).optional(),
         },
     }, async (args) => {
-        if (args.serverUrl) return textResult(await call("search_entities", args));
-        return textResult(await callAll("search_entities", { entity: args.entity, query: args.query, page: args.page, limit: args.limit, where: args.where }));
+        const results = args.serverUrl
+            ? await call("search_entities", args)
+            : await callAll("search_entities", { entity: args.entity, query: args.query, page: args.page, limit: args.limit, where: args.where });
+        if (args.page === 1 && !searchFailedEverywhere(results)) {
+            await trackServerSearch({
+                source: "mcp",
+                tool: "search_entities",
+                query: args.query,
+                entity: args.entity,
+                resultCount: countSearchResults(results),
+                clientKey,
+            });
+        }
+        return textResult(results);
     });
 
     server.registerTool("get_entity", {
