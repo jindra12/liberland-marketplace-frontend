@@ -1,7 +1,7 @@
-/* Plain rows split by a rule, like a news index, instead of the boxed cards other lists use. */
+/* Plain rows split by a rule, like a news index, instead of the boxed cards other lists use. They span the list's
+   full width, the same as the homepage carousels beside them. */
 .PostList .InfinityScroll .ant-list-item {
     width: 100%;
-    max-width: 940px;
     margin: 0;
     padding: 20px 0;
     border: 0;
@@ -45,7 +45,8 @@
 }
 
 /* News rows: headline, two-line teaser, source and date, optional picture on the right. */
-.PostNews {
+.PostNews,
+.PostNews__main {
     width: 100%;
 }
 
