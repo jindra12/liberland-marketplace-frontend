@@ -3,7 +3,7 @@ import { isSameServer, isSameTribe, isTribeItem } from "../components/tribeConte
 import { SITE_URL } from "../siteUrl";
 
 import { MARKET_SEARCH_PARAM, MARKET_SEARCH_TERM_PLACEHOLDER } from "./constants";
-import type { MarketSearchCategoryKey, MarketSearchDoc, MarketSearchSplit } from "./types";
+import type { MarketSearchCategoryKey, MarketSearchDoc, MarketSearchSplit, TribeMarket } from "./types";
 
 /** A result's tribes: its own, its company's, and any secondary tribes it is listed under. */
 const getIdentityIds = (doc: MarketSearchDoc): string[] =>
@@ -16,6 +16,47 @@ export const isInTribe = (category: MarketSearchCategoryKey, doc: MarketSearchDo
         ? isSameTribe(tribe, { id: doc.id, serverURL: doc.serverURL ?? "" })
         : isTribeItem(tribe, doc.serverURL || doc.company?.serverURL, getIdentityIds(doc));
 
+/** The market's tribe a result belongs to: the tribe itself first, else the first ally it names. */
+export const findMarketTribe = (
+    category: MarketSearchCategoryKey,
+    doc: MarketSearchDoc,
+    market: TribeMarket,
+): ActiveTribe | undefined => [market.tribe, ...market.allies].find((tribe) => isInTribe(category, doc, tribe));
+
+/** A tribe and the allies listed in its network; a tribe without a network is a market of one. */
+export const buildTribeMarket = (
+    tribe: ActiveTribe,
+    network: Array<{ distance: number; tribe: { id: string; name: string; serverURL?: string | null; slug?: string | null } }>,
+): TribeMarket => ({
+    tribe,
+    allies: network
+        .filter((entry) => entry.distance > 0 && !isSameTribe(tribe, { id: entry.tribe.id, serverURL: tribe.serverURL }))
+        .map((entry) => ({
+            id: entry.tribe.id,
+            name: entry.tribe.name,
+            serverURL: entry.tribe.serverURL || tribe.serverURL,
+            slug: entry.tribe.slug,
+        })),
+});
+
+/** The IDs of every tribe in the market, for queries that filter by a list of tribes. */
+export const getMarketIds = (market: TribeMarket) => [market.tribe.id, ...market.allies.map((ally) => ally.id)];
+
+/** The tribe at distance 0 and its allies at 1, for the ranked tribe feeds. */
+export const getMarketDistances = (market: TribeMarket) => [
+    { id: market.tribe.id, distance: 0 },
+    ...market.allies.map((ally) => ({ id: ally.id, distance: 1 })),
+];
+
+/** "Liberland", "Liberland and Prospera", "Liberland, Prospera and Zuzalu". */
+export const listTribeNames = (tribes: Array<Pick<ActiveTribe, "name">>) =>
+    tribes.length > 1
+        ? `${tribes
+              .slice(0, -1)
+              .map((tribe) => tribe.name)
+              .join(", ")} and ${tribes[tribes.length - 1].name}`
+        : tribes.map((tribe) => tribe.name).join("");
+
 /** The search index can hold several entries for one record; each record is listed once. */
 const uniqueRecords = <TDoc extends MarketSearchDoc>(docs: TDoc[]) =>
     docs.filter(
@@ -23,17 +64,17 @@ const uniqueRecords = <TDoc extends MarketSearchDoc>(docs: TDoc[]) =>
             docs.findIndex((other) => other.id === doc.id && isSameServer(other.serverURL, doc.serverURL)) === index,
     );
 
-/** Without a tribe every result is in scope. Each part keeps the backends' ranking. */
-export const splitByTribe = <TDoc extends MarketSearchDoc>(
+/** Without a tribe every result is in scope; within one, its allies' results are its own. Each part keeps the backends' ranking. */
+export const splitByMarket = <TDoc extends MarketSearchDoc>(
     category: MarketSearchCategoryKey,
     docs: TDoc[],
-    tribe: ActiveTribe | undefined,
+    market: TribeMarket | undefined,
 ): MarketSearchSplit<TDoc> => {
     const records = uniqueRecords(docs);
-    return tribe
+    return market
         ? {
-              own: records.filter((doc) => isInTribe(category, doc, tribe)),
-              others: records.filter((doc) => !isInTribe(category, doc, tribe)),
+              own: records.filter((doc) => findMarketTribe(category, doc, market)),
+              others: records.filter((doc) => !findMarketTribe(category, doc, market)),
           }
         : { own: records, others: [] };
 };
@@ -72,7 +113,7 @@ export const marketSearchActions = () => [
         "@type": "SearchAction",
         name: "Search every category as JSON",
         description:
-            "The same search as plain JSON. Add tribe=<slug or exact name> to list that tribe's results first and other tribes' results separately.",
+            "The same search as plain JSON. Add tribe=<slug or exact name> to list that tribe's market (the tribe and its allied tribes) first and other tribes' results separately.",
         target: {
             "@type": "EntryPoint",
             urlTemplate: `${SITE_URL}/api/search?${MARKET_SEARCH_PARAM}={${MARKET_SEARCH_TERM_PLACEHOLDER}}&format=json`,

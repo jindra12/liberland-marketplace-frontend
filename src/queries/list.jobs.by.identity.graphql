@@ -1,7 +1,7 @@
-query ListJobsByIdentity($identityId: String!, $limit: Int = 50, $page: Int = 1, $sort: String = "-contentRankScore") {
+query ListJobsByIdentity($identityIds: [String!]!, $limit: Int = 50, $page: Int = 1, $sort: String = "-contentRankScore") {
     Jobs(
         draft: false
-        where: { AND: [{ companyIdentityId: { equals: $identityId } }, { _status: { equals: published } }] }
+        where: { AND: [{ companyIdentityId: { in: $identityIds } }, { _status: { equals: published } }] }
         limit: $limit
         page: $page
         sort: $sort

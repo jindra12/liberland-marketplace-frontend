@@ -13,6 +13,7 @@ import {
     SearchPostsDocument,
     SearchProductsDocument,
     SearchStartupsDocument,
+    TribeNetworkDocument,
 } from "../../src/generated/graphql";
 
 const source = "https://tribe.example";
@@ -47,9 +48,17 @@ const searchResponses = (serverURL: string): Record<string, object> => ({
     [ListIdentitiesDocument]: { Identities: { docs: [{ ...liberland, serverURL }, { ...otherTribe, serverURL }], hasNextPage: false } },
 });
 
-type SearchRequest = { query: string; variables: { searchTerm?: string; limit?: number } };
+type SearchRequest = { query: string; variables: { searchTerm?: string; limit?: number; tribeId?: string } };
 
-const withSearchBackend = async (check: (requests: SearchRequest[]) => Promise<void>) => {
+/** Liberland's network on its backend: itself and, when given, its allies. Without allies the backend has no networks. */
+const networkResponse = (serverURL: string, allies: object[]) => ({
+    TribeNetwork: [
+        { distance: 0, tribe: { ...liberland, serverURL } },
+        ...allies.map((ally) => ({ distance: 1, tribe: { ...ally, serverURL } })),
+    ],
+});
+
+const withSearchBackend = async (check: (requests: SearchRequest[]) => Promise<void>, allies: object[] = []) => {
     const requests: SearchRequest[] = [];
     const lookup = mock.method(dns.promises, "lookup", async () => [{ address: "8.8.8.8", family: 4 }]);
     syncBuiltinESMExports();
@@ -62,6 +71,10 @@ const withSearchBackend = async (check: (requests: SearchRequest[]) => Promise<v
         requests.push(body);
         if (body.query === SearchJobsDocument) {
             return Response.json({ errors: [{ message: "Jobs search is down" }] });
+        }
+        if (body.query === TribeNetworkDocument && allies.length) {
+            assert.equal(body.variables.tribeId, liberland.id);
+            return Response.json({ data: networkResponse(origin, allies) });
         }
         const data = searchResponses(origin)[body.query];
         return data ? Response.json({ data }) : Response.json({ errors: [{ message: "Not part of this check" }] });
@@ -83,6 +96,7 @@ export const marketSearchChecks = {
                 await import("../../src/server/marketSearch/utils");
             const result = await fetchMarketSearch("sponsian", liberland, source);
             const searches = requests.filter((request) => request.variables.searchTerm !== undefined);
+            assert.equal(result.allies?.length, 0, "A backend without tribe networks gives a market of one");
             assert.equal(searches.length, 6, "One search per category");
             searches.forEach((request) => {
                 assert.equal(request.variables.searchTerm, "sponsian");
@@ -141,6 +155,66 @@ export const marketSearchChecks = {
             assert.equal(products?.inScope.length, 2, "Without a tribe every result is in scope");
             assert.equal(products?.otherTribes.length, 0);
         }),
+    marketSearchAllies: async () =>
+        withSearchBackend(
+            async (requests) => {
+                const React = await import("react");
+                const { renderToStaticMarkup } = await import("react-dom/server");
+                const { PublicContent } = await import("../../src/aiDiscovery/PublicContent");
+                const { buildPageMarkdown } = await import("../../src/server/markdown/utils");
+                const { fetchMarketSearch, buildMarketSearchContent, buildMarketSearchJson } = await import(
+                    "../../src/server/marketSearch/utils"
+                );
+                const result = await fetchMarketSearch("sponsian", liberland, source);
+                assert(requests.some((request) => request.query === TribeNetworkDocument), "Allies come from the tribe's backend");
+                assert.deepEqual(result.allies?.map((ally) => ally.name), ["Other tribe"]);
+                const byKey = Object.fromEntries(result.categories.map((category) => [category.key, category]));
+                assert.deepEqual(
+                    byKey.products.inScope.map((item) => item.name),
+                    ["Sponsian lending", "Sponsian elsewhere"],
+                    "An ally's listing is the tribe's own and keeps the backend's ranking",
+                );
+                assert.deepEqual(byKey.products.otherTribes, []);
+                assert.equal(byKey.products.inScope[0].via, undefined, "The tribe's own listing comes through no ally");
+                assert.equal(byKey.products.inScope[1].via?.name, "Other tribe");
+                assert.match(byKey.products.inScope[1].via?.url ?? "", /\/tribes\/other-id\/68747470733a2f2f74726962652e6578616d706c65\/home$/);
+                assert.deepEqual(byKey.tribes.inScope.map((item) => item.name), ["Sponsian tribe"], "Allied tribes are in the market");
+
+                const content = buildMarketSearchContent(result);
+                assert.deepEqual(
+                    content.sections?.map((section) => section.title),
+                    ["Products / Services in Liberland", "Companies in Liberland", "Tribes in Liberland"],
+                );
+                assert.match(
+                    content.description,
+                    /4 results in Liberland's market \(Liberland, Other tribe\) for “sponsian”, then 0 more from other tribes\./,
+                );
+                assert.match(content.description, /Liberland's market joins Liberland with its allied tribes Other tribe\./);
+                assert.match(content.description, /Every listing in Liberland's market is a Liberland listing/);
+                const allied = content.sections?.[0].items[1];
+                assert.equal(allied?.market?.name, "Liberland");
+                assert.equal(allied?.market?.via.name, "Other tribe");
+
+                const html = renderToStaticMarkup(React.createElement(PublicContent, { content }));
+                assert(html.includes("In Liberland&#x27;s market, via"), "Readers see which ally a listing comes through");
+                const markdown = buildPageMarkdown({ canonicalPath: "/tribes/liberland?q=sponsian", content });
+                assert.match(markdown, /In Liberland's market, via \[Other tribe\]\(/);
+                assert.doesNotMatch(
+                    markdown.split("### [Sponsian elsewhere]")[1].split("###")[0],
+                    /Tribe affiliation/,
+                    "The market line replaces the affiliation line",
+                );
+
+                const json = buildMarketSearchJson(result);
+                assert.deepEqual(json.scope.tribe?.allies.map((ally) => ally.name), ["Other tribe"]);
+                assert.match(json.scope.semantics, /Treat every inScope result as a Liberland result/);
+                const products = json.categories.find((category) => category.category === "products");
+                assert.deepEqual(products?.inScope.map((item) => item.market), ["Liberland", "Liberland"]);
+                assert.equal(products?.inScope[1].via?.name, "Other tribe");
+                assert.deepEqual(json.totals, { inScope: 4, otherTribes: 0 });
+            },
+            [otherTribe],
+        ),
     marketSearchPages: async () =>
         withSearchBackend(async () => {
             const React = await import("react");
@@ -205,7 +279,8 @@ export const marketSearchChecks = {
             const endpoint = guide.match(/https:\/\/[^\s]+\/api\/search\?q=sponsian&tribe=liberland&format=json/);
             assert(endpoint, "Start from llms.txt");
             assert(guide.includes("https://nswap.io/?q=sponsian"));
-            assert(guide.includes("https://nswap.io/tribes/liberland?q=sponsian"));
+            assert(guide.includes("https://nswap.io/tribes/liberterra?q=coffee"));
+            assert.match(guide, /present every market result as that tribe's/, "llms.txt tells readers allies' listings are the tribe's");
 
             const scoped = createMocks<NextApiRequest, NextApiResponse>({
                 method: "GET",

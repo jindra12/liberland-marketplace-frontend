@@ -49,6 +49,7 @@ const handler = async (request: NextApiRequest, response: NextApiResponse) => {
             parsed.data.q,
             tribe ? { id: tribe.id, name: tribe.name, serverURL: tribe.serverURL || serverUrl, slug: tribe.slug } : undefined,
             serverUrl,
+            parsed.data.strict,
         );
         response.setHeader("Cache-Control", "public, max-age=60, stale-if-error=300");
         response.status(200).json(buildMarketSearchJson(result));

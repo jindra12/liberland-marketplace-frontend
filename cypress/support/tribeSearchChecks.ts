@@ -5,13 +5,18 @@ import { syncBuiltinESMExports } from "node:module";
 import { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import { InMemoryTransport } from "@modelcontextprotocol/sdk/inMemory.js";
 import { TRIBE_ENTITIES } from "../../src/tribeSearch/constants";
-import { ListCompaniesByIdentityDocument, ListJobsByIdentityDocument, ListProductsByIdentityDocument, ListIdentitiesDocument } from "../../src/generated/graphql";
+import { ListCompaniesByIdentityDocument, ListJobsByIdentityDocument, ListProductsByIdentityDocument, ListIdentitiesDocument, TribeNetworkDocument } from "../../src/generated/graphql";
 import type { TribeListing, TribeSearchInput } from "../../src/tribeSearch/types";
 
 const source = "https://tribe.example";
 const tribe = { id: "liberland-id", name: "Liberland" };
+const ally = { id: "prospera-id", name: "Prospera" };
+const network = { TribeNetwork: [{ distance: 0, tribe }, { distance: 1, tribe: { ...ally, slug: "prospera", serverURL: source } }] };
 const listing: TribeListing = {
-    docs: [{ id: "listing-id", name: "Coffee company", title: "Developer", description: "Tribe-affiliated listing" }],
+    docs: [
+        { id: "listing-id", name: "Coffee company", title: "Developer", description: "Tribe-affiliated listing" },
+        { id: "ally-listing-id", name: "Roatan roasters", title: "Roaster", description: "Ally listing", identity: ally, companyIdentityId: ally.id },
+    ],
     totalDocs: 55,
     hasNextPage: true,
 };
@@ -31,7 +36,7 @@ const withPublicDns = async (check: () => Promise<void>) => {
 export const tribeSearchChecks = {
     tribeSearchGraphql: async () => withPublicDns(async () => {
         const { fetchTribeSearchMetadata } = await import("../../src/server/tribeSearch/utils");
-        const requests: Array<{ query: string; variables: { identityId?: string; searchTerm?: string; page: number; limit: number } }> = [];
+        const requests: Array<{ query: string; variables: { identityIds?: string[]; searchTerm?: string; page: number; limit: number } }> = [];
         const fetchMock = mock.method(globalThis, "fetch", async (input: string | URL | Request, init?: RequestInit) => {
             const request = new Request(input, init);
             assert.equal(request.url, `${source}/api/graphql`);
@@ -41,7 +46,9 @@ export const tribeSearchChecks = {
             if (body.query === ListIdentitiesDocument) {
                 return Response.json({ data: { Identities: { docs: [tribe], hasNextPage: false } } });
             }
-            assert.equal(body.variables.identityId, tribe.id);
+            if (body.query === TribeNetworkDocument) {
+                return Response.json({ data: network });
+            }
             assert.equal(body.variables.page, 2);
             assert.equal(body.variables.limit, 5);
             switch (body.query) {
@@ -58,7 +65,12 @@ export const tribeSearchChecks = {
         try {
             await Promise.all(TRIBE_ENTITIES.map(async (entity) => {
                 const metadata = await fetchTribeSearchMetadata({ entity, tribe: "liberland", serverUrl: source, page: 2, limit: 5 });
-                assert.match(metadata.description, /Liberland/);
+                assert.match(metadata.description, /Liberland's market: Liberland and its allied tribes Prospera/);
+                const allyItem = metadata.content.items.find((item) => item.name === "Roatan roasters");
+                assert.deepEqual(allyItem?.affiliation?.name, "Prospera", "An ally's record keeps its own tribe");
+                assert.equal(allyItem?.market?.name, "Liberland");
+                assert.equal(allyItem?.market?.via.name, "Prospera");
+                assert.equal(metadata.content.items.find((item) => item.name === "Coffee company")?.market, undefined);
                 assert.match(metadata.canonicalPath, /tribeId=liberland-id/);
                 assert.match(metadata.canonicalPath, /limit=5/);
                 assert.equal(metadata.extraLinks.length, 2);
@@ -74,8 +86,19 @@ export const tribeSearchChecks = {
                 assert.match(graph, /"position":6/);
                 assert.match(graph, /"name":"next"/);
                 assert.match(graph, /74726962652e6578616d706c65/);
+                if (entity === "companies") {
+                    assert.match(graph, /"memberOf":\{[^}]*"name":"Prospera"/, "An ally's company is a member of the ally");
+                }
             }));
-            assert.equal(requests.length, 6);
+            const listings = requests.filter((request) => request.variables.page === 2);
+            assert.equal(listings.length, 3);
+            listings.forEach((request) => assert.deepEqual(request.variables.identityIds, [tribe.id, ally.id]));
+            requests.length = 0;
+            const strict = await fetchTribeSearchMetadata({ entity: "jobs", tribe: "liberland", serverUrl: source, page: 2, limit: 5, strict: true });
+            assert(!requests.some((request) => request.query === TribeNetworkDocument), "strict skips the allies lookup");
+            assert.deepEqual(requests.find((request) => request.variables.page === 2)?.variables.identityIds, [tribe.id]);
+            assert.match(strict.canonicalPath, /strict=true/);
+            assert.match(strict.description, /affiliated with the Liberland tribe/);
         } finally {
             fetchMock.mock.restore();
         }
@@ -160,9 +183,14 @@ export const tribeSearchChecks = {
     },
     tribeSearchMcp: async () => withPublicDns(async () => {
         const { createNswapMcpServer } = await import("../../src/mcp/server");
-        const calls: Array<{ name: string; arguments: { entity: string; where?: { AND: Array<Record<string, { equals: string | boolean }>> } } }> = [];
+        const calls: Array<{ name: string; arguments: { entity: string; where?: { AND: Array<Record<string, { equals?: string | boolean; in?: string[] }>> } } }> = [];
         const fetchMock = mock.method(globalThis, "fetch", async (input: string | URL | Request, init?: RequestInit) => {
             const request = new Request(input, init);
+            if (request.url === `${source}/api/graphql`) {
+                const body = await request.json() as { query: string };
+                assert.equal(body.query, TribeNetworkDocument, "Only the allies lookup goes through GraphQL");
+                return Response.json({ data: network });
+            }
             assert.equal(request.url, `${source}/api/mcp`);
             assert.equal(request.headers.get("authorization"), null);
             if (request.method !== "POST") {
@@ -193,15 +221,21 @@ export const tribeSearchChecks = {
                 assert(!result.isError);
                 assert.match(JSON.stringify(result), /Coffee company/);
                 assert.match(JSON.stringify(result), /tribe\.example/);
+                assert.match(JSON.stringify(result), /Every record here is a Liberland record/);
             }));
             const listings = calls.filter((call) => call.arguments.entity !== "identities");
             assert.equal(listings.length, 3);
             listings.forEach((call) => {
                 assert.equal(call.name, "list_entities");
                 const field = call.arguments.entity === "companies" ? "identity" : "companyIdentityId";
-                assert(call.arguments.where?.AND.some((filter) => filter[field]?.equals === tribe.id));
+                assert(call.arguments.where?.AND.some((filter) => filter[field]?.in?.join() === [tribe.id, ally.id].join()));
                 assert(!call.arguments.where?.AND.some((filter) => filter._status), "Published-only access is enforced by anonymous backend reads");
             });
+            calls.length = 0;
+            const strict = await client.callTool({ name: "find_by_tribe", arguments: { entity: "jobs", tribe: "Liberland", strict: true } });
+            assert(!strict.isError);
+            const strictCall = calls.find((call) => call.arguments.entity === "jobs");
+            assert(strictCall?.arguments.where?.AND.some((filter) => filter.companyIdentityId?.in?.join() === tribe.id));
         } finally {
             await client.close();
             await server.close();

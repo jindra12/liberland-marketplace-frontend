@@ -9,4 +9,9 @@ export const marketSearchRequestSchema = z.object({
     /** Another public HTTPS backend to search instead of the default one. */
     serverUrl: z.string().url().optional(),
     format: z.enum(["json"]).optional(),
+    /** `strict=true` leaves out the tribe's allies. */
+    strict: z
+        .enum(["true", "false"])
+        .optional()
+        .transform((value) => value === "true"),
 });

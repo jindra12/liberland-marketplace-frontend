@@ -2907,6 +2907,23 @@ export type AdminInvitationsUpdateDocAccess = {
   where?: Maybe<Scalars['JSONObject']['output']>;
 };
 
+export type AiRepostOutcome = {
+  __typename?: 'AiRepostOutcome';
+  companyId: Scalars['String']['output'];
+  postId?: Maybe<Scalars['String']['output']>;
+  reason?: Maybe<Scalars['String']['output']>;
+  status: Scalars['String']['output'];
+  url: Scalars['String']['output'];
+};
+
+export type AiRepostSubmission = {
+  companyId: Scalars['String']['input'];
+  description: Scalars['String']['input'];
+  publishedAt?: InputMaybe<Scalars['String']['input']>;
+  title: Scalars['String']['input'];
+  url: Scalars['String']['input'];
+};
+
 export type AnalyticsTrackIdentifiers = {
   __typename?: 'AnalyticsTrackIdentifiers';
   distinctId: Scalars['String']['output'];
@@ -27188,6 +27205,7 @@ export type Mutation = {
   joinStartup: StartupMembershipResult;
   leaveStartup: StartupMembershipResult;
   logoutUser?: Maybe<Scalars['String']['output']>;
+  publishAiReposts: Array<AiRepostOutcome>;
   reconcileVentureDeploymentRecovery?: Maybe<VentureDeploymentRecoveryRecord>;
   refreshTokenUser?: Maybe<UsersRefreshedUser>;
   restoreVersionCompany?: Maybe<Company>;
@@ -28224,6 +28242,12 @@ export type MutationLeaveStartupArgs = {
 
 export type MutationLogoutUserArgs = {
   allSessions?: InputMaybe<Scalars['Boolean']['input']>;
+};
+
+
+export type MutationPublishAiRepostsArgs = {
+  items: Array<AiRepostSubmission>;
+  maxAgeDays?: InputMaybe<Scalars['Int']['input']>;
 };
 
 
@@ -77848,7 +77872,7 @@ export type CompanyByIdQueryVariables = Exact<{
 export type CompanyByIdQuery = { __typename?: 'Query', Company?: { __typename?: 'Company', id: string, isSubscribed?: boolean | null, serverURL?: string | null, name?: string | null, acceptThirdwebDonations?: boolean | null, acceptThirdwebPayments?: boolean | null, canAcceptThirdwebDonations?: boolean | null, verification?: Company_Verification | null, isPrivate?: boolean | null, _status?: Company__Status | null, description?: string | null, likeCount?: number | null, website?: string | null, phone?: string | null, email?: any | null, cryptoAddresses?: { __typename?: 'Company_CryptoAddresses', chain?: Company_CryptoAddresses_Chain | null, address?: string | null } | null, allowedIdentities?: Array<{ __typename?: 'Identity', id: string, serverURL?: string | null, name: string, description?: string | null }> | null, disallowedIdentities?: Array<{ __typename?: 'Identity', id: string, serverURL?: string | null, name: string, description?: string | null }> | null, createdBy?: { __typename?: 'User', id: string } | null, identity?: { __typename?: 'Identity', id: string, serverURL?: string | null, name: string, description?: string | null, website?: string | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null } | null } | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null } | null, gallery?: Array<{ __typename?: 'Media', id: string, url?: string | null, thumbnailURL?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null }> | null } | null };
 
 export type ListCompaniesByIdentityQueryVariables = Exact<{
-  identityId: Scalars['JSON']['input'];
+  identityIds: Array<Scalars['JSON']['input']> | Scalars['JSON']['input'];
   page?: InputMaybe<Scalars['Int']['input']>;
   limit?: InputMaybe<Scalars['Int']['input']>;
   sort?: InputMaybe<Scalars['String']['input']>;
@@ -78221,7 +78245,7 @@ export type ListCommentsByTargetQueryVariables = Exact<{
 export type ListCommentsByTargetQuery = { __typename?: 'Query', Comments?: { __typename?: 'Comments', totalDocs: number, hasNextPage: boolean, nextPage?: number | null, docs: Array<{ __typename?: 'Comment', id: string, content: string, serverUrl?: string | null, replyPostRelationTo?: string | null, replyPostValue?: string | null, createdAt?: any | null, updatedAt?: any | null, likeCount?: number | null, hasLiked?: boolean | null, replyCount?: number | null, createdBy?: { __typename?: 'User', id: string, name: string, email: string } | null, company?: { __typename?: 'Company', id: string, serverURL?: string | null, name?: string | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null } | null } | null, replyPost?: { __typename?: 'Comment_ReplyPost_Relationship', relationTo?: Comment_ReplyPost_RelationTo | null } | null }> } | null };
 
 export type ListJobsByIdentityQueryVariables = Exact<{
-  identityId: Scalars['String']['input'];
+  identityIds: Array<Scalars['String']['input']> | Scalars['String']['input'];
   limit?: InputMaybe<Scalars['Int']['input']>;
   page?: InputMaybe<Scalars['Int']['input']>;
   sort?: InputMaybe<Scalars['String']['input']>;
@@ -78231,7 +78255,7 @@ export type ListJobsByIdentityQueryVariables = Exact<{
 export type ListJobsByIdentityQuery = { __typename?: 'Query', Jobs?: { __typename?: 'Jobs', totalDocs: number, hasNextPage: boolean, nextPage?: number | null, docs: Array<{ __typename?: 'Job', id: string, isSubscribed?: boolean | null, serverURL?: string | null, title?: string | null, description?: string | null, hasLiked?: boolean | null, likeCount?: number | null, companyIdentityId?: string | null, positions?: number | null, isActive?: boolean | null, applyUrl?: string | null, location?: string | null, employmentType?: Job_EmploymentType | null, postedAt?: any | null, _status?: Job__Status | null, bounty?: { __typename?: 'Job_Bounty', amount?: number | null, currency?: Job_Bounty_Currency | null } | null, allowedIdentities?: Array<{ __typename?: 'Identity', id: string, serverURL?: string | null, name: string, description?: string | null }> | null, disallowedIdentities?: Array<{ __typename?: 'Identity', id: string, serverURL?: string | null, name: string, description?: string | null }> | null, company?: { __typename?: 'Company', id: string, serverURL?: string | null, name?: string | null, description?: string | null, cryptoAddresses?: { __typename?: 'Company_CryptoAddresses', chain?: Company_CryptoAddresses_Chain | null, address?: string | null } | null, allowedIdentities?: Array<{ __typename?: 'Identity', id: string, serverURL?: string | null, name: string, description?: string | null }> | null, disallowedIdentities?: Array<{ __typename?: 'Identity', id: string, serverURL?: string | null, name: string, description?: string | null }> | null, identity?: { __typename?: 'Identity', id: string, serverURL?: string | null, name: string, description?: string | null } | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null } | null } | null, salaryRange?: { __typename?: 'Job_SalaryRange', min?: number | null, max?: number | null, currency?: Job_SalaryRange_Currency | null } | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null } | null }> } | null };
 
 export type ListProductsByIdentityQueryVariables = Exact<{
-  identityId: Scalars['String']['input'];
+  identityIds: Array<Scalars['String']['input']> | Scalars['String']['input'];
   limit?: InputMaybe<Scalars['Int']['input']>;
   page?: InputMaybe<Scalars['Int']['input']>;
   sort?: InputMaybe<Scalars['String']['input']>;
@@ -78663,7 +78687,7 @@ export type StartupByIdQueryVariables = Exact<{
 export type StartupByIdQuery = { __typename?: 'Query', Startup?: { __typename?: 'Startup', id: string, isSubscribed?: boolean | null, serverURL?: string | null, title?: string | null, _status?: Startup__Status | null, description?: string | null, likeCount?: number | null, stage?: Startup_Stage | null, lookingFor?: Array<Startup_LookingFor> | null, alreadyHave?: Array<Startup_AlreadyHave> | null, createdAt?: any | null, updatedAt?: any | null, contractDeployments?: Array<{ __typename?: 'Startup_ContractDeployments', id?: string | null, chain?: Startup_ContractDeployments_Chain | null, network?: string | null, chainId?: string | null, deployedAt?: any | null, deploymentBlock?: number | null, tokenName?: string | null, tokenSymbol?: string | null, tokenDecimals?: number | null, initialSupply?: string | null, deployerWalletAddress?: string | null, poolManagerAddress?: string | null, positionManagerAddress?: string | null, permit2Address?: string | null, forwarderAddress?: string | null, timelockAddress?: string | null, timelockImplementationAddress?: string | null, exchangePoolAddress?: string | null, exchangePoolId?: string | null, tokenAddress?: string | null, swapRouterAddress?: string | null, rewardTokenAddress?: string | null, daoAddress?: string | null, tokenImplementationAddress?: string | null, swapRouterImplementationAddress?: string | null, rewardTokenImplementationAddress?: string | null, daoImplementationAddress?: string | null }> | null, fundsNeeded?: { __typename?: 'Startup_FundsNeeded', amount?: number | null, currency?: Startup_FundsNeeded_Currency | null } | null, company?: { __typename?: 'Company', id: string, serverURL?: string | null, name?: string | null, email?: any | null, cryptoAddresses?: { __typename?: 'Company_CryptoAddresses', chain?: Company_CryptoAddresses_Chain | null, address?: string | null } | null } | null, createdBy?: { __typename?: 'User', id: string } | null, identity?: { __typename?: 'Identity', id: string, serverURL?: string | null, name: string, description?: string | null, website?: string | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null } | null } | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null } | null, involvedUsers?: Array<{ __typename?: 'User', id: string, name: string, email: string }> | null } | null };
 
 export type ListStartupsByIdentityQueryVariables = Exact<{
-  identityId: Scalars['JSON']['input'];
+  identityIds: Array<Scalars['JSON']['input']> | Scalars['JSON']['input'];
   page?: InputMaybe<Scalars['Int']['input']>;
   limit?: InputMaybe<Scalars['Int']['input']>;
   sort?: InputMaybe<Scalars['String']['input']>;
@@ -79821,10 +79845,10 @@ useCompanyByIdQuery.getKey = (variables: CompanyByIdQueryVariables) => ['Company
 useCompanyByIdQuery.fetcher = (variables: CompanyByIdQueryVariables, options?: RequestInit['headers']) => gqlFetcher<CompanyByIdQuery, CompanyByIdQueryVariables>(CompanyByIdDocument, variables, options);
 
 export const ListCompaniesByIdentityDocument = `
-    query ListCompaniesByIdentity($identityId: JSON!, $page: Int = 1, $limit: Int = 20, $sort: String = "-contentRankScore") {
+    query ListCompaniesByIdentity($identityIds: [JSON!]!, $page: Int = 1, $limit: Int = 20, $sort: String = "-contentRankScore") {
   Companies(
     draft: false
-    where: {AND: [{identity: {equals: $identityId}}, {_status: {equals: published}}, {isPrivate: {equals: false}}]}
+    where: {AND: [{identity: {in: $identityIds}}, {_status: {equals: published}}, {isPrivate: {equals: false}}]}
     page: $page
     limit: $limit
     sort: $sort
@@ -82221,10 +82245,10 @@ useListCommentsByTargetQuery.getKey = (variables: ListCommentsByTargetQueryVaria
 useListCommentsByTargetQuery.fetcher = (variables: ListCommentsByTargetQueryVariables, options?: RequestInit['headers']) => gqlFetcher<ListCommentsByTargetQuery, ListCommentsByTargetQueryVariables>(ListCommentsByTargetDocument, variables, options);
 
 export const ListJobsByIdentityDocument = `
-    query ListJobsByIdentity($identityId: String!, $limit: Int = 50, $page: Int = 1, $sort: String = "-contentRankScore") {
+    query ListJobsByIdentity($identityIds: [String!]!, $limit: Int = 50, $page: Int = 1, $sort: String = "-contentRankScore") {
   Jobs(
     draft: false
-    where: {AND: [{companyIdentityId: {equals: $identityId}}, {_status: {equals: published}}]}
+    where: {AND: [{companyIdentityId: {in: $identityIds}}, {_status: {equals: published}}]}
     limit: $limit
     page: $page
     sort: $sort
@@ -82342,10 +82366,10 @@ useListJobsByIdentityQuery.getKey = (variables: ListJobsByIdentityQueryVariables
 useListJobsByIdentityQuery.fetcher = (variables: ListJobsByIdentityQueryVariables, options?: RequestInit['headers']) => gqlFetcher<ListJobsByIdentityQuery, ListJobsByIdentityQueryVariables>(ListJobsByIdentityDocument, variables, options);
 
 export const ListProductsByIdentityDocument = `
-    query ListProductsByIdentity($identityId: String!, $limit: Int = 50, $page: Int = 1, $sort: String = "-contentRankScore") {
+    query ListProductsByIdentity($identityIds: [String!]!, $limit: Int = 50, $page: Int = 1, $sort: String = "-contentRankScore") {
   Products(
     draft: false
-    where: {AND: [{companyIdentityId: {equals: $identityId}}, {_status: {equals: published}}]}
+    where: {AND: [{companyIdentityId: {in: $identityIds}}, {_status: {equals: published}}]}
     limit: $limit
     page: $page
     sort: $sort
@@ -86166,10 +86190,10 @@ useStartupByIdQuery.getKey = (variables: StartupByIdQueryVariables) => ['Startup
 useStartupByIdQuery.fetcher = (variables: StartupByIdQueryVariables, options?: RequestInit['headers']) => gqlFetcher<StartupByIdQuery, StartupByIdQueryVariables>(StartupByIdDocument, variables, options);
 
 export const ListStartupsByIdentityDocument = `
-    query ListStartupsByIdentity($identityId: JSON!, $page: Int = 1, $limit: Int = 20, $sort: String = "-contentRankScore") {
+    query ListStartupsByIdentity($identityIds: [JSON!]!, $page: Int = 1, $limit: Int = 20, $sort: String = "-contentRankScore") {
   Startups(
     draft: false
-    where: {AND: [{identity: {equals: $identityId}}, {_status: {equals: published}}]}
+    where: {AND: [{identity: {in: $identityIds}}, {_status: {equals: published}}]}
     page: $page
     limit: $limit
     sort: $sort

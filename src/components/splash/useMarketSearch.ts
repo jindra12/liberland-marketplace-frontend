@@ -4,7 +4,7 @@ import { useSearchParams } from "react-router-dom";
 
 import { MARKET_SEARCH_LIMIT, MARKET_SEARCH_PARAM } from "../../marketSearch/constants";
 import type { MarketSearchSplit } from "../../marketSearch/types";
-import { splitByTribe } from "../../marketSearch/utils";
+import { splitByMarket } from "../../marketSearch/utils";
 import {
     useSearchCompaniesQuery,
     useSearchIdentitiesQuery,
@@ -22,15 +22,18 @@ import {
     mapSearchStartups,
 } from "../search/utils";
 import type { ActiveTribe } from "../tribeContext/types";
+import { useTribeMarket } from "../tribeContext/useTribeMarket";
 
 import type { MarketAccordionModel, MarketSectionData } from "./types";
 
 export type MarketSearchModel = Omit<MarketAccordionModel, "hasSyndication" | "showBrowseAll">;
 
-/** Inside a tribe, `others` holds every other tribe's matches, shown after the tribe's own. */
+/** Inside a tribe, `own` holds its market's matches (its allies' included) and `others` every other tribe's. */
 export type MarketSearchGroups = {
     own: MarketSearchModel;
     others: MarketSearchModel | undefined;
+    /** The tribes whose listings count as the tribe's own. */
+    allies: ActiveTribe[];
 };
 
 type SearchPart = keyof MarketSearchSplit<unknown>;
@@ -59,19 +62,22 @@ export const useMarketSearchTerm = () => {
 const toSection = <TDoc>(
     items: TDoc[],
     query: { isLoading: boolean; error?: Error | null; refetch: () => unknown },
+    isMarketLoading: boolean,
 ): MarketSectionData<TDoc> => ({
     items,
-    isLoading: query.isLoading,
+    isLoading: query.isLoading || isMarketLoading,
     error: query.error,
     refetch: () => {
         query.refetch();
     },
 });
 
-/** Runs every category's search across the enabled backends at once; inside a tribe, splits off its own results. */
+/** Runs every category's search across the enabled backends at once; inside a tribe, splits off its market's results. */
 export const useMarketSearch = (term: string, tribe: ActiveTribe | undefined): MarketSearchGroups => {
     const variables = { searchTerm: term, page: 1, limit: MARKET_SEARCH_LIMIT };
     const options = { enabled: term.length > 0 };
+    // Allies are listed on the tribe's own backend; until they load, results wait rather than jump between groups.
+    const { market, isLoading: isMarketLoading } = useTribeMarket(tribe, term.length > 0);
     const products = useSearchProductsQuery(variables, options);
     const companies = useSearchCompaniesQuery(variables, options);
     const jobs = useSearchJobsQuery(variables, options);
@@ -80,21 +86,21 @@ export const useMarketSearch = (term: string, tribe: ActiveTribe | undefined): M
     const posts = useSearchPostsQuery(variables, options);
 
     const split = {
-        products: splitByTribe("products", mapSearchProducts(products.data?.Searches?.docs), tribe),
-        companies: splitByTribe("companies", mapSearchCompanies(companies.data?.Searches?.docs), tribe),
-        jobs: splitByTribe("jobs", mapSearchJobs(jobs.data?.Searches?.docs), tribe),
-        ventures: splitByTribe("ventures", mapSearchStartups(ventures.data?.Searches?.docs), tribe),
-        tribes: splitByTribe("tribes", mapSearchIdentities(tribes.data?.Searches?.docs), tribe),
-        posts: splitByTribe("posts", mapSearchPosts(posts.data?.Searches?.docs), tribe),
+        products: splitByMarket("products", mapSearchProducts(products.data?.Searches?.docs), market),
+        companies: splitByMarket("companies", mapSearchCompanies(companies.data?.Searches?.docs), market),
+        jobs: splitByMarket("jobs", mapSearchJobs(jobs.data?.Searches?.docs), market),
+        ventures: splitByMarket("ventures", mapSearchStartups(ventures.data?.Searches?.docs), market),
+        tribes: splitByMarket("tribes", mapSearchIdentities(tribes.data?.Searches?.docs), market),
+        posts: splitByMarket("posts", mapSearchPosts(posts.data?.Searches?.docs), market),
     };
     const buildModel = (part: SearchPart): MarketSearchModel => ({
-        products: toSection(split.products[part], products),
-        companies: toSection(split.companies[part], companies),
-        jobs: toSection(split.jobs[part], jobs),
-        ventures: toSection(split.ventures[part], ventures),
-        tribes: toSection(split.tribes[part], tribes),
+        products: toSection(split.products[part], products, isMarketLoading),
+        companies: toSection(split.companies[part], companies, isMarketLoading),
+        jobs: toSection(split.jobs[part], jobs, isMarketLoading),
+        ventures: toSection(split.ventures[part], ventures, isMarketLoading),
+        tribes: toSection(split.tribes[part], tribes, isMarketLoading),
         posts: {
-            ...toSection(split.posts[part], posts),
+            ...toSection(split.posts[part], posts, isMarketLoading),
             hasMore: false,
             loadMore: () => undefined,
             refetch: () => {
@@ -103,5 +109,9 @@ export const useMarketSearch = (term: string, tribe: ActiveTribe | undefined): M
         },
     });
 
-    return { own: buildModel("own"), others: tribe ? buildModel("others") : undefined };
+    return {
+        own: buildModel("own"),
+        others: tribe ? buildModel("others") : undefined,
+        allies: market?.allies ?? [],
+    };
 };

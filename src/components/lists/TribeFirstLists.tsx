@@ -1,5 +1,7 @@
 import * as React from "react";
 
+import type { TribeMarket } from "../../marketSearch/types";
+import { getMarketDistances } from "../../marketSearch/utils";
 import {
     useListCompaniesQuery,
     useListJobsQuery,
@@ -21,6 +23,7 @@ import {
     useTribeFirstFeed,
     useTribeFirstPages,
 } from "../tribeContext/useTribeFirstFeed";
+import { useTribeMarket } from "../tribeContext/useTribeMarket";
 import { getRankedDocs } from "../tribeHome/utils";
 
 import { CompanyListInternal } from "./CompanyListInternal";
@@ -34,8 +37,9 @@ type TribeFirstListProps = {
     tribe: ActiveTribe;
 };
 
-const getOwnVariables = (tribe: ActiveTribe, page: number) => ({
-    tribes: [{ id: tribe.id, distance: 0 }],
+/** The tribe's own feed is its market's: its listings and its allies', ranked together. */
+const getOwnVariables = (tribe: ActiveTribe, market: TribeMarket | undefined, page: number) => ({
+    tribes: market ? getMarketDistances(market) : [{ id: tribe.id, distance: 0 }],
     page,
     limit: TRIBE_FIRST_PAGE_SIZE,
     url: tribe.serverURL,
@@ -69,14 +73,19 @@ const getCompanyIdentity = (item: { company?: { identity?: { id: string } | null
 
 export const TribeFirstCompanyList: React.FunctionComponent<TribeFirstListProps> = ({ tribe }) => {
     const pages = useTribeFirstPages("companies", tribe);
-    const ownQuery = useTribeCompaniesQuery(getOwnVariables(tribe, pages.own.page));
+    const { market, isLoading: isMarketLoading } = useTribeMarket(tribe);
+    const ownQuery = useTribeCompaniesQuery(getOwnVariables(tribe, market, pages.own.page), {
+        enabled: !isMarketLoading,
+    });
     const ownHasNextPage = Boolean(ownQuery.data?.TribeCompanies?.hasNextPage);
     const othersQuery = useListCompaniesQuery(
         { limit: TRIBE_FIRST_PAGE_SIZE, page: pages.others.page },
-        { enabled: isTribeFeedDone(ownQuery, ownHasNextPage) },
+        { enabled: !isMarketLoading && isTribeFeedDone(ownQuery, ownHasNextPage) },
     );
     const feed = useTribeFirstFeed({
         tribe,
+        market,
+        isMarketLoading,
         pages,
         own: { docs: getRankedDocs(ownQuery.data?.TribeCompanies?.docs), hasNextPage: ownHasNextPage, query: ownQuery },
         others: {
@@ -110,14 +119,19 @@ export const TribeFirstCompanyList: React.FunctionComponent<TribeFirstListProps>
 
 export const TribeFirstJobList: React.FunctionComponent<TribeFirstListProps> = ({ tribe }) => {
     const pages = useTribeFirstPages("jobs", tribe);
-    const ownQuery = useTribeJobsQuery(getOwnVariables(tribe, pages.own.page));
+    const { market, isLoading: isMarketLoading } = useTribeMarket(tribe);
+    const ownQuery = useTribeJobsQuery(getOwnVariables(tribe, market, pages.own.page), {
+        enabled: !isMarketLoading,
+    });
     const ownHasNextPage = Boolean(ownQuery.data?.TribeJobs?.hasNextPage);
     const othersQuery = useListJobsQuery(
         { limit: TRIBE_FIRST_PAGE_SIZE, page: pages.others.page },
-        { enabled: isTribeFeedDone(ownQuery, ownHasNextPage) },
+        { enabled: !isMarketLoading && isTribeFeedDone(ownQuery, ownHasNextPage) },
     );
     const feed = useTribeFirstFeed({
         tribe,
+        market,
+        isMarketLoading,
         pages,
         own: { docs: getRankedDocs(ownQuery.data?.TribeJobs?.docs), hasNextPage: ownHasNextPage, query: ownQuery },
         others: {
@@ -146,14 +160,19 @@ export const TribeFirstJobList: React.FunctionComponent<TribeFirstListProps> = (
 
 export const TribeFirstProductList: React.FunctionComponent<TribeFirstListProps> = ({ tribe }) => {
     const pages = useTribeFirstPages("products", tribe);
-    const ownQuery = useTribeProductsQuery(getOwnVariables(tribe, pages.own.page));
+    const { market, isLoading: isMarketLoading } = useTribeMarket(tribe);
+    const ownQuery = useTribeProductsQuery(getOwnVariables(tribe, market, pages.own.page), {
+        enabled: !isMarketLoading,
+    });
     const ownHasNextPage = Boolean(ownQuery.data?.TribeProducts?.hasNextPage);
     const othersQuery = useListProductsQuery(
         { limit: TRIBE_FIRST_PAGE_SIZE, page: pages.others.page },
-        { enabled: isTribeFeedDone(ownQuery, ownHasNextPage) },
+        { enabled: !isMarketLoading && isTribeFeedDone(ownQuery, ownHasNextPage) },
     );
     const feed = useTribeFirstFeed({
         tribe,
+        market,
+        isMarketLoading,
         pages,
         own: { docs: getRankedDocs(ownQuery.data?.TribeProducts?.docs), hasNextPage: ownHasNextPage, query: ownQuery },
         others: {
@@ -196,14 +215,19 @@ export const TribeFirstProductList: React.FunctionComponent<TribeFirstListProps>
 
 export const TribeFirstStartupList: React.FunctionComponent<TribeFirstListProps> = ({ tribe }) => {
     const pages = useTribeFirstPages("ventures", tribe);
-    const ownQuery = useTribeStartupsQuery(getOwnVariables(tribe, pages.own.page));
+    const { market, isLoading: isMarketLoading } = useTribeMarket(tribe);
+    const ownQuery = useTribeStartupsQuery(getOwnVariables(tribe, market, pages.own.page), {
+        enabled: !isMarketLoading,
+    });
     const ownHasNextPage = Boolean(ownQuery.data?.TribeStartups?.hasNextPage);
     const othersQuery = useListStartupsQuery(
         { limit: TRIBE_FIRST_PAGE_SIZE, page: pages.others.page },
-        { enabled: isTribeFeedDone(ownQuery, ownHasNextPage) },
+        { enabled: !isMarketLoading && isTribeFeedDone(ownQuery, ownHasNextPage) },
     );
     const feed = useTribeFirstFeed({
         tribe,
+        market,
+        isMarketLoading,
         pages,
         own: { docs: getRankedDocs(ownQuery.data?.TribeStartups?.docs), hasNextPage: ownHasNextPage, query: ownQuery },
         others: {
@@ -237,14 +261,19 @@ export const TribeFirstStartupList: React.FunctionComponent<TribeFirstListProps>
 
 export const TribeFirstPostList: React.FunctionComponent<TribeFirstListProps> = ({ tribe }) => {
     const pages = useTribeFirstPages("posts", tribe);
-    const ownQuery = useTribePostsQuery(getOwnVariables(tribe, pages.own.page));
+    const { market, isLoading: isMarketLoading } = useTribeMarket(tribe);
+    const ownQuery = useTribePostsQuery(getOwnVariables(tribe, market, pages.own.page), {
+        enabled: !isMarketLoading,
+    });
     const ownHasNextPage = Boolean(ownQuery.data?.TribePosts?.hasNextPage);
     const othersQuery = useListPostsQuery(
         { limit: TRIBE_FIRST_PAGE_SIZE, page: pages.others.page },
-        { enabled: isTribeFeedDone(ownQuery, ownHasNextPage) },
+        { enabled: !isMarketLoading && isTribeFeedDone(ownQuery, ownHasNextPage) },
     );
     const feed = useTribeFirstFeed({
         tribe,
+        market,
+        isMarketLoading,
         pages,
         own: { docs: getRankedDocs(ownQuery.data?.TribePosts?.docs), hasNextPage: ownHasNextPage, query: ownQuery },
         others: {

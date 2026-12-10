@@ -3,6 +3,8 @@ export type PublicPageItem = {
     description: string;
     url: string;
     affiliation?: { name: string; url: string };
+    /** A listing that belongs to a tribe's market through one of the tribe's allies. */
+    market?: { name: string; via: { name: string; url: string } };
     website?: string;
     services?: Array<{ name: string; description: string; url: string }>;
 };

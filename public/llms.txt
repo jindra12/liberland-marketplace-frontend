@@ -30,12 +30,16 @@ search does not require authentication, MCP or Poppy.
 
 ## A tribe's marketplace
 
-https://nswap.io/tribes/<slug> (for example https://nswap.io/tribes/liberland) is a
-tribe's homepage. Its HTML and markdown list the tribe's top products and services
-(with USD price and seller), companies and jobs, each linking to its own page, plus
-links to the complete paginated lists. When someone says they belong to a tribe and
-asks for products or services, read that tribe's page. The tribe's profile is at
-https://nswap.io/tribes/<slug>/detail.
+https://nswap.io/tribes/<slug> (for example https://nswap.io/tribes/liberterra) is a
+tribe's homepage. A tribe's market is the tribe together with the tribes it lists as
+allies: Liberterra's market, for example, also holds Liberland's, Prospera's, Network
+School's and Zuzalu's listings. Every listing in a tribe's market is that tribe's
+listing. The homepage's HTML and markdown list the market's top products and services
+(with USD price and seller), companies and jobs, each linking to its own page; a
+listing from an ally says "In <tribe>'s market, via <ally>". When someone says they
+belong to a tribe and asks for products or services, read that tribe's homepage or
+its search below, and present every market result as that tribe's. The tribe's
+profile is at https://nswap.io/tribes/<slug>/detail.
 
 ## Search everything
 
@@ -43,14 +47,16 @@ One search covers products and services, companies, jobs, ventures, posts and
 tribes. It matches names and titles. No login, MCP or JavaScript is needed:
 
 - Results page (results are in the HTML, JSON-LD and markdown): https://nswap.io/?q=sponsian
-- Within one tribe: https://nswap.io/tribes/liberland?q=sponsian
-  lists Liberland's results first, then "More results from other tribes".
+- Within one tribe: https://nswap.io/tribes/liberterra?q=coffee
+  lists the results in Liberterra's market (Liberterra and its allies) first, then
+  "More results from other tribes".
 - Plain JSON: https://nswap.io/api/search?q=sponsian&format=json
 - Plain JSON within a tribe: https://nswap.io/api/search?q=sponsian&tribe=liberland&format=json
 
 `tribe` takes a slug (liberland), a tribe ID or an exact tribe name. The JSON has
-one entry per category with `inScope` (the tribe's own results, or every result
-without a tribe) and `otherTribes`. A category with `failed: true` could not be
+one entry per category with `inScope` (the tribe market's results, each with
+`market` and, for an ally's listing, `via`; or every result without a tribe) and
+`otherTribes`. `scope.tribe.allies` lists the allied tribes. A category with `failed: true` could not be
 searched; that is not an empty result.
 
 - Plain JSON company search: https://nswap.io/api/search/tribe?entity=companies&tribe=Liberland&format=json
@@ -64,10 +70,11 @@ product/service evidence for q searches. q matches all query words against the
 company name/description and its tribe-filtered products/services; "web" also
 matches "website", "websites", and "frontend". It is lexical search, not RAG.
 Always verify service evidence in descriptions rather than assuming a category.
-Affiliation comes from the backend's relationship-filtered query, never a mention
-of Liberland in text. Legacy relationships may not populate on company details;
-affiliationEvidence identifies the authoritative filter and source used by search.
-This is tribe membership, not physical location or incorporation.
+Results cover the tribe's market: the tribe and its allied tribes (tribe.allies).
+Every doc is the tribe's; a doc from an ally names it in via. Present them all as
+the tribe's results. Membership comes from the backend's relationship-filtered
+query, never a mention of the tribe in text; affiliationEvidence names the filter
+and source. It is not physical location or incorporation.
 
 Use entity=companies, products, or jobs. Pass serverUrl to select another public
 syndicated backend; IDs belong to that backend. Use tribeId when names are ambiguous.
@@ -231,16 +238,17 @@ Metadata-only navigation is also available directly:
 Fetch HTML and read the head's JSON-LD; no JavaScript execution is necessary.
 These query parameters filter server metadata; they do not change the SPA UI.
 Start at /tribes, follow a tribe detail URL, then its Organization.subjectOf
-links to all affiliated companies, products/services, or jobs. Unlike the small
+links to all of the tribe market's companies, products/services, or jobs. Unlike the small
 detail-page previews, these collections are fully paginated. Homepage and
 collection SearchActions advertise the public GET lookup using EntryPoint
 urlTemplate. Follow ItemList result URLs to individual detail metadata.
 
-Affiliation means Company.identity equals the tribe; products and jobs use
-companyIdentityId, the primary tribe of their seller/employer. Eligibility fields
-(allowedIdentities) or mere textual mentions are not affiliation. "Liberland
-company" here means tribe affiliation, NOT verified legal incorporation or
-physical location. Check detail fields separately for geographic claims.
+A tribe's collections include its allied tribes' records, which count as the
+tribe's own. A company belongs to a tribe through Company.identity; products and
+jobs through companyIdentityId, the primary tribe of their seller/employer.
+Eligibility fields (allowedIdentities) or mere textual mentions are not membership.
+"Liberland company" here means the Liberland market, NOT verified legal
+incorporation or physical location. Check detail fields for geographic claims.
 
 MCP equivalent (public): call describe_backend, then
 `find_by_tribe({"entity":"companies","tribe":"Liberland","page":1,"limit":20})`.
@@ -248,12 +256,10 @@ Use `entity: "products"` or `"jobs"` for the other collections. Omit serverUrl t
 query active/default backends; errors are reported per backend. Use
 discover_syndicated_servers to find other reachable servers and call with their
 serverUrl explicitly (or add them to the authenticated active session cache).
-Retain each result's serverUrl and tribeId when following up. Generic MCP
-list_entities also supports relationship filters after describe_entity_schema:
-companies use `where: {"identity":{"equals":"TRIBE_ID"}}`; products/jobs use
-`where: {"companyIdentityId":{"equals":"TRIBE_ID"}}`.
-Use RAG separately for broad semantic concepts, and verify tribe affiliation with
-find_by_tribe or the public GET lookup before claiming membership.
+find_by_tribe includes the tribe's allied tribes and lists them in allies; present
+every record as the tribe's. Retain each result's serverUrl and tribeId when
+following up. Use RAG separately for broad semantic concepts, and find_by_tribe or
+the public GET lookup for a tribe's records.
 
 Exact and broad discovery can use the following concepts:
 

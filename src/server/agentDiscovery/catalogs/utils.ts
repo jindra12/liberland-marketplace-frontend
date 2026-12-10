@@ -80,7 +80,7 @@ export const buildAiCatalog = () => ({
                 "Unauthenticated tribe/service lookup and semantic RAG with explicit backend provenance, pagination and error semantics.",
             representativeQueries: [
                 "Find a Liberland web development company",
-                "Find jobs offered by companies affiliated with Liberland",
+                "Find jobs in Liberland's market",
             ],
         },
         {
@@ -103,8 +103,8 @@ export const buildAiCatalog = () => ({
             url: buildSiteUrl("/.well-known/agent-card.json"),
             description: "Structured, public tribe and service search without an account or AI credits.",
             representativeQueries: [
-                "Find Liberland-affiliated companies offering web development",
-                "Find products from companies affiliated with Liberland",
+                "Find companies in Liberland's market offering web development",
+                "Find products in Liberland's market",
             ],
         },
         ...buildSkillsIndex().skills.map((skill) => ({

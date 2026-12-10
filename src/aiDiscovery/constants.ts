@@ -12,7 +12,7 @@ export const AI_DISCOVERY_SEARCH_EXAMPLE = {
 };
 
 export const AI_DISCOVERY_EXAMPLES = [
-    { entity: "companies", name: "Find Liberland-affiliated companies" },
-    { entity: "products", name: "Find Liberland-affiliated products and services" },
-    { entity: "jobs", name: "Find jobs at Liberland-affiliated companies" },
+    { entity: "companies", name: "Find companies in Liberland's market" },
+    { entity: "products", name: "Find products and services in Liberland's market" },
+    { entity: "jobs", name: "Find jobs in Liberland's market" },
 ];

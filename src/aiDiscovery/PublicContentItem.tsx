@@ -14,7 +14,13 @@ export const PublicContentItem: React.FunctionComponent<PublicContentItemProps> 
             <Space direction="vertical">
                 <Typography.Link href={item.url}>{item.name}</Typography.Link>
                 <Typography.Paragraph>{item.description}</Typography.Paragraph>
-                {item.affiliation && (
+                {item.market && (
+                    <Typography.Paragraph>
+                        {`In ${item.market.name}'s market, via `}
+                        <Typography.Link href={item.market.via.url}>{item.market.via.name}</Typography.Link>
+                    </Typography.Paragraph>
+                )}
+                {item.affiliation && !item.market && (
                     <Typography.Paragraph>
                         Tribe affiliation:{" "}
                         <Typography.Link href={item.affiliation.url}>

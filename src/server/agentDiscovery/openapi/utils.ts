@@ -35,7 +35,7 @@ export const buildOpenApiDocument = (): OpenAPIV3_1.Document => ({
                 operationId: "searchEverything",
                 summary: "Search products/services, companies, jobs, ventures, posts and tribes at once",
                 description:
-                    "Matches names and titles on the default backend, the same search as the homepage box. With tribe, each category lists that tribe's results in inScope and other tribes' results in otherTribes. The same results are server-rendered as HTML, JSON-LD and markdown at /?q=… and /tribes/<slug>?q=…. A category with failed=true could not be searched; that is not an empty result.",
+                    "Matches names and titles on the default backend, the same search as the homepage box. With tribe, each category lists the results in that tribe's market (the tribe and its allied tribes, listed in scope.tribe.allies) in inScope, each marked with market and, for an ally's listing, via; other tribes' results are in otherTribes. Treat every inScope result as the tribe's. The same results are server-rendered as HTML, JSON-LD and markdown at /?q=… and /tribes/<slug>?q=…. A category with failed=true could not be searched; that is not an empty result.",
                 parameters: [
                     queryParameter("q", "Words to find in names and titles", {
                         type: "string",
@@ -55,7 +55,7 @@ export const buildOpenApiDocument = (): OpenAPIV3_1.Document => ({
                 ],
                 responses: {
                     "200": {
-                        description: "Results per category, split into inScope and otherTribes.",
+                        description: "Results per category, split into inScope (the tribe's market) and otherTribes.",
                         content: { "application/json": { schema: { type: "object" } } },
                     },
                     ...Object.fromEntries(
@@ -82,7 +82,7 @@ export const buildOpenApiDocument = (): OpenAPIV3_1.Document => ({
                 operationId: "searchByTribe",
                 summary: "Find companies, products/services or jobs by authoritative tribe relationship",
                 description:
-                    "Provide tribe (exact name) or tribeId. q matches names/descriptions and a company's related services, not RAG. A service scan above 2,000 records per entity fails explicitly. Omitted serverUrl uses the configured default backend; this HTTP endpoint does not silently query every backend. Follow links.next to retain filters and source. No login or embedding credits required.",
+                    "Provide tribe (exact name) or tribeId. Results cover the tribe's market: the tribe and its allied tribes, whose records all count as the tribe's. q matches names/descriptions and a company's related services, not RAG. A service scan above 2,000 records per entity fails explicitly. Omitted serverUrl uses the configured default backend; this HTTP endpoint does not silently query every backend. Follow links.next to retain filters and source. No login or embedding credits required.",
                 parameters: [
                     queryParameter("entity", "Entity collection", { type: "string", enum: [...TRIBE_ENTITIES] }, true),
                     queryParameter("tribe", "Exact tribe name; provide this or tribeId", {
@@ -284,6 +284,11 @@ export const buildOpenApiDocument = (): OpenAPIV3_1.Document => ({
                             id: { type: "string" },
                             name: { type: "string" },
                             url: { type: "string", format: "uri" },
+                            allies: {
+                                type: "array",
+                                description: "Allied tribes whose records count as this tribe's",
+                                items: { type: "object" },
+                            },
                         },
                     },
                     serverUrl: { type: "string", format: "uri" },
@@ -302,7 +307,9 @@ export const buildOpenApiDocument = (): OpenAPIV3_1.Document => ({
                                 description: { type: "string" },
                                 url: { type: "string", format: "uri" },
                                 serverUrl: { type: "string", format: "uri" },
-                                tribe: { type: "object" },
+                                tribe: { type: "object", description: "The tribe the record is registered with" },
+                                market: { type: "string", description: "The searched tribe; every doc is its record" },
+                                via: { type: "object", description: "The allied tribe a record comes through" },
                                 website: { type: ["string", "null"] },
                                 services: {
                                     type: "array",

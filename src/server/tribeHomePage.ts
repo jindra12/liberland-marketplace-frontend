@@ -6,9 +6,10 @@ import { getTribeSlugPath, routes } from "../routes";
 import { SITE_URL } from "../siteUrl";
 
 import { createDetailPageProps, onDefaultBackend } from "./detailPage";
+import { fetchTribeMarket } from "./marketSearch/market";
 import { fetchMarketSearch, readMarketSearchQuery, withMarketSearchResults } from "./marketSearch/utils";
 import type { TribeHomeTribe } from "./tribeHome/types";
-import { fetchTribeHomeListings, withTribeListings } from "./tribeHome/utils";
+import { fetchTribeMarketListings, withTribeListings } from "./tribeHome/utils";
 import { fetchListedTribe, fetchListedTribeBySlug } from "./tribeSearch/utils";
 
 type Tribe = NonNullable<IdentityByIdQuery["Identity"]>;
@@ -25,7 +26,8 @@ const buildTribeHomeMetadata = (
 
 /**
  * Every tribe homepage advertises its own search. Readers without JavaScript get, in the server HTML, JSON-LD and
- * markdown, the tribe's top listings or, with `?q=`, the tribe's results and then other tribes' results.
+ * markdown, the top listings of the tribe's market (the tribe and its allies) or, with `?q=`, the market's results
+ * and then other tribes' results.
  */
 const addTribeHomeContent = async (
     metadata: DetailPageMetadata,
@@ -53,17 +55,20 @@ const addTribeHomeContent = async (
                 potentialAction: buildMarketSearchAction(
                     homePath,
                     `Search ${identity.name}`,
-                    `Lists ${identity.name}'s products and services, companies, jobs, ventures and posts matching the words, then other tribes' matches.`,
+                    `Lists the products and services, companies, jobs, ventures and posts in ${identity.name}'s market (${identity.name} and its allied tribes) matching the words, then other tribes' matches.`,
                 ),
             },
         ],
     };
     const term = readMarketSearchQuery(query);
+    // `strict=true` shows the tribe's own listings only, without its allies'.
+    const strict = query.strict === "true";
     if (!term) {
-        return withTribeListings(withSearchAction, tribe, await fetchTribeHomeListings(identity.id, serverUrl));
+        const market = strict ? { tribe, allies: [] } : await fetchTribeMarket(tribe);
+        return withTribeListings(withSearchAction, market, await fetchTribeMarketListings(market, serverUrl));
     }
     try {
-        return withMarketSearchResults(withSearchAction, await fetchMarketSearch(term, tribe, serverUrl));
+        return withMarketSearchResults(withSearchAction, await fetchMarketSearch(term, tribe, serverUrl, strict));
     } catch (error) {
         console.error("Tribe homepage search unavailable", error);
         return withSearchAction;

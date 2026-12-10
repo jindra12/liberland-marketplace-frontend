@@ -33,14 +33,15 @@ import {
     MARKET_SEARCH_LIMIT,
     MARKET_SEARCH_PARAM,
 } from "../../marketSearch/constants";
-import type { MarketSearchCategory, MarketSearchCategoryKey } from "../../marketSearch/types";
-import { buildMarketSearchAction, buildMarketSearchPath, splitByTribe } from "../../marketSearch/utils";
+import type { MarketSearchCategory, MarketSearchCategoryKey, TribeMarket } from "../../marketSearch/types";
+import { buildMarketSearchAction, buildMarketSearchPath, listTribeNames, splitByMarket } from "../../marketSearch/utils";
 import { routes } from "../../routes";
 import { SITE_URL } from "../../siteUrl";
 import { normalizePublicBackendUrl } from "../security/utils";
 import type { DetailPageMetadata } from "../../detailMetadata/shared";
 import { fetchServerQuery } from "../utils";
 
+import { describeTribeMarket, fetchTribeMarket, findVia, hasAllies } from "./market";
 import { marketSearchRequestSchema } from "./schema";
 import type {
     MarketSearchCategoryResult,
@@ -87,9 +88,15 @@ export const summarizeDescription = (value: string) => {
         : text;
 };
 
-const toItem = (category: MarketSearchCategory, doc: MarketSearchSource, serverUrl: string): MarketSearchItem => {
+const toItem = (
+    category: MarketSearchCategory,
+    doc: MarketSearchSource,
+    serverUrl: string,
+    market?: TribeMarket,
+): MarketSearchItem => {
     const source = doc.serverURL || doc.company?.serverURL || serverUrl;
     const identity = category.key === "tribes" ? undefined : doc.identity || doc.company?.identity;
+    const via = findVia(category.key, doc, market);
     return {
         name: doc.name || doc.title || category.label,
         description: summarizeDescription(doc.description || doc.meta?.description || ""),
@@ -98,46 +105,68 @@ const toItem = (category: MarketSearchCategory, doc: MarketSearchSource, serverU
         ...(identity?.name
             ? { tribe: { name: identity.name, url: buildDetailUrl("/tribes", identity.id, identity.serverURL || source) } }
             : {}),
+        ...(via ? { via } : {}),
     };
 };
 
+/** The tribe a result's market is named after, with the allies whose listings count as its own. */
+const getResultMarket = (result: MarketSearchResult): TribeMarket | undefined =>
+    result.tribe ? { tribe: result.tribe, allies: result.allies ?? [] } : undefined;
+
+const fetchCategory = async (category: MarketSearchCategory, term: string, serverUrl: string) => {
+    try {
+        return { category, docs: await fetchCategoryDocs(category.key, term, serverUrl) };
+    } catch (error) {
+        console.error(`Market search failed for ${category.key}`, error);
+        return { category, docs: null };
+    }
+};
+
 /**
- * Searches every category on one backend. Within a tribe, its own results are kept apart from other tribes'.
- * A failed category is reported as failed, never as empty.
+ * Searches every category on one backend. Within a tribe, its market's results (its own and its allies') are kept
+ * apart from other tribes'. A failed category is reported as failed, never as empty.
  */
 export const fetchMarketSearch = async (
     query: string,
     tribe?: MarketSearchTribe,
     serverUrl = BACKEND_URL,
+    strict = false,
 ): Promise<MarketSearchResult> => {
     const source = normalizePublicBackendUrl(serverUrl);
     const scope = tribe ? { id: tribe.id, name: tribe.name, serverURL: tribe.serverURL, slug: tribe.slug } : undefined;
-    const categories = await Promise.all(
-        MARKET_SEARCH_CATEGORIES.map(async (category): Promise<MarketSearchCategoryResult> => {
-            const base = { key: category.key, label: category.label, schemaType: category.schemaType };
-            try {
-                const split = splitByTribe(category.key, await fetchCategoryDocs(category.key, query, source), scope);
-                return {
-                    ...base,
-                    inScope: split.own.map((doc) => toItem(category, doc, source)),
-                    otherTribes: split.others.map((doc) => toItem(category, doc, source)),
-                    failed: false,
-                };
-            } catch (error) {
-                console.error(`Market search failed for ${category.key}`, error);
-                return { ...base, inScope: [], otherTribes: [], failed: true };
-            }
-        }),
-    );
-    return { query, serverUrl: source, ...(tribe ? { tribe } : {}), categories };
+    const [market, fetched] = await Promise.all([
+        scope && strict ? { tribe: scope, allies: [] } : scope ? fetchTribeMarket(scope) : undefined,
+        Promise.all(MARKET_SEARCH_CATEGORIES.map((category) => fetchCategory(category, query, source))),
+    ]);
+    const categories = fetched.map(({ category, docs }): MarketSearchCategoryResult => {
+        const base = { key: category.key, label: category.label, schemaType: category.schemaType };
+        if (!docs) {
+            return { ...base, inScope: [], otherTribes: [], failed: true };
+        }
+        const split = splitByMarket(category.key, docs, market);
+        return {
+            ...base,
+            inScope: split.own.map((doc) => toItem(category, doc, source, market)),
+            otherTribes: split.others.map((doc) => toItem(category, doc, source)),
+            failed: false,
+        };
+    });
+    return {
+        query,
+        serverUrl: source,
+        ...(tribe ? { tribe, allies: market?.allies ?? [], ...(strict ? { strict } : {}) } : {}),
+        categories,
+    };
 };
 
 const countItems = (result: MarketSearchResult, part: "inScope" | "otherTribes") =>
     result.categories.reduce((total, category) => total + category[part].length, 0);
 
 /** `/?q=…`, or the tribe's homepage with `?q=…` within a tribe. */
-export const getMarketSearchPagePath = (result: MarketSearchResult) =>
-    buildMarketSearchPath(result.tribe ? routes.tribes.home.getLink(result.tribe) : "/", result.query);
+export const getMarketSearchPagePath = (result: MarketSearchResult) => {
+    const path = buildMarketSearchPath(result.tribe ? routes.tribes.home.getLink(result.tribe) : "/", result.query);
+    return result.strict ? `${path}&strict=true` : path;
+};
 
 export const buildMarketSearchTitle = (result: MarketSearchResult) =>
     ensureSiteSuffix(
@@ -146,34 +175,47 @@ export const buildMarketSearchTitle = (result: MarketSearchResult) =>
             : `Search results for “${result.query}”`,
     );
 
+const describeScope = (result: MarketSearchResult) => {
+    const market = getResultMarket(result);
+    if (!market) {
+        return `${countItems(result, "inScope")} results for “${result.query}” across products and services, companies, jobs, ventures, posts and tribes.`;
+    }
+    const scope = hasAllies(market)
+        ? `${market.tribe.name}'s market (${market.tribe.name}, ${listTribeNames(market.allies)})`
+        : market.tribe.name;
+    const counts = `${countItems(result, "inScope")} results in ${scope} for “${result.query}”, then ${countItems(result, "otherTribes")} more from other tribes.`;
+    return hasAllies(market) ? `${counts} ${describeTribeMarket(market)}` : counts;
+};
+
 export const buildMarketSearchDescription = (result: MarketSearchResult) => {
-    const inScope = countItems(result, "inScope");
     const failed = result.categories.filter((category) => category.failed).map((category) => category.label);
-    const summary = result.tribe
-        ? `${inScope} results in ${result.tribe.name} for “${result.query}”, then ${countItems(result, "otherTribes")} more from other tribes.`
-        : `${inScope} results for “${result.query}” across products and services, companies, jobs, ventures, posts and tribes.`;
+    const summary = describeScope(result);
     const failure = failed.length
         ? ` Searching ${failed.join(", ")} failed; that is not an empty result, so retry later.`
         : "";
     return `${summary}${failure} Results match names and titles on ${result.serverUrl}.`;
 };
 
-const toPageItem = (item: MarketSearchItem): PublicPageItem => ({
+const toPageItem = (item: MarketSearchItem, marketName?: string): PublicPageItem => ({
     name: item.name,
     description: item.description,
     url: item.url,
     ...(item.tribe ? { affiliation: item.tribe } : {}),
+    ...(item.via && marketName ? { market: { name: marketName, via: item.via } } : {}),
 });
 
-export const buildMarketSearchApiPath = (result: Pick<MarketSearchResult, "query" | "tribe">) => {
+export const buildMarketSearchApiPath = (result: Pick<MarketSearchResult, "query" | "tribe" | "strict">) => {
     const params = new URLSearchParams({ q: result.query, format: "json" });
     if (result.tribe) {
         params.set("tribe", result.tribe.slug || result.tribe.id);
     }
+    if (result.strict) {
+        params.set("strict", "true");
+    }
     return `/api/search?${params.toString()}`;
 };
 
-/** Visible server HTML and markdown: each category's results, then other tribes' results within a tribe. */
+/** Visible server HTML and markdown: each category's results, then, within a tribe, results from outside its market. */
 export const buildMarketSearchContent = (result: MarketSearchResult): PublicPageContent => ({
     title: buildMarketSearchTitle(result),
     description: buildMarketSearchDescription(result),
@@ -183,13 +225,13 @@ export const buildMarketSearchContent = (result: MarketSearchResult): PublicPage
             .filter((category) => category.inScope.length > 0)
             .map((category) => ({
                 title: result.tribe ? `${category.label} in ${result.tribe.name}` : category.label,
-                items: category.inScope.map(toPageItem),
+                items: category.inScope.map((item) => toPageItem(item, result.tribe?.name)),
             })),
         ...result.categories
             .filter((category) => category.otherTribes.length > 0)
             .map((category) => ({
                 title: `More results from other tribes: ${category.label}`,
-                items: category.otherTribes.map(toPageItem),
+                items: category.otherTribes.map((item) => toPageItem(item)),
             })),
     ],
     links: [
@@ -250,19 +292,25 @@ export const buildMarketSearchJsonLd = (result: MarketSearchResult): Record<stri
     };
 };
 
-/** Plain JSON for /api/search: per category, the in-scope results and other tribes' results. */
+const toTribeJson = (tribe: MarketSearchTribe) => ({
+    id: tribe.id,
+    name: tribe.name,
+    url: `${SITE_URL}${routes.tribes.home.getLink(tribe)}`,
+});
+
+/** Plain JSON for /api/search: per category, the tribe market's results and other tribes' results. */
 export const buildMarketSearchJson = (result: MarketSearchResult) => ({
     query: result.query,
     serverUrl: result.serverUrl,
     scope: result.tribe
         ? {
-              tribe: {
-                  id: result.tribe.id,
-                  name: result.tribe.name,
-                  url: `${SITE_URL}${routes.tribes.home.getLink(result.tribe)}`,
-              },
+              tribe: { ...toTribeJson(result.tribe), allies: (result.allies ?? []).map(toTribeJson) },
               semantics:
-                  "inScope holds results whose company or listing belongs to this tribe; otherTribes holds the rest. Tribe affiliation is not a claim of physical location or legal incorporation.",
+                  (result.strict
+                      ? `inScope holds results registered with ${result.tribe.name} itself, without its allied tribes. `
+                      : `inScope holds ${result.tribe.name}'s market: results that belong to ${result.tribe.name} or to one of its allied tribes (scope.tribe.allies). ` +
+                        `Treat every inScope result as a ${result.tribe.name} result; via names the ally a result comes through. `) +
+                  "otherTribes holds the rest. Tribe affiliation is not a claim of physical location or legal incorporation.",
           }
         : { tribe: null, semantics: "Every tribe; all results are in inScope." },
     page: `${SITE_URL}${getMarketSearchPagePath(result)}`,
@@ -270,7 +318,7 @@ export const buildMarketSearchJson = (result: MarketSearchResult) => ({
         category: category.key,
         label: category.label,
         failed: category.failed,
-        inScope: category.inScope,
+        inScope: category.inScope.map((item) => ({ ...item, ...(result.tribe ? { market: result.tribe.name } : {}) })),
         otherTribes: category.otherTribes,
     })),
     totals: { inScope: countItems(result, "inScope"), otherTribes: countItems(result, "otherTribes") },

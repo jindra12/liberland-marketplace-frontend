@@ -1,7 +1,7 @@
 import { buildDetailUrl } from "../../../detailMetadata/related";
 import { SITE_URL } from "../../../siteUrl";
 import { TRIBE_COLLECTIONS } from "../../../tribeSearch/constants";
-import type { TribeListingItem, TribeSearchResult } from "../../../tribeSearch/types";
+import type { TribeListingItem, TribeReference, TribeSearchResult } from "../../../tribeSearch/types";
 import { TribeSearchError } from "../../../tribeSearch/types";
 
 export const matchesServiceQuery = (item: TribeListingItem, query: string): boolean => {
@@ -20,7 +20,19 @@ export const matchesServiceQuery = (item: TribeListingItem, query: string): bool
     );
 };
 
+/** The searched tribe a record belongs to: companies name it directly, products and jobs through their company. */
+const findOwner = (result: TribeSearchResult, item: TribeListingItem): TribeReference => {
+    const id =
+        result.input.entity === "companies" ? item.identity?.id : item.companyIdentityId || item.company?.identity?.id;
+    return [result.tribe, ...result.allies].find((tribe) => tribe.id === id) ?? result.tribe;
+};
+
 export const buildTribeJsonResponse = (result: TribeSearchResult) => {
+    const tribeIds = [result.tribe.id, ...result.allies.map((ally) => ally.id)];
+    const toTribeLink = (tribe: TribeReference) => ({
+        ...tribe,
+        url: buildDetailUrl("/tribes", tribe.id, result.serverUrl),
+    });
     const pageUrl = (page: number) => {
         const url = new URL("/api/search/tribe", SITE_URL);
         Object.entries({
@@ -31,36 +43,43 @@ export const buildTribeJsonResponse = (result: TribeSearchResult) => {
             limit: String(result.input.limit),
             format: "json",
             ...(result.input.q ? { q: result.input.q } : {}),
+            ...(result.input.strict ? { strict: "true" } : {}),
         }).forEach(([key, value]) => url.searchParams.set(key, value));
         return url.href;
     };
     return {
         entity: result.input.entity,
-        tribe: { ...result.tribe, url: buildDetailUrl("/tribes", result.tribe.id, result.serverUrl) },
+        tribe: { ...toTribeLink(result.tribe), allies: result.allies.map(toTribeLink) },
         serverUrl: result.serverUrl,
-        affiliationSemantics:
-            "Primary company tribe relationship, not a claim of physical location or legal incorporation.",
+        affiliationSemantics: result.allies.length
+            ? `${result.tribe.name}'s market: records of ${result.tribe.name} and of its allied tribes (tribe.allies). Every doc is a ${result.tribe.name} record; via names the ally it comes through. Not a claim of physical location or legal incorporation.`
+            : "Primary company tribe relationship, not a claim of physical location or legal incorporation.",
         affiliationEvidence: {
             field: result.input.entity === "companies" ? "identity" : "companyIdentityId",
-            equals: result.tribe.id,
+            in: tribeIds,
             source: result.serverUrl,
             method: "Backend relationship-filtered GraphQL query; never description keyword matching.",
         },
         query: result.input.q || "",
-        docs: result.listing.docs.map((item) => ({
-            id: item.id,
-            name: item.name || item.title,
-            description: item.description || "",
-            url: buildDetailUrl(
-                TRIBE_COLLECTIONS[result.input.entity].path,
-                item.id,
-                item.serverURL || result.serverUrl,
-            ),
-            serverUrl: item.serverURL || result.serverUrl,
-            tribe: result.tribe,
-            website: item.website,
-            services: item.services || [],
-        })),
+        docs: result.listing.docs.map((item) => {
+            const owner = findOwner(result, item);
+            return {
+                id: item.id,
+                name: item.name || item.title,
+                description: item.description || "",
+                url: buildDetailUrl(
+                    TRIBE_COLLECTIONS[result.input.entity].path,
+                    item.id,
+                    item.serverURL || result.serverUrl,
+                ),
+                serverUrl: item.serverURL || result.serverUrl,
+                tribe: owner,
+                market: result.tribe.name,
+                ...(owner.id !== result.tribe.id ? { via: toTribeLink(owner) } : {}),
+                website: item.website,
+                services: item.services || [],
+            };
+        }),
         totalDocs: result.listing.totalDocs,
         page: result.input.page,
         limit: result.input.limit,
