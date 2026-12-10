@@ -32,6 +32,7 @@ export const IdentityList: React.FunctionComponent = () => {
                 dislikeMutation: model.dislikeMutation,
             }}
             layout="grid"
+            itemLink={(identity) => routes.tribes.detail.getLink(identity as Identity)}
             renderItem={{
                 title: (identity) => (
                     <Link to={routes.tribes.detail.getLink(identity as Identity)}>{identity.name}</Link>

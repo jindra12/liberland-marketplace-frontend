@@ -136,10 +136,19 @@
     border-radius: 10px;
 }
 
-// Price and tribe on the left, like on the right; pushed to the bottom so cards in a row line up.
+// Price, tribe and (on companies) website; pushed to the bottom with the footer so cards in a row line up.
 .EntityCard__metaRow {
     margin-top: auto;
     min-height: 32px;
+}
+
+// A grid card opens its item from anywhere that is not already a link or a control.
+.EntityCard--link.ant-card {
+    cursor: pointer;
+}
+
+.EntityCard--link.ant-card:hover {
+    border-color: var(--market-link);
 }
 
 .EntityCard__meta {
@@ -157,9 +166,20 @@
     white-space: nowrap;
 }
 
+// Details and share on the left, like on the right.
 .EntityCard__footer {
+    margin-top: auto;
     padding-top: 12px;
     border-top: 1px solid var(--market-border);
+}
+
+.EntityCard__metaRow + .EntityCard__footer {
+    margin-top: 0;
+}
+
+.EntityCard__like {
+    flex: 0 0 auto;
+    margin-inline-start: auto;
 }
 
 // Share menu: one button that opens every share action.

@@ -215,6 +215,38 @@ describe("source-qualified entity links and tribe affiliation", () => {
                     .should("have.attr", "href", detailRoute("/companies", companies[0].id));
             }
         });
+
+        it(`opens a ${example.label} card from anywhere that is not a link or control`, () => {
+            cy.viewport(1200, 900);
+            mountWithProviders(example.component);
+            cy.get(".AppList__gridItem")
+                .first()
+                .within(() => {
+                    // The like button sits in the footer with Details and Share.
+                    cy.get(".EntityCard__footer .EntityCard__like button").should("exist");
+                    cy.get(".EntityCard__metaRow .EntityCard__like").should("not.exist");
+                    if (example.label === "companies") {
+                        cy.get(".EntityCard__metaRow").should(($row) => {
+                            const website = $row.find(".CompanyContactLinks__value")[0].getBoundingClientRect();
+                            const tribe = $row.find(cardTribeLink)[0].getBoundingClientRect();
+                            expect(website.bottom, "website and tribe share one row").to.be.greaterThan(tribe.top);
+                            expect(tribe.bottom).to.be.greaterThan(website.top);
+                        });
+                    }
+                });
+            cy.location("pathname").then((listPath) => {
+                cy.get(".AppList__gridItem .EntityCard__footer").first().contains("button", "Share").click();
+                cy.location("pathname").should("equal", listPath);
+                cy.get("body").type("{esc}");
+            });
+            cy.get(".AppList__gridItem .ant-list-item-meta-title a")
+                .first()
+                .invoke("attr", "href")
+                .then((href) => {
+                    cy.get(".AppList__gridItem .EntityDescription").first().click();
+                    cy.location("pathname").should("equal", href);
+                });
+        });
     });
 
     it("does not infer an affiliation from access restrictions or create a link without a source", () => {
