@@ -121,14 +121,16 @@ export const MarketAccordion: React.FunctionComponent<MarketAccordionProps> = (p
                       title: "Popular posts",
                       route: routes.posts.route,
                       body: (
-                          <PostListInternal
-                              items={model.posts.items.slice(restOffset)}
-                              hasMore={model.posts.hasMore}
-                              loading={model.posts.isLoading}
-                              next={model.posts.loadMore}
-                              refetch={model.posts.refetch}
-                              titleHidden
-                          />
+                          <div className="PostList">
+                              <PostListInternal
+                                  items={model.posts.items.slice(restOffset)}
+                                  hasMore={model.posts.hasMore}
+                                  loading={model.posts.isLoading}
+                                  next={model.posts.loadMore}
+                                  refetch={model.posts.refetch}
+                                  titleHidden
+                              />
+                          </div>
                       ),
                   },
               ]
@@ -144,42 +146,40 @@ export const MarketAccordion: React.FunctionComponent<MarketAccordionProps> = (p
                         className={md ? "MarketAccordion__section" : "MarketAccordionMobile__section"}
                         data-section={item.key}
                     >
-                        <Flex
-                            gap={12}
-                            align="center"
-                            justify="space-between"
-                            wrap
-                            className={md ? "MarketAccordion__header" : "MarketAccordionMobile__header"}
-                        >
-                            {/* Later post groups keep a screen-reader heading but no invisible, focusable link. */}
-                            {item.key.startsWith("posts-") && item.key !== firstPostKey ? (
-                                <Typography.Title level={2} className="MarketAccordion__title screen-reader-only">
-                                    {item.title}
-                                </Typography.Title>
-                            ) : (
-                                <>
-                                    <Link
+                        {/* Later post groups keep a screen-reader heading, with no header row taking up space. */}
+                        {item.key.startsWith("posts-") && item.key !== firstPostKey ? (
+                            <Typography.Title level={2} className="MarketAccordion__title screen-reader-only">
+                                {item.title}
+                            </Typography.Title>
+                        ) : (
+                            <Flex
+                                gap={12}
+                                align="center"
+                                justify="space-between"
+                                wrap
+                                className={md ? "MarketAccordion__header" : "MarketAccordionMobile__header"}
+                            >
+                                <Link
+                                    to={withTribeScope(item.route, activeTribe)}
+                                    className={`MarketAccordion__titleLink MarketAccordion__titleLink--${item.key.startsWith("posts-") ? "posts" : item.key}`}
+                                >
+                                    <Typography.Title level={2} className="MarketAccordion__title">
+                                        {item.title}
+                                    </Typography.Title>
+                                </Link>
+                                {model.showBrowseAll && (
+                                    <RouteButton
                                         to={withTribeScope(item.route, activeTribe)}
-                                        className={`MarketAccordion__titleLink MarketAccordion__titleLink--${item.key.startsWith("posts-") ? "posts" : item.key}`}
+                                        icon={<ArrowRightOutlined />}
+                                        iconPosition="end"
+                                        className="MarketAccordion__browseAll"
+                                        aria-label={`Browse all ${item.title.toLowerCase()}`}
                                     >
-                                        <Typography.Title level={2} className="MarketAccordion__title">
-                                            {item.title}
-                                        </Typography.Title>
-                                    </Link>
-                                    {model.showBrowseAll && (
-                                        <RouteButton
-                                            to={withTribeScope(item.route, activeTribe)}
-                                            icon={<ArrowRightOutlined />}
-                                            iconPosition="end"
-                                            className="MarketAccordion__browseAll"
-                                            aria-label={`Browse all ${item.title.toLowerCase()}`}
-                                        >
-                                            Browse all
-                                        </RouteButton>
-                                    )}
-                                </>
-                            )}
-                        </Flex>
+                                        Browse all
+                                    </RouteButton>
+                                )}
+                            </Flex>
+                        )}
                         {item.error && (
                             <Alert
                                 showIcon

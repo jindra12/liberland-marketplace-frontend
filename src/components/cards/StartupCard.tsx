@@ -7,6 +7,7 @@ import { ListStartupsQuery, Startup } from "../../generated/graphql";
 import { routes } from "../../routes";
 import { formatStageLabel } from "../../startupUtils";
 import { useDislikeVentureMutation, useLikeVentureMutation } from "../hooks";
+import { EntityDescription } from "../shared/EntityDescription";
 import { getImage } from "../shared/image/utils";
 
 import { EntityCardMeta } from "./EntityCardMeta";
@@ -61,7 +62,9 @@ export const StartupCard: React.FunctionComponent<StartupCardProps> = (props) =>
                                 text={`Check out ${startup.title} on NSwap.`}
                             />
                         }
-                    />
+                    >
+                        <EntityDescription description={startup.description} />
+                    </SplashCardItem>
                 );
             }}
         />

@@ -14,8 +14,24 @@
     border-bottom: 0;
 }
 
-.PostList .ant-list-item-meta {
+/* News rows draw their own title; antd's empty meta block would add a gap above every row. */
+.PostList .InfinityScroll .ant-list-item .ant-list-item-meta {
     display: none;
+}
+
+/* On the homepage the section heading or the section gap spaces each post group. */
+:is(.MarketAccordion__section, .MarketAccordionMobile__section) .PostList .InfinityScroll .ant-list-header {
+    margin-bottom: 0;
+}
+
+:is(.MarketAccordion__section, .MarketAccordionMobile__section) .PostList .InfinityScroll .ant-list-item {
+    &:first-child {
+        padding-top: 0;
+    }
+
+    &:last-child {
+        padding-bottom: 0;
+    }
 }
 
 .AppList__card .ant-card-cover {
