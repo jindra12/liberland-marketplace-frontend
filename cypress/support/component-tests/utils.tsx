@@ -412,8 +412,8 @@ export const mountMainHome = (beforeMount?: (win: Window) => void) => {
     mount(<Main />);
     cy.routerNavigate("/");
     cy.get(".SplashPage").should("be.visible");
-    cy.contains(".SplashPage__heroActions", "Explore market").should("be.visible");
-    cy.get(".SplashPage__heroPrimaryBtn").should("be.visible").contains("Explore market");
+    cy.contains(".SplashPage__heroTitle", "Marketplace").should("be.visible");
+    cy.contains(".SplashPage__heroActions a, .SplashPage__heroActions button", "Products and services").should("be.visible");
 };
 
 export const seedCartSecret = (serverUrl: string, secret: string) => {

@@ -352,8 +352,39 @@ export const graphqlSchema = buildSchema(`
         company: Company
     }
 
+    type StartupContractDeployment {
+        id: JSON
+        chain: JSON
+        network: JSON
+        chainId: JSON
+        deployedAt: JSON
+        deploymentBlock: JSON
+        tokenName: JSON
+        tokenSymbol: JSON
+        tokenDecimals: JSON
+        initialSupply: JSON
+        deployerWalletAddress: JSON
+        poolManagerAddress: JSON
+        positionManagerAddress: JSON
+        permit2Address: JSON
+        forwarderAddress: JSON
+        timelockAddress: JSON
+        timelockImplementationAddress: JSON
+        exchangePoolAddress: JSON
+        exchangePoolId: JSON
+        tokenAddress: JSON
+        swapRouterAddress: JSON
+        rewardTokenAddress: JSON
+        daoAddress: JSON
+        tokenImplementationAddress: JSON
+        swapRouterImplementationAddress: JSON
+        rewardTokenImplementationAddress: JSON
+        daoImplementationAddress: JSON
+    }
+
     type MockNode {
         id: JSON
+        contractDeployments: [StartupContractDeployment!]
         name: JSON
         verification: JSON
         title: JSON
@@ -435,6 +466,7 @@ export const graphqlSchema = buildSchema(`
         alt: JSON
         publishedAt: JSON
         contentRankScore: JSON
+        hotScore: JSON
         nsfw: JSON
         autoEnable: JSON
         isSubscribed: JSON

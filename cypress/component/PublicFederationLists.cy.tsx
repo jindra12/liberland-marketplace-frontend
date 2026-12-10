@@ -96,10 +96,35 @@ describe("Public federated list boundaries", { retries: 0 }, () => {
     });
 
     it("can continue past a filtered-out page without losing previous matching companies", () => {
-        cy.intercept("POST", `${COOP_SERVER_URL}/api/graphql`, {
-            data: { Companies: { docs: [], hasNextPage: false } },
+        // The on-screen tribe filter narrows loaded companies; `?tribe=` belongs to the tribe-first lists.
+        cy.intercept<{ query: string }>("POST", `${COOP_SERVER_URL}/api/graphql`, (request) => {
+            request.reply(
+                request.body.query.includes("query SearchIdentities")
+                    ? { data: { Searches: { docs: [], hasNextPage: false } } }
+                    : { data: { Companies: { docs: [], hasNextPage: false } } },
+            );
         });
-        cy.intercept<{ variables: { page: number } }>("POST", `${MAIN_SERVER_URL}/api/graphql`, (request) => {
+        cy.intercept<{ query: string; variables: { page: number } }>("POST", `${MAIN_SERVER_URL}/api/graphql`, (request) => {
+            if (request.body.query.includes("query SearchIdentities")) {
+                request.reply({
+                    data: {
+                        Searches: {
+                            docs: [
+                                {
+                                    id: "search",
+                                    title: "Selected tribe",
+                                    doc: {
+                                        relationTo: "identities",
+                                        value: { id: "selected", name: "Selected tribe", serverURL: MAIN_SERVER_URL },
+                                    },
+                                },
+                            ],
+                            hasNextPage: false,
+                        },
+                    },
+                });
+                return;
+            }
             const page = request.body.variables.page;
             request.alias = `companyPage${page}`;
             request.reply({
@@ -120,8 +145,12 @@ describe("Public federated list boundaries", { retries: 0 }, () => {
                 },
             });
         });
-        mountPublicFederatedList(<CompanyList />, undefined, { route: "/companies?tribe=selected" });
+        mountPublicFederatedList(<CompanyList />);
         cy.wait("@companyPage1");
+        cy.contains("a", "Company page 1").should("exist");
+        cy.get(".FilterControl .ant-select-selector").click();
+        cy.get(".FilterControl input").type("Selected");
+        cy.contains(".ant-select-item-option", "Selected tribe").click();
         cy.contains("a", "Company page 1").should("exist");
         cy.contains("button", "Load more").click();
         cy.wait("@companyPage2");
@@ -226,6 +255,8 @@ describe("Public federated list boundaries", { retries: 0 }, () => {
                 request.reply({ body: { data } });
             });
         });
+        // Compact grid cards fit 20 tribes in a tall viewport; a short one leaves room to scroll.
+        cy.viewport(900, 400);
         mountPublicFederatedList(<IdentityList />);
         cy.wait(["@tribePageOne", "@tribePageOne"]);
         cy.contains("a", "Public tribe 0").should("exist");
