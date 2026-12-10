@@ -42,6 +42,8 @@ envFile.split(/\r?\n/).forEach((line) => {
 });
 
 process.env.REACT_APP_BACKEND_URL = "http://127.0.0.1:3010";
+// Agent discovery and Poppy identity need an https site, as in production; the local .env may use http.
+process.env.REACT_APP_BASE_URL = "https://marketplace.test";
 
 const walletStubWebpackConfig = {
     resolve: {
