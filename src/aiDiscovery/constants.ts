@@ -16,3 +16,9 @@ export const AI_DISCOVERY_EXAMPLES = [
     { entity: "products", name: "Find products and services in Liberland's market" },
     { entity: "jobs", name: "Find jobs in Liberland's market" },
 ];
+
+/** Next's pathname for a tribe homepage, /tribes/<slug>, whose ?q= searches that tribe's market. */
+export const TRIBE_HOME_PATHNAME = "/tribes/[id]";
+
+/** The tribe homepage the guide names when the page itself is not one. */
+export const AI_DISCOVERY_TRIBE_HOME_EXAMPLE = "/tribes/liberterra";

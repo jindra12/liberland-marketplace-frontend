@@ -1,5 +1,6 @@
 import type { AppProps } from "next/app";
 import { DiscoveryGuide } from "../aiDiscovery/DiscoveryGuide";
+import { getDiscoverySearchPath } from "../aiDiscovery/utils";
 import { WebMcpRegistration } from "../agentDiscovery/WebMcpRegistration";
 import { AntProvider } from "../components/AntProvider";
 import "../../node_modules/@uiw/react-markdown-preview/esm/styles/markdown.css";
@@ -12,7 +13,7 @@ import "../index.scss";
 const App = (props: AppProps) => {
     return (
         <>
-            <DiscoveryGuide />
+            <DiscoveryGuide searchPath={getDiscoverySearchPath(props.router.pathname, props.router.asPath)} />
             <AntProvider>
                 <WebMcpRegistration />
             </AntProvider>

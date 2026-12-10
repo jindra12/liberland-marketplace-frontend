@@ -145,7 +145,7 @@ export const tribeSearchChecks = {
         const React = await import("react");
         const { renderToStaticMarkup } = await import("react-dom/server");
         const { DiscoveryGuide } = await import("../../src/aiDiscovery/DiscoveryGuide");
-        const html = renderToStaticMarkup(React.createElement(DiscoveryGuide));
+        const html = renderToStaticMarkup(React.createElement(DiscoveryGuide, { searchPath: "/" }));
         assert.match(html, /class="[^"]*screen-reader-only/);
         assert.match(html, /href="\/llms.txt"/);
         assert.match(html, /href="\/LLM.txt"/);
@@ -156,6 +156,33 @@ export const tribeSearchChecks = {
         assert.equal((html.match(/tabindex="-1"/g) || []).length, 7);
         assert(html.includes("/api/search?q=coffee&amp;format=json"));
         assert(!html.includes("display:none"));
+        return true;
+    },
+    aiDiscoverySearchHint: async () => {
+        const React = await import("react");
+        const { renderToStaticMarkup } = await import("react-dom/server");
+        const { DiscoveryGuide } = await import("../../src/aiDiscovery/DiscoveryGuide");
+        const { getDiscoverySearchPath } = await import("../../src/aiDiscovery/utils");
+        const { SITE_URL } = await import("../../src/siteUrl");
+        assert.equal(getDiscoverySearchPath("/tribes/[id]", "/tribes/liberterra?q=tea#top"), "/tribes/liberterra");
+        assert.equal(getDiscoverySearchPath("/tribes/[id]/[serverUrl]", "/tribes/tribe-id/server"), "/");
+        assert.equal(getDiscoverySearchPath("/companies", "/companies?tribe=liberterra"), "/");
+        assert.equal(getDiscoverySearchPath("/", "/?q=coffee"), "/");
+        const firstParagraph = (searchPath: string) => {
+            const html = renderToStaticMarkup(React.createElement(DiscoveryGuide, { searchPath }));
+            const text = html.replace(/<[^>]+>/g, " ").replace(/&#x27;/g, "'").replace(/\s+/g, " ").trim();
+            assert(text.startsWith("To find something specific, search for it"), text.slice(0, 80));
+            assert(!text.includes("not visible"));
+            return text.slice(0, text.indexOf("search before concluding"));
+        };
+        const tribeHome = firstParagraph("/tribes/liberterra");
+        assert(tribeHome.includes(`add ?q= and your words to ${SITE_URL}/tribes/liberterra,`));
+        assert(tribeHome.includes(`${SITE_URL}/tribes/liberterra?q=coffee`));
+        assert(tribeHome.includes("lists only a selection of the tribe's market"));
+        const anyPage = firstParagraph("/");
+        assert(anyPage.includes(`add ?q= and your words to ${SITE_URL}/,`));
+        assert(anyPage.includes(`${SITE_URL}/?q=coffee`));
+        assert(anyPage.includes(`search its homepage the same way, for example ${SITE_URL}/tribes/liberterra?q=coffee`));
         return true;
     },
     aiDiscoveryPagination: async () => {
