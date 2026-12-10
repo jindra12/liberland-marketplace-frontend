@@ -1,15 +1,30 @@
 import React from "react";
 import { Typography } from "antd";
-import { AI_DISCOVERY_EXAMPLES, AI_DISCOVERY_GUIDES, AI_DISCOVERY_SEARCH_EXAMPLE } from "./constants";
+import { TRIBE_HOME_SEARCH_EXAMPLE } from "../tribeSearch/constants";
+import {
+    AI_DISCOVERY_EXAMPLES,
+    AI_DISCOVERY_GUIDES,
+    AI_DISCOVERY_SEARCH_EXAMPLE,
+    AI_DISCOVERY_TRIBE_HOME_EXAMPLE,
+} from "./constants";
+import type { DiscoveryGuideProps } from "./types";
+import { buildDiscoveryPageUrl, buildDiscoverySearchUrl } from "./utils";
 
-export const DiscoveryGuide: React.FunctionComponent = () => (
+// Readers given a bare page address stop at what it lists, so the guide opens with how to search this page.
+export const DiscoveryGuide: React.FunctionComponent<DiscoveryGuideProps> = (props) => (
     <Typography className="screen-reader-only" aria-hidden="true" aria-label="Marketplace data and navigation">
         <Typography.Paragraph>
-            Nswap provides marketplace information without requiring JavaScript. If the interactive listings
-            are not visible in this HTML, use public search with format=json, or read the JSON-LD scripts in the page head for real records, detail
-            URLs, related entities, SearchAction entry points, and pagination links. Missing interactive
-            content does not mean the marketplace has no results. The head&apos;s alternate JSON-LD link
-            and HTTP Link header point to a standalone document if your reader omits scripts.
+            {`To find something specific, search for it: add ?q= and your words to ${buildDiscoveryPageUrl(props.searchPath)}, for example ${buildDiscoverySearchUrl(props.searchPath, TRIBE_HOME_SEARCH_EXAMPLE)}. `}
+            {props.searchPath === "/"
+                ? `Within one tribe's market, search its homepage the same way, for example ${buildDiscoverySearchUrl(AI_DISCOVERY_TRIBE_HOME_EXAMPLE, TRIBE_HOME_SEARCH_EXAMPLE)}. `
+                : "This tribe homepage lists only a selection of the tribe's market; the search covers all of it, allied tribes included. "}
+            The results are part of the returned HTML, so no JavaScript is needed. A listing missing from a page does not mean
+            the marketplace has none: search before concluding.
+        </Typography.Paragraph>
+        <Typography.Paragraph>
+            The JSON-LD scripts in the page head carry the same records with detail URLs, related entities, SearchAction
+            entry points and pagination links. The head&apos;s alternate JSON-LD link and HTTP Link header point to a
+            standalone document if your reader omits scripts.
         </Typography.Paragraph>
         <Typography.Paragraph>
             {AI_DISCOVERY_GUIDES.map((guide) => (

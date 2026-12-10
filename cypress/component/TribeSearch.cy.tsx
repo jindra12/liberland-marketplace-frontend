@@ -9,7 +9,7 @@ describe("public tribe discovery", () => {
         cy.task("aiDiscoverySsr").should("equal", true);
         mount(
             <AntProvider>
-                <DiscoveryGuide />
+                <DiscoveryGuide searchPath="/" />
                 <Typography.Paragraph>Interactive marketplace content remains unchanged.</Typography.Paragraph>
             </AntProvider>,
         );
@@ -28,6 +28,10 @@ describe("public tribe discovery", () => {
         cy.get('.screen-reader-only a[href="/llms.txt"]').should("have.text", "Marketplace search and navigation guide. ");
         cy.contains("Interactive marketplace content remains unchanged.").should("be.visible");
         cy.screenshot("SSR-discovery-guide-does-not-change-visible-UI");
+    });
+
+    it("opens the guide with how to search the page, a tribe homepage searching its own market", () => {
+        cy.task("aiDiscoverySearchHint").should("equal", true);
     });
 
     it("exposes real listing results, counts and previous/next pages within JSON-LD", () => {

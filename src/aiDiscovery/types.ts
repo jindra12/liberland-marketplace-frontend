@@ -17,3 +17,8 @@ export type PublicPageContent = {
     sections?: Array<{ title: string; items: PublicPageItem[] }>;
     links: Array<{ name: string; url: string }>;
 };
+
+export type DiscoveryGuideProps = {
+    /** Where this page's search lives: a tribe homepage's own path, otherwise "/". */
+    searchPath: string;
+};
