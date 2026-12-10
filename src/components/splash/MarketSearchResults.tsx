@@ -2,6 +2,7 @@ import * as React from "react";
 
 import { Button, Empty, Flex, Typography } from "antd";
 
+import { listTribeNames } from "../../marketSearch/utils";
 import type { ActiveTribe } from "../tribeContext/types";
 
 import { MarketSearchSectionList } from "./MarketSearchSectionList";
@@ -9,7 +10,7 @@ import { useMarketSearch, useMarketSearchTerm } from "./useMarketSearch";
 import { getMarketSearchSections } from "./utils";
 
 type MarketSearchResultsProps = {
-    /** Searching within a tribe: its results come first, other tribes' results follow under "More results". */
+    /** Searching within a tribe: its market's results come first, other tribes' results follow under "More results". */
     tribe?: ActiveTribe;
 };
 
@@ -35,6 +36,11 @@ export const MarketSearchResults: React.FunctionComponent<MarketSearchResultsPro
                 </Typography.Title>
                 <Button onClick={() => setTerm("")}>Clear search</Button>
             </Flex>
+            {props.tribe && results.allies.length > 0 && (
+                <Typography.Text type="secondary" className="MarketSearch__market">
+                    {`${props.tribe.name}'s market includes its allied tribes ${listTribeNames(results.allies)}.`}
+                </Typography.Text>
+            )}
             {ownSections.length === 0 && <Empty description={emptyText} />}
             <MarketSearchSectionList sections={ownSections} sectionPrefix="search" />
             {otherSections.length > 0 && (

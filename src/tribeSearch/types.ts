@@ -14,6 +14,8 @@ export type TribeSearchInput = {
     limit: number;
     q?: string;
     format?: "json" | "jsonld";
+    /** Only the tribe's own records, without its allies'. Off unless asked for. */
+    strict?: boolean;
 };
 
 export type TribeListingItem = MetadataProduct & {
@@ -22,6 +24,8 @@ export type TribeListingItem = MetadataProduct & {
     title?: string | null;
     description?: string | null;
     serverURL?: string | null;
+    /** A product's or job's company's tribe. */
+    companyIdentityId?: string | null;
     company?: MetadataCompany | null;
     identity?: MetadataTribe | null;
     website?: string | null;
@@ -31,6 +35,8 @@ export type TribeListingItem = MetadataProduct & {
 export type TribeSearchResult = {
     input: TribeSearchInput;
     tribe: TribeReference;
+    /** The tribes whose records count as the tribe's own; none with `strict`. */
+    allies: TribeReference[];
     serverUrl: string;
     listing: TribeListing;
 };

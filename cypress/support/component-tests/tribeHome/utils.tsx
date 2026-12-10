@@ -105,7 +105,10 @@ const searchPage = (relationTo: string, docs: object[]) => ({
     },
 });
 
-/** Every category answers the homepage search; companies return another tribe's match before this tribe's. */
+/**
+ * Every category answers the homepage search. Companies return the ally's match, then this tribe's, then a match from
+ * a tribe outside the network.
+ */
 export const interceptMarketSearch = () => {
     const results: Record<string, { relationTo: string; docs: object[] }> = {
         SearchProducts: { relationTo: "products", docs: [] },
@@ -114,6 +117,7 @@ export const interceptMarketSearch = () => {
             docs: [
                 { __typename: "Company", ...companies[1] },
                 { __typename: "Company", ...companies[0] },
+                { __typename: "Company", ...companies[4] },
             ],
         },
         SearchJobs: { relationTo: "jobs", docs: [] },

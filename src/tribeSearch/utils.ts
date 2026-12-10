@@ -3,7 +3,7 @@ import { SITE_URL } from "../siteUrl";
 import { buildDetailUrl } from "../detailMetadata/related";
 import { TRIBE_COLLECTIONS, TRIBE_ENTITIES } from "./constants";
 import { buildPaginationLinks } from "../shellPage/utils";
-import type { TribeEntity, TribeListing, TribeReference, TribeSearchInput } from "./types";
+import type { TribeEntity, TribeListing, TribeListingItem, TribeReference, TribeSearchInput } from "./types";
 import { TribeSearchError } from "./types";
 import { buildCompanyReference, buildProductOffers, buildTribeReference } from "../detailMetadata/utils";
 
@@ -23,7 +23,38 @@ export const tribeAffiliationSchema = z
 export const tribeSearchSchema = tribeAffiliationSchema.safeExtend({
     q: z.string().min(1).max(100).optional(),
     format: z.enum(["json", "jsonld"]).optional(),
+    /** `strict=true` leaves out the tribe's allies. */
+    strict: z
+        .union([z.boolean(), z.enum(["true", "false"])])
+        .optional()
+        .transform((value) => value === true || value === "true"),
 });
+
+/** The record's own tribe among the searched tribes: companies name it directly, products and jobs via their company. */
+const findItemTribe = (entity: TribeEntity, item: TribeListingItem, tribes: TribeReference[]) => {
+    const id = entity === "companies" ? item.identity?.id : item.companyIdentityId || item.company?.identity?.id;
+    return tribes.find((tribe) => tribe.id === id);
+};
+
+/** "Liberland", "Liberland and Prospera", "Liberland, Prospera and Zuzalu". */
+const listNames = (tribes: TribeReference[]) =>
+    tribes.length > 1
+        ? `${tribes
+              .slice(0, -1)
+              .map((tribe) => tribe.name)
+              .join(", ")} and ${tribes[tribes.length - 1].name}`
+        : tribes.map((tribe) => tribe.name).join("");
+
+const describeTribeListing = (
+    label: string,
+    tribe: TribeReference,
+    allies: TribeReference[],
+    total: number,
+    serverUrl: string,
+) =>
+    allies.length
+        ? `${label} in ${tribe.name}'s market: ${tribe.name} and its allied tribes ${listNames(allies)}. Every one of them is a ${tribe.name} listing; each names the tribe it comes through. Not a claim of legal incorporation or physical location. ${total} published results on ${serverUrl}.`
+        : `${label} affiliated with the ${tribe.name} tribe, via each company's primary tribe. Not a claim of legal incorporation or physical location. ${total} published results on ${serverUrl}.`;
 
 export const selectTribe = (tribes: TribeReference[], name: string): TribeReference => {
     const matches = tribes.filter((tribe) => tribe.name.toLocaleLowerCase() === name.toLocaleLowerCase());
@@ -46,8 +77,12 @@ export const tribeCollectionPath = (
     page = 1,
     limit = 20,
     q?: string,
+    strict?: boolean,
 ): string => {
     const query = new URLSearchParams({ tribeId, serverUrl });
+    if (strict) {
+        query.set("strict", "true");
+    }
     if (page > 1) {
         query.set("page", String(page));
     }
@@ -65,7 +100,7 @@ export const tribeSearchActions = () =>
         "@type": "SearchAction",
         name: `Find ${TRIBE_COLLECTIONS[entity].label.toLowerCase()} by tribe affiliation`,
         description:
-            "Match the exact tribe name. Companies belong to the tribe; products and jobs belong through their company. This does not establish legal incorporation or location.",
+            "Match the exact tribe name. Results cover the tribe's market: the tribe and its allied tribes, whose companies, products and jobs all count as the tribe's. This does not establish legal incorporation or location.",
         target: {
             "@type": "EntryPoint",
             urlTemplate: `${SITE_URL}/api/search/tribe?entity=${entity}&tribe={tribe}&format=json`,
@@ -80,11 +115,22 @@ export const buildTribeListingMetadata = (
     tribe: TribeReference,
     serverUrl: string,
     listing: TribeListing,
+    allies: TribeReference[] = [],
 ) => {
     const collection = TRIBE_COLLECTIONS[input.entity];
-    const canonicalPath = tribeCollectionPath(input.entity, tribe.id, serverUrl, input.page, input.limit, input.q);
+    const canonicalPath = tribeCollectionPath(
+        input.entity,
+        tribe.id,
+        serverUrl,
+        input.page,
+        input.limit,
+        input.q,
+        input.strict,
+    );
     const title = `${tribe.name}: ${collection.label} - Page ${input.page}`;
-    const description = `${collection.label} affiliated with the ${tribe.name} tribe, via each company's primary tribe. Not a claim of legal incorporation or physical location. ${listing.totalDocs} published results on ${serverUrl}.`;
+    const description = describeTribeListing(collection.label, tribe, allies, listing.totalDocs, serverUrl);
+    const tribes = [tribe, ...allies];
+    const itemTribe = (item: TribeListingItem) => findItemTribe(input.entity, item, tribes) ?? tribe;
     const extraLinks = buildPaginationLinks(canonicalPath, input.page, listing.hasNextPage);
     const jsonLd = [
         {
@@ -112,7 +158,7 @@ export const buildTribeListingMetadata = (
                         name: item.name || item.title || collection.label,
                         description: item.description || undefined,
                         ...(input.entity === "companies"
-                            ? { memberOf: buildTribeReference({ ...tribe, serverURL: serverUrl }, serverUrl) }
+                            ? { memberOf: buildTribeReference({ ...itemTribe(item), serverURL: serverUrl }, serverUrl) }
                             : {}),
                         ...(input.entity === "jobs" && item.company
                             ? { hiringOrganization: buildCompanyReference(item.company, serverUrl) }
@@ -147,14 +193,19 @@ export const buildTribeListingMetadata = (
         content: {
             title,
             description,
-            items: listing.docs.map((item) => ({
-                name: item.name || item.title || collection.label,
-                description: item.description || "",
-                url: buildDetailUrl(collection.path, item.id, item.serverURL || serverUrl),
-                affiliation: { name: tribe.name, url: buildDetailUrl("/tribes", tribe.id, serverUrl) },
-                website: item.website || "",
-                services: item.services || [],
-            })),
+            items: listing.docs.map((item) => {
+                const owner = itemTribe(item);
+                const ownerLink = { name: owner.name, url: buildDetailUrl("/tribes", owner.id, serverUrl) };
+                return {
+                    name: item.name || item.title || collection.label,
+                    description: item.description || "",
+                    url: buildDetailUrl(collection.path, item.id, item.serverURL || serverUrl),
+                    affiliation: ownerLink,
+                    ...(owner.id !== tribe.id ? { market: { name: tribe.name, via: ownerLink } } : {}),
+                    website: item.website || "",
+                    services: item.services || [],
+                };
+            }),
             links: extraLinks.map((link) => ({
                 name: link.rel === "next" ? "Next page" : "Previous page",
                 url: link.href,

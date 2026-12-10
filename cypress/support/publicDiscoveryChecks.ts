@@ -10,11 +10,12 @@ import {
     ListCompaniesByIdentityDocument,
     ListIdentitiesDocument,
     ListProductsByIdentityDocument,
+    TribeNetworkDocument,
 } from "../../src/generated/graphql";
 import fixture from "../fixtures/publicDiscovery.json";
 
 const source = fixture.company.serverURL;
-type RequestBody = { query: string; variables: { identityId?: string; page: number; limit: number } };
+type RequestBody = { query: string; variables: { identityIds?: string[]; page: number; limit: number } };
 
 const respondBackend: typeof fetch = async (input, init) => {
     const request = new Request(input, init);
@@ -24,10 +25,13 @@ const respondBackend: typeof fetch = async (input, init) => {
     if (body.query === ListIdentitiesDocument) {
         return Response.json({ data: { Identities: { docs: [fixture.tribe], hasNextPage: false } } });
     }
-    assert.equal(body.variables.identityId, fixture.tribe.id);
+    if (body.query === TribeNetworkDocument) {
+        return Response.json({ data: { TribeNetwork: [{ distance: 0, tribe: fixture.tribe }] } });
+    }
+    assert.deepEqual(body.variables.identityIds, [fixture.tribe.id]);
     switch (body.query) {
         case ListCompaniesByIdentityDocument:
-            assert(stripIgnoredCharacters(body.query).includes("identity:{equals:$identityId}"));
+            assert(stripIgnoredCharacters(body.query).includes("identity:{in:$identityIds}"));
             return Response.json({
                 data: {
                     Companies: {
@@ -41,7 +45,7 @@ const respondBackend: typeof fetch = async (input, init) => {
                 },
             });
         case ListProductsByIdentityDocument:
-            assert(stripIgnoredCharacters(body.query).includes("companyIdentityId:{equals:$identityId}"));
+            assert(stripIgnoredCharacters(body.query).includes("companyIdentityId:{in:$identityIds}"));
             return Response.json({
                 data: {
                     Products: {
@@ -122,14 +126,14 @@ export const publicDiscoveryChecks = {
                     tribe: { id: string };
                 }>;
                 totalDocs: number;
-                affiliationEvidence: { field: string; equals: string };
+                affiliationEvidence: { field: string; in: string[] };
             };
             assert.equal(result.totalDocs, 1, "An unrelated tribe company must not qualify as a web developer");
             assert.equal(result.docs[0].name, fixture.company.name);
             assert.match(result.docs[0].description, /website development/);
             assert.equal(result.docs[0].tribe.id, fixture.tribe.id);
             assert.equal(result.affiliationEvidence.field, "identity");
-            assert.equal(result.affiliationEvidence.equals, fixture.tribe.id);
+            assert.deepEqual(result.affiliationEvidence.in, [fixture.tribe.id]);
             assert.equal(result.docs[0].serverUrl, source);
             assert(
                 result.docs[0].url.endsWith(`/companies/${fixture.company.id}/${Buffer.from(source).toString("hex")}`),
@@ -215,6 +219,7 @@ export const publicDiscoveryChecks = {
             const body = buildTribeJsonResponse({
                 input: { entity: "companies", page: 2, limit: 1, q: "web development" },
                 tribe: fixture.tribe,
+                allies: [],
                 serverUrl: source,
                 listing: { docs: [fixture.company], totalDocs: 3, hasNextPage: true },
             });

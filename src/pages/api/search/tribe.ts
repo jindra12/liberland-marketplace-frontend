@@ -48,7 +48,7 @@ const handler = async (request: NextApiRequest, response: NextApiResponse) => {
             response.status(200).json(body);
             return;
         }
-        const metadata = buildTribeListingMetadata(parsed.data, result.tribe, result.serverUrl, result.listing);
+        const metadata = buildTribeListingMetadata(parsed.data, result.tribe, result.serverUrl, result.listing, result.allies);
         response.setHeader("Content-Type", "application/ld+json; charset=utf-8");
         response.setHeader("Link", metadata.extraLinks.map((link) => `<${link.href}>; rel="${link.rel}"`).join(", "));
         response.status(200).send(JSON.stringify(metadata.jsonLd[0]));

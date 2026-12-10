@@ -3,6 +3,10 @@ describe("search across every category", () => {
         cy.task("marketSearchScoped").should("equal", true);
     });
 
+    it("counts the tribe's allies' results as the tribe's own and says which ally each comes through", () => {
+        cy.task("marketSearchAllies").should("equal", true);
+    });
+
     it("server-renders homepage and tribe homepage results into HTML, JSON-LD and markdown", () => {
         cy.task("marketSearchPages").should("equal", true);
     });

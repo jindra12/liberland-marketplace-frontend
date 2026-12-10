@@ -12,7 +12,18 @@ const link = (name: string, url: string): Link => ({ type: "link", url, children
 const listingMarkdown = (item: PublicPageItem, depth: 2 | 3 = 2): RootContent[] => [
     { type: "heading", depth, children: [link(item.name, item.url)] },
     paragraph(item.description),
-    ...(item.affiliation
+    ...(item.market
+        ? [
+              {
+                  type: "paragraph" as const,
+                  children: [
+                      { type: "text" as const, value: `In ${item.market.name}'s market, via ` },
+                      link(item.market.via.name, item.market.via.url),
+                  ],
+              },
+          ]
+        : []),
+    ...(item.affiliation && !item.market
         ? [
               {
                   type: "paragraph" as const,

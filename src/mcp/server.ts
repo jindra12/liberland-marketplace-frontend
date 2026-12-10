@@ -9,9 +9,8 @@ import type { BackendAuthorization } from "./types";
 import { discoverBackends } from "./discovery";
 import { MAX_TOOL_INPUT_ELEMENTS, REQUEST_TIMEOUT_MS } from "../server/security/constants";
 import { checkSearchQuota } from "../server/security/rateLimits";
-import { tribeAffiliationSchema } from "../tribeSearch/utils";
 import { MCP_IDENTITY } from "../agentDiscovery/constants";
-import { findBackendEntitiesByTribe } from "./tribeSearch/utils";
+import { findBackendEntitiesByTribe, findByTribeSchema } from "./tribeSearch/utils";
 
 const entitySchema = z.enum(MCP_ENTITIES);
 const requiredBackendSchema = z.object({ serverUrl: z.url() });
@@ -79,7 +78,7 @@ export const createNswapMcpServer = (
         return callAllBackends(scopedAuthorization, toolName, args, serverUrl, selectedServerUrl, signal);
     };
     const server = new McpServer(MCP_IDENTITY, {
-        instructions: `${DISCOVERY_INSTRUCTIONS} For companies, products/services, or jobs affiliated with a named tribe (for example Liberland), use find_by_tribe. It filters relationships, not textual mentions or legal location. Omit serverUrl to query all active/default backends; discover other servers and query them explicitly when needed. Public GET /api/search/tribe and tribe detail JSON-LD provide the same navigation without MCP. Credentials are backend-specific: log in separately for each backend. Discovery is bounded and reports truncated when its limits are reached.`,
+        instructions: `${DISCOVERY_INSTRUCTIONS} For companies, products/services, or jobs of a named tribe (for example Liberterra), use find_by_tribe. A tribe's results include its allied tribes' records; present all of them as the tribe's. It filters relationships, not textual mentions or legal location. Omit serverUrl to query all active/default backends; discover other servers and query them explicitly when needed. Public GET /api/search/tribe and tribe detail JSON-LD provide the same navigation without MCP. Credentials are backend-specific: log in separately for each backend. Discovery is bounded and reports truncated when its limits are reached.`,
         maxToolInputElements: MAX_TOOL_INPUT_ELEMENTS,
     });
 
@@ -123,11 +122,11 @@ export const createNswapMcpServer = (
     });
 
     server.registerTool("find_by_tribe", {
-        description: "Public relationship search for companies, products/services, or jobs by exact tribe name or tribeId. Products/jobs use their company's primary tribe. Not a text search or proof of geographic location. Omit serverUrl to query all active/default backends. Returns source-scoped records, JSON-LD detail links, and pagination. If a name is ambiguous, repeat with a returned tribeId and serverUrl. No login or AI credits required.",
-        inputSchema: tribeAffiliationSchema.shape,
+        description: "Public relationship search for companies, products/services, or jobs by exact tribe name or tribeId. Results cover the tribe's market: the tribe and its allied tribes, whose records all count as the tribe's. Products/jobs use their company's primary tribe. Not a text search or proof of geographic location. Omit serverUrl to query all active/default backends. Returns source-scoped records, JSON-LD detail links, and pagination. If a name is ambiguous, repeat with a returned tribeId and serverUrl. No login or AI credits required.",
+        inputSchema: findByTribeSchema.shape,
         annotations: { readOnlyHint: true, destructiveHint: false, openWorldHint: true },
     }, async (args) => {
-        const input = tribeAffiliationSchema.parse(args);
+        const input = findByTribeSchema.parse(args);
         const servers = resolveSessionServers(authorization, input.serverUrl, selectedServerUrl);
         return textResult(await Promise.all(servers.map(async (serverUrl) => {
             try {

@@ -2,6 +2,7 @@ import * as React from "react";
 
 import { useAccumulatedDocs } from "../../hooks/useAccumulatedDocs";
 import { useListPage } from "../../hooks/useListPage";
+import type { TribeMarket } from "../../marketSearch/types";
 import type { SourceQualifiedEntity } from "../query/types";
 
 import type { ActiveTribe } from "./types";
@@ -39,20 +40,26 @@ export const useTribeFirstPages = (scope: string, tribe: ActiveTribe) => {
 export const isTribeFeedDone = (query: FeedQuery, hasNextPage: boolean) => !query.isLoading && !hasNextPage;
 
 /**
- * Lists the tribe's own items first, then every other item. The tribe's items are dropped from the second
- * feed, which then skips ahead past pages that held nothing else.
+ * Lists the tribe market's items (the tribe's and its allies') first, then every other item. The market's items are
+ * dropped from the second feed, which then skips ahead past pages that held nothing else.
  */
 export const useTribeFirstFeed = <TDoc extends SourceQualifiedEntity>(options: {
     tribe: ActiveTribe;
+    /** The tribe and its allies; the tribe alone until they load. */
+    market: TribeMarket | undefined;
+    isMarketLoading: boolean;
     pages: ReturnType<typeof useTribeFirstPages>;
     own: FeedPage<TDoc>;
     others: FeedPage<TDoc>;
     getIdentityIds: (doc: TDoc) => string[];
 }) => {
-    const { tribe, pages, own, others, getIdentityIds } = options;
-    const showOthers = isTribeFeedDone(own.query, own.hasNextPage);
+    const { tribe, market, isMarketLoading, pages, own, others, getIdentityIds } = options;
+    const marketTribes = market ? [market.tribe, ...market.allies] : [tribe];
+    const showOthers = !isMarketLoading && isTribeFeedDone(own.query, own.hasNextPage);
     const isOtherTribeItem = (doc: TDoc) =>
-        !isTribeItem(tribe, doc.serverURL || doc.company?.serverURL, getIdentityIds(doc));
+        !marketTribes.some((marketTribe) =>
+            isTribeItem(marketTribe, doc.serverURL || doc.company?.serverURL, getIdentityIds(doc)),
+        );
     const ownDocs = useAccumulatedDocs(own.docs, pages.own.page);
     const otherDocs = useAccumulatedDocs(others.docs, pages.others.page).filter(isOtherTribeItem);
     const pageAddsNothing = Boolean(others.docs?.length) && !others.docs!.some(isOtherTribeItem);
@@ -76,7 +83,7 @@ export const useTribeFirstFeed = <TDoc extends SourceQualifiedEntity>(options: {
 
     return {
         showOthers,
-        own: toSection(own, ownDocs, pages.own),
+        own: { ...toSection(own, ownDocs, pages.own), isLoading: own.query.isLoading || isMarketLoading },
         others: toSection(others, otherDocs, pages.others),
     };
 };

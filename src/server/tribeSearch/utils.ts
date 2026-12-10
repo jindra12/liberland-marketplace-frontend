@@ -13,6 +13,7 @@ import type { TribeListing, TribeReference, TribeSearchInput } from "../../tribe
 import { TribeSearchError } from "../../tribeSearch/types";
 import { matchesServiceQuery } from "./results/utils";
 import { buildDetailUrl } from "../../detailMetadata/related";
+import { fetchTribeMarket } from "../marketSearch/market";
 
 const fetchTribes = async (
     serverUrl: string,
@@ -85,12 +86,13 @@ const resolveTribe = async (input: TribeSearchInput, serverUrl: string): Promise
     return selectTribe(tribes, input.tribe!);
 };
 
+/** One page of the records belonging to any of the tribes: a tribe and its allies, or the tribe alone. */
 export const fetchTribeListing = async (
     input: TribeSearchInput,
-    tribeId: string,
+    tribeIds: string[],
     serverUrl: string,
 ): Promise<TribeListing> => {
-    const variables = { identityId: tribeId, page: input.page, limit: input.limit, sort: "-contentRankScore" };
+    const variables = { identityIds: tribeIds, page: input.page, limit: input.limit, sort: "-contentRankScore" };
     switch (input.entity) {
         case "companies": {
             const result = await fetchListCompaniesByIdentity(variables, serverUrl);
@@ -118,11 +120,11 @@ export const fetchTribeListing = async (
 
 const fetchAllTribeListings = async (
     input: TribeSearchInput,
-    tribeId: string,
+    tribeIds: string[],
     serverUrl: string,
     page = 1,
 ): Promise<TribeListing["docs"]> => {
-    const listing = await fetchTribeListing({ ...input, page, limit: 100 }, tribeId, serverUrl);
+    const listing = await fetchTribeListing({ ...input, page, limit: 100 }, tribeIds, serverUrl);
     if (!listing.hasNextPage) {
         return listing.docs;
     }
@@ -133,17 +135,17 @@ const fetchAllTribeListings = async (
             "Too many affiliated records for a complete text scan. Browse the paginated collection instead.",
         );
     }
-    return [...listing.docs, ...(await fetchAllTribeListings(input, tribeId, serverUrl, page + 1))];
+    return [...listing.docs, ...(await fetchAllTribeListings(input, tribeIds, serverUrl, page + 1))];
 };
 
 const fetchMatchingListing = async (
     input: TribeSearchInput,
-    tribeId: string,
+    tribeIds: string[],
     serverUrl: string,
 ): Promise<TribeListing> => {
     const [items, products] = await Promise.all([
-        fetchAllTribeListings(input, tribeId, serverUrl),
-        input.entity === "companies" ? fetchAllTribeListings({ ...input, entity: "products" }, tribeId, serverUrl) : [],
+        fetchAllTribeListings(input, tribeIds, serverUrl),
+        input.entity === "companies" ? fetchAllTribeListings({ ...input, entity: "products" }, tribeIds, serverUrl) : [],
     ]);
     const matches = items
         .map((item) => ({
@@ -187,13 +189,18 @@ export const fetchTribeSearchResult = async (input: TribeSearchInput) => {
     })();
     const resolvedTribe = await resolveTribe(input, serverUrl);
     const tribe = { id: resolvedTribe.id, name: resolvedTribe.name };
+    // A tribe's records include its allies' unless the caller asks for the tribe's own only.
+    const allies = input.strict
+        ? []
+        : (await fetchTribeMarket({ ...tribe, serverURL: serverUrl })).allies.map((ally) => ({ id: ally.id, name: ally.name }));
+    const tribeIds = [tribe.id, ...allies.map((ally) => ally.id)];
     const listing = input.q
-        ? await fetchMatchingListing(input, tribe.id, serverUrl)
-        : await fetchTribeListing(input, tribe.id, serverUrl);
-    return { input, tribe, serverUrl, listing };
+        ? await fetchMatchingListing(input, tribeIds, serverUrl)
+        : await fetchTribeListing(input, tribeIds, serverUrl);
+    return { input, tribe, allies, serverUrl, listing };
 };
 
 export const fetchTribeSearchMetadata = async (input: TribeSearchInput) => {
     const result = await fetchTribeSearchResult(input);
-    return buildTribeListingMetadata(input, result.tribe, result.serverUrl, result.listing);
+    return buildTribeListingMetadata(input, result.tribe, result.serverUrl, result.listing, result.allies);
 };

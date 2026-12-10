@@ -40,7 +40,7 @@ describe("tribe homepage", () => {
         });
     });
 
-    it("searches every category within the tribe and lists other tribes' results after it", () => {
+    it("searches the tribe's market, its allies' included, and lists other tribes' results after it", () => {
         interceptMarketSearch();
         mountTribeHomeFixture();
         cy.contains("h1", identities[0].name).should("be.visible");
@@ -49,13 +49,19 @@ describe("tribe homepage", () => {
         cy.wait(["@SearchProducts", "@SearchCompanies", "@SearchJobs", "@SearchStartups", "@SearchIdentities", "@SearchPosts"]);
         cy.location("search").should("contain", "q=a");
         cy.contains("h2", `Results in ${identities[0].name} for “a”`).should("be.visible");
-        cy.get('[data-section="search-companies"] .SplashEntityCard__itemLink').should("have.length", 1);
-        cy.get('[data-section="search-companies"] .SplashEntityCard__itemLink').should("have.text", companies[0].name);
+        cy.contains(
+            ".MarketSearch__market",
+            `${identities[0].name}'s market includes its allied tribes ${identities[1].name}.`,
+        ).should("be.visible");
+        cy.get('[data-section="search-companies"] .SplashEntityCard__itemLink').should("have.length", 2);
+        cy.get('[data-section="search-companies"] .SplashEntityCard__itemLink')
+            .then(($links) => [...$links].map((link) => link.textContent))
+            .should("deep.equal", [companies[1].name, companies[0].name]);
         cy.get('[data-section="search-tribes"]').should("contain.text", identities[0].name);
         cy.get('[data-section="search-products"]').should("not.exist");
         cy.contains('[data-section="search-more"] h2', "More results from other tribes").should("be.visible");
         cy.get('[data-section="search-more-companies"] .SplashEntityCard__itemLink').should("have.length", 1);
-        cy.get('[data-section="search-more-companies"] .SplashEntityCard__itemLink').should("have.text", companies[1].name);
+        cy.get('[data-section="search-more-companies"] .SplashEntityCard__itemLink').should("have.text", companies[4].name);
         cy.get('[data-section="search-more-tribes"]').should("not.exist");
         cy.get('[data-section="search"]').then(($results) => {
             const ownTop = $results.find('[data-section="search-companies"]')[0].getBoundingClientRect().top;
@@ -93,6 +99,10 @@ describe("tribe homepage", () => {
 
     it("lists the tribe's products, companies and jobs for readers without JavaScript", () => {
         cy.task("tribeHomeListings").should("equal", true);
+    });
+
+    it("lists the whole market, the tribe's allies' listings included, for readers without JavaScript", () => {
+        cy.task("tribeHomeMarketListings").should("equal", true);
     });
 
     it("only displays not found after a successful empty network response", () => {

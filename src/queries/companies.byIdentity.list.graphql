@@ -1,7 +1,7 @@
-query ListCompaniesByIdentity($identityId: JSON!, $page: Int = 1, $limit: Int = 20, $sort: String = "-contentRankScore") {
+query ListCompaniesByIdentity($identityIds: [JSON!]!, $page: Int = 1, $limit: Int = 20, $sort: String = "-contentRankScore") {
     Companies(
         draft: false
-        where: { AND: [{ identity: { equals: $identityId } }, { _status: { equals: published } }, { isPrivate: { equals: false } }] }
+        where: { AND: [{ identity: { in: $identityIds } }, { _status: { equals: published } }, { isPrivate: { equals: false } }] }
         page: $page
         limit: $limit
         sort: $sort

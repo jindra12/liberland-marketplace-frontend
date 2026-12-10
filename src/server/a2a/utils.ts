@@ -22,9 +22,9 @@ export const buildSearchAgentCard = (): AgentCard =>
         skills: [
             {
                 id: "tribe-search",
-                name: "Find affiliated marketplace records",
+                name: "Find a tribe's marketplace records",
                 description:
-                    "Authoritative tribe filtering followed by lexical service matching over actual company and related-product descriptions. Data fields match GET /api/search/tribe. Preserve source URLs and follow links.next for continuation.",
+                    "Authoritative tribe filtering, allied tribes included, followed by lexical service matching over actual company and related-product descriptions. Every result is the tribe's; via names the ally it comes through. Data fields match GET /api/search/tribe. Preserve source URLs and follow links.next for continuation.",
                 tags: ["companies", "products", "jobs", "tribes", "search"],
                 examples: [JSON.stringify({ entity: "companies", tribe: "Liberland", q: "web development" })],
                 inputModes: ["application/json"],

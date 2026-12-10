@@ -11,6 +11,8 @@ import {
     fetchListProductsByIdentity,
     fetchListStartupsByIdentity,
 } from "../server/queries";
+import { fetchTribeMarket } from "../server/marketSearch/market";
+import { getMarketIds } from "../marketSearch/utils";
 
 import { buildAbsoluteImageUrl, buildActionSentence, buildStandardDetailMetadata, normalizeWhitespace } from "./shared";
 import { buildDetailUrl, buildItemListJsonLd } from "./related";
@@ -124,11 +126,14 @@ export const fetchIdentityRelatedMetadata = async (
         };
     }
 
+    // A tribe's records include its allies'.
+    const market = await fetchTribeMarket({ id: identity.id, name: identity.name, serverURL: identity.serverURL || url });
+    const identityIds = getMarketIds(market);
     const [companies, jobs, products, startups] = await Promise.all([
-        fetchListCompaniesByIdentity({ identityId: identity.id, page: 1, limit: 5 }, url),
-        fetchListJobsByIdentity({ identityId: identity.id, page: 1, limit: 5 }, url),
-        fetchListProductsByIdentity({ identityId: identity.id, page: 1, limit: 5 }, url),
-        fetchListStartupsByIdentity({ identityId: identity.id, page: 1, limit: 5 }, url),
+        fetchListCompaniesByIdentity({ identityIds, page: 1, limit: 5 }, url),
+        fetchListJobsByIdentity({ identityIds, page: 1, limit: 5 }, url),
+        fetchListProductsByIdentity({ identityIds, page: 1, limit: 5 }, url),
+        fetchListStartupsByIdentity({ identityIds, page: 1, limit: 5 }, url),
     ]);
 
     return {
