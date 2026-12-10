@@ -35,9 +35,9 @@ export const buildOpenApiDocument = (): OpenAPIV3_1.Document => ({
                 operationId: "searchEverything",
                 summary: "Search products/services, companies, jobs, ventures, posts and tribes at once",
                 description:
-                    "Matches names and titles on the default backend, the same search as the homepage box. With tribe, each category lists the results in that tribe's market (the tribe and its allied tribes, listed in scope.tribe.allies) in inScope, each marked with market and, for an ally's listing, via; other tribes' results are in otherTribes. Treat every inScope result as the tribe's. The same results are server-rendered as HTML, JSON-LD and markdown at /?q=… and /tribes/<slug>?q=…. A category with failed=true could not be searched; that is not an empty result.",
+                    "Finds listings holding every word (any order; word forms such as property and properties match) in their name, description or categories on the default backend, most relevant first: the same search as the homepage box. With tribe, each category lists the results in that tribe's market (the tribe and its allied tribes, listed in scope.tribe.allies) in inScope, each marked with market and, for an ally's listing, via; other tribes' results are in otherTribes. Treat every inScope result as the tribe's. The same results are server-rendered as HTML, JSON-LD and markdown at /?q=… and /tribes/<slug>?q=…. A category with failed=true could not be searched; that is not an empty result.",
                 parameters: [
-                    queryParameter("q", "Words to find in names and titles", {
+                    queryParameter("q", "Words to find in names, descriptions and categories", {
                         type: "string",
                         minLength: 1,
                         maxLength: MARKET_SEARCH_QUERY_MAX_LENGTH,

@@ -1,3 +1,4 @@
+import type { IncomingMessage } from "node:http";
 import { buildIdentityPageMetadata, fetchIdentityRelatedMetadata } from "../detailMetadata/identity";
 import { ensureSiteSuffix, type DetailPageMetadata } from "../detailMetadata/shared";
 import type { IdentityByIdQuery } from "../generated/graphql";
@@ -10,6 +11,7 @@ import { fetchTribeMarket } from "./marketSearch/market";
 import { fetchMarketSearch, readMarketSearchQuery, withMarketSearchResults } from "./marketSearch/utils";
 import type { TribeHomeTribe } from "./tribeHome/types";
 import { fetchTribeMarketListings, withTribeListings } from "./tribeHome/utils";
+import { trackPageSearch } from "./searchTracking";
 import { fetchListedTribe, fetchListedTribeBySlug } from "./tribeSearch/utils";
 
 type Tribe = NonNullable<IdentityByIdQuery["Identity"]>;
@@ -34,6 +36,7 @@ const addTribeHomeContent = async (
     identity: Tribe,
     query: Record<string, string | string[] | undefined>,
     serverUrl: string,
+    request: IncomingMessage,
 ): Promise<DetailPageMetadata> => {
     const tribe: TribeHomeTribe = {
         id: identity.id,
@@ -68,7 +71,9 @@ const addTribeHomeContent = async (
         return withTribeListings(withSearchAction, market, await fetchTribeMarketListings(market, serverUrl));
     }
     try {
-        return withMarketSearchResults(withSearchAction, await fetchMarketSearch(term, tribe, serverUrl, strict));
+        const result = await fetchMarketSearch(term, tribe, serverUrl, strict);
+        await trackPageSearch(request, result);
+        return withMarketSearchResults(withSearchAction, result);
     } catch (error) {
         console.error("Tribe homepage search unavailable", error);
         return withSearchAction;

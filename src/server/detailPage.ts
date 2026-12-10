@@ -45,7 +45,7 @@ export const createDetailPageProps = <TData, TVariables extends object | undefin
                 extraData,
             );
             return jsonLdPageResponse(
-                config.enrichMetadata ? await config.enrichMetadata(metadata, entity, context.query, serverUrl) : metadata,
+                config.enrichMetadata ? await config.enrichMetadata(metadata, entity, context.query, serverUrl, context.req) : metadata,
                 context.query,
                 context.res,
                 context.req.headers.accept,

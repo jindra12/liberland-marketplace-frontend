@@ -2,9 +2,26 @@ import * as React from "react";
 
 import { useAnalytics } from "use-analytics";
 
+import { MARKET_SEARCH_PARAM } from "../../marketSearch/constants";
 import type { ActiveTribe } from "../tribeContext/types";
 
 import type { MarketSearchSection } from "./types";
+
+/**
+ * Whether this is the search in the address the tab loaded. The server recorded that one when it built the page,
+ * `/?q=` or a tribe homepage's `?q=`, so the browser leaves it out.
+ */
+const isLoadedSearch = (term: string) => {
+    const [navigation] = performance.getEntriesByType("navigation");
+    if (!navigation) {
+        return false;
+    }
+    const loaded = new URL(navigation.name);
+    return (
+        loaded.pathname === window.location.pathname &&
+        (loaded.searchParams.get(MARKET_SEARCH_PARAM) ?? "").trim() === term.trim()
+    );
+};
 
 /**
  * Records each search once its results are in, for the admin search demand report. A search with a failed category
@@ -23,6 +40,9 @@ export const useTrackMarketSearch = (term: string, tribe: ActiveTribe | undefine
             return;
         }
         trackedSearch.current = searchKey;
+        if (isLoadedSearch(term)) {
+            return;
+        }
         analytics.track("search", {
             query: term,
             source: "web",

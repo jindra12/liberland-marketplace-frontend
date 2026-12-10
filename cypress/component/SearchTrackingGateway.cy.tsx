@@ -15,6 +15,10 @@ describe("agent and API search demand tracking", () => {
         cy.task("searchTrackingTribe").should("equal", true);
     });
 
+    it("records searches pages run on the server, for chatbots that never run the page's JavaScript", () => {
+        cy.task("searchTrackingPage").should("equal", true);
+    });
+
     it("counts results across backend answer shapes and tells failure from empty", () => {
         cy.task("searchTrackingCounts").should("equal", true);
     });

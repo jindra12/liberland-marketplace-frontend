@@ -193,7 +193,7 @@ export const buildMarketSearchDescription = (result: MarketSearchResult) => {
     const failure = failed.length
         ? ` Searching ${failed.join(", ")} failed; that is not an empty result, so retry later.`
         : "";
-    return `${summary}${failure} Results match names and titles on ${result.serverUrl}.`;
+    return `${summary}${failure} Results hold every word in a name, description or category on ${result.serverUrl}, most relevant first.`;
 };
 
 const toPageItem = (item: MarketSearchItem, marketName?: string): PublicPageItem => ({
