@@ -1,4 +1,5 @@
 import { normalizePublicBackendUrl, publicBackendFetch } from "./security/utils";
+import { BackendNotFoundError } from "./types";
 import type { DetailRouteParams, FetchAdditionalDetailData, GraphQLServerResponse } from "./types";
 
 export const fetchOptionalDetailData = async <TEntity, TExtra>(
@@ -40,6 +41,10 @@ export const fetchServerQuery = async <TData, TVariables extends object | undefi
 
     const payload = (await response.json()) as GraphQLServerResponse<TData>;
     if (payload.errors?.length) {
+        // Payload reports a missing or unpublished record as an error with statusCode 404.
+        if (payload.errors.every((error) => error.extensions?.statusCode === 404)) {
+            throw new BackendNotFoundError(payload.errors[0].message);
+        }
         throw new Error(payload.errors[0].message);
     }
     if (!payload.data) {

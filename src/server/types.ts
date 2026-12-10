@@ -3,8 +3,11 @@ import type { PublicPageContent } from "../aiDiscovery/types";
 
 export type GraphQLServerResponse<TData> = {
     data?: TData;
-    errors?: Array<{ message: string }>;
+    errors?: Array<{ message: string; extensions?: { statusCode?: number } }>;
 };
+
+/** The backend answered, and the record does not exist or is not public (a draft, for example). */
+export class BackendNotFoundError extends Error {}
 
 export type ClientAddressRequest = {
     headers: Record<string, string | string[] | undefined>;
