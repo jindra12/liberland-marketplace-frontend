@@ -32,9 +32,25 @@
     display: inline;
 }
 
-.Markdown--clamp2 p + p::before,
-.Markdown--clamp3 p + p::before {
-    content: " ";
+/* A preview reads as one run of text: headings flow inline at body size and rules disappear. */
+.Markdown--clamp2,
+.Markdown--clamp3 {
+    :is(h1, h2, h3, h4, h5, h6) {
+        display: inline;
+        margin: 0;
+        color: inherit;
+        font-size: inherit;
+        font-weight: 600;
+        line-height: inherit;
+    }
+
+    hr {
+        display: none;
+    }
+
+    :is(p, h1, h2, h3, h4, h5, h6) ~ :is(p, h1, h2, h3, h4, h5, h6)::before {
+        content: " ";
+    }
 }
 
 .MarkdownEditor {

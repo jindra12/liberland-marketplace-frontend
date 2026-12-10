@@ -494,6 +494,7 @@ export const graphqlSchema = buildSchema(`
         wallets: [MockNode!]
         cryptoPrices: [MockNode!]
         image: MockNode
+        gallery: [MockNode!]
         heroImage: MockNode
         meta: MockNode
         company: MockNode

@@ -34,16 +34,19 @@ export const assertSelectValue = (label: string, value: string) => {
 
 const uploadImageBase64 =
     "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+/S6cAAAAASUVORK5CYII=";
+/** Uploads the main image; product and company forms also have a gallery input, which this skips. */
 export const uploadTestImage = () => {
-    cy.get('input[type="file"]').selectFile(
-        {
-            contents: Cypress.Buffer.from(uploadImageBase64, "base64"),
-            fileName: "publish-image.png",
-            mimeType: "image/png",
-            lastModified: Date.now(),
-        },
-        { force: true },
-    );
+    cy.get('input[type="file"]')
+        .not('.GalleryUpload input[type="file"]')
+        .selectFile(
+            {
+                contents: Cypress.Buffer.from(uploadImageBase64, "base64"),
+                fileName: "publish-image.png",
+                mimeType: "image/png",
+                lastModified: Date.now(),
+            },
+            { force: true },
+        );
 };
 
 export const mockOwnedCompaniesByCreatorQuery = (
@@ -94,7 +97,10 @@ export const mockOwnedCompaniesByCreatorQuery = (
     });
 };
 
-export const gqlAlias = (serverUrl: string, operationName: string, variables: Record<string, string | number | boolean | null | undefined>): string =>
-    buildGraphQLAlias(serverUrl, operationName, variables);
+export const gqlAlias = (
+    serverUrl: string,
+    operationName: string,
+    variables: Record<string, string | number | boolean | null | undefined>,
+): string => buildGraphQLAlias(serverUrl, operationName, variables);
 
 export { buildTestAuthContext, mountWithProviders };

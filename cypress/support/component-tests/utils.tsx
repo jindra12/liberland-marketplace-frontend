@@ -10,9 +10,7 @@ import { SAVED_SHIPPING_ADDRESS_STORAGE_KEY } from "../../../src/components/orde
 import type { AddressWithEmail } from "../../../src/components/order/types";
 
 import { COOP_SERVER_URL, MAIN_SERVER_URL, SYNDICATION_LIST_GOAL } from "./constants";
-import {
-    MARKET_ACCORDION_POSTS_QUERY_LIMIT,
-} from "../../../src/components/splash/constants";
+import { MARKET_ACCORDION_POSTS_QUERY_LIMIT } from "../../../src/components/splash/constants";
 import { buildGraphQLAlias } from "../graphqlMock";
 import type {
     DetailGoal,
@@ -92,11 +90,7 @@ export const mountProfileRoute = (
     mount(<Main />);
 };
 
-export const mountAuthenticatedRoute = (
-    route: string,
-    serverUrls: string[] = [BACKEND_URL],
-    emailVerified = true,
-) => {
+export const mountAuthenticatedRoute = (route: string, serverUrls: string[] = [BACKEND_URL], emailVerified = true) => {
     cy.window().then((win) => {
         win.localStorage.clear();
         serverUrls.forEach((serverUrl) => seedAuthorizedProfile(win, serverUrl, emailVerified));
@@ -151,11 +145,7 @@ export const mountAuthenticatedDetailRoute = (
     cy.routerNavigate(route);
 };
 
-export const mountAuthenticatedMainRoute = (
-    route: string,
-    emailVerified = true,
-    setup?: (win: Window) => void,
-) => {
+export const mountAuthenticatedMainRoute = (route: string, emailVerified = true, setup?: (win: Window) => void) => {
     cy.window().then((win) => {
         win.localStorage.clear();
         seedAuthorizedProfile(win, BACKEND_URL, emailVerified);
@@ -280,7 +270,9 @@ export const openPublishCategory = (categoryName: string) => {
     };
     const formSelector = formSelectorByCategory[categoryName];
     cy.get("body").then(($body) => {
-        const visibleFormSelector = Object.values(formSelectorByCategory).find((selector) => $body.find(selector).length > 0);
+        const visibleFormSelector = Object.values(formSelectorByCategory).find(
+            (selector) => $body.find(selector).length > 0,
+        );
 
         if (visibleFormSelector === formSelector) {
             return;
@@ -319,16 +311,19 @@ export const assertSelectValue = (label: string, value: string) => {
 
 const uploadImageBase64 =
     "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+/S6cAAAAASUVORK5CYII=";
+/** Uploads the main image; product and company forms also have a gallery input, which this skips. */
 export const uploadTestImage = () => {
-    cy.get('input[type="file"]').selectFile(
-        {
-            contents: Cypress.Buffer.from(uploadImageBase64, "base64"),
-            fileName: "publish-image.png",
-            mimeType: "image/png",
-            lastModified: Date.now(),
-        },
-        { force: true },
-    );
+    cy.get('input[type="file"]')
+        .not('.GalleryUpload input[type="file"]')
+        .selectFile(
+            {
+                contents: Cypress.Buffer.from(uploadImageBase64, "base64"),
+                fileName: "publish-image.png",
+                mimeType: "image/png",
+                lastModified: Date.now(),
+            },
+            { force: true },
+        );
 };
 
 export const addToCart = () => {
@@ -349,10 +344,7 @@ export const dismissNsfwModal = (action: "continue" | "disable" = "continue") =>
             return;
         }
 
-        cy.wrap(modal)
-            .contains("button", buttonLabel)
-            .should("exist")
-            .click({ force: true });
+        cy.wrap(modal).contains("button", buttonLabel).should("exist").click({ force: true });
         cy.contains(".SyndicationNsfwModal, .ant-modal", "18+ content").should("not.be.visible");
     });
 };
@@ -528,22 +520,24 @@ export const waitForCollectionQuery = (
     expectedTitle: string,
     minimumDocs = 1,
 ) => {
-    cy.wait(`@${gqlAlias(serverUrl, operationName, withDefaultSort(operationName, expectedVariables))}`).then((interception) => {
-        const response = interception.response?.body as GraphQLResponseBody | undefined;
-        const collection = response?.data?.[responseKey] as GraphQLCollectionResponse | undefined;
+    cy.wait(`@${gqlAlias(serverUrl, operationName, withDefaultSort(operationName, expectedVariables))}`).then(
+        (interception) => {
+            const response = interception.response?.body as GraphQLResponseBody | undefined;
+            const collection = response?.data?.[responseKey] as GraphQLCollectionResponse | undefined;
 
-        expect(interception.request.url).to.equal(`${serverUrl}/api/graphql`);
-        expect(interception.response?.statusCode).to.equal(200);
-        expect(collection?.docs?.length ?? 0).to.be.at.least(minimumDocs);
-        if (minimumDocs > 0) {
-            const matchedDoc = collection?.docs?.find((doc) => {
-                const value = doc.title ?? doc.name ?? doc.content;
-                return value === expectedTitle;
-            });
-            expect(Boolean(matchedDoc)).to.eq(true);
-        }
-        screenshotStep(`${operationName}-${expectedTitle}`, "viewport");
-    });
+            expect(interception.request.url).to.equal(`${serverUrl}/api/graphql`);
+            expect(interception.response?.statusCode).to.equal(200);
+            expect(collection?.docs?.length ?? 0).to.be.at.least(minimumDocs);
+            if (minimumDocs > 0) {
+                const matchedDoc = collection?.docs?.find((doc) => {
+                    const value = doc.title ?? doc.name ?? doc.content;
+                    return value === expectedTitle;
+                });
+                expect(Boolean(matchedDoc)).to.eq(true);
+            }
+            screenshotStep(`${operationName}-${expectedTitle}`, "viewport");
+        },
+    );
 };
 
 export const waitForCollectionResults = (
@@ -552,15 +546,17 @@ export const waitForCollectionResults = (
     expectedVariables: GraphQLVariables,
     responseKey: string,
 ) => {
-    cy.wait(`@${gqlAlias(serverUrl, operationName, withDefaultSort(operationName, expectedVariables))}`).then((interception) => {
-        const response = interception.response?.body as GraphQLResponseBody | undefined;
-        const collection = response?.data?.[responseKey] as GraphQLCollectionResponse | undefined;
+    cy.wait(`@${gqlAlias(serverUrl, operationName, withDefaultSort(operationName, expectedVariables))}`).then(
+        (interception) => {
+            const response = interception.response?.body as GraphQLResponseBody | undefined;
+            const collection = response?.data?.[responseKey] as GraphQLCollectionResponse | undefined;
 
-        expect(interception.request.url).to.equal(`${serverUrl}/api/graphql`);
-        expect(interception.response?.statusCode).to.equal(200);
-        expect(collection?.docs?.length ?? 0).to.be.greaterThan(0);
-        screenshotStep(`${operationName}-results`);
-    });
+            expect(interception.request.url).to.equal(`${serverUrl}/api/graphql`);
+            expect(interception.response?.statusCode).to.equal(200);
+            expect(collection?.docs?.length ?? 0).to.be.greaterThan(0);
+            screenshotStep(`${operationName}-results`);
+        },
+    );
 };
 
 type MeUserQueryResponse = {
@@ -632,20 +628,20 @@ export const waitForSearchQuery = (
     expectedTitle: string,
     page = 1,
 ) => {
-    cy.wait(`@${gqlAlias(serverUrl, operationName, withDefaultSort(operationName, { searchTerm, page, limit: 5 }))}`).then(
-        (interception) => {
-            const response = interception.response?.body as GraphQLResponseBody | undefined;
-            const collection = response?.data?.Searches as GraphQLCollectionResponse | undefined;
+    cy.wait(
+        `@${gqlAlias(serverUrl, operationName, withDefaultSort(operationName, { searchTerm, page, limit: 5 }))}`,
+    ).then((interception) => {
+        const response = interception.response?.body as GraphQLResponseBody | undefined;
+        const collection = response?.data?.Searches as GraphQLCollectionResponse | undefined;
 
-            expect(interception.request.url).to.equal(`${serverUrl}/api/graphql`);
-            expect(interception.response?.statusCode).to.equal(200);
-            expect(collection?.docs?.length ?? 0).to.be.greaterThan(0);
-            expect(
-                collection?.docs?.[0]?.title ?? collection?.docs?.[0]?.name ?? collection?.docs?.[0]?.content,
-            ).to.equal(expectedTitle);
-            screenshotStep(`${operationName}-${expectedTitle}`);
-        },
-    );
+        expect(interception.request.url).to.equal(`${serverUrl}/api/graphql`);
+        expect(interception.response?.statusCode).to.equal(200);
+        expect(collection?.docs?.length ?? 0).to.be.greaterThan(0);
+        expect(collection?.docs?.[0]?.title ?? collection?.docs?.[0]?.name ?? collection?.docs?.[0]?.content).to.equal(
+            expectedTitle,
+        );
+        screenshotStep(`${operationName}-${expectedTitle}`);
+    });
 };
 
 export const waitForSearchResultsPage = (
@@ -654,17 +650,17 @@ export const waitForSearchResultsPage = (
     searchTerm: string,
     page: number,
 ) => {
-    cy.wait(`@${gqlAlias(serverUrl, operationName, withDefaultSort(operationName, { searchTerm, page, limit: 5 }))}`).then(
-        (interception) => {
-            const response = interception.response?.body as GraphQLResponseBody | undefined;
-            const collection = response?.data?.Searches as GraphQLCollectionResponse | undefined;
+    cy.wait(
+        `@${gqlAlias(serverUrl, operationName, withDefaultSort(operationName, { searchTerm, page, limit: 5 }))}`,
+    ).then((interception) => {
+        const response = interception.response?.body as GraphQLResponseBody | undefined;
+        const collection = response?.data?.Searches as GraphQLCollectionResponse | undefined;
 
-            expect(interception.request.url).to.equal(`${serverUrl}/api/graphql`);
-            expect(interception.response?.statusCode).to.equal(200);
-            expect(collection?.docs?.length ?? 0).to.be.greaterThan(0);
-            screenshotStep(`${operationName}-page-${page}`);
-        },
-    );
+        expect(interception.request.url).to.equal(`${serverUrl}/api/graphql`);
+        expect(interception.response?.statusCode).to.equal(200);
+        expect(collection?.docs?.length ?? 0).to.be.greaterThan(0);
+        screenshotStep(`${operationName}-page-${page}`);
+    });
 };
 
 export const goToList = (goal: ListGoal) => {
@@ -748,9 +744,11 @@ export const goToDetailFromSearch = (goal: SearchGoal) => {
         });
     waitForSearchQuery(MAIN_SERVER_URL, goal.searchOperationName, goal.term, goal.searchExpectedTitle);
     if (goal.scopeLabel === "Posts") {
-        cy.get(".SearchDrawer .PostList__companyTag").first().should(($tag) => {
-            expect($tag[0].getBoundingClientRect().width).to.be.lessThan(250);
-        });
+        cy.get(".SearchDrawer .PostList__companyTag")
+            .first()
+            .should(($tag) => {
+                expect($tag[0].getBoundingClientRect().width).to.be.lessThan(250);
+            });
         cy.get(".SearchDrawer .PostList__companyAvatar").first().should("be.visible");
     }
     cy.contains(`.SearchDrawer a[href="${goal.route}"]`, goal.searchExpectedTitle).should("be.visible").click();

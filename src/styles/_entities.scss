@@ -563,6 +563,18 @@
     font-weight: 700;
 }
 
+/* The hero column stretches its children; the order button keeps its own width except on phones. */
+.ProductDetail__heroPurchase {
+    align-self: flex-start;
+}
+
+/* md-min is the below-md (phone) range. */
+@include md-min {
+    .ProductDetail__heroPurchase {
+        align-self: stretch;
+    }
+}
+
 @include md-min {
     .CompanyList__actionsRow {
         align-items: stretch;

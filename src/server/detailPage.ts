@@ -3,6 +3,7 @@ import { BACKEND_URL } from "../backendUrl";
 import type { DetailPageMetadata } from "../detailMetadata/shared";
 import { decodeServerUrlSegment } from "../routes";
 import { normalizePublicBackendUrl } from "./security/utils";
+import { BackendNotFoundError } from "./types";
 import type { DetailPageConfig, DetailRouteParams } from "./types";
 import { encodeServerUrlSegment } from "../routes";
 import { jsonLdPageResponse } from "./jsonLd/utils";
@@ -50,6 +51,10 @@ export const createDetailPageProps = <TData, TVariables extends object | undefin
                 context.req.headers.accept,
             );
         } catch (error) {
+            // A delisted or deleted record is gone, not a backend outage: 404 lets crawlers drop the page.
+            if (error instanceof BackendNotFoundError) {
+                return { notFound: true };
+            }
             console.error(error);
             context.res.statusCode = 503;
             context.res.setHeader("Cache-Control", "no-store");
