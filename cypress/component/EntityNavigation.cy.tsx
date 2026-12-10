@@ -19,6 +19,8 @@ import { jobs } from "../support/graphqlMock/fixtures/jobs";
 import { collection } from "../support/graphqlMock/fixtures/shared";
 import { interceptGraphQLOperation } from "../support/graphqlMock/intercept";
 
+const cardTribeLink = '.EntityCard__meta a[href^="/tribes/"]';
+
 describe("source-qualified entity links and tribe affiliation", () => {
     beforeEach(() => {
         interceptGraphQLOperation("CompanyById", (request) => {
@@ -54,10 +56,15 @@ describe("source-qualified entity links and tribe affiliation", () => {
         ].forEach((example) => {
             it(`preserves the requested backend and places the tribe below the ${example.section.slice(1)} description at ${width}px`, () => {
                 cy.viewport(width, 1000);
+                // The app's page container supplies the side gutter that carousel arrows sit in.
                 mountWithProviders(
-                    <Routes>
-                        <Route path={`${example.section}/:id/:serverUrl`} element={example.component} />
-                    </Routes>,
+                    <div className="AppLayout__container">
+                        <div className="AppLayout__surface">
+                            <Routes>
+                                <Route path={`${example.section}/:id/:serverUrl`} element={example.component} />
+                            </Routes>
+                        </div>
+                    </div>,
                     { route: detailRoute(example.section, example.entity.id, COOP_SERVER_URL) },
                 );
                 cy.contains("h1", example.title!).should("be.visible");
@@ -79,7 +86,7 @@ describe("source-qualified entity links and tribe affiliation", () => {
                         });
                     });
                 if (example.section !== "/companies") {
-                    cy.get(".ProductDetail__summary, .JobDetail__summary")
+                    cy.get(".ProductDetail__hero, .JobDetail__summary")
                         .contains("a", companies[0].name!)
                         .should("have.attr", "href", detailRoute("/companies", companies[0].id, COOP_SERVER_URL));
                 }
@@ -158,28 +165,24 @@ describe("source-qualified entity links and tribe affiliation", () => {
                     />
                 </Flex>,
             );
-            cy.get(".EntityDescription")
+            cy.get(".SplashEntityCard__itemCard")
                 .should("have.length", 9)
-                .each(($description) => {
-                    const markdown = $description.find(".Markdown")[0].getBoundingClientRect();
-                    const card = $description.closest(".SplashEntityCard__itemCard")[0].getBoundingClientRect();
+                .each(($card) => {
+                    const card = $card[0].getBoundingClientRect();
+                    const markdown = $card.find(".EntityDescription .Markdown")[0].getBoundingClientRect();
                     expect(markdown.bottom).to.be.at.most(card.bottom);
-                    const tribe = $description.find(".EntityDescription__tribe")[0];
+                    // Cards show the tribe in the meta row under the description, next to the like button.
+                    const tribe = $card.find(cardTribeLink)[0];
                     if (tribe) {
                         expect(tribe.getBoundingClientRect().top).to.be.at.least(markdown.bottom);
                         expect(tribe.getBoundingClientRect().bottom).to.be.at.most(card.bottom);
-                        expect($description.find("a").attr("href")).to.equal(
-                            detailRoute("/tribes", companies[0].identity!.id),
-                        );
+                        expect(tribe.getAttribute("href")).to.equal(detailRoute("/tribes", companies[0].identity!.id));
                     }
-                    $description
-                        .closest(".SplashEntityCard__itemCard")
-                        .find(".SplashEntityCard__actions .ant-btn")
-                        .each((_index, button) => {
-                            expect(button.getBoundingClientRect().bottom).to.be.at.most(card.bottom);
-                        });
+                    $card.find(".EntityCard__footer .ant-btn").each((_index, button) => {
+                        expect(button.getBoundingClientRect().bottom).to.be.at.most(card.bottom);
+                    });
                 });
-            cy.get(".EntityDescription__tribe").should("have.length", 6);
+            cy.get(cardTribeLink).should("have.length", 6);
             cy.contains("Not specified").should("not.exist");
             screenshotStep(`entity-cards-tribes-${width}`);
         });
@@ -193,13 +196,17 @@ describe("source-qualified entity links and tribe affiliation", () => {
         it(`keeps the tribe below the description in the ${example.label} listing`, () => {
             cy.viewport(1200, 900);
             mountWithProviders(example.component);
-            cy.get(".EntityDescription")
+            cy.get(".AppList__gridItem")
                 .first()
-                .within(() => {
-                    cy.get(".Markdown").should("not.be.empty");
-                    cy.get(".EntityDescription__tribe a")
-                        .should("contain.text", companies[0].identity!.name!)
-                        .and("have.attr", "href", detailRoute("/tribes", companies[0].identity!.id));
+                .should(($item) => {
+                    const description = $item.find(".EntityDescription .Markdown");
+                    const tribe = $item.find(cardTribeLink);
+                    expect(description.text()).not.to.equal("");
+                    expect(tribe.text()).to.contain(companies[0].identity!.name!);
+                    expect(tribe.attr("href")).to.equal(detailRoute("/tribes", companies[0].identity!.id));
+                    expect(tribe[0].getBoundingClientRect().top).to.be.at.least(
+                        description[0].getBoundingClientRect().bottom,
+                    );
                 });
             if (example.label === "jobs") {
                 cy.get(".JobList__body")
