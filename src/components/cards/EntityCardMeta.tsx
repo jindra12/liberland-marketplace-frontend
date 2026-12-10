@@ -12,7 +12,7 @@ type EntityCardMetaProps = {
     serverURL?: string | null;
 };
 
-/** Price and tribe, shown on one row with the like button. */
+/** Price and tribe, shown on one row at the bottom of a card. */
 export const EntityCardMeta: React.FunctionComponent<EntityCardMetaProps> = (props) => (
     <>
         {props.price && <Typography.Text className="EntityCard__price">{`$${props.price}`}</Typography.Text>}

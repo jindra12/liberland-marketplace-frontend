@@ -65,13 +65,27 @@ export const CompanyListInternal: React.FunctionComponent<CompanyListInternalPro
                 dislikeMutation,
             }}
             layout="grid"
+            itemLink={(company) => routes.companies.detail.getLink(company as Company)}
             renderItem={{
                 title: (company) => (
                     <Flex justify="space-between" align="center" wrap>
                         <Link to={routes.companies.detail.getLink(company as Company)}>{company.name}</Link>
                     </Flex>
                 ),
-                meta: (company) => <EntityCardMeta identity={company.identity} serverURL={company.serverURL} />,
+                // Website and tribe share one row.
+                meta: (company) =>
+                    company.website || company.identity?.name ? (
+                        <>
+                            {company.website && (
+                                <CompanyContactLinks
+                                    website={company.website}
+                                    variant="compact"
+                                    className="CompanyList__contacts"
+                                />
+                            )}
+                            <EntityCardMeta identity={company.identity} serverURL={company.serverURL} />
+                        </>
+                    ) : undefined,
                 actions: (company) => (
                     <ListShareDetailButtons
                             detailPath={routes.companies.detail.getLink(company as Company)}
@@ -95,13 +109,6 @@ export const CompanyListInternal: React.FunctionComponent<CompanyListInternalPro
                 body: (company) => (
                     <Flex vertical gap={8} className="EntityList__body CompanyList__body">
                         <EntityDescription description={company.description} />
-                        {company.website && (
-                            <CompanyContactLinks
-                                website={company.website}
-                                variant="compact"
-                                className="CompanyList__contacts"
-                            />
-                        )}
                     </Flex>
                 ),
             }}

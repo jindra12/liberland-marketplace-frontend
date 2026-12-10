@@ -105,6 +105,7 @@ export const ProductServiceListInternal: React.FunctionComponent<ProductServiceL
                 dislikeMutation,
             }}
             layout="grid"
+            itemLink={(product) => routes.productsServices.detail.getLink(product as Product)}
             renderItem={{
                 cover: (product) => (
                     <EntityCover

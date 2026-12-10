@@ -64,6 +64,7 @@ export const StartupListInternal: React.FunctionComponent<StartupListInternalPro
                 dislikeMutation,
             }}
             layout="grid"
+            itemLink={(startup) => routes.ventures.detail.getLink(startup as Startup)}
             renderItem={{
                 title: (startup) => (
                     <Link to={routes.ventures.detail.getLink(startup as Startup)}>{startup.title}</Link>

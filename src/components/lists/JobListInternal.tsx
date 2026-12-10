@@ -70,6 +70,7 @@ export const JobListInternal: React.FunctionComponent<JobListInternalProps> = (p
                 dislikeMutation,
             }}
             layout="grid"
+            itemLink={(job) => routes.jobs.detail.getLink(job as Job)}
             renderItem={{
                 title: (job) => (
                     <Flex justify="space-between" align="center" wrap>

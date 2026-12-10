@@ -93,7 +93,9 @@
     margin-top: 8px;
 }
 
+// On a company card the website links share the bottom row with the tribe tag.
 .CompanyList__contacts.CompanyContactLinks--compact {
+    width: auto;
     max-width: none;
 }
 

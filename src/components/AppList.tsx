@@ -1,6 +1,7 @@
 import * as React from "react";
 
 import InfiniteScroll from "react-infinite-scroll-component";
+import { useNavigate } from "react-router-dom";
 
 import { Button, Card, Divider, Flex, Grid, List, Spin, Typography } from "antd";
 import type { ListProps } from "antd";
@@ -9,6 +10,10 @@ import { CollectionListSkeleton } from "./LoadingSkeleton/CollectionListSkeleton
 import { AnimatedIn } from "./shared/AnimatedIn/AnimatedIn";
 import { Like } from "./shared/Like/Like";
 import type { DislikeMutation, LikeMutation } from "./shared/Like/types";
+
+/** Clicks on these keep their own meaning instead of opening the card's item. */
+const CARD_INTERACTIVE_SELECTOR =
+    'a, button, input, textarea, select, label, [role="button"], [role="link"], [role="menuitem"], [role="checkbox"]';
 
 interface AppListLikeItem {
     id?: string;
@@ -40,6 +45,8 @@ export interface AppListProps<TItem> {
     titleHidden?: boolean;
     /** "grid" shows each item as a compact card in a responsive grid; the default is a full-width row list. */
     layout?: "grid" | "list";
+    /** The item's detail page: a click anywhere on a grid card that is not already a link or control opens it. */
+    itemLink?: (item: TItem) => string;
     likeActions?: {
         likeMutation: LikeMutation;
         dislikeMutation: DislikeMutation;
@@ -48,6 +55,7 @@ export interface AppListProps<TItem> {
 
 export const AppList = <TItem,>(props: AppListProps<TItem>) => {
     const { md } = Grid.useBreakpoint();
+    const navigate = useNavigate();
 
     if (props.loading && props.items.length === 0) {
         return <CollectionListSkeleton />;
@@ -129,11 +137,32 @@ export const AppList = <TItem,>(props: AppListProps<TItem>) => {
                         const cover = props.renderItem["cover"]?.(item);
 
                         if (props.layout === "grid") {
+                            const link = props.itemLink?.(item);
+                            const meta = props.renderItem["meta"]?.(item);
+                            const openItem = (event: React.MouseEvent<HTMLElement>) => {
+                                const target = event.target as HTMLElement;
+                                // Menus and dialogs opened from the card render elsewhere in the page; React still
+                                // bubbles their clicks here, so only clicks inside the card itself count.
+                                if (
+                                    !link ||
+                                    !event.currentTarget.contains(target) ||
+                                    target.closest(CARD_INTERACTIVE_SELECTOR) ||
+                                    window.getSelection()?.toString()
+                                ) {
+                                    return;
+                                }
+                                if (event.metaKey || event.ctrlKey) {
+                                    window.open(link, "_blank", "noopener");
+                                    return;
+                                }
+                                navigate(link);
+                            };
                             return (
                                 <List.Item className="AppList__gridItem">
                                     <AnimatedIn className="AppList__itemReveal">
                                         <Card
-                                            className="EntityCard"
+                                            className={`EntityCard${link ? " EntityCard--link" : ""}`}
+                                            onClick={link ? openItem : undefined}
                                             cover={cover ? <div className="EntityCard__cover">{cover}</div> : undefined}
                                         >
                                             <Flex vertical gap={12} className="EntityCard__body">
@@ -143,20 +172,17 @@ export const AppList = <TItem,>(props: AppListProps<TItem>) => {
                                                     avatar={props.renderItem["avatar"]?.(item)}
                                                 />
                                                 {props.renderItem["body"]?.(item)}
-                                                <Flex
-                                                    align="center"
-                                                    justify="space-between"
-                                                    gap={8}
-                                                    className="EntityCard__metaRow"
-                                                >
-                                                    <Flex align="center" gap={8} wrap className="EntityCard__meta">
-                                                        {props.renderItem["meta"]?.(item)}
+                                                {meta && (
+                                                    <Flex align="center" gap={8} className="EntityCard__metaRow">
+                                                        <Flex align="center" gap={8} wrap className="EntityCard__meta">
+                                                            {meta}
+                                                        </Flex>
                                                     </Flex>
-                                                    {like}
-                                                </Flex>
-                                                {actions && (
-                                                    <Flex align="center" gap={8} wrap className="EntityCard__footer">
+                                                )}
+                                                {(actions || like) && (
+                                                    <Flex align="center" gap={8} className="EntityCard__footer">
                                                         {actions}
+                                                        {like && <div className="EntityCard__like">{like}</div>}
                                                     </Flex>
                                                 )}
                                             </Flex>
