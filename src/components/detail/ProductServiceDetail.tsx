@@ -86,6 +86,7 @@ const ProductServiceDetail: React.FunctionComponent = () => {
                         </Button>
                     ) : null;
                 };
+                const heroPurchaseControl = renderPurchaseControl(!md);
 
                 return (
                     <CommonDetail
@@ -134,7 +135,9 @@ const ProductServiceDetail: React.FunctionComponent = () => {
                                             />
                                         </Flex>
                                     )}
-                                    {renderPurchaseControl(!md)}
+                                    {heroPurchaseControl && (
+                                        <div className="ProductDetail__heroPurchase">{heroPurchaseControl}</div>
+                                    )}
                                 </Flex>
                             </Flex>
                         }
