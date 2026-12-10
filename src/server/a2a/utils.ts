@@ -7,6 +7,7 @@ import { buildSiteUrl } from "../../siteUrl";
 import { tribeSearchSchema } from "../../tribeSearch/utils";
 import { fetchTribeSearchResult } from "../tribeSearch/utils";
 import { buildTribeJsonResponse } from "../tribeSearch/results/utils";
+import { trackTribeSearch } from "../searchTracking";
 
 export const buildSearchAgentCard = (): AgentCard =>
     AgentCard.fromJSON({
@@ -33,7 +34,8 @@ export const buildSearchAgentCard = (): AgentCard =>
         ],
     });
 
-const executor: AgentExecutor = {
+/** `clientKey` is the caller's rate-limit key, so the search demand report counts each agent once. */
+const createExecutor = (clientKey: string): AgentExecutor => ({
     execute: async (context, events) => {
         const part = context.userMessage.parts.find((candidate) => candidate.content?.$case === "data");
         if (!part || part.content?.$case !== "data") {
@@ -45,7 +47,9 @@ const executor: AgentExecutor = {
         if (!input.success) {
             throw new RequestMalformedError({ message: input.error.message });
         }
-        const result = buildTribeJsonResponse(await fetchTribeSearchResult(input.data));
+        const search = await fetchTribeSearchResult(input.data);
+        await trackTribeSearch(search, { source: "a2a", tool: "tribe-search", clientKey });
+        const result = buildTribeJsonResponse(search);
         events.publish(
             AgentEvent.message(
                 Message.fromJSON({
@@ -63,8 +67,10 @@ const executor: AgentExecutor = {
             message: "This read-only agent returns immediate messages, not persistent tasks.",
         });
     },
-};
+});
 
 // Per-request state: no public client can retrieve another caller's stored tasks.
-export const createSearchAgentTransport = () =>
-    new JsonRpcTransportHandler(new DefaultRequestHandler(buildSearchAgentCard(), new InMemoryTaskStore(), executor));
+export const createSearchAgentTransport = (clientKey: string) =>
+    new JsonRpcTransportHandler(
+        new DefaultRequestHandler(buildSearchAgentCard(), new InMemoryTaskStore(), createExecutor(clientKey)),
+    );

@@ -9,6 +9,7 @@ import { checkRequestLimit, getClientRateLimitKey } from "../../../server/securi
 import { isPublicBackendUrl } from "../../../server/security/utils";
 import { tribeSearchFailure } from "../../../server/tribeSearch/results/utils";
 import { findSearchTribe } from "../../../server/tribeSearch/utils";
+import { trackServerSearch } from "../../../server/searchTracking";
 
 /** GET /api/search?q=…[&tribe=…]: every category at once, as plain JSON. */
 const handler = async (request: NextApiRequest, response: NextApiResponse) => {
@@ -31,7 +32,8 @@ const handler = async (request: NextApiRequest, response: NextApiResponse) => {
         });
         return;
     }
-    const retryAfter = await checkRequestLimit(getClientRateLimitKey(request));
+    const clientKey = getClientRateLimitKey(request);
+    const retryAfter = await checkRequestLimit(clientKey);
     if (retryAfter) {
         response.setHeader("Retry-After", retryAfter);
         response.status(429).json({ code: "RATE_LIMITED", error: "Request limit reached." });
@@ -51,6 +53,19 @@ const handler = async (request: NextApiRequest, response: NextApiResponse) => {
             serverUrl,
             parsed.data.strict,
         );
+        if (result.categories.some((category) => !category.failed)) {
+            await trackServerSearch({
+                source: "api",
+                tool: "GET /api/search",
+                query: result.query,
+                tribe: result.tribe?.name,
+                resultCount: result.categories.reduce(
+                    (total, category) => total + category.inScope.length + category.otherTribes.length,
+                    0,
+                ),
+                clientKey,
+            });
+        }
         response.setHeader("Cache-Control", "public, max-age=60, stale-if-error=300");
         response.status(200).json(buildMarketSearchJson(result));
     } catch (error) {

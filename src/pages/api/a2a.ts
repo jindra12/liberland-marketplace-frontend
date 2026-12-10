@@ -21,7 +21,8 @@ const handler = async (request: NextApiRequest, response: NextApiResponse) => {
         response.status(405).json({ error: "Use A2A JSON-RPC SendMessage over POST. Read the agent card first." });
         return;
     }
-    const retryAfter = await checkRequestLimit(getClientRateLimitKey(request));
+    const clientKey = getClientRateLimitKey(request);
+    const retryAfter = await checkRequestLimit(clientKey);
     if (retryAfter) {
         response.setHeader("Retry-After", String(retryAfter));
         response.status(429).json({ error: "Request limit reached." });
@@ -35,7 +36,7 @@ const handler = async (request: NextApiRequest, response: NextApiResponse) => {
     }
     try {
         const version = request.headers["a2a-version"];
-        const result = await createSearchAgentTransport().handle(
+        const result = await createSearchAgentTransport(clientKey).handle(
             JSON.stringify(request.body),
             new ServerCallContext({
                 requestedVersion: typeof version === "string" ? version : "1.0",
