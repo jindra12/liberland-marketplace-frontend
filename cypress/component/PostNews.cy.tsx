@@ -58,6 +58,19 @@ describe("company post news rows", () => {
                     cy.get(".PostNews__excerpt").should("have.text", posts[1].meta!.description);
                     cy.get(".PostNews__thumb").should("not.exist");
                 });
+            cy.get(".PostNews__like").should(($likes) => {
+                const edges = $likes.toArray().map((like) => Math.round(like.getBoundingClientRect().right));
+                expect(new Set(edges).size, "like buttons line up with and without a picture").to.equal(1);
+            });
+            cy.get(".PostList").then(($list) => {
+                const listWidth = $list[0].getBoundingClientRect().width;
+                cy.get(".PostList .ant-list-item").each(($row) => {
+                    expect($row[0].getBoundingClientRect().width, "rows span the list like the carousels").to.be.closeTo(
+                        listWidth,
+                        1,
+                    );
+                });
+            });
             screenshotStep(`company-news-${width}`, "viewport");
         });
     });
