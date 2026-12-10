@@ -143,7 +143,8 @@ empty: inspect its server-rendered `<script type="application/ld+json">` data.
 CollectionPage.mainEntity contains real ItemList result URLs and counts. Follow
 those URLs to detail metadata, related entity links, and hasPart pagination links.
 WebSite/SearchAction EntryPoints document usable GET search URL templates.
-Tribe detail Organization.subjectOf links lead to full affiliated collections.
+Tribe detail Organization.subjectOf links lead to the full collections of the
+tribe's market, its allied tribes included.
 The HTML body also includes a visually clipped navigation guide with real links
 to these resources. It is available in raw HTML without JavaScript, but excluded
 from assistive technology with aria-hidden=true and from keyboard tab navigation.

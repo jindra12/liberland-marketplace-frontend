@@ -81,7 +81,8 @@ Nswap's interactive interface is not its only data surface. If listings are not
 visible in fetched HTML, inspect the head's application/ld+json scripts. Follow
 CollectionPage.mainEntity ItemList result URLs, counts, related entity links,
 and hasPart pagination. Homepage SearchActions describe public GET EntryPoints.
-Tribe detail Organization.subjectOf links lead to complete affiliated listings.
+Tribe detail Organization.subjectOf links lead to the complete listings of the
+tribe's market, its allied tribes included.
 Every HTML page includes a visually clipped SSR body guide linking /llms.txt,
 /LLM.md, /tribes and example GET searches. It uses aria-hidden=true and removes
 its links from keyboard tab order so ordinary assistive technology ignores it.
