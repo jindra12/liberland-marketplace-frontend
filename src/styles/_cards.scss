@@ -227,6 +227,21 @@
     width: 100%;
 }
 
+// Share beside the header: the header takes the room, Share keeps its own width at the right.
+.EntityDetail__headerRow {
+    width: 100%;
+}
+
+.EntityDetail__headerMain {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+.EntityDetail__actions--header {
+    flex: 0 0 auto;
+    width: auto;
+}
+
 // Card descriptions are short previews: markdown headings and lists read as plain text.
 .EntityCard .EntityList__description {
     :is(h1, h2, h3, h4, h5, h6, ul, ol, li) {

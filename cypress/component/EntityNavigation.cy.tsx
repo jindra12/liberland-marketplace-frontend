@@ -68,6 +68,18 @@ describe("source-qualified entity links and tribe affiliation", () => {
                     { route: detailRoute(example.section, example.entity.id, COOP_SERVER_URL) },
                 );
                 cy.contains("h1", example.title!).should("be.visible");
+                // Share joins an existing row: the product's actions, or beside the header when there are none.
+                if (example.section === "/products-services") {
+                    cy.get(".EntityDetail > .EntityDetail__actions .ShareMenu__trigger").should("be.visible");
+                } else {
+                    cy.get(".EntityDetail > .EntityDetail__actions").should("not.exist");
+                    cy.get(".EntityDetail__headerRow").should(($row) => {
+                        const title = $row.find("h1")[0].getBoundingClientRect();
+                        const share = $row.find(".ShareMenu__trigger")[0].getBoundingClientRect();
+                        expect(share.left, "Share sits beside the title").to.be.greaterThan(title.left);
+                        expect(share.top).to.be.lessThan(title.bottom);
+                    });
+                }
                 cy.get(".EntityDescription")
                     .first()
                     .scrollIntoView()
