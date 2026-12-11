@@ -1,0 +1,7 @@
+mutation ConfirmCompanyClaim($token: String!) {
+    confirmCompanyClaim(token: $token) {
+        id
+        name
+        url
+    }
+}

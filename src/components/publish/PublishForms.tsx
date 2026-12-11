@@ -1,6 +1,6 @@
 import * as React from "react";
 
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 
 import { ArrowLeftOutlined } from "@ant-design/icons";
 import { Button, Popconfirm, Typography } from "antd";
@@ -58,6 +58,10 @@ export const PublishForms: React.FunctionComponent<PublishFormsProps> = (props) 
                 <div className="Publish">
                     {backButton}
                     <Typography.Title level={3}>Create a Company</Typography.Title>
+                    <Typography.Paragraph type="secondary">
+                        Have a website? <Link to={routes.listBusiness.getLink()}>Start from your website</Link> and
+                        NSwap fills in the name, description and logo for you.
+                    </Typography.Paragraph>
                     <CompanyForm mode="create" url={props.url} />
                 </div>
             );

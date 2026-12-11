@@ -1,0 +1,8 @@
+mutation PublishCompanyListing($data: CompanyListingInput!) {
+    publishCompanyListing(data: $data) {
+        id
+        name
+        url
+        imageError
+    }
+}

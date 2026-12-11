@@ -1,0 +1,19 @@
+.ListBusiness {
+    max-width: 640px;
+    margin: 0 auto;
+
+    &__form {
+        max-width: 560px;
+    }
+
+    &__logo {
+        max-width: 96px;
+        max-height: 96px;
+        margin-bottom: 12px;
+        object-fit: contain;
+    }
+
+    &__notice {
+        margin-bottom: 16px;
+    }
+}

@@ -22,3 +22,9 @@ export const TRIBE_HOME_PATHNAME = "/tribes/[id]";
 
 /** The tribe homepage the guide names when the page itself is not one. */
 export const AI_DISCOVERY_TRIBE_HOME_EXAMPLE = "/tribes/liberterra";
+
+/** How a business owner, or their assistant, lists a business: the link drafts it from the website. */
+export const AI_DISCOVERY_LIST_BUSINESS_EXAMPLE = {
+    path: "/list?website=www.example.com",
+    name: "List a business from its website",
+};

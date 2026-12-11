@@ -41,6 +41,8 @@ const routeTitles: Array<{ path: string; title: string }> = [
     { path: routes.pay.route, title: "Secure checkout" },
     { path: routes.unsubscribe.route, title: "Unsubscribe" },
     { path: routes.searchDemand.route, title: "Search demand" },
+    { path: routes.listBusiness.route, title: "List your business" },
+    { path: routes.listBusiness.confirm.route, title: "Confirm listing manager" },
     { path: routes.ventures.route, title: "Ventures" },
     { path: routes.authCallback.route, title: "Signing In" },
     { path: routes.home.route, title: APP_NAME },

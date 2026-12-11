@@ -121,6 +121,8 @@
         "test:ct:homepage-feed": "yarn cypress:run --component --browser chrome --spec cypress/component/HomepageFeed.cy.tsx",
         "test:ct:tribe-home": "yarn cypress:run --component --browser chrome --spec cypress/component/TribeHome.cy.tsx",
         "test:ct:tribe-home:headed": "yarn cypress:run --component --browser chrome --headed --spec cypress/component/TribeHome.cy.tsx",
+        "test:ct:list-business": "yarn cypress:run --component --browser chrome --spec cypress/component/ListBusiness.cy.tsx",
+        "test:ct:list-business:headed": "yarn cypress:run --component --browser chrome --headed --spec cypress/component/ListBusiness.cy.tsx",
         "test:ct:homepage-feed:headed": "yarn cypress:run --component --browser chrome --headed --spec cypress/component/HomepageFeed.cy.tsx",
         "dev": "next dev --webpack",
         "build": "next build --webpack",
