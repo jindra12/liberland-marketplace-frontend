@@ -48,6 +48,7 @@ query ListProductsByCompany($companyId: JSON!, $page: Int = 1, $limit: Int = 20,
             image {
                 id
                 url
+                ...MediaSizes
                 alt
                 filename
                 width

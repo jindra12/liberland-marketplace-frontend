@@ -33,7 +33,7 @@ export const IdentityDetailView: React.FunctionComponent<IdentityDetailViewProps
     return (
         <Loader query={identity}>
             {(data) => {
-                const imageSrc = getImage(data.Identity);
+                const imageSrc = getImage(data.Identity, "square");
                 const shareTitle = data.Identity?.name ?? "Tribe";
                 const shareText = `Check out ${shareTitle} on NSwap.`;
                 const currentServerURL = data.Identity?.serverURL ?? props.serverUrl;

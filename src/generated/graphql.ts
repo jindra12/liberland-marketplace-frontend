@@ -53666,6 +53666,7 @@ export type Search = {
   createdAt?: Maybe<Scalars['DateTime']['output']>;
   doc?: Maybe<Search_Doc_Relationship>;
   id: Scalars['String']['output'];
+  keywords?: Maybe<Scalars['String']['output']>;
   meta?: Maybe<Search_Meta>;
   priority?: Maybe<Scalars['Float']['output']>;
   slug?: Maybe<Scalars['String']['output']>;
@@ -53707,6 +53708,7 @@ export type SearchDocAccessFields = {
   categories?: Maybe<SearchDocAccessFields_Categories>;
   createdAt?: Maybe<SearchDocAccessFields_CreatedAt>;
   doc?: Maybe<SearchDocAccessFields_Doc>;
+  keywords?: Maybe<SearchDocAccessFields_Keywords>;
   meta?: Maybe<SearchDocAccessFields_Meta>;
   priority?: Maybe<SearchDocAccessFields_Priority>;
   slug?: Maybe<SearchDocAccessFields_Slug>;
@@ -53916,6 +53918,34 @@ export type SearchDocAccessFields_Doc_Read = {
 
 export type SearchDocAccessFields_Doc_Update = {
   __typename?: 'SearchDocAccessFields_doc_Update';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type SearchDocAccessFields_Keywords = {
+  __typename?: 'SearchDocAccessFields_keywords';
+  create?: Maybe<SearchDocAccessFields_Keywords_Create>;
+  delete?: Maybe<SearchDocAccessFields_Keywords_Delete>;
+  read?: Maybe<SearchDocAccessFields_Keywords_Read>;
+  update?: Maybe<SearchDocAccessFields_Keywords_Update>;
+};
+
+export type SearchDocAccessFields_Keywords_Create = {
+  __typename?: 'SearchDocAccessFields_keywords_Create';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type SearchDocAccessFields_Keywords_Delete = {
+  __typename?: 'SearchDocAccessFields_keywords_Delete';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type SearchDocAccessFields_Keywords_Read = {
+  __typename?: 'SearchDocAccessFields_keywords_Read';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type SearchDocAccessFields_Keywords_Update = {
+  __typename?: 'SearchDocAccessFields_keywords_Update';
   permission: Scalars['Boolean']['output'];
 };
 
@@ -54156,6 +54186,7 @@ export type SearchFields = {
   categories?: Maybe<SearchFields_Categories>;
   createdAt?: Maybe<SearchFields_CreatedAt>;
   doc?: Maybe<SearchFields_Doc>;
+  keywords?: Maybe<SearchFields_Keywords>;
   meta?: Maybe<SearchFields_Meta>;
   priority?: Maybe<SearchFields_Priority>;
   slug?: Maybe<SearchFields_Slug>;
@@ -54365,6 +54396,34 @@ export type SearchFields_Doc_Read = {
 
 export type SearchFields_Doc_Update = {
   __typename?: 'SearchFields_doc_Update';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type SearchFields_Keywords = {
+  __typename?: 'SearchFields_keywords';
+  create?: Maybe<SearchFields_Keywords_Create>;
+  delete?: Maybe<SearchFields_Keywords_Delete>;
+  read?: Maybe<SearchFields_Keywords_Read>;
+  update?: Maybe<SearchFields_Keywords_Update>;
+};
+
+export type SearchFields_Keywords_Create = {
+  __typename?: 'SearchFields_keywords_Create';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type SearchFields_Keywords_Delete = {
+  __typename?: 'SearchFields_keywords_Delete';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type SearchFields_Keywords_Read = {
+  __typename?: 'SearchFields_keywords_Read';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type SearchFields_Keywords_Update = {
+  __typename?: 'SearchFields_keywords_Update';
   permission: Scalars['Boolean']['output'];
 };
 
@@ -54764,6 +54823,14 @@ export type Search_Id_Operator = {
   not_in?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
 };
 
+export type Search_Keywords_Operator = {
+  contains?: InputMaybe<Scalars['String']['input']>;
+  equals?: InputMaybe<Scalars['String']['input']>;
+  exists?: InputMaybe<Scalars['Boolean']['input']>;
+  like?: InputMaybe<Scalars['String']['input']>;
+  not_equals?: InputMaybe<Scalars['String']['input']>;
+};
+
 export type Search_Meta__Description_Operator = {
   all?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
   contains?: InputMaybe<Scalars['String']['input']>;
@@ -54848,6 +54915,7 @@ export type Search_Where = {
   createdAt?: InputMaybe<Search_CreatedAt_Operator>;
   doc?: InputMaybe<Search_Doc_Relation>;
   id?: InputMaybe<Search_Id_Operator>;
+  keywords?: InputMaybe<Search_Keywords_Operator>;
   meta__description?: InputMaybe<Search_Meta__Description_Operator>;
   meta__image?: InputMaybe<Search_Meta__Image_Operator>;
   meta__title?: InputMaybe<Search_Meta__Title_Operator>;
@@ -54867,6 +54935,7 @@ export type Search_Where_And = {
   createdAt?: InputMaybe<Search_CreatedAt_Operator>;
   doc?: InputMaybe<Search_Doc_Relation>;
   id?: InputMaybe<Search_Id_Operator>;
+  keywords?: InputMaybe<Search_Keywords_Operator>;
   meta__description?: InputMaybe<Search_Meta__Description_Operator>;
   meta__image?: InputMaybe<Search_Meta__Image_Operator>;
   meta__title?: InputMaybe<Search_Meta__Title_Operator>;
@@ -54886,6 +54955,7 @@ export type Search_Where_Or = {
   createdAt?: InputMaybe<Search_CreatedAt_Operator>;
   doc?: InputMaybe<Search_Doc_Relation>;
   id?: InputMaybe<Search_Id_Operator>;
+  keywords?: InputMaybe<Search_Keywords_Operator>;
   meta__description?: InputMaybe<Search_Meta__Description_Operator>;
   meta__image?: InputMaybe<Search_Meta__Image_Operator>;
   meta__title?: InputMaybe<Search_Meta__Title_Operator>;
@@ -72686,6 +72756,7 @@ export type MutationSearchInput = {
   categories?: InputMaybe<Array<InputMaybe<MutationSearch_CategoriesInput>>>;
   createdAt?: InputMaybe<Scalars['String']['input']>;
   doc?: InputMaybe<Search_DocRelationshipInput>;
+  keywords?: InputMaybe<Scalars['String']['input']>;
   meta?: InputMaybe<MutationSearch_MetaInput>;
   priority?: InputMaybe<Scalars['Float']['input']>;
   slug?: InputMaybe<Scalars['String']['input']>;
@@ -72697,6 +72768,7 @@ export type MutationSearchUpdateInput = {
   categories?: InputMaybe<Array<InputMaybe<MutationSearchUpdate_CategoriesInput>>>;
   createdAt?: InputMaybe<Scalars['String']['input']>;
   doc?: InputMaybe<SearchUpdate_DocRelationshipInput>;
+  keywords?: InputMaybe<Scalars['String']['input']>;
   meta?: InputMaybe<MutationSearchUpdate_MetaInput>;
   priority?: InputMaybe<Scalars['Float']['input']>;
   slug?: InputMaybe<Scalars['String']['input']>;
@@ -77758,7 +77830,7 @@ export type CartBySecretQueryVariables = Exact<{
 }>;
 
 
-export type CartBySecretQuery = { __typename?: 'Query', Carts?: { __typename?: 'Carts', totalDocs: number, docs: Array<{ __typename?: 'Cart', id: string, secret?: string | null, status?: Cart_Status | null, currency?: Cart_Currency | null, subtotal?: number | null, createdAt?: any | null, updatedAt?: any | null, purchasedAt?: any | null, customer?: { __typename?: 'User', id: string, name: string, email: string } | null, items?: Array<{ __typename?: 'Cart_Items', id?: string | null, quantity?: number | null, product?: { __typename?: 'Product', id: string, serverURL?: string | null, name?: string | null, description?: string | null, orderable?: boolean | null, inventory?: number | null, url?: string | null, priceInUSD?: number | null, priceInUSDEnabled?: boolean | null, priceInETH?: string | null, priceInSOL?: string | null, priceInTRX?: string | null, cryptoAddresses?: { __typename?: 'Product_CryptoAddresses', chain?: Product_CryptoAddresses_Chain | null, address?: string | null } | null, parameters?: Array<{ __typename?: 'Product_Parameters', id?: string | null, name?: string | null, values?: Array<{ __typename?: 'Product_Parameters_Values', id?: string | null, key?: string | null, name?: string | null, default?: boolean | null }> | null }> | null, relatedProducts?: Array<{ __typename?: 'Product', id: string, name?: string | null, serverURL?: string | null }> | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null } | null, company?: { __typename?: 'Company', id: string, serverURL?: string | null, name?: string | null, description?: string | null, cryptoAddresses?: { __typename?: 'Company_CryptoAddresses', chain?: Company_CryptoAddresses_Chain | null, address?: string | null } | null, identity?: { __typename?: 'Identity', id: string, serverURL?: string | null, name: string, description?: string | null } | null } | null } | null, parameters?: Array<{ __typename?: 'Cart_Items_Parameters', id?: string | null, name?: string | null, values?: Array<{ __typename?: 'Cart_Items_Parameters_Values', id?: string | null, key?: string | null, name?: string | null, selected?: boolean | null }> | null }> | null, variant?: { __typename?: 'Variant', id: string, title?: string | null, inventory?: number | null, priceInUSD?: number | null, priceInUSDEnabled?: boolean | null, options: Array<{ __typename?: 'VariantOption', id: string, label: string, value: string, variantType?: { __typename?: 'VariantType', id: string, name: string } | null }> } | null }> | null }> } | null };
+export type CartBySecretQuery = { __typename?: 'Query', Carts?: { __typename?: 'Carts', totalDocs: number, docs: Array<{ __typename?: 'Cart', id: string, secret?: string | null, status?: Cart_Status | null, currency?: Cart_Currency | null, subtotal?: number | null, createdAt?: any | null, updatedAt?: any | null, purchasedAt?: any | null, customer?: { __typename?: 'User', id: string, name: string, email: string } | null, items?: Array<{ __typename?: 'Cart_Items', id?: string | null, quantity?: number | null, product?: { __typename?: 'Product', id: string, serverURL?: string | null, name?: string | null, description?: string | null, orderable?: boolean | null, inventory?: number | null, url?: string | null, priceInUSD?: number | null, priceInUSDEnabled?: boolean | null, priceInETH?: string | null, priceInSOL?: string | null, priceInTRX?: string | null, cryptoAddresses?: { __typename?: 'Product_CryptoAddresses', chain?: Product_CryptoAddresses_Chain | null, address?: string | null } | null, parameters?: Array<{ __typename?: 'Product_Parameters', id?: string | null, name?: string | null, values?: Array<{ __typename?: 'Product_Parameters_Values', id?: string | null, key?: string | null, name?: string | null, default?: boolean | null }> | null }> | null, relatedProducts?: Array<{ __typename?: 'Product', id: string, name?: string | null, serverURL?: string | null }> | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null, sizes?: { __typename?: 'Media_Sizes', thumbnail?: { __typename?: 'Media_Sizes_Thumbnail', url?: string | null } | null, square?: { __typename?: 'Media_Sizes_Square', url?: string | null } | null, medium?: { __typename?: 'Media_Sizes_Medium', url?: string | null } | null, large?: { __typename?: 'Media_Sizes_Large', url?: string | null } | null, xlarge?: { __typename?: 'Media_Sizes_Xlarge', url?: string | null } | null } | null } | null, company?: { __typename?: 'Company', id: string, serverURL?: string | null, name?: string | null, description?: string | null, cryptoAddresses?: { __typename?: 'Company_CryptoAddresses', chain?: Company_CryptoAddresses_Chain | null, address?: string | null } | null, identity?: { __typename?: 'Identity', id: string, serverURL?: string | null, name: string, description?: string | null } | null } | null } | null, parameters?: Array<{ __typename?: 'Cart_Items_Parameters', id?: string | null, name?: string | null, values?: Array<{ __typename?: 'Cart_Items_Parameters_Values', id?: string | null, key?: string | null, name?: string | null, selected?: boolean | null }> | null }> | null, variant?: { __typename?: 'Variant', id: string, title?: string | null, inventory?: number | null, priceInUSD?: number | null, priceInUSDEnabled?: boolean | null, options: Array<{ __typename?: 'VariantOption', id: string, label: string, value: string, variantType?: { __typename?: 'VariantType', id: string, name: string } | null }> } | null }> | null }> } | null };
 
 export type CreateCartMutationVariables = Exact<{
   data: MutationCartInput;
@@ -77819,14 +77891,14 @@ export type CommentDetailQueryVariables = Exact<{
 }>;
 
 
-export type CommentDetailQuery = { __typename?: 'Query', Comment?: { __typename?: 'Comment', id: string, content: string, serverUrl?: string | null, replyPostRelationTo?: string | null, replyPostValue?: string | null, createdAt?: any | null, updatedAt?: any | null, likeCount?: number | null, hasLiked?: boolean | null, replyCount?: number | null, createdBy?: { __typename?: 'User', id: string, name: string, email: string } | null, company?: { __typename?: 'Company', id: string, serverURL?: string | null, name?: string | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null } | null } | null, replyComment?: { __typename?: 'Comment', id: string } | null, replyPost?: { __typename?: 'Comment_ReplyPost_Relationship', relationTo?: Comment_ReplyPost_RelationTo | null } | null } | null };
+export type CommentDetailQuery = { __typename?: 'Query', Comment?: { __typename?: 'Comment', id: string, content: string, serverUrl?: string | null, replyPostRelationTo?: string | null, replyPostValue?: string | null, createdAt?: any | null, updatedAt?: any | null, likeCount?: number | null, hasLiked?: boolean | null, replyCount?: number | null, createdBy?: { __typename?: 'User', id: string, name: string, email: string } | null, company?: { __typename?: 'Company', id: string, serverURL?: string | null, name?: string | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null, sizes?: { __typename?: 'Media_Sizes', thumbnail?: { __typename?: 'Media_Sizes_Thumbnail', url?: string | null } | null, square?: { __typename?: 'Media_Sizes_Square', url?: string | null } | null, medium?: { __typename?: 'Media_Sizes_Medium', url?: string | null } | null, large?: { __typename?: 'Media_Sizes_Large', url?: string | null } | null, xlarge?: { __typename?: 'Media_Sizes_Xlarge', url?: string | null } | null } | null } | null } | null, replyComment?: { __typename?: 'Comment', id: string } | null, replyPost?: { __typename?: 'Comment_ReplyPost_Relationship', relationTo?: Comment_ReplyPost_RelationTo | null } | null } | null };
 
 export type CommentByIdQueryVariables = Exact<{
   id: Scalars['String']['input'];
 }>;
 
 
-export type CommentByIdQuery = { __typename?: 'Query', Comment?: { __typename?: 'Comment', id: string, content: string, serverUrl?: string | null, replyPostRelationTo?: string | null, replyPostValue?: string | null, createdAt?: any | null, updatedAt?: any | null, likeCount?: number | null, hasLiked?: boolean | null, replyCount?: number | null, createdBy?: { __typename?: 'User', id: string, name: string, email: string } | null, company?: { __typename?: 'Company', id: string, serverURL?: string | null, name?: string | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null } | null } | null, replyComment?: { __typename?: 'Comment', id: string } | null, replyPost?: { __typename?: 'Comment_ReplyPost_Relationship', relationTo?: Comment_ReplyPost_RelationTo | null } | null } | null };
+export type CommentByIdQuery = { __typename?: 'Query', Comment?: { __typename?: 'Comment', id: string, content: string, serverUrl?: string | null, replyPostRelationTo?: string | null, replyPostValue?: string | null, createdAt?: any | null, updatedAt?: any | null, likeCount?: number | null, hasLiked?: boolean | null, replyCount?: number | null, createdBy?: { __typename?: 'User', id: string, name: string, email: string } | null, company?: { __typename?: 'Company', id: string, serverURL?: string | null, name?: string | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null, sizes?: { __typename?: 'Media_Sizes', thumbnail?: { __typename?: 'Media_Sizes_Thumbnail', url?: string | null } | null, square?: { __typename?: 'Media_Sizes_Square', url?: string | null } | null, medium?: { __typename?: 'Media_Sizes_Medium', url?: string | null } | null, large?: { __typename?: 'Media_Sizes_Large', url?: string | null } | null, xlarge?: { __typename?: 'Media_Sizes_Xlarge', url?: string | null } | null } | null } | null } | null, replyComment?: { __typename?: 'Comment', id: string } | null, replyPost?: { __typename?: 'Comment_ReplyPost_Relationship', relationTo?: Comment_ReplyPost_RelationTo | null } | null } | null };
 
 export type DislikeCommentMutationVariables = Exact<{
   id: Scalars['String']['input'];
@@ -77850,7 +77922,7 @@ export type ListCommentRepliesQueryVariables = Exact<{
 }>;
 
 
-export type ListCommentRepliesQuery = { __typename?: 'Query', Comments?: { __typename?: 'Comments', totalDocs: number, hasNextPage: boolean, nextPage?: number | null, docs: Array<{ __typename?: 'Comment', id: string, content: string, serverUrl?: string | null, createdAt?: any | null, updatedAt?: any | null, likeCount?: number | null, hasLiked?: boolean | null, replyCount?: number | null, createdBy?: { __typename?: 'User', id: string, name: string, email: string } | null, company?: { __typename?: 'Company', id: string, serverURL?: string | null, name?: string | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null } | null } | null, replyComment?: { __typename?: 'Comment', id: string } | null, replyPost?: { __typename?: 'Comment_ReplyPost_Relationship', relationTo?: Comment_ReplyPost_RelationTo | null } | null }> } | null };
+export type ListCommentRepliesQuery = { __typename?: 'Query', Comments?: { __typename?: 'Comments', totalDocs: number, hasNextPage: boolean, nextPage?: number | null, docs: Array<{ __typename?: 'Comment', id: string, content: string, serverUrl?: string | null, createdAt?: any | null, updatedAt?: any | null, likeCount?: number | null, hasLiked?: boolean | null, replyCount?: number | null, createdBy?: { __typename?: 'User', id: string, name: string, email: string } | null, company?: { __typename?: 'Company', id: string, serverURL?: string | null, name?: string | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null, sizes?: { __typename?: 'Media_Sizes', thumbnail?: { __typename?: 'Media_Sizes_Thumbnail', url?: string | null } | null, square?: { __typename?: 'Media_Sizes_Square', url?: string | null } | null, medium?: { __typename?: 'Media_Sizes_Medium', url?: string | null } | null, large?: { __typename?: 'Media_Sizes_Large', url?: string | null } | null, xlarge?: { __typename?: 'Media_Sizes_Xlarge', url?: string | null } | null } | null } | null } | null, replyComment?: { __typename?: 'Comment', id: string } | null, replyPost?: { __typename?: 'Comment_ReplyPost_Relationship', relationTo?: Comment_ReplyPost_RelationTo | null } | null }> } | null };
 
 export type ListCompaniesByCreatorQueryVariables = Exact<{
   userId?: InputMaybe<Scalars['JSON']['input']>;
@@ -77861,7 +77933,7 @@ export type ListCompaniesByCreatorQueryVariables = Exact<{
 }>;
 
 
-export type ListCompaniesByCreatorQuery = { __typename?: 'Query', Companies?: { __typename?: 'Companies', totalDocs: number, docs: Array<{ __typename?: 'Company', id: string, isSubscribed?: boolean | null, serverURL?: string | null, name?: string | null, verification?: Company_Verification | null, isPrivate?: boolean | null, likeCount?: number | null, _status?: Company__Status | null, cryptoAddresses?: { __typename?: 'Company_CryptoAddresses', chain?: Company_CryptoAddresses_Chain | null, address?: string | null } | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null } | null }> } | null };
+export type ListCompaniesByCreatorQuery = { __typename?: 'Query', Companies?: { __typename?: 'Companies', totalDocs: number, docs: Array<{ __typename?: 'Company', id: string, isSubscribed?: boolean | null, serverURL?: string | null, name?: string | null, verification?: Company_Verification | null, isPrivate?: boolean | null, likeCount?: number | null, _status?: Company__Status | null, cryptoAddresses?: { __typename?: 'Company_CryptoAddresses', chain?: Company_CryptoAddresses_Chain | null, address?: string | null } | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null, sizes?: { __typename?: 'Media_Sizes', thumbnail?: { __typename?: 'Media_Sizes_Thumbnail', url?: string | null } | null, square?: { __typename?: 'Media_Sizes_Square', url?: string | null } | null, medium?: { __typename?: 'Media_Sizes_Medium', url?: string | null } | null, large?: { __typename?: 'Media_Sizes_Large', url?: string | null } | null, xlarge?: { __typename?: 'Media_Sizes_Xlarge', url?: string | null } | null } | null } | null }> } | null };
 
 export type CompanyByIdQueryVariables = Exact<{
   id: Scalars['String']['input'];
@@ -77869,7 +77941,7 @@ export type CompanyByIdQueryVariables = Exact<{
 }>;
 
 
-export type CompanyByIdQuery = { __typename?: 'Query', Company?: { __typename?: 'Company', id: string, isSubscribed?: boolean | null, serverURL?: string | null, name?: string | null, acceptThirdwebDonations?: boolean | null, acceptThirdwebPayments?: boolean | null, canAcceptThirdwebDonations?: boolean | null, verification?: Company_Verification | null, isPrivate?: boolean | null, _status?: Company__Status | null, description?: string | null, likeCount?: number | null, website?: string | null, phone?: string | null, email?: any | null, cryptoAddresses?: { __typename?: 'Company_CryptoAddresses', chain?: Company_CryptoAddresses_Chain | null, address?: string | null } | null, allowedIdentities?: Array<{ __typename?: 'Identity', id: string, serverURL?: string | null, name: string, description?: string | null }> | null, disallowedIdentities?: Array<{ __typename?: 'Identity', id: string, serverURL?: string | null, name: string, description?: string | null }> | null, createdBy?: { __typename?: 'User', id: string } | null, identity?: { __typename?: 'Identity', id: string, serverURL?: string | null, name: string, description?: string | null, website?: string | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null } | null } | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null } | null, gallery?: Array<{ __typename?: 'Media', id: string, url?: string | null, thumbnailURL?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null }> | null } | null };
+export type CompanyByIdQuery = { __typename?: 'Query', Company?: { __typename?: 'Company', id: string, isSubscribed?: boolean | null, serverURL?: string | null, name?: string | null, acceptThirdwebDonations?: boolean | null, acceptThirdwebPayments?: boolean | null, canAcceptThirdwebDonations?: boolean | null, verification?: Company_Verification | null, isPrivate?: boolean | null, _status?: Company__Status | null, description?: string | null, likeCount?: number | null, website?: string | null, phone?: string | null, email?: any | null, cryptoAddresses?: { __typename?: 'Company_CryptoAddresses', chain?: Company_CryptoAddresses_Chain | null, address?: string | null } | null, allowedIdentities?: Array<{ __typename?: 'Identity', id: string, serverURL?: string | null, name: string, description?: string | null }> | null, disallowedIdentities?: Array<{ __typename?: 'Identity', id: string, serverURL?: string | null, name: string, description?: string | null }> | null, createdBy?: { __typename?: 'User', id: string } | null, identity?: { __typename?: 'Identity', id: string, serverURL?: string | null, name: string, description?: string | null, website?: string | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null, sizes?: { __typename?: 'Media_Sizes', thumbnail?: { __typename?: 'Media_Sizes_Thumbnail', url?: string | null } | null, square?: { __typename?: 'Media_Sizes_Square', url?: string | null } | null, medium?: { __typename?: 'Media_Sizes_Medium', url?: string | null } | null, large?: { __typename?: 'Media_Sizes_Large', url?: string | null } | null, xlarge?: { __typename?: 'Media_Sizes_Xlarge', url?: string | null } | null } | null } | null } | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null, sizes?: { __typename?: 'Media_Sizes', thumbnail?: { __typename?: 'Media_Sizes_Thumbnail', url?: string | null } | null, square?: { __typename?: 'Media_Sizes_Square', url?: string | null } | null, medium?: { __typename?: 'Media_Sizes_Medium', url?: string | null } | null, large?: { __typename?: 'Media_Sizes_Large', url?: string | null } | null, xlarge?: { __typename?: 'Media_Sizes_Xlarge', url?: string | null } | null } | null } | null, gallery?: Array<{ __typename?: 'Media', id: string, url?: string | null, thumbnailURL?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null, sizes?: { __typename?: 'Media_Sizes', thumbnail?: { __typename?: 'Media_Sizes_Thumbnail', url?: string | null } | null, square?: { __typename?: 'Media_Sizes_Square', url?: string | null } | null, medium?: { __typename?: 'Media_Sizes_Medium', url?: string | null } | null, large?: { __typename?: 'Media_Sizes_Large', url?: string | null } | null, xlarge?: { __typename?: 'Media_Sizes_Xlarge', url?: string | null } | null } | null }> | null } | null };
 
 export type ListCompaniesByIdentityQueryVariables = Exact<{
   identityIds: Array<Scalars['JSON']['input']> | Scalars['JSON']['input'];
@@ -77879,7 +77951,7 @@ export type ListCompaniesByIdentityQueryVariables = Exact<{
 }>;
 
 
-export type ListCompaniesByIdentityQuery = { __typename?: 'Query', Companies?: { __typename?: 'Companies', totalDocs: number, limit: number, totalPages: number, page: number, hasPrevPage: boolean, hasNextPage: boolean, prevPage?: number | null, nextPage?: number | null, docs: Array<{ __typename?: 'Company', id: string, isSubscribed?: boolean | null, serverURL?: string | null, name?: string | null, verification?: Company_Verification | null, isPrivate?: boolean | null, description?: string | null, hasLiked?: boolean | null, likeCount?: number | null, website?: string | null, phone?: string | null, email?: any | null, cryptoAddresses?: { __typename?: 'Company_CryptoAddresses', chain?: Company_CryptoAddresses_Chain | null, address?: string | null } | null, allowedIdentities?: Array<{ __typename?: 'Identity', id: string, serverURL?: string | null, name: string, description?: string | null }> | null, disallowedIdentities?: Array<{ __typename?: 'Identity', id: string, serverURL?: string | null, name: string, description?: string | null }> | null, identity?: { __typename?: 'Identity', id: string, serverURL?: string | null, name: string, description?: string | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null } | null } | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null } | null }> } | null };
+export type ListCompaniesByIdentityQuery = { __typename?: 'Query', Companies?: { __typename?: 'Companies', totalDocs: number, limit: number, totalPages: number, page: number, hasPrevPage: boolean, hasNextPage: boolean, prevPage?: number | null, nextPage?: number | null, docs: Array<{ __typename?: 'Company', id: string, isSubscribed?: boolean | null, serverURL?: string | null, name?: string | null, verification?: Company_Verification | null, isPrivate?: boolean | null, description?: string | null, hasLiked?: boolean | null, likeCount?: number | null, website?: string | null, phone?: string | null, email?: any | null, cryptoAddresses?: { __typename?: 'Company_CryptoAddresses', chain?: Company_CryptoAddresses_Chain | null, address?: string | null } | null, allowedIdentities?: Array<{ __typename?: 'Identity', id: string, serverURL?: string | null, name: string, description?: string | null }> | null, disallowedIdentities?: Array<{ __typename?: 'Identity', id: string, serverURL?: string | null, name: string, description?: string | null }> | null, identity?: { __typename?: 'Identity', id: string, serverURL?: string | null, name: string, description?: string | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null, sizes?: { __typename?: 'Media_Sizes', thumbnail?: { __typename?: 'Media_Sizes_Thumbnail', url?: string | null } | null, square?: { __typename?: 'Media_Sizes_Square', url?: string | null } | null, medium?: { __typename?: 'Media_Sizes_Medium', url?: string | null } | null, large?: { __typename?: 'Media_Sizes_Large', url?: string | null } | null, xlarge?: { __typename?: 'Media_Sizes_Xlarge', url?: string | null } | null } | null } | null } | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null, sizes?: { __typename?: 'Media_Sizes', thumbnail?: { __typename?: 'Media_Sizes_Thumbnail', url?: string | null } | null, square?: { __typename?: 'Media_Sizes_Square', url?: string | null } | null, medium?: { __typename?: 'Media_Sizes_Medium', url?: string | null } | null, large?: { __typename?: 'Media_Sizes_Large', url?: string | null } | null, xlarge?: { __typename?: 'Media_Sizes_Xlarge', url?: string | null } | null } | null } | null }> } | null };
 
 export type SearchCompaniesByIdentityQueryVariables = Exact<{
   identityId: Scalars['String']['input'];
@@ -77891,7 +77963,7 @@ export type SearchCompaniesByIdentityQueryVariables = Exact<{
 
 
 export type SearchCompaniesByIdentityQuery = { __typename?: 'Query', Searches?: { __typename?: 'Searches', totalDocs: number, limit: number, totalPages: number, page: number, hasPrevPage: boolean, hasNextPage: boolean, prevPage?: number | null, nextPage?: number | null, docs: Array<{ __typename?: 'Search', id: string, title?: string | null, priority?: number | null, doc?: { __typename?: 'Search_Doc_Relationship', relationTo?: Search_Doc_RelationTo | null, value?:
-          | { __typename: 'Company', id: string, isSubscribed?: boolean | null, serverURL?: string | null, name?: string | null, verification?: Company_Verification | null, isPrivate?: boolean | null, description?: string | null, website?: string | null, phone?: string | null, email?: any | null, cryptoAddresses?: { __typename?: 'Company_CryptoAddresses', chain?: Company_CryptoAddresses_Chain | null, address?: string | null } | null, allowedIdentities?: Array<{ __typename?: 'Identity', id: string, serverURL?: string | null, name: string, description?: string | null }> | null, disallowedIdentities?: Array<{ __typename?: 'Identity', id: string, serverURL?: string | null, name: string, description?: string | null }> | null, identity?: { __typename?: 'Identity', id: string, serverURL?: string | null, name: string, description?: string | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null } | null } | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null } | null }
+          | { __typename: 'Company', id: string, isSubscribed?: boolean | null, serverURL?: string | null, name?: string | null, verification?: Company_Verification | null, isPrivate?: boolean | null, description?: string | null, website?: string | null, phone?: string | null, email?: any | null, cryptoAddresses?: { __typename?: 'Company_CryptoAddresses', chain?: Company_CryptoAddresses_Chain | null, address?: string | null } | null, allowedIdentities?: Array<{ __typename?: 'Identity', id: string, serverURL?: string | null, name: string, description?: string | null }> | null, disallowedIdentities?: Array<{ __typename?: 'Identity', id: string, serverURL?: string | null, name: string, description?: string | null }> | null, identity?: { __typename?: 'Identity', id: string, serverURL?: string | null, name: string, description?: string | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null, sizes?: { __typename?: 'Media_Sizes', thumbnail?: { __typename?: 'Media_Sizes_Thumbnail', url?: string | null } | null, square?: { __typename?: 'Media_Sizes_Square', url?: string | null } | null, medium?: { __typename?: 'Media_Sizes_Medium', url?: string | null } | null, large?: { __typename?: 'Media_Sizes_Large', url?: string | null } | null, xlarge?: { __typename?: 'Media_Sizes_Xlarge', url?: string | null } | null } | null } | null } | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null, sizes?: { __typename?: 'Media_Sizes', thumbnail?: { __typename?: 'Media_Sizes_Thumbnail', url?: string | null } | null, square?: { __typename?: 'Media_Sizes_Square', url?: string | null } | null, medium?: { __typename?: 'Media_Sizes_Medium', url?: string | null } | null, large?: { __typename?: 'Media_Sizes_Large', url?: string | null } | null, xlarge?: { __typename?: 'Media_Sizes_Xlarge', url?: string | null } | null } | null } | null }
           | { __typename?: 'Identity' }
           | { __typename?: 'Job' }
           | { __typename?: 'Post' }
@@ -77907,7 +77979,7 @@ export type ListCompaniesBySecondaryIdentityQueryVariables = Exact<{
 }>;
 
 
-export type ListCompaniesBySecondaryIdentityQuery = { __typename?: 'Query', Companies?: { __typename?: 'Companies', totalDocs: number, limit: number, totalPages: number, page: number, hasPrevPage: boolean, hasNextPage: boolean, prevPage?: number | null, nextPage?: number | null, docs: Array<{ __typename?: 'Company', id: string, isSubscribed?: boolean | null, serverURL?: string | null, name?: string | null, verification?: Company_Verification | null, isPrivate?: boolean | null, description?: string | null, likeCount?: number | null, website?: string | null, phone?: string | null, email?: any | null, cryptoAddresses?: { __typename?: 'Company_CryptoAddresses', chain?: Company_CryptoAddresses_Chain | null, address?: string | null } | null, allowedIdentities?: Array<{ __typename?: 'Identity', id: string, serverURL?: string | null, name: string, description?: string | null }> | null, disallowedIdentities?: Array<{ __typename?: 'Identity', id: string, serverURL?: string | null, name: string, description?: string | null }> | null, identity?: { __typename?: 'Identity', id: string, serverURL?: string | null, name: string, description?: string | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null } | null } | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null } | null }> } | null };
+export type ListCompaniesBySecondaryIdentityQuery = { __typename?: 'Query', Companies?: { __typename?: 'Companies', totalDocs: number, limit: number, totalPages: number, page: number, hasPrevPage: boolean, hasNextPage: boolean, prevPage?: number | null, nextPage?: number | null, docs: Array<{ __typename?: 'Company', id: string, isSubscribed?: boolean | null, serverURL?: string | null, name?: string | null, verification?: Company_Verification | null, isPrivate?: boolean | null, description?: string | null, likeCount?: number | null, website?: string | null, phone?: string | null, email?: any | null, cryptoAddresses?: { __typename?: 'Company_CryptoAddresses', chain?: Company_CryptoAddresses_Chain | null, address?: string | null } | null, allowedIdentities?: Array<{ __typename?: 'Identity', id: string, serverURL?: string | null, name: string, description?: string | null }> | null, disallowedIdentities?: Array<{ __typename?: 'Identity', id: string, serverURL?: string | null, name: string, description?: string | null }> | null, identity?: { __typename?: 'Identity', id: string, serverURL?: string | null, name: string, description?: string | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null, sizes?: { __typename?: 'Media_Sizes', thumbnail?: { __typename?: 'Media_Sizes_Thumbnail', url?: string | null } | null, square?: { __typename?: 'Media_Sizes_Square', url?: string | null } | null, medium?: { __typename?: 'Media_Sizes_Medium', url?: string | null } | null, large?: { __typename?: 'Media_Sizes_Large', url?: string | null } | null, xlarge?: { __typename?: 'Media_Sizes_Xlarge', url?: string | null } | null } | null } | null } | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null, sizes?: { __typename?: 'Media_Sizes', thumbnail?: { __typename?: 'Media_Sizes_Thumbnail', url?: string | null } | null, square?: { __typename?: 'Media_Sizes_Square', url?: string | null } | null, medium?: { __typename?: 'Media_Sizes_Medium', url?: string | null } | null, large?: { __typename?: 'Media_Sizes_Large', url?: string | null } | null, xlarge?: { __typename?: 'Media_Sizes_Xlarge', url?: string | null } | null } | null } | null }> } | null };
 
 export type SearchCompaniesBySecondaryIdentityQueryVariables = Exact<{
   identityId: Scalars['JSON']['input'];
@@ -77918,7 +77990,7 @@ export type SearchCompaniesBySecondaryIdentityQueryVariables = Exact<{
 }>;
 
 
-export type SearchCompaniesBySecondaryIdentityQuery = { __typename?: 'Query', Companies?: { __typename?: 'Companies', totalDocs: number, limit: number, totalPages: number, page: number, hasPrevPage: boolean, hasNextPage: boolean, prevPage?: number | null, nextPage?: number | null, docs: Array<{ __typename?: 'Company', id: string, isSubscribed?: boolean | null, serverURL?: string | null, name?: string | null, verification?: Company_Verification | null, isPrivate?: boolean | null, description?: string | null, likeCount?: number | null, website?: string | null, phone?: string | null, email?: any | null, cryptoAddresses?: { __typename?: 'Company_CryptoAddresses', chain?: Company_CryptoAddresses_Chain | null, address?: string | null } | null, allowedIdentities?: Array<{ __typename?: 'Identity', id: string, serverURL?: string | null, name: string, description?: string | null }> | null, disallowedIdentities?: Array<{ __typename?: 'Identity', id: string, serverURL?: string | null, name: string, description?: string | null }> | null, identity?: { __typename?: 'Identity', id: string, serverURL?: string | null, name: string, description?: string | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null } | null } | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null } | null }> } | null };
+export type SearchCompaniesBySecondaryIdentityQuery = { __typename?: 'Query', Companies?: { __typename?: 'Companies', totalDocs: number, limit: number, totalPages: number, page: number, hasPrevPage: boolean, hasNextPage: boolean, prevPage?: number | null, nextPage?: number | null, docs: Array<{ __typename?: 'Company', id: string, isSubscribed?: boolean | null, serverURL?: string | null, name?: string | null, verification?: Company_Verification | null, isPrivate?: boolean | null, description?: string | null, likeCount?: number | null, website?: string | null, phone?: string | null, email?: any | null, cryptoAddresses?: { __typename?: 'Company_CryptoAddresses', chain?: Company_CryptoAddresses_Chain | null, address?: string | null } | null, allowedIdentities?: Array<{ __typename?: 'Identity', id: string, serverURL?: string | null, name: string, description?: string | null }> | null, disallowedIdentities?: Array<{ __typename?: 'Identity', id: string, serverURL?: string | null, name: string, description?: string | null }> | null, identity?: { __typename?: 'Identity', id: string, serverURL?: string | null, name: string, description?: string | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null, sizes?: { __typename?: 'Media_Sizes', thumbnail?: { __typename?: 'Media_Sizes_Thumbnail', url?: string | null } | null, square?: { __typename?: 'Media_Sizes_Square', url?: string | null } | null, medium?: { __typename?: 'Media_Sizes_Medium', url?: string | null } | null, large?: { __typename?: 'Media_Sizes_Large', url?: string | null } | null, xlarge?: { __typename?: 'Media_Sizes_Xlarge', url?: string | null } | null } | null } | null } | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null, sizes?: { __typename?: 'Media_Sizes', thumbnail?: { __typename?: 'Media_Sizes_Thumbnail', url?: string | null } | null, square?: { __typename?: 'Media_Sizes_Square', url?: string | null } | null, medium?: { __typename?: 'Media_Sizes_Medium', url?: string | null } | null, large?: { __typename?: 'Media_Sizes_Large', url?: string | null } | null, xlarge?: { __typename?: 'Media_Sizes_Xlarge', url?: string | null } | null } | null } | null }> } | null };
 
 export type CreateCompanyMutationVariables = Exact<{
   data: MutationCompanyInput;
@@ -77926,7 +77998,7 @@ export type CreateCompanyMutationVariables = Exact<{
 }>;
 
 
-export type CreateCompanyMutation = { __typename?: 'Mutation', createCompany?: { __typename?: 'Company', id: string, name?: string | null, acceptThirdwebDonations?: boolean | null, acceptThirdwebPayments?: boolean | null, verification?: Company_Verification | null, isPrivate?: boolean | null, _status?: Company__Status | null, cryptoAddresses?: { __typename?: 'Company_CryptoAddresses', chain?: Company_CryptoAddresses_Chain | null, address?: string | null } | null, image?: { __typename?: 'Media', id: string, url?: string | null } | null, gallery?: Array<{ __typename?: 'Media', id: string, url?: string | null }> | null } | null };
+export type CreateCompanyMutation = { __typename?: 'Mutation', createCompany?: { __typename?: 'Company', id: string, name?: string | null, acceptThirdwebDonations?: boolean | null, acceptThirdwebPayments?: boolean | null, verification?: Company_Verification | null, isPrivate?: boolean | null, _status?: Company__Status | null, cryptoAddresses?: { __typename?: 'Company_CryptoAddresses', chain?: Company_CryptoAddresses_Chain | null, address?: string | null } | null, image?: { __typename?: 'Media', id: string, url?: string | null, sizes?: { __typename?: 'Media_Sizes', thumbnail?: { __typename?: 'Media_Sizes_Thumbnail', url?: string | null } | null, square?: { __typename?: 'Media_Sizes_Square', url?: string | null } | null, medium?: { __typename?: 'Media_Sizes_Medium', url?: string | null } | null, large?: { __typename?: 'Media_Sizes_Large', url?: string | null } | null, xlarge?: { __typename?: 'Media_Sizes_Xlarge', url?: string | null } | null } | null } | null, gallery?: Array<{ __typename?: 'Media', id: string, url?: string | null, sizes?: { __typename?: 'Media_Sizes', thumbnail?: { __typename?: 'Media_Sizes_Thumbnail', url?: string | null } | null, square?: { __typename?: 'Media_Sizes_Square', url?: string | null } | null, medium?: { __typename?: 'Media_Sizes_Medium', url?: string | null } | null, large?: { __typename?: 'Media_Sizes_Large', url?: string | null } | null, xlarge?: { __typename?: 'Media_Sizes_Xlarge', url?: string | null } | null } | null }> | null } | null };
 
 export type DeleteCompanyMutationVariables = Exact<{
   id: Scalars['String']['input'];
@@ -77957,7 +78029,7 @@ export type ListCompaniesQueryVariables = Exact<{
 }>;
 
 
-export type ListCompaniesQuery = { __typename?: 'Query', Companies?: { __typename?: 'Companies', totalDocs: number, limit: number, totalPages: number, page: number, hasPrevPage: boolean, hasNextPage: boolean, prevPage?: number | null, nextPage?: number | null, docs: Array<{ __typename?: 'Company', id: string, isSubscribed?: boolean | null, serverURL?: string | null, name?: string | null, verification?: Company_Verification | null, isPrivate?: boolean | null, description?: string | null, hasLiked?: boolean | null, likeCount?: number | null, website?: string | null, phone?: string | null, email?: any | null, cryptoAddresses?: { __typename?: 'Company_CryptoAddresses', chain?: Company_CryptoAddresses_Chain | null, address?: string | null } | null, allowedIdentities?: Array<{ __typename?: 'Identity', id: string, serverURL?: string | null, name: string, description?: string | null }> | null, disallowedIdentities?: Array<{ __typename?: 'Identity', id: string, serverURL?: string | null, name: string, description?: string | null }> | null, identity?: { __typename?: 'Identity', id: string, serverURL?: string | null, name: string, description?: string | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null } | null } | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null } | null }> } | null };
+export type ListCompaniesQuery = { __typename?: 'Query', Companies?: { __typename?: 'Companies', totalDocs: number, limit: number, totalPages: number, page: number, hasPrevPage: boolean, hasNextPage: boolean, prevPage?: number | null, nextPage?: number | null, docs: Array<{ __typename?: 'Company', id: string, isSubscribed?: boolean | null, serverURL?: string | null, name?: string | null, verification?: Company_Verification | null, isPrivate?: boolean | null, description?: string | null, hasLiked?: boolean | null, likeCount?: number | null, website?: string | null, phone?: string | null, email?: any | null, cryptoAddresses?: { __typename?: 'Company_CryptoAddresses', chain?: Company_CryptoAddresses_Chain | null, address?: string | null } | null, allowedIdentities?: Array<{ __typename?: 'Identity', id: string, serverURL?: string | null, name: string, description?: string | null }> | null, disallowedIdentities?: Array<{ __typename?: 'Identity', id: string, serverURL?: string | null, name: string, description?: string | null }> | null, identity?: { __typename?: 'Identity', id: string, serverURL?: string | null, name: string, description?: string | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null, sizes?: { __typename?: 'Media_Sizes', thumbnail?: { __typename?: 'Media_Sizes_Thumbnail', url?: string | null } | null, square?: { __typename?: 'Media_Sizes_Square', url?: string | null } | null, medium?: { __typename?: 'Media_Sizes_Medium', url?: string | null } | null, large?: { __typename?: 'Media_Sizes_Large', url?: string | null } | null, xlarge?: { __typename?: 'Media_Sizes_Xlarge', url?: string | null } | null } | null } | null } | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null, sizes?: { __typename?: 'Media_Sizes', thumbnail?: { __typename?: 'Media_Sizes_Thumbnail', url?: string | null } | null, square?: { __typename?: 'Media_Sizes_Square', url?: string | null } | null, medium?: { __typename?: 'Media_Sizes_Medium', url?: string | null } | null, large?: { __typename?: 'Media_Sizes_Large', url?: string | null } | null, xlarge?: { __typename?: 'Media_Sizes_Xlarge', url?: string | null } | null } | null } | null }> } | null };
 
 export type SearchCompaniesQueryVariables = Exact<{
   searchTerm: Scalars['String']['input'];
@@ -77968,7 +78040,7 @@ export type SearchCompaniesQueryVariables = Exact<{
 
 
 export type SearchCompaniesQuery = { __typename?: 'Query', Searches?: { __typename?: 'Searches', totalDocs: number, limit: number, totalPages: number, page: number, hasPrevPage: boolean, hasNextPage: boolean, prevPage?: number | null, nextPage?: number | null, docs: Array<{ __typename?: 'Search', id: string, title?: string | null, priority?: number | null, doc?: { __typename?: 'Search_Doc_Relationship', relationTo?: Search_Doc_RelationTo | null, value?:
-          | { __typename: 'Company', id: string, isSubscribed?: boolean | null, serverURL?: string | null, name?: string | null, verification?: Company_Verification | null, isPrivate?: boolean | null, description?: string | null, likeCount?: number | null, website?: string | null, phone?: string | null, email?: any | null, cryptoAddresses?: { __typename?: 'Company_CryptoAddresses', chain?: Company_CryptoAddresses_Chain | null, address?: string | null } | null, allowedIdentities?: Array<{ __typename?: 'Identity', id: string, serverURL?: string | null, name: string, description?: string | null }> | null, disallowedIdentities?: Array<{ __typename?: 'Identity', id: string, serverURL?: string | null, name: string, description?: string | null }> | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null } | null, identity?: { __typename?: 'Identity', id: string, serverURL?: string | null, name: string, description?: string | null } | null }
+          | { __typename: 'Company', id: string, isSubscribed?: boolean | null, serverURL?: string | null, name?: string | null, verification?: Company_Verification | null, isPrivate?: boolean | null, description?: string | null, likeCount?: number | null, website?: string | null, phone?: string | null, email?: any | null, cryptoAddresses?: { __typename?: 'Company_CryptoAddresses', chain?: Company_CryptoAddresses_Chain | null, address?: string | null } | null, allowedIdentities?: Array<{ __typename?: 'Identity', id: string, serverURL?: string | null, name: string, description?: string | null }> | null, disallowedIdentities?: Array<{ __typename?: 'Identity', id: string, serverURL?: string | null, name: string, description?: string | null }> | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null, sizes?: { __typename?: 'Media_Sizes', thumbnail?: { __typename?: 'Media_Sizes_Thumbnail', url?: string | null } | null, square?: { __typename?: 'Media_Sizes_Square', url?: string | null } | null, medium?: { __typename?: 'Media_Sizes_Medium', url?: string | null } | null, large?: { __typename?: 'Media_Sizes_Large', url?: string | null } | null, xlarge?: { __typename?: 'Media_Sizes_Xlarge', url?: string | null } | null } | null } | null, identity?: { __typename?: 'Identity', id: string, serverURL?: string | null, name: string, description?: string | null } | null }
           | { __typename?: 'Identity' }
           | { __typename?: 'Job' }
           | { __typename?: 'Post' }
@@ -77983,7 +78055,7 @@ export type UpdateCompanyMutationVariables = Exact<{
 }>;
 
 
-export type UpdateCompanyMutation = { __typename?: 'Mutation', updateCompany?: { __typename?: 'Company', id: string, name?: string | null, acceptThirdwebDonations?: boolean | null, acceptThirdwebPayments?: boolean | null, verification?: Company_Verification | null, isPrivate?: boolean | null, _status?: Company__Status | null, cryptoAddresses?: { __typename?: 'Company_CryptoAddresses', chain?: Company_CryptoAddresses_Chain | null, address?: string | null } | null, image?: { __typename?: 'Media', id: string, url?: string | null } | null, gallery?: Array<{ __typename?: 'Media', id: string, url?: string | null }> | null } | null };
+export type UpdateCompanyMutation = { __typename?: 'Mutation', updateCompany?: { __typename?: 'Company', id: string, name?: string | null, acceptThirdwebDonations?: boolean | null, acceptThirdwebPayments?: boolean | null, verification?: Company_Verification | null, isPrivate?: boolean | null, _status?: Company__Status | null, cryptoAddresses?: { __typename?: 'Company_CryptoAddresses', chain?: Company_CryptoAddresses_Chain | null, address?: string | null } | null, image?: { __typename?: 'Media', id: string, url?: string | null, sizes?: { __typename?: 'Media_Sizes', thumbnail?: { __typename?: 'Media_Sizes_Thumbnail', url?: string | null } | null, square?: { __typename?: 'Media_Sizes_Square', url?: string | null } | null, medium?: { __typename?: 'Media_Sizes_Medium', url?: string | null } | null, large?: { __typename?: 'Media_Sizes_Large', url?: string | null } | null, xlarge?: { __typename?: 'Media_Sizes_Xlarge', url?: string | null } | null } | null } | null, gallery?: Array<{ __typename?: 'Media', id: string, url?: string | null, sizes?: { __typename?: 'Media_Sizes', thumbnail?: { __typename?: 'Media_Sizes_Thumbnail', url?: string | null } | null, square?: { __typename?: 'Media_Sizes_Square', url?: string | null } | null, medium?: { __typename?: 'Media_Sizes_Medium', url?: string | null } | null, large?: { __typename?: 'Media_Sizes_Large', url?: string | null } | null, xlarge?: { __typename?: 'Media_Sizes_Xlarge', url?: string | null } | null } | null }> | null } | null };
 
 export type GenerateCompanyPaymentSecretMutationVariables = Exact<{
   companyId: Scalars['String']['input'];
@@ -78013,7 +78085,7 @@ export type CreateCommentMutationVariables = Exact<{
 }>;
 
 
-export type CreateCommentMutation = { __typename?: 'Mutation', createComment?: { __typename?: 'Comment', id: string, content: string, createdAt?: any | null, replyCount?: number | null, company?: { __typename?: 'Company', id: string, serverURL?: string | null, name?: string | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null } | null } | null, createdBy?: { __typename?: 'User', id: string, name: string, email: string } | null } | null };
+export type CreateCommentMutation = { __typename?: 'Mutation', createComment?: { __typename?: 'Comment', id: string, content: string, createdAt?: any | null, replyCount?: number | null, company?: { __typename?: 'Company', id: string, serverURL?: string | null, name?: string | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null, sizes?: { __typename?: 'Media_Sizes', thumbnail?: { __typename?: 'Media_Sizes_Thumbnail', url?: string | null } | null, square?: { __typename?: 'Media_Sizes_Square', url?: string | null } | null, medium?: { __typename?: 'Media_Sizes_Medium', url?: string | null } | null, large?: { __typename?: 'Media_Sizes_Large', url?: string | null } | null, xlarge?: { __typename?: 'Media_Sizes_Xlarge', url?: string | null } | null } | null } | null } | null, createdBy?: { __typename?: 'User', id: string, name: string, email: string } | null } | null };
 
 export type CreateReplyToCommentMutationVariables = Exact<{
   replyToPost: Comment_ReplyPostRelationshipInput;
@@ -78023,7 +78095,7 @@ export type CreateReplyToCommentMutationVariables = Exact<{
 }>;
 
 
-export type CreateReplyToCommentMutation = { __typename?: 'Mutation', createComment?: { __typename?: 'Comment', id: string, content: string, createdAt?: any | null, replyCount?: number | null, company?: { __typename?: 'Company', id: string, serverURL?: string | null, name?: string | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null } | null } | null, replyComment?: { __typename?: 'Comment', id: string } | null, createdBy?: { __typename?: 'User', id: string, name: string, email: string } | null } | null };
+export type CreateReplyToCommentMutation = { __typename?: 'Mutation', createComment?: { __typename?: 'Comment', id: string, content: string, createdAt?: any | null, replyCount?: number | null, company?: { __typename?: 'Company', id: string, serverURL?: string | null, name?: string | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null, sizes?: { __typename?: 'Media_Sizes', thumbnail?: { __typename?: 'Media_Sizes_Thumbnail', url?: string | null } | null, square?: { __typename?: 'Media_Sizes_Square', url?: string | null } | null, medium?: { __typename?: 'Media_Sizes_Medium', url?: string | null } | null, large?: { __typename?: 'Media_Sizes_Large', url?: string | null } | null, xlarge?: { __typename?: 'Media_Sizes_Xlarge', url?: string | null } | null } | null } | null } | null, replyComment?: { __typename?: 'Comment', id: string } | null, createdBy?: { __typename?: 'User', id: string, name: string, email: string } | null } | null };
 
 export type DeleteCommentMutationVariables = Exact<{
   id: Scalars['String']['input'];
@@ -78035,14 +78107,14 @@ export type DeleteCommentMutation = { __typename?: 'Mutation', deleteComment?: {
 export type EntityImageUrlsQueryVariables = Exact<{ [key: string]: never; }>;
 
 
-export type EntityImageUrlsQuery = { __typename?: 'Query', companies?: { __typename?: 'Companies', docs: Array<{ __typename?: 'Company', image?: { __typename?: 'Media', url?: string | null } | null }> } | null, jobs?: { __typename?: 'Jobs', docs: Array<{ __typename?: 'Job', image?: { __typename?: 'Media', url?: string | null } | null }> } | null, startups?: { __typename?: 'Startups', docs: Array<{ __typename?: 'Startup', image?: { __typename?: 'Media', url?: string | null } | null }> } | null, identities?: { __typename?: 'Identities', docs: Array<{ __typename?: 'Identity', image?: { __typename?: 'Media', url?: string | null } | null }> } | null };
+export type EntityImageUrlsQuery = { __typename?: 'Query', companies?: { __typename?: 'Companies', docs: Array<{ __typename?: 'Company', image?: { __typename?: 'Media', url?: string | null, sizes?: { __typename?: 'Media_Sizes', thumbnail?: { __typename?: 'Media_Sizes_Thumbnail', url?: string | null } | null, square?: { __typename?: 'Media_Sizes_Square', url?: string | null } | null, medium?: { __typename?: 'Media_Sizes_Medium', url?: string | null } | null, large?: { __typename?: 'Media_Sizes_Large', url?: string | null } | null, xlarge?: { __typename?: 'Media_Sizes_Xlarge', url?: string | null } | null } | null } | null }> } | null, jobs?: { __typename?: 'Jobs', docs: Array<{ __typename?: 'Job', image?: { __typename?: 'Media', url?: string | null, sizes?: { __typename?: 'Media_Sizes', thumbnail?: { __typename?: 'Media_Sizes_Thumbnail', url?: string | null } | null, square?: { __typename?: 'Media_Sizes_Square', url?: string | null } | null, medium?: { __typename?: 'Media_Sizes_Medium', url?: string | null } | null, large?: { __typename?: 'Media_Sizes_Large', url?: string | null } | null, xlarge?: { __typename?: 'Media_Sizes_Xlarge', url?: string | null } | null } | null } | null }> } | null, startups?: { __typename?: 'Startups', docs: Array<{ __typename?: 'Startup', image?: { __typename?: 'Media', url?: string | null, sizes?: { __typename?: 'Media_Sizes', thumbnail?: { __typename?: 'Media_Sizes_Thumbnail', url?: string | null } | null, square?: { __typename?: 'Media_Sizes_Square', url?: string | null } | null, medium?: { __typename?: 'Media_Sizes_Medium', url?: string | null } | null, large?: { __typename?: 'Media_Sizes_Large', url?: string | null } | null, xlarge?: { __typename?: 'Media_Sizes_Xlarge', url?: string | null } | null } | null } | null }> } | null, identities?: { __typename?: 'Identities', docs: Array<{ __typename?: 'Identity', image?: { __typename?: 'Media', url?: string | null, sizes?: { __typename?: 'Media_Sizes', thumbnail?: { __typename?: 'Media_Sizes_Thumbnail', url?: string | null } | null, square?: { __typename?: 'Media_Sizes_Square', url?: string | null } | null, medium?: { __typename?: 'Media_Sizes_Medium', url?: string | null } | null, large?: { __typename?: 'Media_Sizes_Large', url?: string | null } | null, xlarge?: { __typename?: 'Media_Sizes_Xlarge', url?: string | null } | null } | null } | null }> } | null };
 
 export type IdentityByIdQueryVariables = Exact<{
   id: Scalars['String']['input'];
 }>;
 
 
-export type IdentityByIdQuery = { __typename?: 'Query', Identity?: { __typename?: 'Identity', id: string, isSubscribed?: boolean | null, serverURL?: string | null, slug?: string | null, name: string, description?: string | null, website?: string | null, likeCount?: number | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null } | null } | null };
+export type IdentityByIdQuery = { __typename?: 'Query', Identity?: { __typename?: 'Identity', id: string, isSubscribed?: boolean | null, serverURL?: string | null, slug?: string | null, name: string, description?: string | null, website?: string | null, likeCount?: number | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null, sizes?: { __typename?: 'Media_Sizes', thumbnail?: { __typename?: 'Media_Sizes_Thumbnail', url?: string | null } | null, square?: { __typename?: 'Media_Sizes_Square', url?: string | null } | null, medium?: { __typename?: 'Media_Sizes_Medium', url?: string | null } | null, large?: { __typename?: 'Media_Sizes_Large', url?: string | null } | null, xlarge?: { __typename?: 'Media_Sizes_Xlarge', url?: string | null } | null } | null } | null } | null };
 
 export type IdentityBySlugQueryVariables = Exact<{
   slug: Scalars['String']['input'];
@@ -78073,7 +78145,7 @@ export type ListIdentitiesQueryVariables = Exact<{
 }>;
 
 
-export type ListIdentitiesQuery = { __typename?: 'Query', Identities?: { __typename?: 'Identities', totalDocs: number, limit: number, totalPages: number, page: number, hasPrevPage: boolean, hasNextPage: boolean, prevPage?: number | null, nextPage?: number | null, docs: Array<{ __typename?: 'Identity', id: string, isSubscribed?: boolean | null, serverURL?: string | null, slug?: string | null, hasLiked?: boolean | null, name: string, description?: string | null, website?: string | null, likeCount?: number | null, itemCount?: number | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null } | null }> } | null };
+export type ListIdentitiesQuery = { __typename?: 'Query', Identities?: { __typename?: 'Identities', totalDocs: number, limit: number, totalPages: number, page: number, hasPrevPage: boolean, hasNextPage: boolean, prevPage?: number | null, nextPage?: number | null, docs: Array<{ __typename?: 'Identity', id: string, isSubscribed?: boolean | null, serverURL?: string | null, slug?: string | null, hasLiked?: boolean | null, name: string, description?: string | null, website?: string | null, likeCount?: number | null, itemCount?: number | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null, sizes?: { __typename?: 'Media_Sizes', thumbnail?: { __typename?: 'Media_Sizes_Thumbnail', url?: string | null } | null, square?: { __typename?: 'Media_Sizes_Square', url?: string | null } | null, medium?: { __typename?: 'Media_Sizes_Medium', url?: string | null } | null, large?: { __typename?: 'Media_Sizes_Large', url?: string | null } | null, xlarge?: { __typename?: 'Media_Sizes_Xlarge', url?: string | null } | null } | null } | null }> } | null };
 
 export type SearchIdentitiesQueryVariables = Exact<{
   searchTerm: Scalars['String']['input'];
@@ -78085,7 +78157,7 @@ export type SearchIdentitiesQueryVariables = Exact<{
 
 export type SearchIdentitiesQuery = { __typename?: 'Query', Searches?: { __typename?: 'Searches', totalDocs: number, limit: number, totalPages: number, page: number, hasPrevPage: boolean, hasNextPage: boolean, prevPage?: number | null, nextPage?: number | null, docs: Array<{ __typename?: 'Search', id: string, title?: string | null, priority?: number | null, doc?: { __typename?: 'Search_Doc_Relationship', relationTo?: Search_Doc_RelationTo | null, value?:
           | { __typename?: 'Company' }
-          | { __typename: 'Identity', id: string, isSubscribed?: boolean | null, serverURL?: string | null, name: string, description?: string | null, website?: string | null, likeCount?: number | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null } | null }
+          | { __typename: 'Identity', id: string, isSubscribed?: boolean | null, serverURL?: string | null, name: string, description?: string | null, website?: string | null, likeCount?: number | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null, sizes?: { __typename?: 'Media_Sizes', thumbnail?: { __typename?: 'Media_Sizes_Thumbnail', url?: string | null } | null, square?: { __typename?: 'Media_Sizes_Square', url?: string | null } | null, medium?: { __typename?: 'Media_Sizes_Medium', url?: string | null } | null, large?: { __typename?: 'Media_Sizes_Large', url?: string | null } | null, xlarge?: { __typename?: 'Media_Sizes_Xlarge', url?: string | null } | null } | null } | null }
           | { __typename?: 'Job' }
           | { __typename?: 'Post' }
           | { __typename?: 'Product' }
@@ -78107,7 +78179,7 @@ export type ListJobsByCompanyQueryVariables = Exact<{
 }>;
 
 
-export type ListJobsByCompanyQuery = { __typename?: 'Query', Jobs?: { __typename?: 'Jobs', totalDocs: number, limit: number, totalPages: number, page: number, hasPrevPage: boolean, hasNextPage: boolean, prevPage?: number | null, nextPage?: number | null, docs: Array<{ __typename?: 'Job', id: string, isSubscribed?: boolean | null, serverURL?: string | null, title?: string | null, description?: string | null, hasLiked?: boolean | null, likeCount?: number | null, location?: string | null, employmentType?: Job_EmploymentType | null, positions?: number | null, postedAt?: any | null, isActive?: boolean | null, applyUrl?: string | null, bounty?: { __typename?: 'Job_Bounty', amount?: number | null, currency?: Job_Bounty_Currency | null } | null, salaryRange?: { __typename?: 'Job_SalaryRange', min?: number | null, max?: number | null, currency?: Job_SalaryRange_Currency | null } | null, allowedIdentities?: Array<{ __typename?: 'Identity', id: string, serverURL?: string | null, name: string, description?: string | null }> | null, disallowedIdentities?: Array<{ __typename?: 'Identity', id: string, serverURL?: string | null, name: string, description?: string | null }> | null, company?: { __typename?: 'Company', id: string, serverURL?: string | null, name?: string | null, description?: string | null, cryptoAddresses?: { __typename?: 'Company_CryptoAddresses', chain?: Company_CryptoAddresses_Chain | null, address?: string | null } | null, allowedIdentities?: Array<{ __typename?: 'Identity', id: string, serverURL?: string | null, name: string, description?: string | null }> | null, disallowedIdentities?: Array<{ __typename?: 'Identity', id: string, serverURL?: string | null, name: string, description?: string | null }> | null, identity?: { __typename?: 'Identity', id: string, serverURL?: string | null, name: string, description?: string | null } | null } | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null } | null }> } | null };
+export type ListJobsByCompanyQuery = { __typename?: 'Query', Jobs?: { __typename?: 'Jobs', totalDocs: number, limit: number, totalPages: number, page: number, hasPrevPage: boolean, hasNextPage: boolean, prevPage?: number | null, nextPage?: number | null, docs: Array<{ __typename?: 'Job', id: string, isSubscribed?: boolean | null, serverURL?: string | null, title?: string | null, description?: string | null, hasLiked?: boolean | null, likeCount?: number | null, location?: string | null, employmentType?: Job_EmploymentType | null, positions?: number | null, postedAt?: any | null, isActive?: boolean | null, applyUrl?: string | null, bounty?: { __typename?: 'Job_Bounty', amount?: number | null, currency?: Job_Bounty_Currency | null } | null, salaryRange?: { __typename?: 'Job_SalaryRange', min?: number | null, max?: number | null, currency?: Job_SalaryRange_Currency | null } | null, allowedIdentities?: Array<{ __typename?: 'Identity', id: string, serverURL?: string | null, name: string, description?: string | null }> | null, disallowedIdentities?: Array<{ __typename?: 'Identity', id: string, serverURL?: string | null, name: string, description?: string | null }> | null, company?: { __typename?: 'Company', id: string, serverURL?: string | null, name?: string | null, description?: string | null, cryptoAddresses?: { __typename?: 'Company_CryptoAddresses', chain?: Company_CryptoAddresses_Chain | null, address?: string | null } | null, allowedIdentities?: Array<{ __typename?: 'Identity', id: string, serverURL?: string | null, name: string, description?: string | null }> | null, disallowedIdentities?: Array<{ __typename?: 'Identity', id: string, serverURL?: string | null, name: string, description?: string | null }> | null, identity?: { __typename?: 'Identity', id: string, serverURL?: string | null, name: string, description?: string | null } | null } | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null, sizes?: { __typename?: 'Media_Sizes', thumbnail?: { __typename?: 'Media_Sizes_Thumbnail', url?: string | null } | null, square?: { __typename?: 'Media_Sizes_Square', url?: string | null } | null, medium?: { __typename?: 'Media_Sizes_Medium', url?: string | null } | null, large?: { __typename?: 'Media_Sizes_Large', url?: string | null } | null, xlarge?: { __typename?: 'Media_Sizes_Xlarge', url?: string | null } | null } | null } | null }> } | null };
 
 export type SearchJobsByCompanyQueryVariables = Exact<{
   companyId: Scalars['JSON']['input'];
@@ -78121,7 +78193,7 @@ export type SearchJobsByCompanyQueryVariables = Exact<{
 export type SearchJobsByCompanyQuery = { __typename?: 'Query', Searches?: { __typename?: 'Searches', totalDocs: number, limit: number, totalPages: number, page: number, hasPrevPage: boolean, hasNextPage: boolean, prevPage?: number | null, nextPage?: number | null, docs: Array<{ __typename?: 'Search', id: string, title?: string | null, priority?: number | null, doc?: { __typename?: 'Search_Doc_Relationship', relationTo?: Search_Doc_RelationTo | null, value?:
           | { __typename?: 'Company' }
           | { __typename?: 'Identity' }
-          | { __typename: 'Job', id: string, isSubscribed?: boolean | null, serverURL?: string | null, title?: string | null, description?: string | null, positions?: number | null, isActive?: boolean | null, bounty?: { __typename?: 'Job_Bounty', amount?: number | null, currency?: Job_Bounty_Currency | null } | null, allowedIdentities?: Array<{ __typename?: 'Identity', id: string, serverURL?: string | null, name: string, description?: string | null }> | null, disallowedIdentities?: Array<{ __typename?: 'Identity', id: string, serverURL?: string | null, name: string, description?: string | null }> | null, company?: { __typename?: 'Company', id: string, serverURL?: string | null, name?: string | null, description?: string | null, cryptoAddresses?: { __typename?: 'Company_CryptoAddresses', chain?: Company_CryptoAddresses_Chain | null, address?: string | null } | null, allowedIdentities?: Array<{ __typename?: 'Identity', id: string, serverURL?: string | null, name: string, description?: string | null }> | null, disallowedIdentities?: Array<{ __typename?: 'Identity', id: string, serverURL?: string | null, name: string, description?: string | null }> | null, identity?: { __typename?: 'Identity', id: string, serverURL?: string | null, name: string, description?: string | null } | null } | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null } | null }
+          | { __typename: 'Job', id: string, isSubscribed?: boolean | null, serverURL?: string | null, title?: string | null, description?: string | null, positions?: number | null, isActive?: boolean | null, bounty?: { __typename?: 'Job_Bounty', amount?: number | null, currency?: Job_Bounty_Currency | null } | null, allowedIdentities?: Array<{ __typename?: 'Identity', id: string, serverURL?: string | null, name: string, description?: string | null }> | null, disallowedIdentities?: Array<{ __typename?: 'Identity', id: string, serverURL?: string | null, name: string, description?: string | null }> | null, company?: { __typename?: 'Company', id: string, serverURL?: string | null, name?: string | null, description?: string | null, cryptoAddresses?: { __typename?: 'Company_CryptoAddresses', chain?: Company_CryptoAddresses_Chain | null, address?: string | null } | null, allowedIdentities?: Array<{ __typename?: 'Identity', id: string, serverURL?: string | null, name: string, description?: string | null }> | null, disallowedIdentities?: Array<{ __typename?: 'Identity', id: string, serverURL?: string | null, name: string, description?: string | null }> | null, identity?: { __typename?: 'Identity', id: string, serverURL?: string | null, name: string, description?: string | null } | null } | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null, sizes?: { __typename?: 'Media_Sizes', thumbnail?: { __typename?: 'Media_Sizes_Thumbnail', url?: string | null } | null, square?: { __typename?: 'Media_Sizes_Square', url?: string | null } | null, medium?: { __typename?: 'Media_Sizes_Medium', url?: string | null } | null, large?: { __typename?: 'Media_Sizes_Large', url?: string | null } | null, xlarge?: { __typename?: 'Media_Sizes_Xlarge', url?: string | null } | null } | null } | null }
           | { __typename?: 'Post' }
           | { __typename?: 'Product' }
           | { __typename?: 'Startup' }
@@ -78144,7 +78216,7 @@ export type JobByIdQueryVariables = Exact<{
 }>;
 
 
-export type JobByIdQuery = { __typename?: 'Query', Job?: { __typename?: 'Job', id: string, isSubscribed?: boolean | null, serverURL?: string | null, title?: string | null, _status?: Job__Status | null, description?: string | null, location?: string | null, employmentType?: Job_EmploymentType | null, positions?: number | null, postedAt?: any | null, isActive?: boolean | null, applyUrl?: string | null, bounty?: { __typename?: 'Job_Bounty', amount?: number | null, currency?: Job_Bounty_Currency | null } | null, allowedIdentities?: Array<{ __typename?: 'Identity', id: string, serverURL?: string | null, name: string, description?: string | null }> | null, disallowedIdentities?: Array<{ __typename?: 'Identity', id: string, serverURL?: string | null, name: string, description?: string | null }> | null, salaryRange?: { __typename?: 'Job_SalaryRange', min?: number | null, max?: number | null, currency?: Job_SalaryRange_Currency | null } | null, createdBy?: { __typename?: 'User', id: string } | null, company?: { __typename?: 'Company', id: string, serverURL?: string | null, name?: string | null, description?: string | null, cryptoAddresses?: { __typename?: 'Company_CryptoAddresses', chain?: Company_CryptoAddresses_Chain | null, address?: string | null } | null, allowedIdentities?: Array<{ __typename?: 'Identity', id: string, serverURL?: string | null, name: string, description?: string | null }> | null, disallowedIdentities?: Array<{ __typename?: 'Identity', id: string, serverURL?: string | null, name: string, description?: string | null }> | null, identity?: { __typename?: 'Identity', id: string, serverURL?: string | null, name: string, description?: string | null } | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null } | null } | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null } | null } | null };
+export type JobByIdQuery = { __typename?: 'Query', Job?: { __typename?: 'Job', id: string, isSubscribed?: boolean | null, serverURL?: string | null, title?: string | null, _status?: Job__Status | null, description?: string | null, location?: string | null, employmentType?: Job_EmploymentType | null, positions?: number | null, postedAt?: any | null, isActive?: boolean | null, applyUrl?: string | null, bounty?: { __typename?: 'Job_Bounty', amount?: number | null, currency?: Job_Bounty_Currency | null } | null, allowedIdentities?: Array<{ __typename?: 'Identity', id: string, serverURL?: string | null, name: string, description?: string | null }> | null, disallowedIdentities?: Array<{ __typename?: 'Identity', id: string, serverURL?: string | null, name: string, description?: string | null }> | null, salaryRange?: { __typename?: 'Job_SalaryRange', min?: number | null, max?: number | null, currency?: Job_SalaryRange_Currency | null } | null, createdBy?: { __typename?: 'User', id: string } | null, company?: { __typename?: 'Company', id: string, serverURL?: string | null, name?: string | null, description?: string | null, cryptoAddresses?: { __typename?: 'Company_CryptoAddresses', chain?: Company_CryptoAddresses_Chain | null, address?: string | null } | null, allowedIdentities?: Array<{ __typename?: 'Identity', id: string, serverURL?: string | null, name: string, description?: string | null }> | null, disallowedIdentities?: Array<{ __typename?: 'Identity', id: string, serverURL?: string | null, name: string, description?: string | null }> | null, identity?: { __typename?: 'Identity', id: string, serverURL?: string | null, name: string, description?: string | null } | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null, sizes?: { __typename?: 'Media_Sizes', thumbnail?: { __typename?: 'Media_Sizes_Thumbnail', url?: string | null } | null, square?: { __typename?: 'Media_Sizes_Square', url?: string | null } | null, medium?: { __typename?: 'Media_Sizes_Medium', url?: string | null } | null, large?: { __typename?: 'Media_Sizes_Large', url?: string | null } | null, xlarge?: { __typename?: 'Media_Sizes_Xlarge', url?: string | null } | null } | null } | null } | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null, sizes?: { __typename?: 'Media_Sizes', thumbnail?: { __typename?: 'Media_Sizes_Thumbnail', url?: string | null } | null, square?: { __typename?: 'Media_Sizes_Square', url?: string | null } | null, medium?: { __typename?: 'Media_Sizes_Medium', url?: string | null } | null, large?: { __typename?: 'Media_Sizes_Large', url?: string | null } | null, xlarge?: { __typename?: 'Media_Sizes_Xlarge', url?: string | null } | null } | null } | null } | null };
 
 export type ListJobsBySecondaryIdentityQueryVariables = Exact<{
   identityId: Scalars['JSON']['input'];
@@ -78155,7 +78227,7 @@ export type ListJobsBySecondaryIdentityQueryVariables = Exact<{
 }>;
 
 
-export type ListJobsBySecondaryIdentityQuery = { __typename?: 'Query', Jobs?: { __typename?: 'Jobs', totalDocs: number, limit: number, totalPages: number, page: number, hasPrevPage: boolean, hasNextPage: boolean, prevPage?: number | null, nextPage?: number | null, docs: Array<{ __typename?: 'Job', id: string, isSubscribed?: boolean | null, serverURL?: string | null, title?: string | null, description?: string | null, location?: string | null, employmentType?: Job_EmploymentType | null, positions?: number | null, postedAt?: any | null, isActive?: boolean | null, applyUrl?: string | null, bounty?: { __typename?: 'Job_Bounty', amount?: number | null, currency?: Job_Bounty_Currency | null } | null, allowedIdentities?: Array<{ __typename?: 'Identity', id: string, serverURL?: string | null, name: string, description?: string | null }> | null, disallowedIdentities?: Array<{ __typename?: 'Identity', id: string, serverURL?: string | null, name: string, description?: string | null }> | null, salaryRange?: { __typename?: 'Job_SalaryRange', min?: number | null, max?: number | null, currency?: Job_SalaryRange_Currency | null } | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null } | null, company?: { __typename?: 'Company', id: string, serverURL?: string | null, name?: string | null, description?: string | null, cryptoAddresses?: { __typename?: 'Company_CryptoAddresses', chain?: Company_CryptoAddresses_Chain | null, address?: string | null } | null, allowedIdentities?: Array<{ __typename?: 'Identity', id: string, serverURL?: string | null, name: string, description?: string | null }> | null, disallowedIdentities?: Array<{ __typename?: 'Identity', id: string, serverURL?: string | null, name: string, description?: string | null }> | null, identity?: { __typename?: 'Identity', id: string, serverURL?: string | null, name: string, description?: string | null } | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null } | null } | null }> } | null };
+export type ListJobsBySecondaryIdentityQuery = { __typename?: 'Query', Jobs?: { __typename?: 'Jobs', totalDocs: number, limit: number, totalPages: number, page: number, hasPrevPage: boolean, hasNextPage: boolean, prevPage?: number | null, nextPage?: number | null, docs: Array<{ __typename?: 'Job', id: string, isSubscribed?: boolean | null, serverURL?: string | null, title?: string | null, description?: string | null, location?: string | null, employmentType?: Job_EmploymentType | null, positions?: number | null, postedAt?: any | null, isActive?: boolean | null, applyUrl?: string | null, bounty?: { __typename?: 'Job_Bounty', amount?: number | null, currency?: Job_Bounty_Currency | null } | null, allowedIdentities?: Array<{ __typename?: 'Identity', id: string, serverURL?: string | null, name: string, description?: string | null }> | null, disallowedIdentities?: Array<{ __typename?: 'Identity', id: string, serverURL?: string | null, name: string, description?: string | null }> | null, salaryRange?: { __typename?: 'Job_SalaryRange', min?: number | null, max?: number | null, currency?: Job_SalaryRange_Currency | null } | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null, sizes?: { __typename?: 'Media_Sizes', thumbnail?: { __typename?: 'Media_Sizes_Thumbnail', url?: string | null } | null, square?: { __typename?: 'Media_Sizes_Square', url?: string | null } | null, medium?: { __typename?: 'Media_Sizes_Medium', url?: string | null } | null, large?: { __typename?: 'Media_Sizes_Large', url?: string | null } | null, xlarge?: { __typename?: 'Media_Sizes_Xlarge', url?: string | null } | null } | null } | null, company?: { __typename?: 'Company', id: string, serverURL?: string | null, name?: string | null, description?: string | null, cryptoAddresses?: { __typename?: 'Company_CryptoAddresses', chain?: Company_CryptoAddresses_Chain | null, address?: string | null } | null, allowedIdentities?: Array<{ __typename?: 'Identity', id: string, serverURL?: string | null, name: string, description?: string | null }> | null, disallowedIdentities?: Array<{ __typename?: 'Identity', id: string, serverURL?: string | null, name: string, description?: string | null }> | null, identity?: { __typename?: 'Identity', id: string, serverURL?: string | null, name: string, description?: string | null } | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null, sizes?: { __typename?: 'Media_Sizes', thumbnail?: { __typename?: 'Media_Sizes_Thumbnail', url?: string | null } | null, square?: { __typename?: 'Media_Sizes_Square', url?: string | null } | null, medium?: { __typename?: 'Media_Sizes_Medium', url?: string | null } | null, large?: { __typename?: 'Media_Sizes_Large', url?: string | null } | null, xlarge?: { __typename?: 'Media_Sizes_Xlarge', url?: string | null } | null } | null } | null } | null }> } | null };
 
 export type SearchJobsBySecondaryIdentityQueryVariables = Exact<{
   identityId: Scalars['JSON']['input'];
@@ -78167,7 +78239,7 @@ export type SearchJobsBySecondaryIdentityQueryVariables = Exact<{
 }>;
 
 
-export type SearchJobsBySecondaryIdentityQuery = { __typename?: 'Query', Jobs?: { __typename?: 'Jobs', totalDocs: number, limit: number, totalPages: number, page: number, hasPrevPage: boolean, hasNextPage: boolean, prevPage?: number | null, nextPage?: number | null, docs: Array<{ __typename?: 'Job', id: string, isSubscribed?: boolean | null, serverURL?: string | null, title?: string | null, description?: string | null, location?: string | null, employmentType?: Job_EmploymentType | null, positions?: number | null, postedAt?: any | null, isActive?: boolean | null, applyUrl?: string | null, bounty?: { __typename?: 'Job_Bounty', amount?: number | null, currency?: Job_Bounty_Currency | null } | null, allowedIdentities?: Array<{ __typename?: 'Identity', id: string, serverURL?: string | null, name: string, description?: string | null }> | null, disallowedIdentities?: Array<{ __typename?: 'Identity', id: string, serverURL?: string | null, name: string, description?: string | null }> | null, salaryRange?: { __typename?: 'Job_SalaryRange', min?: number | null, max?: number | null, currency?: Job_SalaryRange_Currency | null } | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null } | null, company?: { __typename?: 'Company', id: string, serverURL?: string | null, name?: string | null, description?: string | null, cryptoAddresses?: { __typename?: 'Company_CryptoAddresses', chain?: Company_CryptoAddresses_Chain | null, address?: string | null } | null, allowedIdentities?: Array<{ __typename?: 'Identity', id: string, serverURL?: string | null, name: string, description?: string | null }> | null, disallowedIdentities?: Array<{ __typename?: 'Identity', id: string, serverURL?: string | null, name: string, description?: string | null }> | null, identity?: { __typename?: 'Identity', id: string, serverURL?: string | null, name: string, description?: string | null } | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null } | null } | null }> } | null };
+export type SearchJobsBySecondaryIdentityQuery = { __typename?: 'Query', Jobs?: { __typename?: 'Jobs', totalDocs: number, limit: number, totalPages: number, page: number, hasPrevPage: boolean, hasNextPage: boolean, prevPage?: number | null, nextPage?: number | null, docs: Array<{ __typename?: 'Job', id: string, isSubscribed?: boolean | null, serverURL?: string | null, title?: string | null, description?: string | null, location?: string | null, employmentType?: Job_EmploymentType | null, positions?: number | null, postedAt?: any | null, isActive?: boolean | null, applyUrl?: string | null, bounty?: { __typename?: 'Job_Bounty', amount?: number | null, currency?: Job_Bounty_Currency | null } | null, allowedIdentities?: Array<{ __typename?: 'Identity', id: string, serverURL?: string | null, name: string, description?: string | null }> | null, disallowedIdentities?: Array<{ __typename?: 'Identity', id: string, serverURL?: string | null, name: string, description?: string | null }> | null, salaryRange?: { __typename?: 'Job_SalaryRange', min?: number | null, max?: number | null, currency?: Job_SalaryRange_Currency | null } | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null, sizes?: { __typename?: 'Media_Sizes', thumbnail?: { __typename?: 'Media_Sizes_Thumbnail', url?: string | null } | null, square?: { __typename?: 'Media_Sizes_Square', url?: string | null } | null, medium?: { __typename?: 'Media_Sizes_Medium', url?: string | null } | null, large?: { __typename?: 'Media_Sizes_Large', url?: string | null } | null, xlarge?: { __typename?: 'Media_Sizes_Xlarge', url?: string | null } | null } | null } | null, company?: { __typename?: 'Company', id: string, serverURL?: string | null, name?: string | null, description?: string | null, cryptoAddresses?: { __typename?: 'Company_CryptoAddresses', chain?: Company_CryptoAddresses_Chain | null, address?: string | null } | null, allowedIdentities?: Array<{ __typename?: 'Identity', id: string, serverURL?: string | null, name: string, description?: string | null }> | null, disallowedIdentities?: Array<{ __typename?: 'Identity', id: string, serverURL?: string | null, name: string, description?: string | null }> | null, identity?: { __typename?: 'Identity', id: string, serverURL?: string | null, name: string, description?: string | null } | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null, sizes?: { __typename?: 'Media_Sizes', thumbnail?: { __typename?: 'Media_Sizes_Thumbnail', url?: string | null } | null, square?: { __typename?: 'Media_Sizes_Square', url?: string | null } | null, medium?: { __typename?: 'Media_Sizes_Medium', url?: string | null } | null, large?: { __typename?: 'Media_Sizes_Large', url?: string | null } | null, xlarge?: { __typename?: 'Media_Sizes_Xlarge', url?: string | null } | null } | null } | null } | null }> } | null };
 
 export type CreateJobMutationVariables = Exact<{
   data: MutationJobInput;
@@ -78175,7 +78247,7 @@ export type CreateJobMutationVariables = Exact<{
 }>;
 
 
-export type CreateJobMutation = { __typename?: 'Mutation', createJob?: { __typename?: 'Job', id: string, title?: string | null, employmentType?: Job_EmploymentType | null, positions?: number | null, postedAt?: any | null, _status?: Job__Status | null, image?: { __typename?: 'Media', id: string, url?: string | null } | null } | null };
+export type CreateJobMutation = { __typename?: 'Mutation', createJob?: { __typename?: 'Job', id: string, title?: string | null, employmentType?: Job_EmploymentType | null, positions?: number | null, postedAt?: any | null, _status?: Job__Status | null, image?: { __typename?: 'Media', id: string, url?: string | null, sizes?: { __typename?: 'Media_Sizes', thumbnail?: { __typename?: 'Media_Sizes_Thumbnail', url?: string | null } | null, square?: { __typename?: 'Media_Sizes_Square', url?: string | null } | null, medium?: { __typename?: 'Media_Sizes_Medium', url?: string | null } | null, large?: { __typename?: 'Media_Sizes_Large', url?: string | null } | null, xlarge?: { __typename?: 'Media_Sizes_Xlarge', url?: string | null } | null } | null } | null } | null };
 
 export type DeleteJobMutationVariables = Exact<{
   id: Scalars['String']['input'];
@@ -78206,7 +78278,7 @@ export type ListJobsQueryVariables = Exact<{
 }>;
 
 
-export type ListJobsQuery = { __typename?: 'Query', Jobs?: { __typename?: 'Jobs', totalDocs: number, limit: number, totalPages: number, page: number, hasPrevPage: boolean, hasNextPage: boolean, prevPage?: number | null, nextPage?: number | null, docs: Array<{ __typename?: 'Job', id: string, isSubscribed?: boolean | null, serverURL?: string | null, title?: string | null, description?: string | null, hasLiked?: boolean | null, likeCount?: number | null, location?: string | null, employmentType?: Job_EmploymentType | null, positions?: number | null, postedAt?: any | null, isActive?: boolean | null, applyUrl?: string | null, bounty?: { __typename?: 'Job_Bounty', amount?: number | null, currency?: Job_Bounty_Currency | null } | null, allowedIdentities?: Array<{ __typename?: 'Identity', id: string, serverURL?: string | null, name: string, description?: string | null }> | null, disallowedIdentities?: Array<{ __typename?: 'Identity', id: string, serverURL?: string | null, name: string, description?: string | null }> | null, salaryRange?: { __typename?: 'Job_SalaryRange', min?: number | null, max?: number | null, currency?: Job_SalaryRange_Currency | null } | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null } | null, company?: { __typename?: 'Company', id: string, serverURL?: string | null, name?: string | null, description?: string | null, cryptoAddresses?: { __typename?: 'Company_CryptoAddresses', chain?: Company_CryptoAddresses_Chain | null, address?: string | null } | null, allowedIdentities?: Array<{ __typename?: 'Identity', id: string, serverURL?: string | null, name: string, description?: string | null }> | null, disallowedIdentities?: Array<{ __typename?: 'Identity', id: string, serverURL?: string | null, name: string, description?: string | null }> | null, identity?: { __typename?: 'Identity', id: string, serverURL?: string | null, name: string, description?: string | null } | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null } | null } | null }> } | null };
+export type ListJobsQuery = { __typename?: 'Query', Jobs?: { __typename?: 'Jobs', totalDocs: number, limit: number, totalPages: number, page: number, hasPrevPage: boolean, hasNextPage: boolean, prevPage?: number | null, nextPage?: number | null, docs: Array<{ __typename?: 'Job', id: string, isSubscribed?: boolean | null, serverURL?: string | null, title?: string | null, description?: string | null, hasLiked?: boolean | null, likeCount?: number | null, location?: string | null, employmentType?: Job_EmploymentType | null, positions?: number | null, postedAt?: any | null, isActive?: boolean | null, applyUrl?: string | null, bounty?: { __typename?: 'Job_Bounty', amount?: number | null, currency?: Job_Bounty_Currency | null } | null, allowedIdentities?: Array<{ __typename?: 'Identity', id: string, serverURL?: string | null, name: string, description?: string | null }> | null, disallowedIdentities?: Array<{ __typename?: 'Identity', id: string, serverURL?: string | null, name: string, description?: string | null }> | null, salaryRange?: { __typename?: 'Job_SalaryRange', min?: number | null, max?: number | null, currency?: Job_SalaryRange_Currency | null } | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null, sizes?: { __typename?: 'Media_Sizes', thumbnail?: { __typename?: 'Media_Sizes_Thumbnail', url?: string | null } | null, square?: { __typename?: 'Media_Sizes_Square', url?: string | null } | null, medium?: { __typename?: 'Media_Sizes_Medium', url?: string | null } | null, large?: { __typename?: 'Media_Sizes_Large', url?: string | null } | null, xlarge?: { __typename?: 'Media_Sizes_Xlarge', url?: string | null } | null } | null } | null, company?: { __typename?: 'Company', id: string, serverURL?: string | null, name?: string | null, description?: string | null, cryptoAddresses?: { __typename?: 'Company_CryptoAddresses', chain?: Company_CryptoAddresses_Chain | null, address?: string | null } | null, allowedIdentities?: Array<{ __typename?: 'Identity', id: string, serverURL?: string | null, name: string, description?: string | null }> | null, disallowedIdentities?: Array<{ __typename?: 'Identity', id: string, serverURL?: string | null, name: string, description?: string | null }> | null, identity?: { __typename?: 'Identity', id: string, serverURL?: string | null, name: string, description?: string | null } | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null, sizes?: { __typename?: 'Media_Sizes', thumbnail?: { __typename?: 'Media_Sizes_Thumbnail', url?: string | null } | null, square?: { __typename?: 'Media_Sizes_Square', url?: string | null } | null, medium?: { __typename?: 'Media_Sizes_Medium', url?: string | null } | null, large?: { __typename?: 'Media_Sizes_Large', url?: string | null } | null, xlarge?: { __typename?: 'Media_Sizes_Xlarge', url?: string | null } | null } | null } | null } | null }> } | null };
 
 export type SearchJobsQueryVariables = Exact<{
   searchTerm: Scalars['String']['input'];
@@ -78219,7 +78291,7 @@ export type SearchJobsQueryVariables = Exact<{
 export type SearchJobsQuery = { __typename?: 'Query', Searches?: { __typename?: 'Searches', totalDocs: number, limit: number, totalPages: number, page: number, hasPrevPage: boolean, hasNextPage: boolean, prevPage?: number | null, nextPage?: number | null, docs: Array<{ __typename?: 'Search', id: string, title?: string | null, priority?: number | null, doc?: { __typename?: 'Search_Doc_Relationship', relationTo?: Search_Doc_RelationTo | null, value?:
           | { __typename?: 'Company' }
           | { __typename?: 'Identity' }
-          | { __typename: 'Job', id: string, isSubscribed?: boolean | null, serverURL?: string | null, title?: string | null, description?: string | null, positions?: number | null, isActive?: boolean | null, bounty?: { __typename?: 'Job_Bounty', amount?: number | null, currency?: Job_Bounty_Currency | null } | null, allowedIdentities?: Array<{ __typename?: 'Identity', id: string, serverURL?: string | null, name: string, description?: string | null }> | null, disallowedIdentities?: Array<{ __typename?: 'Identity', id: string, serverURL?: string | null, name: string, description?: string | null }> | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null } | null, company?: { __typename?: 'Company', id: string, serverURL?: string | null, name?: string | null, description?: string | null, cryptoAddresses?: { __typename?: 'Company_CryptoAddresses', chain?: Company_CryptoAddresses_Chain | null, address?: string | null } | null, allowedIdentities?: Array<{ __typename?: 'Identity', id: string, serverURL?: string | null, name: string, description?: string | null }> | null, disallowedIdentities?: Array<{ __typename?: 'Identity', id: string, serverURL?: string | null, name: string, description?: string | null }> | null, identity?: { __typename?: 'Identity', id: string, serverURL?: string | null, name: string, description?: string | null } | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null } | null } | null }
+          | { __typename: 'Job', id: string, isSubscribed?: boolean | null, serverURL?: string | null, title?: string | null, description?: string | null, positions?: number | null, isActive?: boolean | null, bounty?: { __typename?: 'Job_Bounty', amount?: number | null, currency?: Job_Bounty_Currency | null } | null, allowedIdentities?: Array<{ __typename?: 'Identity', id: string, serverURL?: string | null, name: string, description?: string | null }> | null, disallowedIdentities?: Array<{ __typename?: 'Identity', id: string, serverURL?: string | null, name: string, description?: string | null }> | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null, sizes?: { __typename?: 'Media_Sizes', thumbnail?: { __typename?: 'Media_Sizes_Thumbnail', url?: string | null } | null, square?: { __typename?: 'Media_Sizes_Square', url?: string | null } | null, medium?: { __typename?: 'Media_Sizes_Medium', url?: string | null } | null, large?: { __typename?: 'Media_Sizes_Large', url?: string | null } | null, xlarge?: { __typename?: 'Media_Sizes_Xlarge', url?: string | null } | null } | null } | null, company?: { __typename?: 'Company', id: string, serverURL?: string | null, name?: string | null, description?: string | null, cryptoAddresses?: { __typename?: 'Company_CryptoAddresses', chain?: Company_CryptoAddresses_Chain | null, address?: string | null } | null, allowedIdentities?: Array<{ __typename?: 'Identity', id: string, serverURL?: string | null, name: string, description?: string | null }> | null, disallowedIdentities?: Array<{ __typename?: 'Identity', id: string, serverURL?: string | null, name: string, description?: string | null }> | null, identity?: { __typename?: 'Identity', id: string, serverURL?: string | null, name: string, description?: string | null } | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null, sizes?: { __typename?: 'Media_Sizes', thumbnail?: { __typename?: 'Media_Sizes_Thumbnail', url?: string | null } | null, square?: { __typename?: 'Media_Sizes_Square', url?: string | null } | null, medium?: { __typename?: 'Media_Sizes_Medium', url?: string | null } | null, large?: { __typename?: 'Media_Sizes_Large', url?: string | null } | null, xlarge?: { __typename?: 'Media_Sizes_Xlarge', url?: string | null } | null } | null } | null } | null }
           | { __typename?: 'Post' }
           | { __typename?: 'Product' }
           | { __typename?: 'Startup' }
@@ -78232,7 +78304,7 @@ export type UpdateJobMutationVariables = Exact<{
 }>;
 
 
-export type UpdateJobMutation = { __typename?: 'Mutation', updateJob?: { __typename?: 'Job', id: string, title?: string | null, employmentType?: Job_EmploymentType | null, positions?: number | null, postedAt?: any | null, _status?: Job__Status | null, image?: { __typename?: 'Media', id: string, url?: string | null } | null } | null };
+export type UpdateJobMutation = { __typename?: 'Mutation', updateJob?: { __typename?: 'Job', id: string, title?: string | null, employmentType?: Job_EmploymentType | null, positions?: number | null, postedAt?: any | null, _status?: Job__Status | null, image?: { __typename?: 'Media', id: string, url?: string | null, sizes?: { __typename?: 'Media_Sizes', thumbnail?: { __typename?: 'Media_Sizes_Thumbnail', url?: string | null } | null, square?: { __typename?: 'Media_Sizes_Square', url?: string | null } | null, medium?: { __typename?: 'Media_Sizes_Medium', url?: string | null } | null, large?: { __typename?: 'Media_Sizes_Large', url?: string | null } | null, xlarge?: { __typename?: 'Media_Sizes_Xlarge', url?: string | null } | null } | null } | null } | null };
 
 export type ListCommentsByTargetQueryVariables = Exact<{
   targetId: Scalars['String']['input'];
@@ -78242,7 +78314,7 @@ export type ListCommentsByTargetQueryVariables = Exact<{
 }>;
 
 
-export type ListCommentsByTargetQuery = { __typename?: 'Query', Comments?: { __typename?: 'Comments', totalDocs: number, hasNextPage: boolean, nextPage?: number | null, docs: Array<{ __typename?: 'Comment', id: string, content: string, serverUrl?: string | null, replyPostRelationTo?: string | null, replyPostValue?: string | null, createdAt?: any | null, updatedAt?: any | null, likeCount?: number | null, hasLiked?: boolean | null, replyCount?: number | null, createdBy?: { __typename?: 'User', id: string, name: string, email: string } | null, company?: { __typename?: 'Company', id: string, serverURL?: string | null, name?: string | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null } | null } | null, replyPost?: { __typename?: 'Comment_ReplyPost_Relationship', relationTo?: Comment_ReplyPost_RelationTo | null } | null }> } | null };
+export type ListCommentsByTargetQuery = { __typename?: 'Query', Comments?: { __typename?: 'Comments', totalDocs: number, hasNextPage: boolean, nextPage?: number | null, docs: Array<{ __typename?: 'Comment', id: string, content: string, serverUrl?: string | null, replyPostRelationTo?: string | null, replyPostValue?: string | null, createdAt?: any | null, updatedAt?: any | null, likeCount?: number | null, hasLiked?: boolean | null, replyCount?: number | null, createdBy?: { __typename?: 'User', id: string, name: string, email: string } | null, company?: { __typename?: 'Company', id: string, serverURL?: string | null, name?: string | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null, sizes?: { __typename?: 'Media_Sizes', thumbnail?: { __typename?: 'Media_Sizes_Thumbnail', url?: string | null } | null, square?: { __typename?: 'Media_Sizes_Square', url?: string | null } | null, medium?: { __typename?: 'Media_Sizes_Medium', url?: string | null } | null, large?: { __typename?: 'Media_Sizes_Large', url?: string | null } | null, xlarge?: { __typename?: 'Media_Sizes_Xlarge', url?: string | null } | null } | null } | null } | null, replyPost?: { __typename?: 'Comment_ReplyPost_Relationship', relationTo?: Comment_ReplyPost_RelationTo | null } | null }> } | null };
 
 export type ListJobsByIdentityQueryVariables = Exact<{
   identityIds: Array<Scalars['String']['input']> | Scalars['String']['input'];
@@ -78252,7 +78324,7 @@ export type ListJobsByIdentityQueryVariables = Exact<{
 }>;
 
 
-export type ListJobsByIdentityQuery = { __typename?: 'Query', Jobs?: { __typename?: 'Jobs', totalDocs: number, hasNextPage: boolean, nextPage?: number | null, docs: Array<{ __typename?: 'Job', id: string, isSubscribed?: boolean | null, serverURL?: string | null, title?: string | null, description?: string | null, hasLiked?: boolean | null, likeCount?: number | null, companyIdentityId?: string | null, positions?: number | null, isActive?: boolean | null, applyUrl?: string | null, location?: string | null, employmentType?: Job_EmploymentType | null, postedAt?: any | null, _status?: Job__Status | null, bounty?: { __typename?: 'Job_Bounty', amount?: number | null, currency?: Job_Bounty_Currency | null } | null, allowedIdentities?: Array<{ __typename?: 'Identity', id: string, serverURL?: string | null, name: string, description?: string | null }> | null, disallowedIdentities?: Array<{ __typename?: 'Identity', id: string, serverURL?: string | null, name: string, description?: string | null }> | null, company?: { __typename?: 'Company', id: string, serverURL?: string | null, name?: string | null, description?: string | null, cryptoAddresses?: { __typename?: 'Company_CryptoAddresses', chain?: Company_CryptoAddresses_Chain | null, address?: string | null } | null, allowedIdentities?: Array<{ __typename?: 'Identity', id: string, serverURL?: string | null, name: string, description?: string | null }> | null, disallowedIdentities?: Array<{ __typename?: 'Identity', id: string, serverURL?: string | null, name: string, description?: string | null }> | null, identity?: { __typename?: 'Identity', id: string, serverURL?: string | null, name: string, description?: string | null } | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null } | null } | null, salaryRange?: { __typename?: 'Job_SalaryRange', min?: number | null, max?: number | null, currency?: Job_SalaryRange_Currency | null } | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null } | null }> } | null };
+export type ListJobsByIdentityQuery = { __typename?: 'Query', Jobs?: { __typename?: 'Jobs', totalDocs: number, hasNextPage: boolean, nextPage?: number | null, docs: Array<{ __typename?: 'Job', id: string, isSubscribed?: boolean | null, serverURL?: string | null, title?: string | null, description?: string | null, hasLiked?: boolean | null, likeCount?: number | null, companyIdentityId?: string | null, positions?: number | null, isActive?: boolean | null, applyUrl?: string | null, location?: string | null, employmentType?: Job_EmploymentType | null, postedAt?: any | null, _status?: Job__Status | null, bounty?: { __typename?: 'Job_Bounty', amount?: number | null, currency?: Job_Bounty_Currency | null } | null, allowedIdentities?: Array<{ __typename?: 'Identity', id: string, serverURL?: string | null, name: string, description?: string | null }> | null, disallowedIdentities?: Array<{ __typename?: 'Identity', id: string, serverURL?: string | null, name: string, description?: string | null }> | null, company?: { __typename?: 'Company', id: string, serverURL?: string | null, name?: string | null, description?: string | null, cryptoAddresses?: { __typename?: 'Company_CryptoAddresses', chain?: Company_CryptoAddresses_Chain | null, address?: string | null } | null, allowedIdentities?: Array<{ __typename?: 'Identity', id: string, serverURL?: string | null, name: string, description?: string | null }> | null, disallowedIdentities?: Array<{ __typename?: 'Identity', id: string, serverURL?: string | null, name: string, description?: string | null }> | null, identity?: { __typename?: 'Identity', id: string, serverURL?: string | null, name: string, description?: string | null } | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null, sizes?: { __typename?: 'Media_Sizes', thumbnail?: { __typename?: 'Media_Sizes_Thumbnail', url?: string | null } | null, square?: { __typename?: 'Media_Sizes_Square', url?: string | null } | null, medium?: { __typename?: 'Media_Sizes_Medium', url?: string | null } | null, large?: { __typename?: 'Media_Sizes_Large', url?: string | null } | null, xlarge?: { __typename?: 'Media_Sizes_Xlarge', url?: string | null } | null } | null } | null } | null, salaryRange?: { __typename?: 'Job_SalaryRange', min?: number | null, max?: number | null, currency?: Job_SalaryRange_Currency | null } | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null, sizes?: { __typename?: 'Media_Sizes', thumbnail?: { __typename?: 'Media_Sizes_Thumbnail', url?: string | null } | null, square?: { __typename?: 'Media_Sizes_Square', url?: string | null } | null, medium?: { __typename?: 'Media_Sizes_Medium', url?: string | null } | null, large?: { __typename?: 'Media_Sizes_Large', url?: string | null } | null, xlarge?: { __typename?: 'Media_Sizes_Xlarge', url?: string | null } | null } | null } | null }> } | null };
 
 export type ListProductsByIdentityQueryVariables = Exact<{
   identityIds: Array<Scalars['String']['input']> | Scalars['String']['input'];
@@ -78262,7 +78334,7 @@ export type ListProductsByIdentityQueryVariables = Exact<{
 }>;
 
 
-export type ListProductsByIdentityQuery = { __typename?: 'Query', Products?: { __typename?: 'Products', totalDocs: number, hasNextPage: boolean, nextPage?: number | null, docs: Array<{ __typename?: 'Product', id: string, isSubscribed?: boolean | null, serverURL?: string | null, name?: string | null, description?: string | null, inventory?: number | null, hasLiked?: boolean | null, likeCount?: number | null, orderable?: boolean | null, url?: string | null, companyIdentityId?: string | null, priceInUSDEnabled?: boolean | null, priceInUSD?: number | null, priceInETH?: string | null, priceInSOL?: string | null, priceInTRX?: string | null, _status?: Product__Status | null, createdAt?: any | null, cryptoAddresses?: { __typename?: 'Product_CryptoAddresses', chain?: Product_CryptoAddresses_Chain | null, address?: string | null } | null, parameters?: Array<{ __typename?: 'Product_Parameters', id?: string | null, name?: string | null, values?: Array<{ __typename?: 'Product_Parameters_Values', id?: string | null, key?: string | null, name?: string | null, default?: boolean | null }> | null }> | null, relatedProducts?: Array<{ __typename?: 'Product', id: string, name?: string | null, serverURL?: string | null }> | null, company?: { __typename?: 'Company', id: string, serverURL?: string | null, name?: string | null, cryptoAddresses?: { __typename?: 'Company_CryptoAddresses', chain?: Company_CryptoAddresses_Chain | null, address?: string | null } | null, identity?: { __typename?: 'Identity', id: string, serverURL?: string | null, name: string, description?: string | null } | null, image?: { __typename?: 'Media', id: string, url?: string | null } | null } | null, image?: { __typename?: 'Media', id: string, url?: string | null } | null }> } | null };
+export type ListProductsByIdentityQuery = { __typename?: 'Query', Products?: { __typename?: 'Products', totalDocs: number, hasNextPage: boolean, nextPage?: number | null, docs: Array<{ __typename?: 'Product', id: string, isSubscribed?: boolean | null, serverURL?: string | null, name?: string | null, description?: string | null, inventory?: number | null, hasLiked?: boolean | null, likeCount?: number | null, orderable?: boolean | null, url?: string | null, companyIdentityId?: string | null, priceInUSDEnabled?: boolean | null, priceInUSD?: number | null, priceInETH?: string | null, priceInSOL?: string | null, priceInTRX?: string | null, _status?: Product__Status | null, createdAt?: any | null, cryptoAddresses?: { __typename?: 'Product_CryptoAddresses', chain?: Product_CryptoAddresses_Chain | null, address?: string | null } | null, parameters?: Array<{ __typename?: 'Product_Parameters', id?: string | null, name?: string | null, values?: Array<{ __typename?: 'Product_Parameters_Values', id?: string | null, key?: string | null, name?: string | null, default?: boolean | null }> | null }> | null, relatedProducts?: Array<{ __typename?: 'Product', id: string, name?: string | null, serverURL?: string | null }> | null, company?: { __typename?: 'Company', id: string, serverURL?: string | null, name?: string | null, cryptoAddresses?: { __typename?: 'Company_CryptoAddresses', chain?: Company_CryptoAddresses_Chain | null, address?: string | null } | null, identity?: { __typename?: 'Identity', id: string, serverURL?: string | null, name: string, description?: string | null } | null, image?: { __typename?: 'Media', id: string, url?: string | null, sizes?: { __typename?: 'Media_Sizes', thumbnail?: { __typename?: 'Media_Sizes_Thumbnail', url?: string | null } | null, square?: { __typename?: 'Media_Sizes_Square', url?: string | null } | null, medium?: { __typename?: 'Media_Sizes_Medium', url?: string | null } | null, large?: { __typename?: 'Media_Sizes_Large', url?: string | null } | null, xlarge?: { __typename?: 'Media_Sizes_Xlarge', url?: string | null } | null } | null } | null } | null, image?: { __typename?: 'Media', id: string, url?: string | null, sizes?: { __typename?: 'Media_Sizes', thumbnail?: { __typename?: 'Media_Sizes_Thumbnail', url?: string | null } | null, square?: { __typename?: 'Media_Sizes_Square', url?: string | null } | null, medium?: { __typename?: 'Media_Sizes_Medium', url?: string | null } | null, large?: { __typename?: 'Media_Sizes_Large', url?: string | null } | null, xlarge?: { __typename?: 'Media_Sizes_Xlarge', url?: string | null } | null } | null } | null }> } | null };
 
 export type ListRepliesToCommentQueryVariables = Exact<{
   parentCommentId: Scalars['JSON']['input'];
@@ -78271,7 +78343,7 @@ export type ListRepliesToCommentQueryVariables = Exact<{
 }>;
 
 
-export type ListRepliesToCommentQuery = { __typename?: 'Query', Comments?: { __typename?: 'Comments', totalDocs: number, hasNextPage: boolean, nextPage?: number | null, docs: Array<{ __typename?: 'Comment', id: string, content: string, serverUrl?: string | null, createdAt?: any | null, updatedAt?: any | null, likeCount?: number | null, hasLiked?: boolean | null, createdBy?: { __typename?: 'User', id: string, name: string, email: string } | null, company?: { __typename?: 'Company', id: string, serverURL?: string | null, name?: string | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null } | null } | null, replyComment?: { __typename?: 'Comment', id: string } | null, replyPost?: { __typename?: 'Comment_ReplyPost_Relationship', relationTo?: Comment_ReplyPost_RelationTo | null } | null }> } | null };
+export type ListRepliesToCommentQuery = { __typename?: 'Query', Comments?: { __typename?: 'Comments', totalDocs: number, hasNextPage: boolean, nextPage?: number | null, docs: Array<{ __typename?: 'Comment', id: string, content: string, serverUrl?: string | null, createdAt?: any | null, updatedAt?: any | null, likeCount?: number | null, hasLiked?: boolean | null, createdBy?: { __typename?: 'User', id: string, name: string, email: string } | null, company?: { __typename?: 'Company', id: string, serverURL?: string | null, name?: string | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null, sizes?: { __typename?: 'Media_Sizes', thumbnail?: { __typename?: 'Media_Sizes_Thumbnail', url?: string | null } | null, square?: { __typename?: 'Media_Sizes_Square', url?: string | null } | null, medium?: { __typename?: 'Media_Sizes_Medium', url?: string | null } | null, large?: { __typename?: 'Media_Sizes_Large', url?: string | null } | null, xlarge?: { __typename?: 'Media_Sizes_Xlarge', url?: string | null } | null } | null } | null } | null, replyComment?: { __typename?: 'Comment', id: string } | null, replyPost?: { __typename?: 'Comment_ReplyPost_Relationship', relationTo?: Comment_ReplyPost_RelationTo | null } | null }> } | null };
 
 export type TrackAnalyticsEventMutationVariables = Exact<{
   input: AnalyticsTrackInput;
@@ -78279,6 +78351,8 @@ export type TrackAnalyticsEventMutationVariables = Exact<{
 
 
 export type TrackAnalyticsEventMutation = { __typename?: 'Mutation', trackAnalyticsEvent: { __typename?: 'AnalyticsTrackResult', success: boolean, analytics: { __typename?: 'AnalyticsTrackIdentifiers', distinctId: string, eventId?: string | null, sessionId: string } } };
+
+export type MediaSizesFragment = { __typename?: 'Media', sizes?: { __typename?: 'Media_Sizes', thumbnail?: { __typename?: 'Media_Sizes_Thumbnail', url?: string | null } | null, square?: { __typename?: 'Media_Sizes_Square', url?: string | null } | null, medium?: { __typename?: 'Media_Sizes_Medium', url?: string | null } | null, large?: { __typename?: 'Media_Sizes_Large', url?: string | null } | null, xlarge?: { __typename?: 'Media_Sizes_Xlarge', url?: string | null } | null } | null };
 
 export type CreateOrderMutationVariables = Exact<{
   data: MutationOrderInput;
@@ -78310,13 +78384,13 @@ export type ListPostsByCompanyQueryVariables = Exact<{
 }>;
 
 
-export type ListPostsByCompanyQuery = { __typename?: 'Query', Posts?: { __typename?: 'Posts', totalDocs: number, limit: number, totalPages: number, page: number, hasPrevPage: boolean, hasNextPage: boolean, prevPage?: number | null, nextPage?: number | null, docs: Array<{ __typename?: 'Post', id: string, serverURL?: string | null, title?: string | null, content?: string | null, slug?: string | null, repost?: string | null, publishedAt?: any | null, createdAt?: any | null, hasLiked?: boolean | null, likeCount?: number | null, heroImage?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null } | null, meta?: { __typename?: 'Post_Meta', description?: string | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null } | null } | null, company?: { __typename?: 'Company', id: string, serverURL?: string | null, name?: string | null, description?: string | null, cryptoAddresses?: { __typename?: 'Company_CryptoAddresses', chain?: Company_CryptoAddresses_Chain | null, address?: string | null } | null, identity?: { __typename?: 'Identity', id: string, serverURL?: string | null, name: string, description?: string | null } | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null } | null } | null, createdBy?: { __typename?: 'User', id: string, name: string } | null, relatedPosts?: Array<{ __typename?: 'Post_RelatedPosts_Relationship', relationTo?: Post_RelatedPosts_RelationTo | null, value?:
-          | { __typename: 'Company', id: string, name?: string | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null } | null }
-          | { __typename: 'Identity', id: string, identityName: string, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null } | null }
-          | { __typename: 'Job', id: string, title?: string | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null } | null, company?: { __typename?: 'Company', id: string, name?: string | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null } | null } | null }
-          | { __typename: 'Post', id: string, serverURL?: string | null, title?: string | null, slug?: string | null, repost?: string | null, heroImage?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null } | null, company?: { __typename?: 'Company', id: string, name?: string | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null } | null } | null }
-          | { __typename: 'Product', id: string, name?: string | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null } | null, company?: { __typename?: 'Company', id: string, name?: string | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null } | null } | null }
-          | { __typename: 'Startup', id: string, title?: string | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null } | null, company?: { __typename?: 'Company', id: string, name?: string | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null } | null } | null }
+export type ListPostsByCompanyQuery = { __typename?: 'Query', Posts?: { __typename?: 'Posts', totalDocs: number, limit: number, totalPages: number, page: number, hasPrevPage: boolean, hasNextPage: boolean, prevPage?: number | null, nextPage?: number | null, docs: Array<{ __typename?: 'Post', id: string, serverURL?: string | null, title?: string | null, content?: string | null, slug?: string | null, repost?: string | null, publishedAt?: any | null, createdAt?: any | null, hasLiked?: boolean | null, likeCount?: number | null, heroImage?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null, sizes?: { __typename?: 'Media_Sizes', thumbnail?: { __typename?: 'Media_Sizes_Thumbnail', url?: string | null } | null, square?: { __typename?: 'Media_Sizes_Square', url?: string | null } | null, medium?: { __typename?: 'Media_Sizes_Medium', url?: string | null } | null, large?: { __typename?: 'Media_Sizes_Large', url?: string | null } | null, xlarge?: { __typename?: 'Media_Sizes_Xlarge', url?: string | null } | null } | null } | null, meta?: { __typename?: 'Post_Meta', description?: string | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null, sizes?: { __typename?: 'Media_Sizes', thumbnail?: { __typename?: 'Media_Sizes_Thumbnail', url?: string | null } | null, square?: { __typename?: 'Media_Sizes_Square', url?: string | null } | null, medium?: { __typename?: 'Media_Sizes_Medium', url?: string | null } | null, large?: { __typename?: 'Media_Sizes_Large', url?: string | null } | null, xlarge?: { __typename?: 'Media_Sizes_Xlarge', url?: string | null } | null } | null } | null } | null, company?: { __typename?: 'Company', id: string, serverURL?: string | null, name?: string | null, description?: string | null, cryptoAddresses?: { __typename?: 'Company_CryptoAddresses', chain?: Company_CryptoAddresses_Chain | null, address?: string | null } | null, identity?: { __typename?: 'Identity', id: string, serverURL?: string | null, name: string, description?: string | null } | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null, sizes?: { __typename?: 'Media_Sizes', thumbnail?: { __typename?: 'Media_Sizes_Thumbnail', url?: string | null } | null, square?: { __typename?: 'Media_Sizes_Square', url?: string | null } | null, medium?: { __typename?: 'Media_Sizes_Medium', url?: string | null } | null, large?: { __typename?: 'Media_Sizes_Large', url?: string | null } | null, xlarge?: { __typename?: 'Media_Sizes_Xlarge', url?: string | null } | null } | null } | null } | null, createdBy?: { __typename?: 'User', id: string, name: string } | null, relatedPosts?: Array<{ __typename?: 'Post_RelatedPosts_Relationship', relationTo?: Post_RelatedPosts_RelationTo | null, value?:
+          | { __typename: 'Company', id: string, name?: string | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null, sizes?: { __typename?: 'Media_Sizes', thumbnail?: { __typename?: 'Media_Sizes_Thumbnail', url?: string | null } | null, square?: { __typename?: 'Media_Sizes_Square', url?: string | null } | null, medium?: { __typename?: 'Media_Sizes_Medium', url?: string | null } | null, large?: { __typename?: 'Media_Sizes_Large', url?: string | null } | null, xlarge?: { __typename?: 'Media_Sizes_Xlarge', url?: string | null } | null } | null } | null }
+          | { __typename: 'Identity', id: string, identityName: string, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null, sizes?: { __typename?: 'Media_Sizes', thumbnail?: { __typename?: 'Media_Sizes_Thumbnail', url?: string | null } | null, square?: { __typename?: 'Media_Sizes_Square', url?: string | null } | null, medium?: { __typename?: 'Media_Sizes_Medium', url?: string | null } | null, large?: { __typename?: 'Media_Sizes_Large', url?: string | null } | null, xlarge?: { __typename?: 'Media_Sizes_Xlarge', url?: string | null } | null } | null } | null }
+          | { __typename: 'Job', id: string, title?: string | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null, sizes?: { __typename?: 'Media_Sizes', thumbnail?: { __typename?: 'Media_Sizes_Thumbnail', url?: string | null } | null, square?: { __typename?: 'Media_Sizes_Square', url?: string | null } | null, medium?: { __typename?: 'Media_Sizes_Medium', url?: string | null } | null, large?: { __typename?: 'Media_Sizes_Large', url?: string | null } | null, xlarge?: { __typename?: 'Media_Sizes_Xlarge', url?: string | null } | null } | null } | null, company?: { __typename?: 'Company', id: string, name?: string | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null, sizes?: { __typename?: 'Media_Sizes', thumbnail?: { __typename?: 'Media_Sizes_Thumbnail', url?: string | null } | null, square?: { __typename?: 'Media_Sizes_Square', url?: string | null } | null, medium?: { __typename?: 'Media_Sizes_Medium', url?: string | null } | null, large?: { __typename?: 'Media_Sizes_Large', url?: string | null } | null, xlarge?: { __typename?: 'Media_Sizes_Xlarge', url?: string | null } | null } | null } | null } | null }
+          | { __typename: 'Post', id: string, serverURL?: string | null, title?: string | null, slug?: string | null, repost?: string | null, heroImage?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null, sizes?: { __typename?: 'Media_Sizes', thumbnail?: { __typename?: 'Media_Sizes_Thumbnail', url?: string | null } | null, square?: { __typename?: 'Media_Sizes_Square', url?: string | null } | null, medium?: { __typename?: 'Media_Sizes_Medium', url?: string | null } | null, large?: { __typename?: 'Media_Sizes_Large', url?: string | null } | null, xlarge?: { __typename?: 'Media_Sizes_Xlarge', url?: string | null } | null } | null } | null, company?: { __typename?: 'Company', id: string, name?: string | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null, sizes?: { __typename?: 'Media_Sizes', thumbnail?: { __typename?: 'Media_Sizes_Thumbnail', url?: string | null } | null, square?: { __typename?: 'Media_Sizes_Square', url?: string | null } | null, medium?: { __typename?: 'Media_Sizes_Medium', url?: string | null } | null, large?: { __typename?: 'Media_Sizes_Large', url?: string | null } | null, xlarge?: { __typename?: 'Media_Sizes_Xlarge', url?: string | null } | null } | null } | null } | null }
+          | { __typename: 'Product', id: string, name?: string | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null, sizes?: { __typename?: 'Media_Sizes', thumbnail?: { __typename?: 'Media_Sizes_Thumbnail', url?: string | null } | null, square?: { __typename?: 'Media_Sizes_Square', url?: string | null } | null, medium?: { __typename?: 'Media_Sizes_Medium', url?: string | null } | null, large?: { __typename?: 'Media_Sizes_Large', url?: string | null } | null, xlarge?: { __typename?: 'Media_Sizes_Xlarge', url?: string | null } | null } | null } | null, company?: { __typename?: 'Company', id: string, name?: string | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null, sizes?: { __typename?: 'Media_Sizes', thumbnail?: { __typename?: 'Media_Sizes_Thumbnail', url?: string | null } | null, square?: { __typename?: 'Media_Sizes_Square', url?: string | null } | null, medium?: { __typename?: 'Media_Sizes_Medium', url?: string | null } | null, large?: { __typename?: 'Media_Sizes_Large', url?: string | null } | null, xlarge?: { __typename?: 'Media_Sizes_Xlarge', url?: string | null } | null } | null } | null } | null }
+          | { __typename: 'Startup', id: string, title?: string | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null, sizes?: { __typename?: 'Media_Sizes', thumbnail?: { __typename?: 'Media_Sizes_Thumbnail', url?: string | null } | null, square?: { __typename?: 'Media_Sizes_Square', url?: string | null } | null, medium?: { __typename?: 'Media_Sizes_Medium', url?: string | null } | null, large?: { __typename?: 'Media_Sizes_Large', url?: string | null } | null, xlarge?: { __typename?: 'Media_Sizes_Xlarge', url?: string | null } | null } | null } | null, company?: { __typename?: 'Company', id: string, name?: string | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null, sizes?: { __typename?: 'Media_Sizes', thumbnail?: { __typename?: 'Media_Sizes_Thumbnail', url?: string | null } | null, square?: { __typename?: 'Media_Sizes_Square', url?: string | null } | null, medium?: { __typename?: 'Media_Sizes_Medium', url?: string | null } | null, large?: { __typename?: 'Media_Sizes_Large', url?: string | null } | null, xlarge?: { __typename?: 'Media_Sizes_Xlarge', url?: string | null } | null } | null } | null } | null }
          | null }> | null, categories?: Array<{ __typename?: 'Category', id: string, title: string, slug: string }> | null }> } | null };
 
 export type PostByIdQueryVariables = Exact<{
@@ -78325,13 +78399,13 @@ export type PostByIdQueryVariables = Exact<{
 }>;
 
 
-export type PostByIdQuery = { __typename?: 'Query', Post?: { __typename?: 'Post', id: string, serverURL?: string | null, title?: string | null, slug?: string | null, repost?: string | null, content?: string | null, hasLiked?: boolean | null, likeCount?: number | null, publishedAt?: any | null, updatedAt?: any | null, createdAt?: any | null, _status?: Post__Status | null, heroImage?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null } | null, meta?: { __typename?: 'Post_Meta', title?: string | null, description?: string | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null } | null } | null, company?: { __typename?: 'Company', id: string, serverURL?: string | null, name?: string | null, description?: string | null, cryptoAddresses?: { __typename?: 'Company_CryptoAddresses', chain?: Company_CryptoAddresses_Chain | null, address?: string | null } | null, identity?: { __typename?: 'Identity', id: string, serverURL?: string | null, name: string, description?: string | null } | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null } | null } | null, createdBy?: { __typename?: 'User', id: string, name: string } | null, relatedPosts?: Array<{ __typename?: 'Post_RelatedPosts_Relationship', relationTo?: Post_RelatedPosts_RelationTo | null, value?:
-        | { __typename: 'Company', id: string, name?: string | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null } | null }
-        | { __typename: 'Identity', id: string, identityName: string, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null } | null }
-        | { __typename: 'Job', id: string, title?: string | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null } | null, company?: { __typename?: 'Company', id: string, name?: string | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null } | null } | null }
-        | { __typename: 'Post', id: string, serverURL?: string | null, title?: string | null, slug?: string | null, repost?: string | null, heroImage?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null } | null, company?: { __typename?: 'Company', id: string, name?: string | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null } | null } | null }
-        | { __typename: 'Product', id: string, name?: string | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null } | null, company?: { __typename?: 'Company', id: string, name?: string | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null } | null } | null }
-        | { __typename: 'Startup', id: string, title?: string | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null } | null, company?: { __typename?: 'Company', id: string, name?: string | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null } | null } | null }
+export type PostByIdQuery = { __typename?: 'Query', Post?: { __typename?: 'Post', id: string, serverURL?: string | null, title?: string | null, slug?: string | null, repost?: string | null, content?: string | null, hasLiked?: boolean | null, likeCount?: number | null, publishedAt?: any | null, updatedAt?: any | null, createdAt?: any | null, _status?: Post__Status | null, heroImage?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null, sizes?: { __typename?: 'Media_Sizes', thumbnail?: { __typename?: 'Media_Sizes_Thumbnail', url?: string | null } | null, square?: { __typename?: 'Media_Sizes_Square', url?: string | null } | null, medium?: { __typename?: 'Media_Sizes_Medium', url?: string | null } | null, large?: { __typename?: 'Media_Sizes_Large', url?: string | null } | null, xlarge?: { __typename?: 'Media_Sizes_Xlarge', url?: string | null } | null } | null } | null, meta?: { __typename?: 'Post_Meta', title?: string | null, description?: string | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null, sizes?: { __typename?: 'Media_Sizes', thumbnail?: { __typename?: 'Media_Sizes_Thumbnail', url?: string | null } | null, square?: { __typename?: 'Media_Sizes_Square', url?: string | null } | null, medium?: { __typename?: 'Media_Sizes_Medium', url?: string | null } | null, large?: { __typename?: 'Media_Sizes_Large', url?: string | null } | null, xlarge?: { __typename?: 'Media_Sizes_Xlarge', url?: string | null } | null } | null } | null } | null, company?: { __typename?: 'Company', id: string, serverURL?: string | null, name?: string | null, description?: string | null, cryptoAddresses?: { __typename?: 'Company_CryptoAddresses', chain?: Company_CryptoAddresses_Chain | null, address?: string | null } | null, identity?: { __typename?: 'Identity', id: string, serverURL?: string | null, name: string, description?: string | null } | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null, sizes?: { __typename?: 'Media_Sizes', thumbnail?: { __typename?: 'Media_Sizes_Thumbnail', url?: string | null } | null, square?: { __typename?: 'Media_Sizes_Square', url?: string | null } | null, medium?: { __typename?: 'Media_Sizes_Medium', url?: string | null } | null, large?: { __typename?: 'Media_Sizes_Large', url?: string | null } | null, xlarge?: { __typename?: 'Media_Sizes_Xlarge', url?: string | null } | null } | null } | null } | null, createdBy?: { __typename?: 'User', id: string, name: string } | null, relatedPosts?: Array<{ __typename?: 'Post_RelatedPosts_Relationship', relationTo?: Post_RelatedPosts_RelationTo | null, value?:
+        | { __typename: 'Company', id: string, name?: string | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null, sizes?: { __typename?: 'Media_Sizes', thumbnail?: { __typename?: 'Media_Sizes_Thumbnail', url?: string | null } | null, square?: { __typename?: 'Media_Sizes_Square', url?: string | null } | null, medium?: { __typename?: 'Media_Sizes_Medium', url?: string | null } | null, large?: { __typename?: 'Media_Sizes_Large', url?: string | null } | null, xlarge?: { __typename?: 'Media_Sizes_Xlarge', url?: string | null } | null } | null } | null }
+        | { __typename: 'Identity', id: string, identityName: string, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null, sizes?: { __typename?: 'Media_Sizes', thumbnail?: { __typename?: 'Media_Sizes_Thumbnail', url?: string | null } | null, square?: { __typename?: 'Media_Sizes_Square', url?: string | null } | null, medium?: { __typename?: 'Media_Sizes_Medium', url?: string | null } | null, large?: { __typename?: 'Media_Sizes_Large', url?: string | null } | null, xlarge?: { __typename?: 'Media_Sizes_Xlarge', url?: string | null } | null } | null } | null }
+        | { __typename: 'Job', id: string, title?: string | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null, sizes?: { __typename?: 'Media_Sizes', thumbnail?: { __typename?: 'Media_Sizes_Thumbnail', url?: string | null } | null, square?: { __typename?: 'Media_Sizes_Square', url?: string | null } | null, medium?: { __typename?: 'Media_Sizes_Medium', url?: string | null } | null, large?: { __typename?: 'Media_Sizes_Large', url?: string | null } | null, xlarge?: { __typename?: 'Media_Sizes_Xlarge', url?: string | null } | null } | null } | null, company?: { __typename?: 'Company', id: string, name?: string | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null, sizes?: { __typename?: 'Media_Sizes', thumbnail?: { __typename?: 'Media_Sizes_Thumbnail', url?: string | null } | null, square?: { __typename?: 'Media_Sizes_Square', url?: string | null } | null, medium?: { __typename?: 'Media_Sizes_Medium', url?: string | null } | null, large?: { __typename?: 'Media_Sizes_Large', url?: string | null } | null, xlarge?: { __typename?: 'Media_Sizes_Xlarge', url?: string | null } | null } | null } | null } | null }
+        | { __typename: 'Post', id: string, serverURL?: string | null, title?: string | null, slug?: string | null, repost?: string | null, heroImage?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null, sizes?: { __typename?: 'Media_Sizes', thumbnail?: { __typename?: 'Media_Sizes_Thumbnail', url?: string | null } | null, square?: { __typename?: 'Media_Sizes_Square', url?: string | null } | null, medium?: { __typename?: 'Media_Sizes_Medium', url?: string | null } | null, large?: { __typename?: 'Media_Sizes_Large', url?: string | null } | null, xlarge?: { __typename?: 'Media_Sizes_Xlarge', url?: string | null } | null } | null } | null, company?: { __typename?: 'Company', id: string, name?: string | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null, sizes?: { __typename?: 'Media_Sizes', thumbnail?: { __typename?: 'Media_Sizes_Thumbnail', url?: string | null } | null, square?: { __typename?: 'Media_Sizes_Square', url?: string | null } | null, medium?: { __typename?: 'Media_Sizes_Medium', url?: string | null } | null, large?: { __typename?: 'Media_Sizes_Large', url?: string | null } | null, xlarge?: { __typename?: 'Media_Sizes_Xlarge', url?: string | null } | null } | null } | null } | null }
+        | { __typename: 'Product', id: string, name?: string | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null, sizes?: { __typename?: 'Media_Sizes', thumbnail?: { __typename?: 'Media_Sizes_Thumbnail', url?: string | null } | null, square?: { __typename?: 'Media_Sizes_Square', url?: string | null } | null, medium?: { __typename?: 'Media_Sizes_Medium', url?: string | null } | null, large?: { __typename?: 'Media_Sizes_Large', url?: string | null } | null, xlarge?: { __typename?: 'Media_Sizes_Xlarge', url?: string | null } | null } | null } | null, company?: { __typename?: 'Company', id: string, name?: string | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null, sizes?: { __typename?: 'Media_Sizes', thumbnail?: { __typename?: 'Media_Sizes_Thumbnail', url?: string | null } | null, square?: { __typename?: 'Media_Sizes_Square', url?: string | null } | null, medium?: { __typename?: 'Media_Sizes_Medium', url?: string | null } | null, large?: { __typename?: 'Media_Sizes_Large', url?: string | null } | null, xlarge?: { __typename?: 'Media_Sizes_Xlarge', url?: string | null } | null } | null } | null } | null }
+        | { __typename: 'Startup', id: string, title?: string | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null, sizes?: { __typename?: 'Media_Sizes', thumbnail?: { __typename?: 'Media_Sizes_Thumbnail', url?: string | null } | null, square?: { __typename?: 'Media_Sizes_Square', url?: string | null } | null, medium?: { __typename?: 'Media_Sizes_Medium', url?: string | null } | null, large?: { __typename?: 'Media_Sizes_Large', url?: string | null } | null, xlarge?: { __typename?: 'Media_Sizes_Xlarge', url?: string | null } | null } | null } | null, company?: { __typename?: 'Company', id: string, name?: string | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null, sizes?: { __typename?: 'Media_Sizes', thumbnail?: { __typename?: 'Media_Sizes_Thumbnail', url?: string | null } | null, square?: { __typename?: 'Media_Sizes_Square', url?: string | null } | null, medium?: { __typename?: 'Media_Sizes_Medium', url?: string | null } | null, large?: { __typename?: 'Media_Sizes_Large', url?: string | null } | null, xlarge?: { __typename?: 'Media_Sizes_Xlarge', url?: string | null } | null } | null } | null } | null }
        | null }> | null } | null };
 
 export type CreatePostCommentMutationVariables = Exact<{
@@ -78341,7 +78415,7 @@ export type CreatePostCommentMutationVariables = Exact<{
 }>;
 
 
-export type CreatePostCommentMutation = { __typename?: 'Mutation', createComment?: { __typename?: 'Comment', id: string, content: string, createdAt?: any | null, replyCount?: number | null, company?: { __typename?: 'Company', id: string, serverURL?: string | null, name?: string | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null } | null } | null, createdBy?: { __typename?: 'User', id: string, name: string, email: string } | null } | null };
+export type CreatePostCommentMutation = { __typename?: 'Mutation', createComment?: { __typename?: 'Comment', id: string, content: string, createdAt?: any | null, replyCount?: number | null, company?: { __typename?: 'Company', id: string, serverURL?: string | null, name?: string | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null, sizes?: { __typename?: 'Media_Sizes', thumbnail?: { __typename?: 'Media_Sizes_Thumbnail', url?: string | null } | null, square?: { __typename?: 'Media_Sizes_Square', url?: string | null } | null, medium?: { __typename?: 'Media_Sizes_Medium', url?: string | null } | null, large?: { __typename?: 'Media_Sizes_Large', url?: string | null } | null, xlarge?: { __typename?: 'Media_Sizes_Xlarge', url?: string | null } | null } | null } | null } | null, createdBy?: { __typename?: 'User', id: string, name: string, email: string } | null } | null };
 
 export type DeletePostCommentMutationVariables = Exact<{
   id: Scalars['String']['input'];
@@ -78357,7 +78431,7 @@ export type ListPostCommentsQueryVariables = Exact<{
 }>;
 
 
-export type ListPostCommentsQuery = { __typename?: 'Query', Comments?: { __typename?: 'Comments', totalDocs: number, hasNextPage: boolean, nextPage?: number | null, docs: Array<{ __typename?: 'Comment', id: string, content: string, replyPostRelationTo?: string | null, replyPostValue?: string | null, createdAt?: any | null, updatedAt?: any | null, likeCount?: number | null, hasLiked?: boolean | null, replyCount?: number | null, createdBy?: { __typename?: 'User', id: string, name: string, email: string } | null, company?: { __typename?: 'Company', id: string, serverURL?: string | null, name?: string | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null } | null } | null, replyPost?: { __typename?: 'Comment_ReplyPost_Relationship', relationTo?: Comment_ReplyPost_RelationTo | null } | null }> } | null };
+export type ListPostCommentsQuery = { __typename?: 'Query', Comments?: { __typename?: 'Comments', totalDocs: number, hasNextPage: boolean, nextPage?: number | null, docs: Array<{ __typename?: 'Comment', id: string, content: string, replyPostRelationTo?: string | null, replyPostValue?: string | null, createdAt?: any | null, updatedAt?: any | null, likeCount?: number | null, hasLiked?: boolean | null, replyCount?: number | null, createdBy?: { __typename?: 'User', id: string, name: string, email: string } | null, company?: { __typename?: 'Company', id: string, serverURL?: string | null, name?: string | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null, sizes?: { __typename?: 'Media_Sizes', thumbnail?: { __typename?: 'Media_Sizes_Thumbnail', url?: string | null } | null, square?: { __typename?: 'Media_Sizes_Square', url?: string | null } | null, medium?: { __typename?: 'Media_Sizes_Medium', url?: string | null } | null, large?: { __typename?: 'Media_Sizes_Large', url?: string | null } | null, xlarge?: { __typename?: 'Media_Sizes_Xlarge', url?: string | null } | null } | null } | null } | null, replyPost?: { __typename?: 'Comment_ReplyPost_Relationship', relationTo?: Comment_ReplyPost_RelationTo | null } | null }> } | null };
 
 export type ListPostCommentRepliesQueryVariables = Exact<{
   parentCommentId: Scalars['JSON']['input'];
@@ -78366,7 +78440,7 @@ export type ListPostCommentRepliesQueryVariables = Exact<{
 }>;
 
 
-export type ListPostCommentRepliesQuery = { __typename?: 'Query', Comments?: { __typename?: 'Comments', totalDocs: number, hasNextPage: boolean, nextPage?: number | null, docs: Array<{ __typename?: 'Comment', id: string, content: string, createdAt?: any | null, updatedAt?: any | null, likeCount?: number | null, hasLiked?: boolean | null, replyCount?: number | null, createdBy?: { __typename?: 'User', id: string, name: string, email: string } | null, company?: { __typename?: 'Company', id: string, serverURL?: string | null, name?: string | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null } | null } | null, replyComment?: { __typename?: 'Comment', id: string } | null, replyPost?: { __typename?: 'Comment_ReplyPost_Relationship', relationTo?: Comment_ReplyPost_RelationTo | null } | null }> } | null };
+export type ListPostCommentRepliesQuery = { __typename?: 'Query', Comments?: { __typename?: 'Comments', totalDocs: number, hasNextPage: boolean, nextPage?: number | null, docs: Array<{ __typename?: 'Comment', id: string, content: string, createdAt?: any | null, updatedAt?: any | null, likeCount?: number | null, hasLiked?: boolean | null, replyCount?: number | null, createdBy?: { __typename?: 'User', id: string, name: string, email: string } | null, company?: { __typename?: 'Company', id: string, serverURL?: string | null, name?: string | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null, sizes?: { __typename?: 'Media_Sizes', thumbnail?: { __typename?: 'Media_Sizes_Thumbnail', url?: string | null } | null, square?: { __typename?: 'Media_Sizes_Square', url?: string | null } | null, medium?: { __typename?: 'Media_Sizes_Medium', url?: string | null } | null, large?: { __typename?: 'Media_Sizes_Large', url?: string | null } | null, xlarge?: { __typename?: 'Media_Sizes_Xlarge', url?: string | null } | null } | null } | null } | null, replyComment?: { __typename?: 'Comment', id: string } | null, replyPost?: { __typename?: 'Comment_ReplyPost_Relationship', relationTo?: Comment_ReplyPost_RelationTo | null } | null }> } | null };
 
 export type CreatePostReplyCommentMutationVariables = Exact<{
   replyToPost: Comment_ReplyPostRelationshipInput;
@@ -78376,7 +78450,7 @@ export type CreatePostReplyCommentMutationVariables = Exact<{
 }>;
 
 
-export type CreatePostReplyCommentMutation = { __typename?: 'Mutation', createComment?: { __typename?: 'Comment', id: string, content: string, createdAt?: any | null, replyCount?: number | null, company?: { __typename?: 'Company', id: string, serverURL?: string | null, name?: string | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null } | null } | null, replyComment?: { __typename?: 'Comment', id: string } | null, createdBy?: { __typename?: 'User', id: string, name: string, email: string } | null } | null };
+export type CreatePostReplyCommentMutation = { __typename?: 'Mutation', createComment?: { __typename?: 'Comment', id: string, content: string, createdAt?: any | null, replyCount?: number | null, company?: { __typename?: 'Company', id: string, serverURL?: string | null, name?: string | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null, sizes?: { __typename?: 'Media_Sizes', thumbnail?: { __typename?: 'Media_Sizes_Thumbnail', url?: string | null } | null, square?: { __typename?: 'Media_Sizes_Square', url?: string | null } | null, medium?: { __typename?: 'Media_Sizes_Medium', url?: string | null } | null, large?: { __typename?: 'Media_Sizes_Large', url?: string | null } | null, xlarge?: { __typename?: 'Media_Sizes_Xlarge', url?: string | null } | null } | null } | null } | null, replyComment?: { __typename?: 'Comment', id: string } | null, createdBy?: { __typename?: 'User', id: string, name: string, email: string } | null } | null };
 
 export type UpdatePostCommentContentMutationVariables = Exact<{
   id: Scalars['String']['input'];
@@ -78392,7 +78466,7 @@ export type CreatePostMutationVariables = Exact<{
 }>;
 
 
-export type CreatePostMutation = { __typename?: 'Mutation', createPost?: { __typename?: 'Post', id: string, serverURL?: string | null, title?: string | null, slug?: string | null, repost?: string | null, content?: string | null, hasLiked?: boolean | null, likeCount?: number | null, publishedAt?: any | null, updatedAt?: any | null, createdAt?: any | null, _status?: Post__Status | null, heroImage?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null } | null, meta?: { __typename?: 'Post_Meta', title?: string | null, description?: string | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null } | null } | null, company?: { __typename?: 'Company', id: string, serverURL?: string | null, name?: string | null, description?: string | null, cryptoAddresses?: { __typename?: 'Company_CryptoAddresses', chain?: Company_CryptoAddresses_Chain | null, address?: string | null } | null, identity?: { __typename?: 'Identity', id: string, serverURL?: string | null, name: string, description?: string | null } | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null } | null } | null, createdBy?: { __typename?: 'User', id: string, name: string } | null } | null };
+export type CreatePostMutation = { __typename?: 'Mutation', createPost?: { __typename?: 'Post', id: string, serverURL?: string | null, title?: string | null, slug?: string | null, repost?: string | null, content?: string | null, hasLiked?: boolean | null, likeCount?: number | null, publishedAt?: any | null, updatedAt?: any | null, createdAt?: any | null, _status?: Post__Status | null, heroImage?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null, sizes?: { __typename?: 'Media_Sizes', thumbnail?: { __typename?: 'Media_Sizes_Thumbnail', url?: string | null } | null, square?: { __typename?: 'Media_Sizes_Square', url?: string | null } | null, medium?: { __typename?: 'Media_Sizes_Medium', url?: string | null } | null, large?: { __typename?: 'Media_Sizes_Large', url?: string | null } | null, xlarge?: { __typename?: 'Media_Sizes_Xlarge', url?: string | null } | null } | null } | null, meta?: { __typename?: 'Post_Meta', title?: string | null, description?: string | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null, sizes?: { __typename?: 'Media_Sizes', thumbnail?: { __typename?: 'Media_Sizes_Thumbnail', url?: string | null } | null, square?: { __typename?: 'Media_Sizes_Square', url?: string | null } | null, medium?: { __typename?: 'Media_Sizes_Medium', url?: string | null } | null, large?: { __typename?: 'Media_Sizes_Large', url?: string | null } | null, xlarge?: { __typename?: 'Media_Sizes_Xlarge', url?: string | null } | null } | null } | null } | null, company?: { __typename?: 'Company', id: string, serverURL?: string | null, name?: string | null, description?: string | null, cryptoAddresses?: { __typename?: 'Company_CryptoAddresses', chain?: Company_CryptoAddresses_Chain | null, address?: string | null } | null, identity?: { __typename?: 'Identity', id: string, serverURL?: string | null, name: string, description?: string | null } | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null, sizes?: { __typename?: 'Media_Sizes', thumbnail?: { __typename?: 'Media_Sizes_Thumbnail', url?: string | null } | null, square?: { __typename?: 'Media_Sizes_Square', url?: string | null } | null, medium?: { __typename?: 'Media_Sizes_Medium', url?: string | null } | null, large?: { __typename?: 'Media_Sizes_Large', url?: string | null } | null, xlarge?: { __typename?: 'Media_Sizes_Xlarge', url?: string | null } | null } | null } | null } | null, createdBy?: { __typename?: 'User', id: string, name: string } | null } | null };
 
 export type DeletePostMutationVariables = Exact<{
   id: Scalars['String']['input'];
@@ -78415,13 +78489,13 @@ export type ListHotPostsQueryVariables = Exact<{
 }>;
 
 
-export type ListHotPostsQuery = { __typename?: 'Query', Posts?: { __typename?: 'Posts', totalDocs: number, limit: number, totalPages: number, page: number, hasPrevPage: boolean, hasNextPage: boolean, prevPage?: number | null, nextPage?: number | null, docs: Array<{ __typename?: 'Post', id: string, serverURL?: string | null, title?: string | null, slug?: string | null, content?: string | null, repost?: string | null, publishedAt?: any | null, createdAt?: any | null, hasLiked?: boolean | null, likeCount?: number | null, hotScore?: number | null, heroImage?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null } | null, meta?: { __typename?: 'Post_Meta', description?: string | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null } | null } | null, company?: { __typename?: 'Company', id: string, serverURL?: string | null, name?: string | null, description?: string | null, cryptoAddresses?: { __typename?: 'Company_CryptoAddresses', chain?: Company_CryptoAddresses_Chain | null, address?: string | null } | null, identity?: { __typename?: 'Identity', id: string, serverURL?: string | null, name: string, description?: string | null } | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null } | null } | null, createdBy?: { __typename?: 'User', id: string, name: string } | null, relatedPosts?: Array<{ __typename?: 'Post_RelatedPosts_Relationship', relationTo?: Post_RelatedPosts_RelationTo | null, value?:
-          | { __typename: 'Company', id: string, name?: string | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null } | null }
-          | { __typename: 'Identity', id: string, identityName: string, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null } | null }
-          | { __typename: 'Job', id: string, title?: string | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null } | null, company?: { __typename?: 'Company', id: string, name?: string | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null } | null } | null }
-          | { __typename: 'Post', id: string, serverURL?: string | null, title?: string | null, slug?: string | null, repost?: string | null, heroImage?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null } | null, company?: { __typename?: 'Company', id: string, name?: string | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null } | null } | null }
-          | { __typename: 'Product', id: string, name?: string | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null } | null, company?: { __typename?: 'Company', id: string, name?: string | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null } | null } | null }
-          | { __typename: 'Startup', id: string, title?: string | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null } | null, company?: { __typename?: 'Company', id: string, name?: string | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null } | null } | null }
+export type ListHotPostsQuery = { __typename?: 'Query', Posts?: { __typename?: 'Posts', totalDocs: number, limit: number, totalPages: number, page: number, hasPrevPage: boolean, hasNextPage: boolean, prevPage?: number | null, nextPage?: number | null, docs: Array<{ __typename?: 'Post', id: string, serverURL?: string | null, title?: string | null, slug?: string | null, content?: string | null, repost?: string | null, publishedAt?: any | null, createdAt?: any | null, hasLiked?: boolean | null, likeCount?: number | null, hotScore?: number | null, heroImage?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null, sizes?: { __typename?: 'Media_Sizes', thumbnail?: { __typename?: 'Media_Sizes_Thumbnail', url?: string | null } | null, square?: { __typename?: 'Media_Sizes_Square', url?: string | null } | null, medium?: { __typename?: 'Media_Sizes_Medium', url?: string | null } | null, large?: { __typename?: 'Media_Sizes_Large', url?: string | null } | null, xlarge?: { __typename?: 'Media_Sizes_Xlarge', url?: string | null } | null } | null } | null, meta?: { __typename?: 'Post_Meta', description?: string | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null, sizes?: { __typename?: 'Media_Sizes', thumbnail?: { __typename?: 'Media_Sizes_Thumbnail', url?: string | null } | null, square?: { __typename?: 'Media_Sizes_Square', url?: string | null } | null, medium?: { __typename?: 'Media_Sizes_Medium', url?: string | null } | null, large?: { __typename?: 'Media_Sizes_Large', url?: string | null } | null, xlarge?: { __typename?: 'Media_Sizes_Xlarge', url?: string | null } | null } | null } | null } | null, company?: { __typename?: 'Company', id: string, serverURL?: string | null, name?: string | null, description?: string | null, cryptoAddresses?: { __typename?: 'Company_CryptoAddresses', chain?: Company_CryptoAddresses_Chain | null, address?: string | null } | null, identity?: { __typename?: 'Identity', id: string, serverURL?: string | null, name: string, description?: string | null } | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null, sizes?: { __typename?: 'Media_Sizes', thumbnail?: { __typename?: 'Media_Sizes_Thumbnail', url?: string | null } | null, square?: { __typename?: 'Media_Sizes_Square', url?: string | null } | null, medium?: { __typename?: 'Media_Sizes_Medium', url?: string | null } | null, large?: { __typename?: 'Media_Sizes_Large', url?: string | null } | null, xlarge?: { __typename?: 'Media_Sizes_Xlarge', url?: string | null } | null } | null } | null } | null, createdBy?: { __typename?: 'User', id: string, name: string } | null, relatedPosts?: Array<{ __typename?: 'Post_RelatedPosts_Relationship', relationTo?: Post_RelatedPosts_RelationTo | null, value?:
+          | { __typename: 'Company', id: string, name?: string | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null, sizes?: { __typename?: 'Media_Sizes', thumbnail?: { __typename?: 'Media_Sizes_Thumbnail', url?: string | null } | null, square?: { __typename?: 'Media_Sizes_Square', url?: string | null } | null, medium?: { __typename?: 'Media_Sizes_Medium', url?: string | null } | null, large?: { __typename?: 'Media_Sizes_Large', url?: string | null } | null, xlarge?: { __typename?: 'Media_Sizes_Xlarge', url?: string | null } | null } | null } | null }
+          | { __typename: 'Identity', id: string, identityName: string, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null, sizes?: { __typename?: 'Media_Sizes', thumbnail?: { __typename?: 'Media_Sizes_Thumbnail', url?: string | null } | null, square?: { __typename?: 'Media_Sizes_Square', url?: string | null } | null, medium?: { __typename?: 'Media_Sizes_Medium', url?: string | null } | null, large?: { __typename?: 'Media_Sizes_Large', url?: string | null } | null, xlarge?: { __typename?: 'Media_Sizes_Xlarge', url?: string | null } | null } | null } | null }
+          | { __typename: 'Job', id: string, title?: string | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null, sizes?: { __typename?: 'Media_Sizes', thumbnail?: { __typename?: 'Media_Sizes_Thumbnail', url?: string | null } | null, square?: { __typename?: 'Media_Sizes_Square', url?: string | null } | null, medium?: { __typename?: 'Media_Sizes_Medium', url?: string | null } | null, large?: { __typename?: 'Media_Sizes_Large', url?: string | null } | null, xlarge?: { __typename?: 'Media_Sizes_Xlarge', url?: string | null } | null } | null } | null, company?: { __typename?: 'Company', id: string, name?: string | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null, sizes?: { __typename?: 'Media_Sizes', thumbnail?: { __typename?: 'Media_Sizes_Thumbnail', url?: string | null } | null, square?: { __typename?: 'Media_Sizes_Square', url?: string | null } | null, medium?: { __typename?: 'Media_Sizes_Medium', url?: string | null } | null, large?: { __typename?: 'Media_Sizes_Large', url?: string | null } | null, xlarge?: { __typename?: 'Media_Sizes_Xlarge', url?: string | null } | null } | null } | null } | null }
+          | { __typename: 'Post', id: string, serverURL?: string | null, title?: string | null, slug?: string | null, repost?: string | null, heroImage?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null, sizes?: { __typename?: 'Media_Sizes', thumbnail?: { __typename?: 'Media_Sizes_Thumbnail', url?: string | null } | null, square?: { __typename?: 'Media_Sizes_Square', url?: string | null } | null, medium?: { __typename?: 'Media_Sizes_Medium', url?: string | null } | null, large?: { __typename?: 'Media_Sizes_Large', url?: string | null } | null, xlarge?: { __typename?: 'Media_Sizes_Xlarge', url?: string | null } | null } | null } | null, company?: { __typename?: 'Company', id: string, name?: string | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null, sizes?: { __typename?: 'Media_Sizes', thumbnail?: { __typename?: 'Media_Sizes_Thumbnail', url?: string | null } | null, square?: { __typename?: 'Media_Sizes_Square', url?: string | null } | null, medium?: { __typename?: 'Media_Sizes_Medium', url?: string | null } | null, large?: { __typename?: 'Media_Sizes_Large', url?: string | null } | null, xlarge?: { __typename?: 'Media_Sizes_Xlarge', url?: string | null } | null } | null } | null } | null }
+          | { __typename: 'Product', id: string, name?: string | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null, sizes?: { __typename?: 'Media_Sizes', thumbnail?: { __typename?: 'Media_Sizes_Thumbnail', url?: string | null } | null, square?: { __typename?: 'Media_Sizes_Square', url?: string | null } | null, medium?: { __typename?: 'Media_Sizes_Medium', url?: string | null } | null, large?: { __typename?: 'Media_Sizes_Large', url?: string | null } | null, xlarge?: { __typename?: 'Media_Sizes_Xlarge', url?: string | null } | null } | null } | null, company?: { __typename?: 'Company', id: string, name?: string | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null, sizes?: { __typename?: 'Media_Sizes', thumbnail?: { __typename?: 'Media_Sizes_Thumbnail', url?: string | null } | null, square?: { __typename?: 'Media_Sizes_Square', url?: string | null } | null, medium?: { __typename?: 'Media_Sizes_Medium', url?: string | null } | null, large?: { __typename?: 'Media_Sizes_Large', url?: string | null } | null, xlarge?: { __typename?: 'Media_Sizes_Xlarge', url?: string | null } | null } | null } | null } | null }
+          | { __typename: 'Startup', id: string, title?: string | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null, sizes?: { __typename?: 'Media_Sizes', thumbnail?: { __typename?: 'Media_Sizes_Thumbnail', url?: string | null } | null, square?: { __typename?: 'Media_Sizes_Square', url?: string | null } | null, medium?: { __typename?: 'Media_Sizes_Medium', url?: string | null } | null, large?: { __typename?: 'Media_Sizes_Large', url?: string | null } | null, xlarge?: { __typename?: 'Media_Sizes_Xlarge', url?: string | null } | null } | null } | null, company?: { __typename?: 'Company', id: string, name?: string | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null, sizes?: { __typename?: 'Media_Sizes', thumbnail?: { __typename?: 'Media_Sizes_Thumbnail', url?: string | null } | null, square?: { __typename?: 'Media_Sizes_Square', url?: string | null } | null, medium?: { __typename?: 'Media_Sizes_Medium', url?: string | null } | null, large?: { __typename?: 'Media_Sizes_Large', url?: string | null } | null, xlarge?: { __typename?: 'Media_Sizes_Xlarge', url?: string | null } | null } | null } | null } | null }
          | null }> | null, categories?: Array<{ __typename?: 'Category', id: string, title: string, slug: string }> | null }> } | null };
 
 export type LikePostMutationVariables = Exact<{
@@ -78439,13 +78513,13 @@ export type ListPostsQueryVariables = Exact<{
 }>;
 
 
-export type ListPostsQuery = { __typename?: 'Query', Posts?: { __typename?: 'Posts', totalDocs: number, limit: number, totalPages: number, page: number, hasPrevPage: boolean, hasNextPage: boolean, prevPage?: number | null, nextPage?: number | null, docs: Array<{ __typename?: 'Post', id: string, serverURL?: string | null, title?: string | null, slug?: string | null, content?: string | null, repost?: string | null, publishedAt?: any | null, createdAt?: any | null, hasLiked?: boolean | null, likeCount?: number | null, heroImage?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null } | null, meta?: { __typename?: 'Post_Meta', description?: string | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null } | null } | null, company?: { __typename?: 'Company', id: string, serverURL?: string | null, name?: string | null, description?: string | null, cryptoAddresses?: { __typename?: 'Company_CryptoAddresses', chain?: Company_CryptoAddresses_Chain | null, address?: string | null } | null, identity?: { __typename?: 'Identity', id: string, serverURL?: string | null, name: string, description?: string | null } | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null } | null } | null, createdBy?: { __typename?: 'User', id: string, name: string } | null, relatedPosts?: Array<{ __typename?: 'Post_RelatedPosts_Relationship', relationTo?: Post_RelatedPosts_RelationTo | null, value?:
-          | { __typename: 'Company', id: string, name?: string | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null } | null }
-          | { __typename: 'Identity', id: string, identityName: string, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null } | null }
-          | { __typename: 'Job', id: string, title?: string | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null } | null, company?: { __typename?: 'Company', id: string, name?: string | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null } | null } | null }
-          | { __typename: 'Post', id: string, serverURL?: string | null, title?: string | null, slug?: string | null, repost?: string | null, heroImage?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null } | null, company?: { __typename?: 'Company', id: string, name?: string | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null } | null } | null }
-          | { __typename: 'Product', id: string, name?: string | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null } | null, company?: { __typename?: 'Company', id: string, name?: string | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null } | null } | null }
-          | { __typename: 'Startup', id: string, title?: string | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null } | null, company?: { __typename?: 'Company', id: string, name?: string | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null } | null } | null }
+export type ListPostsQuery = { __typename?: 'Query', Posts?: { __typename?: 'Posts', totalDocs: number, limit: number, totalPages: number, page: number, hasPrevPage: boolean, hasNextPage: boolean, prevPage?: number | null, nextPage?: number | null, docs: Array<{ __typename?: 'Post', id: string, serverURL?: string | null, title?: string | null, slug?: string | null, content?: string | null, repost?: string | null, publishedAt?: any | null, createdAt?: any | null, hasLiked?: boolean | null, likeCount?: number | null, heroImage?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null, sizes?: { __typename?: 'Media_Sizes', thumbnail?: { __typename?: 'Media_Sizes_Thumbnail', url?: string | null } | null, square?: { __typename?: 'Media_Sizes_Square', url?: string | null } | null, medium?: { __typename?: 'Media_Sizes_Medium', url?: string | null } | null, large?: { __typename?: 'Media_Sizes_Large', url?: string | null } | null, xlarge?: { __typename?: 'Media_Sizes_Xlarge', url?: string | null } | null } | null } | null, meta?: { __typename?: 'Post_Meta', description?: string | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null, sizes?: { __typename?: 'Media_Sizes', thumbnail?: { __typename?: 'Media_Sizes_Thumbnail', url?: string | null } | null, square?: { __typename?: 'Media_Sizes_Square', url?: string | null } | null, medium?: { __typename?: 'Media_Sizes_Medium', url?: string | null } | null, large?: { __typename?: 'Media_Sizes_Large', url?: string | null } | null, xlarge?: { __typename?: 'Media_Sizes_Xlarge', url?: string | null } | null } | null } | null } | null, company?: { __typename?: 'Company', id: string, serverURL?: string | null, name?: string | null, description?: string | null, cryptoAddresses?: { __typename?: 'Company_CryptoAddresses', chain?: Company_CryptoAddresses_Chain | null, address?: string | null } | null, identity?: { __typename?: 'Identity', id: string, serverURL?: string | null, name: string, description?: string | null } | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null, sizes?: { __typename?: 'Media_Sizes', thumbnail?: { __typename?: 'Media_Sizes_Thumbnail', url?: string | null } | null, square?: { __typename?: 'Media_Sizes_Square', url?: string | null } | null, medium?: { __typename?: 'Media_Sizes_Medium', url?: string | null } | null, large?: { __typename?: 'Media_Sizes_Large', url?: string | null } | null, xlarge?: { __typename?: 'Media_Sizes_Xlarge', url?: string | null } | null } | null } | null } | null, createdBy?: { __typename?: 'User', id: string, name: string } | null, relatedPosts?: Array<{ __typename?: 'Post_RelatedPosts_Relationship', relationTo?: Post_RelatedPosts_RelationTo | null, value?:
+          | { __typename: 'Company', id: string, name?: string | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null, sizes?: { __typename?: 'Media_Sizes', thumbnail?: { __typename?: 'Media_Sizes_Thumbnail', url?: string | null } | null, square?: { __typename?: 'Media_Sizes_Square', url?: string | null } | null, medium?: { __typename?: 'Media_Sizes_Medium', url?: string | null } | null, large?: { __typename?: 'Media_Sizes_Large', url?: string | null } | null, xlarge?: { __typename?: 'Media_Sizes_Xlarge', url?: string | null } | null } | null } | null }
+          | { __typename: 'Identity', id: string, identityName: string, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null, sizes?: { __typename?: 'Media_Sizes', thumbnail?: { __typename?: 'Media_Sizes_Thumbnail', url?: string | null } | null, square?: { __typename?: 'Media_Sizes_Square', url?: string | null } | null, medium?: { __typename?: 'Media_Sizes_Medium', url?: string | null } | null, large?: { __typename?: 'Media_Sizes_Large', url?: string | null } | null, xlarge?: { __typename?: 'Media_Sizes_Xlarge', url?: string | null } | null } | null } | null }
+          | { __typename: 'Job', id: string, title?: string | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null, sizes?: { __typename?: 'Media_Sizes', thumbnail?: { __typename?: 'Media_Sizes_Thumbnail', url?: string | null } | null, square?: { __typename?: 'Media_Sizes_Square', url?: string | null } | null, medium?: { __typename?: 'Media_Sizes_Medium', url?: string | null } | null, large?: { __typename?: 'Media_Sizes_Large', url?: string | null } | null, xlarge?: { __typename?: 'Media_Sizes_Xlarge', url?: string | null } | null } | null } | null, company?: { __typename?: 'Company', id: string, name?: string | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null, sizes?: { __typename?: 'Media_Sizes', thumbnail?: { __typename?: 'Media_Sizes_Thumbnail', url?: string | null } | null, square?: { __typename?: 'Media_Sizes_Square', url?: string | null } | null, medium?: { __typename?: 'Media_Sizes_Medium', url?: string | null } | null, large?: { __typename?: 'Media_Sizes_Large', url?: string | null } | null, xlarge?: { __typename?: 'Media_Sizes_Xlarge', url?: string | null } | null } | null } | null } | null }
+          | { __typename: 'Post', id: string, serverURL?: string | null, title?: string | null, slug?: string | null, repost?: string | null, heroImage?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null, sizes?: { __typename?: 'Media_Sizes', thumbnail?: { __typename?: 'Media_Sizes_Thumbnail', url?: string | null } | null, square?: { __typename?: 'Media_Sizes_Square', url?: string | null } | null, medium?: { __typename?: 'Media_Sizes_Medium', url?: string | null } | null, large?: { __typename?: 'Media_Sizes_Large', url?: string | null } | null, xlarge?: { __typename?: 'Media_Sizes_Xlarge', url?: string | null } | null } | null } | null, company?: { __typename?: 'Company', id: string, name?: string | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null, sizes?: { __typename?: 'Media_Sizes', thumbnail?: { __typename?: 'Media_Sizes_Thumbnail', url?: string | null } | null, square?: { __typename?: 'Media_Sizes_Square', url?: string | null } | null, medium?: { __typename?: 'Media_Sizes_Medium', url?: string | null } | null, large?: { __typename?: 'Media_Sizes_Large', url?: string | null } | null, xlarge?: { __typename?: 'Media_Sizes_Xlarge', url?: string | null } | null } | null } | null } | null }
+          | { __typename: 'Product', id: string, name?: string | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null, sizes?: { __typename?: 'Media_Sizes', thumbnail?: { __typename?: 'Media_Sizes_Thumbnail', url?: string | null } | null, square?: { __typename?: 'Media_Sizes_Square', url?: string | null } | null, medium?: { __typename?: 'Media_Sizes_Medium', url?: string | null } | null, large?: { __typename?: 'Media_Sizes_Large', url?: string | null } | null, xlarge?: { __typename?: 'Media_Sizes_Xlarge', url?: string | null } | null } | null } | null, company?: { __typename?: 'Company', id: string, name?: string | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null, sizes?: { __typename?: 'Media_Sizes', thumbnail?: { __typename?: 'Media_Sizes_Thumbnail', url?: string | null } | null, square?: { __typename?: 'Media_Sizes_Square', url?: string | null } | null, medium?: { __typename?: 'Media_Sizes_Medium', url?: string | null } | null, large?: { __typename?: 'Media_Sizes_Large', url?: string | null } | null, xlarge?: { __typename?: 'Media_Sizes_Xlarge', url?: string | null } | null } | null } | null } | null }
+          | { __typename: 'Startup', id: string, title?: string | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null, sizes?: { __typename?: 'Media_Sizes', thumbnail?: { __typename?: 'Media_Sizes_Thumbnail', url?: string | null } | null, square?: { __typename?: 'Media_Sizes_Square', url?: string | null } | null, medium?: { __typename?: 'Media_Sizes_Medium', url?: string | null } | null, large?: { __typename?: 'Media_Sizes_Large', url?: string | null } | null, xlarge?: { __typename?: 'Media_Sizes_Xlarge', url?: string | null } | null } | null } | null, company?: { __typename?: 'Company', id: string, name?: string | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null, sizes?: { __typename?: 'Media_Sizes', thumbnail?: { __typename?: 'Media_Sizes_Thumbnail', url?: string | null } | null, square?: { __typename?: 'Media_Sizes_Square', url?: string | null } | null, medium?: { __typename?: 'Media_Sizes_Medium', url?: string | null } | null, large?: { __typename?: 'Media_Sizes_Large', url?: string | null } | null, xlarge?: { __typename?: 'Media_Sizes_Xlarge', url?: string | null } | null } | null } | null } | null }
          | null }> | null, categories?: Array<{ __typename?: 'Category', id: string, title: string, slug: string }> | null }> } | null };
 
 export type SearchPostsQueryVariables = Exact<{
@@ -78460,13 +78534,13 @@ export type SearchPostsQuery = { __typename?: 'Query', Searches?: { __typename?:
           | { __typename?: 'Company' }
           | { __typename?: 'Identity' }
           | { __typename?: 'Job' }
-          | { __typename: 'Post', id: string, serverURL?: string | null, title?: string | null, slug?: string | null, repost?: string | null, hasLiked?: boolean | null, likeCount?: number | null, heroImage?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null } | null, meta?: { __typename?: 'Post_Meta', description?: string | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null } | null } | null, company?: { __typename?: 'Company', id: string, serverURL?: string | null, name?: string | null, description?: string | null, cryptoAddresses?: { __typename?: 'Company_CryptoAddresses', chain?: Company_CryptoAddresses_Chain | null, address?: string | null } | null, identity?: { __typename?: 'Identity', id: string, serverURL?: string | null, name: string, description?: string | null } | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null } | null } | null, createdBy?: { __typename?: 'User', id: string, name: string } | null, relatedPosts?: Array<{ __typename?: 'Post_RelatedPosts_Relationship', relationTo?: Post_RelatedPosts_RelationTo | null, value?:
-                | { __typename: 'Company', id: string, name?: string | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null } | null }
-                | { __typename: 'Identity', id: string, identityName: string, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null } | null }
-                | { __typename: 'Job', id: string, title?: string | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null } | null, company?: { __typename?: 'Company', id: string, name?: string | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null } | null } | null }
-                | { __typename: 'Post', id: string, serverURL?: string | null, title?: string | null, slug?: string | null, repost?: string | null, heroImage?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null } | null, company?: { __typename?: 'Company', id: string, name?: string | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null } | null } | null }
-                | { __typename: 'Product', id: string, name?: string | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null } | null, company?: { __typename?: 'Company', id: string, name?: string | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null } | null } | null }
-                | { __typename: 'Startup', id: string, title?: string | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null } | null, company?: { __typename?: 'Company', id: string, name?: string | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null } | null } | null }
+          | { __typename: 'Post', id: string, serverURL?: string | null, title?: string | null, slug?: string | null, repost?: string | null, hasLiked?: boolean | null, likeCount?: number | null, heroImage?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null, sizes?: { __typename?: 'Media_Sizes', thumbnail?: { __typename?: 'Media_Sizes_Thumbnail', url?: string | null } | null, square?: { __typename?: 'Media_Sizes_Square', url?: string | null } | null, medium?: { __typename?: 'Media_Sizes_Medium', url?: string | null } | null, large?: { __typename?: 'Media_Sizes_Large', url?: string | null } | null, xlarge?: { __typename?: 'Media_Sizes_Xlarge', url?: string | null } | null } | null } | null, meta?: { __typename?: 'Post_Meta', description?: string | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null, sizes?: { __typename?: 'Media_Sizes', thumbnail?: { __typename?: 'Media_Sizes_Thumbnail', url?: string | null } | null, square?: { __typename?: 'Media_Sizes_Square', url?: string | null } | null, medium?: { __typename?: 'Media_Sizes_Medium', url?: string | null } | null, large?: { __typename?: 'Media_Sizes_Large', url?: string | null } | null, xlarge?: { __typename?: 'Media_Sizes_Xlarge', url?: string | null } | null } | null } | null } | null, company?: { __typename?: 'Company', id: string, serverURL?: string | null, name?: string | null, description?: string | null, cryptoAddresses?: { __typename?: 'Company_CryptoAddresses', chain?: Company_CryptoAddresses_Chain | null, address?: string | null } | null, identity?: { __typename?: 'Identity', id: string, serverURL?: string | null, name: string, description?: string | null } | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null, sizes?: { __typename?: 'Media_Sizes', thumbnail?: { __typename?: 'Media_Sizes_Thumbnail', url?: string | null } | null, square?: { __typename?: 'Media_Sizes_Square', url?: string | null } | null, medium?: { __typename?: 'Media_Sizes_Medium', url?: string | null } | null, large?: { __typename?: 'Media_Sizes_Large', url?: string | null } | null, xlarge?: { __typename?: 'Media_Sizes_Xlarge', url?: string | null } | null } | null } | null } | null, createdBy?: { __typename?: 'User', id: string, name: string } | null, relatedPosts?: Array<{ __typename?: 'Post_RelatedPosts_Relationship', relationTo?: Post_RelatedPosts_RelationTo | null, value?:
+                | { __typename: 'Company', id: string, name?: string | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null, sizes?: { __typename?: 'Media_Sizes', thumbnail?: { __typename?: 'Media_Sizes_Thumbnail', url?: string | null } | null, square?: { __typename?: 'Media_Sizes_Square', url?: string | null } | null, medium?: { __typename?: 'Media_Sizes_Medium', url?: string | null } | null, large?: { __typename?: 'Media_Sizes_Large', url?: string | null } | null, xlarge?: { __typename?: 'Media_Sizes_Xlarge', url?: string | null } | null } | null } | null }
+                | { __typename: 'Identity', id: string, identityName: string, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null, sizes?: { __typename?: 'Media_Sizes', thumbnail?: { __typename?: 'Media_Sizes_Thumbnail', url?: string | null } | null, square?: { __typename?: 'Media_Sizes_Square', url?: string | null } | null, medium?: { __typename?: 'Media_Sizes_Medium', url?: string | null } | null, large?: { __typename?: 'Media_Sizes_Large', url?: string | null } | null, xlarge?: { __typename?: 'Media_Sizes_Xlarge', url?: string | null } | null } | null } | null }
+                | { __typename: 'Job', id: string, title?: string | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null, sizes?: { __typename?: 'Media_Sizes', thumbnail?: { __typename?: 'Media_Sizes_Thumbnail', url?: string | null } | null, square?: { __typename?: 'Media_Sizes_Square', url?: string | null } | null, medium?: { __typename?: 'Media_Sizes_Medium', url?: string | null } | null, large?: { __typename?: 'Media_Sizes_Large', url?: string | null } | null, xlarge?: { __typename?: 'Media_Sizes_Xlarge', url?: string | null } | null } | null } | null, company?: { __typename?: 'Company', id: string, name?: string | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null, sizes?: { __typename?: 'Media_Sizes', thumbnail?: { __typename?: 'Media_Sizes_Thumbnail', url?: string | null } | null, square?: { __typename?: 'Media_Sizes_Square', url?: string | null } | null, medium?: { __typename?: 'Media_Sizes_Medium', url?: string | null } | null, large?: { __typename?: 'Media_Sizes_Large', url?: string | null } | null, xlarge?: { __typename?: 'Media_Sizes_Xlarge', url?: string | null } | null } | null } | null } | null }
+                | { __typename: 'Post', id: string, serverURL?: string | null, title?: string | null, slug?: string | null, repost?: string | null, heroImage?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null, sizes?: { __typename?: 'Media_Sizes', thumbnail?: { __typename?: 'Media_Sizes_Thumbnail', url?: string | null } | null, square?: { __typename?: 'Media_Sizes_Square', url?: string | null } | null, medium?: { __typename?: 'Media_Sizes_Medium', url?: string | null } | null, large?: { __typename?: 'Media_Sizes_Large', url?: string | null } | null, xlarge?: { __typename?: 'Media_Sizes_Xlarge', url?: string | null } | null } | null } | null, company?: { __typename?: 'Company', id: string, name?: string | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null, sizes?: { __typename?: 'Media_Sizes', thumbnail?: { __typename?: 'Media_Sizes_Thumbnail', url?: string | null } | null, square?: { __typename?: 'Media_Sizes_Square', url?: string | null } | null, medium?: { __typename?: 'Media_Sizes_Medium', url?: string | null } | null, large?: { __typename?: 'Media_Sizes_Large', url?: string | null } | null, xlarge?: { __typename?: 'Media_Sizes_Xlarge', url?: string | null } | null } | null } | null } | null }
+                | { __typename: 'Product', id: string, name?: string | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null, sizes?: { __typename?: 'Media_Sizes', thumbnail?: { __typename?: 'Media_Sizes_Thumbnail', url?: string | null } | null, square?: { __typename?: 'Media_Sizes_Square', url?: string | null } | null, medium?: { __typename?: 'Media_Sizes_Medium', url?: string | null } | null, large?: { __typename?: 'Media_Sizes_Large', url?: string | null } | null, xlarge?: { __typename?: 'Media_Sizes_Xlarge', url?: string | null } | null } | null } | null, company?: { __typename?: 'Company', id: string, name?: string | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null, sizes?: { __typename?: 'Media_Sizes', thumbnail?: { __typename?: 'Media_Sizes_Thumbnail', url?: string | null } | null, square?: { __typename?: 'Media_Sizes_Square', url?: string | null } | null, medium?: { __typename?: 'Media_Sizes_Medium', url?: string | null } | null, large?: { __typename?: 'Media_Sizes_Large', url?: string | null } | null, xlarge?: { __typename?: 'Media_Sizes_Xlarge', url?: string | null } | null } | null } | null } | null }
+                | { __typename: 'Startup', id: string, title?: string | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null, sizes?: { __typename?: 'Media_Sizes', thumbnail?: { __typename?: 'Media_Sizes_Thumbnail', url?: string | null } | null, square?: { __typename?: 'Media_Sizes_Square', url?: string | null } | null, medium?: { __typename?: 'Media_Sizes_Medium', url?: string | null } | null, large?: { __typename?: 'Media_Sizes_Large', url?: string | null } | null, xlarge?: { __typename?: 'Media_Sizes_Xlarge', url?: string | null } | null } | null } | null, company?: { __typename?: 'Company', id: string, name?: string | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null, sizes?: { __typename?: 'Media_Sizes', thumbnail?: { __typename?: 'Media_Sizes_Thumbnail', url?: string | null } | null, square?: { __typename?: 'Media_Sizes_Square', url?: string | null } | null, medium?: { __typename?: 'Media_Sizes_Medium', url?: string | null } | null, large?: { __typename?: 'Media_Sizes_Large', url?: string | null } | null, xlarge?: { __typename?: 'Media_Sizes_Xlarge', url?: string | null } | null } | null } | null } | null }
                | null }> | null, categories?: Array<{ __typename?: 'Category', id: string, title: string, slug: string }> | null }
           | { __typename?: 'Product' }
           | { __typename?: 'Startup' }
@@ -78479,7 +78553,7 @@ export type UpdatePostMutationVariables = Exact<{
 }>;
 
 
-export type UpdatePostMutation = { __typename?: 'Mutation', updatePost?: { __typename?: 'Post', id: string, serverURL?: string | null, title?: string | null, slug?: string | null, repost?: string | null, content?: string | null, hasLiked?: boolean | null, likeCount?: number | null, publishedAt?: any | null, updatedAt?: any | null, createdAt?: any | null, _status?: Post__Status | null, heroImage?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null } | null, meta?: { __typename?: 'Post_Meta', title?: string | null, description?: string | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null } | null } | null, company?: { __typename?: 'Company', id: string, serverURL?: string | null, name?: string | null, description?: string | null, cryptoAddresses?: { __typename?: 'Company_CryptoAddresses', chain?: Company_CryptoAddresses_Chain | null, address?: string | null } | null, identity?: { __typename?: 'Identity', id: string, serverURL?: string | null, name: string, description?: string | null } | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null } | null } | null, createdBy?: { __typename?: 'User', id: string, name: string } | null } | null };
+export type UpdatePostMutation = { __typename?: 'Mutation', updatePost?: { __typename?: 'Post', id: string, serverURL?: string | null, title?: string | null, slug?: string | null, repost?: string | null, content?: string | null, hasLiked?: boolean | null, likeCount?: number | null, publishedAt?: any | null, updatedAt?: any | null, createdAt?: any | null, _status?: Post__Status | null, heroImage?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null, sizes?: { __typename?: 'Media_Sizes', thumbnail?: { __typename?: 'Media_Sizes_Thumbnail', url?: string | null } | null, square?: { __typename?: 'Media_Sizes_Square', url?: string | null } | null, medium?: { __typename?: 'Media_Sizes_Medium', url?: string | null } | null, large?: { __typename?: 'Media_Sizes_Large', url?: string | null } | null, xlarge?: { __typename?: 'Media_Sizes_Xlarge', url?: string | null } | null } | null } | null, meta?: { __typename?: 'Post_Meta', title?: string | null, description?: string | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null, sizes?: { __typename?: 'Media_Sizes', thumbnail?: { __typename?: 'Media_Sizes_Thumbnail', url?: string | null } | null, square?: { __typename?: 'Media_Sizes_Square', url?: string | null } | null, medium?: { __typename?: 'Media_Sizes_Medium', url?: string | null } | null, large?: { __typename?: 'Media_Sizes_Large', url?: string | null } | null, xlarge?: { __typename?: 'Media_Sizes_Xlarge', url?: string | null } | null } | null } | null } | null, company?: { __typename?: 'Company', id: string, serverURL?: string | null, name?: string | null, description?: string | null, cryptoAddresses?: { __typename?: 'Company_CryptoAddresses', chain?: Company_CryptoAddresses_Chain | null, address?: string | null } | null, identity?: { __typename?: 'Identity', id: string, serverURL?: string | null, name: string, description?: string | null } | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null, sizes?: { __typename?: 'Media_Sizes', thumbnail?: { __typename?: 'Media_Sizes_Thumbnail', url?: string | null } | null, square?: { __typename?: 'Media_Sizes_Square', url?: string | null } | null, medium?: { __typename?: 'Media_Sizes_Medium', url?: string | null } | null, large?: { __typename?: 'Media_Sizes_Large', url?: string | null } | null, xlarge?: { __typename?: 'Media_Sizes_Xlarge', url?: string | null } | null } | null } | null } | null, createdBy?: { __typename?: 'User', id: string, name: string } | null } | null };
 
 export type ListProductsByCompanyQueryVariables = Exact<{
   companyId: Scalars['JSON']['input'];
@@ -78489,7 +78563,7 @@ export type ListProductsByCompanyQueryVariables = Exact<{
 }>;
 
 
-export type ListProductsByCompanyQuery = { __typename?: 'Query', Products?: { __typename?: 'Products', totalDocs: number, limit: number, totalPages: number, page: number, hasPrevPage: boolean, hasNextPage: boolean, prevPage?: number | null, nextPage?: number | null, docs: Array<{ __typename?: 'Product', id: string, isSubscribed?: boolean | null, serverURL?: string | null, name?: string | null, inventory?: number | null, description?: string | null, likeCount?: number | null, url?: string | null, orderable?: boolean | null, priceInUSDEnabled?: boolean | null, priceInUSD?: number | null, priceInETH?: string | null, priceInSOL?: string | null, priceInTRX?: string | null, cryptoAddresses?: { __typename?: 'Product_CryptoAddresses', chain?: Product_CryptoAddresses_Chain | null, address?: string | null } | null, properties?: Array<{ __typename?: 'Product_Properties', id?: string | null, key?: string | null, value?: string | null }> | null, parameters?: Array<{ __typename?: 'Product_Parameters', id?: string | null, name?: string | null, values?: Array<{ __typename?: 'Product_Parameters_Values', id?: string | null, key?: string | null, name?: string | null, default?: boolean | null }> | null }> | null, relatedProducts?: Array<{ __typename?: 'Product', id: string, name?: string | null, serverURL?: string | null }> | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null } | null, company?: { __typename?: 'Company', id: string, serverURL?: string | null, name?: string | null, description?: string | null, cryptoAddresses?: { __typename?: 'Company_CryptoAddresses', chain?: Company_CryptoAddresses_Chain | null, address?: string | null } | null, identity?: { __typename?: 'Identity', id: string, serverURL?: string | null, name: string, description?: string | null } | null } | null }> } | null };
+export type ListProductsByCompanyQuery = { __typename?: 'Query', Products?: { __typename?: 'Products', totalDocs: number, limit: number, totalPages: number, page: number, hasPrevPage: boolean, hasNextPage: boolean, prevPage?: number | null, nextPage?: number | null, docs: Array<{ __typename?: 'Product', id: string, isSubscribed?: boolean | null, serverURL?: string | null, name?: string | null, inventory?: number | null, description?: string | null, likeCount?: number | null, url?: string | null, orderable?: boolean | null, priceInUSDEnabled?: boolean | null, priceInUSD?: number | null, priceInETH?: string | null, priceInSOL?: string | null, priceInTRX?: string | null, cryptoAddresses?: { __typename?: 'Product_CryptoAddresses', chain?: Product_CryptoAddresses_Chain | null, address?: string | null } | null, properties?: Array<{ __typename?: 'Product_Properties', id?: string | null, key?: string | null, value?: string | null }> | null, parameters?: Array<{ __typename?: 'Product_Parameters', id?: string | null, name?: string | null, values?: Array<{ __typename?: 'Product_Parameters_Values', id?: string | null, key?: string | null, name?: string | null, default?: boolean | null }> | null }> | null, relatedProducts?: Array<{ __typename?: 'Product', id: string, name?: string | null, serverURL?: string | null }> | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null, sizes?: { __typename?: 'Media_Sizes', thumbnail?: { __typename?: 'Media_Sizes_Thumbnail', url?: string | null } | null, square?: { __typename?: 'Media_Sizes_Square', url?: string | null } | null, medium?: { __typename?: 'Media_Sizes_Medium', url?: string | null } | null, large?: { __typename?: 'Media_Sizes_Large', url?: string | null } | null, xlarge?: { __typename?: 'Media_Sizes_Xlarge', url?: string | null } | null } | null } | null, company?: { __typename?: 'Company', id: string, serverURL?: string | null, name?: string | null, description?: string | null, cryptoAddresses?: { __typename?: 'Company_CryptoAddresses', chain?: Company_CryptoAddresses_Chain | null, address?: string | null } | null, identity?: { __typename?: 'Identity', id: string, serverURL?: string | null, name: string, description?: string | null } | null } | null }> } | null };
 
 export type SearchProductsByCompanyQueryVariables = Exact<{
   companyId: Scalars['JSON']['input'];
@@ -78505,7 +78579,7 @@ export type SearchProductsByCompanyQuery = { __typename?: 'Query', Searches?: { 
           | { __typename?: 'Identity' }
           | { __typename?: 'Job' }
           | { __typename?: 'Post' }
-          | { __typename: 'Product', id: string, isSubscribed?: boolean | null, serverURL?: string | null, name?: string | null, description?: string | null, likeCount?: number | null, url?: string | null, orderable?: boolean | null, cryptoAddresses?: { __typename?: 'Product_CryptoAddresses', chain?: Product_CryptoAddresses_Chain | null, address?: string | null } | null, properties?: Array<{ __typename?: 'Product_Properties', id?: string | null, key?: string | null, value?: string | null }> | null, parameters?: Array<{ __typename?: 'Product_Parameters', id?: string | null, name?: string | null, values?: Array<{ __typename?: 'Product_Parameters_Values', id?: string | null, key?: string | null, name?: string | null, default?: boolean | null }> | null }> | null, relatedProducts?: Array<{ __typename?: 'Product', id: string, name?: string | null, serverURL?: string | null }> | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null } | null, company?: { __typename?: 'Company', id: string, serverURL?: string | null, name?: string | null, description?: string | null, cryptoAddresses?: { __typename?: 'Company_CryptoAddresses', chain?: Company_CryptoAddresses_Chain | null, address?: string | null } | null, identity?: { __typename?: 'Identity', id: string, serverURL?: string | null, name: string, description?: string | null } | null } | null }
+          | { __typename: 'Product', id: string, isSubscribed?: boolean | null, serverURL?: string | null, name?: string | null, description?: string | null, likeCount?: number | null, url?: string | null, orderable?: boolean | null, cryptoAddresses?: { __typename?: 'Product_CryptoAddresses', chain?: Product_CryptoAddresses_Chain | null, address?: string | null } | null, properties?: Array<{ __typename?: 'Product_Properties', id?: string | null, key?: string | null, value?: string | null }> | null, parameters?: Array<{ __typename?: 'Product_Parameters', id?: string | null, name?: string | null, values?: Array<{ __typename?: 'Product_Parameters_Values', id?: string | null, key?: string | null, name?: string | null, default?: boolean | null }> | null }> | null, relatedProducts?: Array<{ __typename?: 'Product', id: string, name?: string | null, serverURL?: string | null }> | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null, sizes?: { __typename?: 'Media_Sizes', thumbnail?: { __typename?: 'Media_Sizes_Thumbnail', url?: string | null } | null, square?: { __typename?: 'Media_Sizes_Square', url?: string | null } | null, medium?: { __typename?: 'Media_Sizes_Medium', url?: string | null } | null, large?: { __typename?: 'Media_Sizes_Large', url?: string | null } | null, xlarge?: { __typename?: 'Media_Sizes_Xlarge', url?: string | null } | null } | null } | null, company?: { __typename?: 'Company', id: string, serverURL?: string | null, name?: string | null, description?: string | null, cryptoAddresses?: { __typename?: 'Company_CryptoAddresses', chain?: Company_CryptoAddresses_Chain | null, address?: string | null } | null, identity?: { __typename?: 'Identity', id: string, serverURL?: string | null, name: string, description?: string | null } | null } | null }
           | { __typename?: 'Startup' }
          | null } | null }> } | null };
 
@@ -78526,7 +78600,7 @@ export type ProductByIdQueryVariables = Exact<{
 }>;
 
 
-export type ProductByIdQuery = { __typename?: 'Query', Product?: { __typename?: 'Product', id: string, isSubscribed?: boolean | null, inventory?: number | null, likeCount?: number | null, enableVariants?: boolean | null, priceInUSDEnabled?: boolean | null, priceInUSD?: number | null, priceInETH?: string | null, priceInSOL?: string | null, priceInTRX?: string | null, serverURL?: string | null, name?: string | null, companyIdentityId?: string | null, _status?: Product__Status | null, description?: string | null, url?: string | null, orderable?: boolean | null, updatedAt?: any | null, createdAt?: any | null, deletedAt?: any | null, variantTypes?: Array<{ __typename?: 'VariantType', id: string, label: string, name: string }> | null, variants?: { __typename?: 'Product_Variants', hasNextPage: boolean, totalDocs?: number | null, docs: Array<{ __typename?: 'Variant', id: string, title?: string | null, inventory?: number | null, priceInUSDEnabled?: boolean | null, priceInUSD?: number | null, options: Array<{ __typename?: 'VariantOption', id: string, label: string, value: string }> }> } | null, parameters?: Array<{ __typename?: 'Product_Parameters', id?: string | null, name?: string | null, values?: Array<{ __typename?: 'Product_Parameters_Values', id?: string | null, key?: string | null, name?: string | null, default?: boolean | null }> | null }> | null, relatedProducts?: Array<{ __typename?: 'Product', id: string, name?: string | null, serverURL?: string | null, isSubscribed?: boolean | null, description?: string | null, likeCount?: number | null, hasLiked?: boolean | null, inventory?: number | null, orderable?: boolean | null, url?: string | null, priceInUSDEnabled?: boolean | null, priceInUSD?: number | null, priceInETH?: string | null, priceInSOL?: string | null, priceInTRX?: string | null, cryptoAddresses?: { __typename?: 'Product_CryptoAddresses', chain?: Product_CryptoAddresses_Chain | null, address?: string | null } | null, parameters?: Array<{ __typename?: 'Product_Parameters', id?: string | null, name?: string | null, values?: Array<{ __typename?: 'Product_Parameters_Values', id?: string | null, key?: string | null, name?: string | null, default?: boolean | null }> | null }> | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null } | null, company?: { __typename?: 'Company', id: string, serverURL?: string | null, name?: string | null, description?: string | null, cryptoAddresses?: { __typename?: 'Company_CryptoAddresses', chain?: Company_CryptoAddresses_Chain | null, address?: string | null } | null, identity?: { __typename?: 'Identity', id: string, serverURL?: string | null, name: string, description?: string | null } | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null } | null } | null }> | null, cryptoAddresses?: { __typename?: 'Product_CryptoAddresses', chain?: Product_CryptoAddresses_Chain | null, address?: string | null } | null, properties?: Array<{ __typename?: 'Product_Properties', id?: string | null, key?: string | null, value?: string | null }> | null, company?: { __typename?: 'Company', id: string, serverURL?: string | null, name?: string | null, description?: string | null, cryptoAddresses?: { __typename?: 'Company_CryptoAddresses', chain?: Company_CryptoAddresses_Chain | null, address?: string | null } | null, createdBy?: { __typename?: 'User', id: string } | null, identity?: { __typename?: 'Identity', id: string, serverURL?: string | null, name: string, description?: string | null } | null, image?: { __typename?: 'Media', id: string, url?: string | null, filename?: string | null, mimeType?: string | null, width?: number | null, height?: number | null } | null } | null, image?: { __typename?: 'Media', id: string, url?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null } | null, gallery?: Array<{ __typename?: 'Media', id: string, url?: string | null, thumbnailURL?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null }> | null } | null };
+export type ProductByIdQuery = { __typename?: 'Query', Product?: { __typename?: 'Product', id: string, isSubscribed?: boolean | null, inventory?: number | null, likeCount?: number | null, enableVariants?: boolean | null, priceInUSDEnabled?: boolean | null, priceInUSD?: number | null, priceInETH?: string | null, priceInSOL?: string | null, priceInTRX?: string | null, serverURL?: string | null, name?: string | null, companyIdentityId?: string | null, _status?: Product__Status | null, description?: string | null, url?: string | null, orderable?: boolean | null, updatedAt?: any | null, createdAt?: any | null, deletedAt?: any | null, variantTypes?: Array<{ __typename?: 'VariantType', id: string, label: string, name: string }> | null, variants?: { __typename?: 'Product_Variants', hasNextPage: boolean, totalDocs?: number | null, docs: Array<{ __typename?: 'Variant', id: string, title?: string | null, inventory?: number | null, priceInUSDEnabled?: boolean | null, priceInUSD?: number | null, options: Array<{ __typename?: 'VariantOption', id: string, label: string, value: string }> }> } | null, parameters?: Array<{ __typename?: 'Product_Parameters', id?: string | null, name?: string | null, values?: Array<{ __typename?: 'Product_Parameters_Values', id?: string | null, key?: string | null, name?: string | null, default?: boolean | null }> | null }> | null, relatedProducts?: Array<{ __typename?: 'Product', id: string, name?: string | null, serverURL?: string | null, isSubscribed?: boolean | null, description?: string | null, likeCount?: number | null, hasLiked?: boolean | null, inventory?: number | null, orderable?: boolean | null, url?: string | null, priceInUSDEnabled?: boolean | null, priceInUSD?: number | null, priceInETH?: string | null, priceInSOL?: string | null, priceInTRX?: string | null, cryptoAddresses?: { __typename?: 'Product_CryptoAddresses', chain?: Product_CryptoAddresses_Chain | null, address?: string | null } | null, parameters?: Array<{ __typename?: 'Product_Parameters', id?: string | null, name?: string | null, values?: Array<{ __typename?: 'Product_Parameters_Values', id?: string | null, key?: string | null, name?: string | null, default?: boolean | null }> | null }> | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null, sizes?: { __typename?: 'Media_Sizes', thumbnail?: { __typename?: 'Media_Sizes_Thumbnail', url?: string | null } | null, square?: { __typename?: 'Media_Sizes_Square', url?: string | null } | null, medium?: { __typename?: 'Media_Sizes_Medium', url?: string | null } | null, large?: { __typename?: 'Media_Sizes_Large', url?: string | null } | null, xlarge?: { __typename?: 'Media_Sizes_Xlarge', url?: string | null } | null } | null } | null, company?: { __typename?: 'Company', id: string, serverURL?: string | null, name?: string | null, description?: string | null, cryptoAddresses?: { __typename?: 'Company_CryptoAddresses', chain?: Company_CryptoAddresses_Chain | null, address?: string | null } | null, identity?: { __typename?: 'Identity', id: string, serverURL?: string | null, name: string, description?: string | null } | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null, sizes?: { __typename?: 'Media_Sizes', thumbnail?: { __typename?: 'Media_Sizes_Thumbnail', url?: string | null } | null, square?: { __typename?: 'Media_Sizes_Square', url?: string | null } | null, medium?: { __typename?: 'Media_Sizes_Medium', url?: string | null } | null, large?: { __typename?: 'Media_Sizes_Large', url?: string | null } | null, xlarge?: { __typename?: 'Media_Sizes_Xlarge', url?: string | null } | null } | null } | null } | null }> | null, cryptoAddresses?: { __typename?: 'Product_CryptoAddresses', chain?: Product_CryptoAddresses_Chain | null, address?: string | null } | null, properties?: Array<{ __typename?: 'Product_Properties', id?: string | null, key?: string | null, value?: string | null }> | null, company?: { __typename?: 'Company', id: string, serverURL?: string | null, name?: string | null, description?: string | null, cryptoAddresses?: { __typename?: 'Company_CryptoAddresses', chain?: Company_CryptoAddresses_Chain | null, address?: string | null } | null, createdBy?: { __typename?: 'User', id: string } | null, identity?: { __typename?: 'Identity', id: string, serverURL?: string | null, name: string, description?: string | null } | null, image?: { __typename?: 'Media', id: string, url?: string | null, filename?: string | null, mimeType?: string | null, width?: number | null, height?: number | null, sizes?: { __typename?: 'Media_Sizes', thumbnail?: { __typename?: 'Media_Sizes_Thumbnail', url?: string | null } | null, square?: { __typename?: 'Media_Sizes_Square', url?: string | null } | null, medium?: { __typename?: 'Media_Sizes_Medium', url?: string | null } | null, large?: { __typename?: 'Media_Sizes_Large', url?: string | null } | null, xlarge?: { __typename?: 'Media_Sizes_Xlarge', url?: string | null } | null } | null } | null } | null, image?: { __typename?: 'Media', id: string, url?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null, sizes?: { __typename?: 'Media_Sizes', thumbnail?: { __typename?: 'Media_Sizes_Thumbnail', url?: string | null } | null, square?: { __typename?: 'Media_Sizes_Square', url?: string | null } | null, medium?: { __typename?: 'Media_Sizes_Medium', url?: string | null } | null, large?: { __typename?: 'Media_Sizes_Large', url?: string | null } | null, xlarge?: { __typename?: 'Media_Sizes_Xlarge', url?: string | null } | null } | null } | null, gallery?: Array<{ __typename?: 'Media', id: string, url?: string | null, thumbnailURL?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null, sizes?: { __typename?: 'Media_Sizes', thumbnail?: { __typename?: 'Media_Sizes_Thumbnail', url?: string | null } | null, square?: { __typename?: 'Media_Sizes_Square', url?: string | null } | null, medium?: { __typename?: 'Media_Sizes_Medium', url?: string | null } | null, large?: { __typename?: 'Media_Sizes_Large', url?: string | null } | null, xlarge?: { __typename?: 'Media_Sizes_Xlarge', url?: string | null } | null } | null }> | null } | null };
 
 export type CreateProductMutationVariables = Exact<{
   data: MutationProductInput;
@@ -78534,7 +78608,7 @@ export type CreateProductMutationVariables = Exact<{
 }>;
 
 
-export type CreateProductMutation = { __typename?: 'Mutation', createProduct?: { __typename?: 'Product', id: string, name?: string | null, _status?: Product__Status | null, cryptoAddresses?: { __typename?: 'Product_CryptoAddresses', chain?: Product_CryptoAddresses_Chain | null, address?: string | null } | null, properties?: Array<{ __typename?: 'Product_Properties', id?: string | null, key?: string | null, value?: string | null }> | null, parameters?: Array<{ __typename?: 'Product_Parameters', id?: string | null, name?: string | null, values?: Array<{ __typename?: 'Product_Parameters_Values', id?: string | null, key?: string | null, name?: string | null, default?: boolean | null }> | null }> | null, relatedProducts?: Array<{ __typename?: 'Product', id: string, name?: string | null, serverURL?: string | null }> | null, image?: { __typename?: 'Media', id: string, url?: string | null } | null, gallery?: Array<{ __typename?: 'Media', id: string, url?: string | null }> | null } | null };
+export type CreateProductMutation = { __typename?: 'Mutation', createProduct?: { __typename?: 'Product', id: string, name?: string | null, _status?: Product__Status | null, cryptoAddresses?: { __typename?: 'Product_CryptoAddresses', chain?: Product_CryptoAddresses_Chain | null, address?: string | null } | null, properties?: Array<{ __typename?: 'Product_Properties', id?: string | null, key?: string | null, value?: string | null }> | null, parameters?: Array<{ __typename?: 'Product_Parameters', id?: string | null, name?: string | null, values?: Array<{ __typename?: 'Product_Parameters_Values', id?: string | null, key?: string | null, name?: string | null, default?: boolean | null }> | null }> | null, relatedProducts?: Array<{ __typename?: 'Product', id: string, name?: string | null, serverURL?: string | null }> | null, image?: { __typename?: 'Media', id: string, url?: string | null, sizes?: { __typename?: 'Media_Sizes', thumbnail?: { __typename?: 'Media_Sizes_Thumbnail', url?: string | null } | null, square?: { __typename?: 'Media_Sizes_Square', url?: string | null } | null, medium?: { __typename?: 'Media_Sizes_Medium', url?: string | null } | null, large?: { __typename?: 'Media_Sizes_Large', url?: string | null } | null, xlarge?: { __typename?: 'Media_Sizes_Xlarge', url?: string | null } | null } | null } | null, gallery?: Array<{ __typename?: 'Media', id: string, url?: string | null, sizes?: { __typename?: 'Media_Sizes', thumbnail?: { __typename?: 'Media_Sizes_Thumbnail', url?: string | null } | null, square?: { __typename?: 'Media_Sizes_Square', url?: string | null } | null, medium?: { __typename?: 'Media_Sizes_Medium', url?: string | null } | null, large?: { __typename?: 'Media_Sizes_Large', url?: string | null } | null, xlarge?: { __typename?: 'Media_Sizes_Xlarge', url?: string | null } | null } | null }> | null } | null };
 
 export type DeleteProductMutationVariables = Exact<{
   id: Scalars['String']['input'];
@@ -78565,7 +78639,7 @@ export type ListProductsQueryVariables = Exact<{
 }>;
 
 
-export type ListProductsQuery = { __typename?: 'Query', Products?: { __typename?: 'Products', totalDocs: number, limit: number, totalPages: number, page: number, hasPrevPage: boolean, hasNextPage: boolean, prevPage?: number | null, nextPage?: number | null, docs: Array<{ __typename?: 'Product', id: string, isSubscribed?: boolean | null, serverURL?: string | null, name?: string | null, inventory?: number | null, description?: string | null, hasLiked?: boolean | null, likeCount?: number | null, url?: string | null, orderable?: boolean | null, priceInUSDEnabled?: boolean | null, priceInUSD?: number | null, priceInETH?: string | null, priceInSOL?: string | null, priceInTRX?: string | null, cryptoAddresses?: { __typename?: 'Product_CryptoAddresses', chain?: Product_CryptoAddresses_Chain | null, address?: string | null } | null, properties?: Array<{ __typename?: 'Product_Properties', id?: string | null, key?: string | null, value?: string | null }> | null, parameters?: Array<{ __typename?: 'Product_Parameters', id?: string | null, name?: string | null, values?: Array<{ __typename?: 'Product_Parameters_Values', id?: string | null, key?: string | null, name?: string | null, default?: boolean | null }> | null }> | null, relatedProducts?: Array<{ __typename?: 'Product', id: string, name?: string | null, serverURL?: string | null }> | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null } | null, company?: { __typename?: 'Company', id: string, serverURL?: string | null, name?: string | null, description?: string | null, cryptoAddresses?: { __typename?: 'Company_CryptoAddresses', chain?: Company_CryptoAddresses_Chain | null, address?: string | null } | null, identity?: { __typename?: 'Identity', id: string, serverURL?: string | null, name: string, description?: string | null } | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null } | null } | null }> } | null };
+export type ListProductsQuery = { __typename?: 'Query', Products?: { __typename?: 'Products', totalDocs: number, limit: number, totalPages: number, page: number, hasPrevPage: boolean, hasNextPage: boolean, prevPage?: number | null, nextPage?: number | null, docs: Array<{ __typename?: 'Product', id: string, isSubscribed?: boolean | null, serverURL?: string | null, name?: string | null, inventory?: number | null, description?: string | null, hasLiked?: boolean | null, likeCount?: number | null, url?: string | null, orderable?: boolean | null, priceInUSDEnabled?: boolean | null, priceInUSD?: number | null, priceInETH?: string | null, priceInSOL?: string | null, priceInTRX?: string | null, cryptoAddresses?: { __typename?: 'Product_CryptoAddresses', chain?: Product_CryptoAddresses_Chain | null, address?: string | null } | null, properties?: Array<{ __typename?: 'Product_Properties', id?: string | null, key?: string | null, value?: string | null }> | null, parameters?: Array<{ __typename?: 'Product_Parameters', id?: string | null, name?: string | null, values?: Array<{ __typename?: 'Product_Parameters_Values', id?: string | null, key?: string | null, name?: string | null, default?: boolean | null }> | null }> | null, relatedProducts?: Array<{ __typename?: 'Product', id: string, name?: string | null, serverURL?: string | null }> | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null, sizes?: { __typename?: 'Media_Sizes', thumbnail?: { __typename?: 'Media_Sizes_Thumbnail', url?: string | null } | null, square?: { __typename?: 'Media_Sizes_Square', url?: string | null } | null, medium?: { __typename?: 'Media_Sizes_Medium', url?: string | null } | null, large?: { __typename?: 'Media_Sizes_Large', url?: string | null } | null, xlarge?: { __typename?: 'Media_Sizes_Xlarge', url?: string | null } | null } | null } | null, company?: { __typename?: 'Company', id: string, serverURL?: string | null, name?: string | null, description?: string | null, cryptoAddresses?: { __typename?: 'Company_CryptoAddresses', chain?: Company_CryptoAddresses_Chain | null, address?: string | null } | null, identity?: { __typename?: 'Identity', id: string, serverURL?: string | null, name: string, description?: string | null } | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null, sizes?: { __typename?: 'Media_Sizes', thumbnail?: { __typename?: 'Media_Sizes_Thumbnail', url?: string | null } | null, square?: { __typename?: 'Media_Sizes_Square', url?: string | null } | null, medium?: { __typename?: 'Media_Sizes_Medium', url?: string | null } | null, large?: { __typename?: 'Media_Sizes_Large', url?: string | null } | null, xlarge?: { __typename?: 'Media_Sizes_Xlarge', url?: string | null } | null } | null } | null } | null }> } | null };
 
 export type SearchProductsQueryVariables = Exact<{
   searchTerm: Scalars['String']['input'];
@@ -78580,7 +78654,7 @@ export type SearchProductsQuery = { __typename?: 'Query', Searches?: { __typenam
           | { __typename?: 'Identity' }
           | { __typename?: 'Job' }
           | { __typename?: 'Post' }
-          | { __typename: 'Product', id: string, isSubscribed?: boolean | null, serverURL?: string | null, name?: string | null, description?: string | null, likeCount?: number | null, url?: string | null, orderable?: boolean | null, cryptoAddresses?: { __typename?: 'Product_CryptoAddresses', chain?: Product_CryptoAddresses_Chain | null, address?: string | null } | null, properties?: Array<{ __typename?: 'Product_Properties', id?: string | null, key?: string | null, value?: string | null }> | null, parameters?: Array<{ __typename?: 'Product_Parameters', id?: string | null, name?: string | null, values?: Array<{ __typename?: 'Product_Parameters_Values', id?: string | null, key?: string | null, name?: string | null, default?: boolean | null }> | null }> | null, relatedProducts?: Array<{ __typename?: 'Product', id: string, name?: string | null, serverURL?: string | null }> | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null } | null, company?: { __typename?: 'Company', id: string, serverURL?: string | null, name?: string | null, description?: string | null, cryptoAddresses?: { __typename?: 'Company_CryptoAddresses', chain?: Company_CryptoAddresses_Chain | null, address?: string | null } | null, identity?: { __typename?: 'Identity', id: string, serverURL?: string | null, name: string, description?: string | null } | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null } | null } | null }
+          | { __typename: 'Product', id: string, isSubscribed?: boolean | null, serverURL?: string | null, name?: string | null, description?: string | null, likeCount?: number | null, url?: string | null, orderable?: boolean | null, cryptoAddresses?: { __typename?: 'Product_CryptoAddresses', chain?: Product_CryptoAddresses_Chain | null, address?: string | null } | null, properties?: Array<{ __typename?: 'Product_Properties', id?: string | null, key?: string | null, value?: string | null }> | null, parameters?: Array<{ __typename?: 'Product_Parameters', id?: string | null, name?: string | null, values?: Array<{ __typename?: 'Product_Parameters_Values', id?: string | null, key?: string | null, name?: string | null, default?: boolean | null }> | null }> | null, relatedProducts?: Array<{ __typename?: 'Product', id: string, name?: string | null, serverURL?: string | null }> | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null, sizes?: { __typename?: 'Media_Sizes', thumbnail?: { __typename?: 'Media_Sizes_Thumbnail', url?: string | null } | null, square?: { __typename?: 'Media_Sizes_Square', url?: string | null } | null, medium?: { __typename?: 'Media_Sizes_Medium', url?: string | null } | null, large?: { __typename?: 'Media_Sizes_Large', url?: string | null } | null, xlarge?: { __typename?: 'Media_Sizes_Xlarge', url?: string | null } | null } | null } | null, company?: { __typename?: 'Company', id: string, serverURL?: string | null, name?: string | null, description?: string | null, cryptoAddresses?: { __typename?: 'Company_CryptoAddresses', chain?: Company_CryptoAddresses_Chain | null, address?: string | null } | null, identity?: { __typename?: 'Identity', id: string, serverURL?: string | null, name: string, description?: string | null } | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null, sizes?: { __typename?: 'Media_Sizes', thumbnail?: { __typename?: 'Media_Sizes_Thumbnail', url?: string | null } | null, square?: { __typename?: 'Media_Sizes_Square', url?: string | null } | null, medium?: { __typename?: 'Media_Sizes_Medium', url?: string | null } | null, large?: { __typename?: 'Media_Sizes_Large', url?: string | null } | null, xlarge?: { __typename?: 'Media_Sizes_Xlarge', url?: string | null } | null } | null } | null } | null }
           | { __typename?: 'Startup' }
          | null } | null }> } | null };
 
@@ -78591,7 +78665,7 @@ export type UpdateProductMutationVariables = Exact<{
 }>;
 
 
-export type UpdateProductMutation = { __typename?: 'Mutation', updateProduct?: { __typename?: 'Product', id: string, name?: string | null, _status?: Product__Status | null, cryptoAddresses?: { __typename?: 'Product_CryptoAddresses', chain?: Product_CryptoAddresses_Chain | null, address?: string | null } | null, properties?: Array<{ __typename?: 'Product_Properties', id?: string | null, key?: string | null, value?: string | null }> | null, parameters?: Array<{ __typename?: 'Product_Parameters', id?: string | null, name?: string | null, values?: Array<{ __typename?: 'Product_Parameters_Values', id?: string | null, key?: string | null, name?: string | null, default?: boolean | null }> | null }> | null, relatedProducts?: Array<{ __typename?: 'Product', id: string, name?: string | null, serverURL?: string | null }> | null, image?: { __typename?: 'Media', id: string, url?: string | null } | null, gallery?: Array<{ __typename?: 'Media', id: string, url?: string | null }> | null } | null };
+export type UpdateProductMutation = { __typename?: 'Mutation', updateProduct?: { __typename?: 'Product', id: string, name?: string | null, _status?: Product__Status | null, cryptoAddresses?: { __typename?: 'Product_CryptoAddresses', chain?: Product_CryptoAddresses_Chain | null, address?: string | null } | null, properties?: Array<{ __typename?: 'Product_Properties', id?: string | null, key?: string | null, value?: string | null }> | null, parameters?: Array<{ __typename?: 'Product_Parameters', id?: string | null, name?: string | null, values?: Array<{ __typename?: 'Product_Parameters_Values', id?: string | null, key?: string | null, name?: string | null, default?: boolean | null }> | null }> | null, relatedProducts?: Array<{ __typename?: 'Product', id: string, name?: string | null, serverURL?: string | null }> | null, image?: { __typename?: 'Media', id: string, url?: string | null, sizes?: { __typename?: 'Media_Sizes', thumbnail?: { __typename?: 'Media_Sizes_Thumbnail', url?: string | null } | null, square?: { __typename?: 'Media_Sizes_Square', url?: string | null } | null, medium?: { __typename?: 'Media_Sizes_Medium', url?: string | null } | null, large?: { __typename?: 'Media_Sizes_Large', url?: string | null } | null, xlarge?: { __typename?: 'Media_Sizes_Xlarge', url?: string | null } | null } | null } | null, gallery?: Array<{ __typename?: 'Media', id: string, url?: string | null, sizes?: { __typename?: 'Media_Sizes', thumbnail?: { __typename?: 'Media_Sizes_Thumbnail', url?: string | null } | null, square?: { __typename?: 'Media_Sizes_Square', url?: string | null } | null, medium?: { __typename?: 'Media_Sizes_Medium', url?: string | null } | null, large?: { __typename?: 'Media_Sizes_Large', url?: string | null } | null, xlarge?: { __typename?: 'Media_Sizes_Xlarge', url?: string | null } | null } | null }> | null } | null };
 
 export type CreateReportMutationVariables = Exact<{
   data: MutationReportInput;
@@ -78665,7 +78739,7 @@ export type ListStartupsByCompanyQueryVariables = Exact<{
 }>;
 
 
-export type ListStartupsByCompanyQuery = { __typename?: 'Query', Startups?: { __typename?: 'Startups', totalDocs: number, limit: number, totalPages: number, page: number, hasPrevPage: boolean, hasNextPage: boolean, prevPage?: number | null, nextPage?: number | null, docs: Array<{ __typename?: 'Startup', id: string, isSubscribed?: boolean | null, title?: string | null, description?: string | null, likeCount?: number | null, stage?: Startup_Stage | null, lookingFor?: Array<Startup_LookingFor> | null, alreadyHave?: Array<Startup_AlreadyHave> | null, fundsNeeded?: { __typename?: 'Startup_FundsNeeded', amount?: number | null, currency?: Startup_FundsNeeded_Currency | null } | null, company?: { __typename?: 'Company', id: string, name?: string | null, email?: any | null, cryptoAddresses?: { __typename?: 'Company_CryptoAddresses', chain?: Company_CryptoAddresses_Chain | null, address?: string | null } | null } | null, identity?: { __typename?: 'Identity', id: string, name: string, description?: string | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null } | null } | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null } | null, involvedUsers?: Array<{ __typename?: 'User', id: string, name: string, email: string }> | null }> } | null };
+export type ListStartupsByCompanyQuery = { __typename?: 'Query', Startups?: { __typename?: 'Startups', totalDocs: number, limit: number, totalPages: number, page: number, hasPrevPage: boolean, hasNextPage: boolean, prevPage?: number | null, nextPage?: number | null, docs: Array<{ __typename?: 'Startup', id: string, isSubscribed?: boolean | null, title?: string | null, description?: string | null, likeCount?: number | null, stage?: Startup_Stage | null, lookingFor?: Array<Startup_LookingFor> | null, alreadyHave?: Array<Startup_AlreadyHave> | null, fundsNeeded?: { __typename?: 'Startup_FundsNeeded', amount?: number | null, currency?: Startup_FundsNeeded_Currency | null } | null, company?: { __typename?: 'Company', id: string, name?: string | null, email?: any | null, cryptoAddresses?: { __typename?: 'Company_CryptoAddresses', chain?: Company_CryptoAddresses_Chain | null, address?: string | null } | null } | null, identity?: { __typename?: 'Identity', id: string, name: string, description?: string | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null, sizes?: { __typename?: 'Media_Sizes', thumbnail?: { __typename?: 'Media_Sizes_Thumbnail', url?: string | null } | null, square?: { __typename?: 'Media_Sizes_Square', url?: string | null } | null, medium?: { __typename?: 'Media_Sizes_Medium', url?: string | null } | null, large?: { __typename?: 'Media_Sizes_Large', url?: string | null } | null, xlarge?: { __typename?: 'Media_Sizes_Xlarge', url?: string | null } | null } | null } | null } | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null, sizes?: { __typename?: 'Media_Sizes', thumbnail?: { __typename?: 'Media_Sizes_Thumbnail', url?: string | null } | null, square?: { __typename?: 'Media_Sizes_Square', url?: string | null } | null, medium?: { __typename?: 'Media_Sizes_Medium', url?: string | null } | null, large?: { __typename?: 'Media_Sizes_Large', url?: string | null } | null, xlarge?: { __typename?: 'Media_Sizes_Xlarge', url?: string | null } | null } | null } | null, involvedUsers?: Array<{ __typename?: 'User', id: string, name: string, email: string }> | null }> } | null };
 
 export type ListStartupsByCreatorQueryVariables = Exact<{
   userId?: InputMaybe<Scalars['JSON']['input']>;
@@ -78684,7 +78758,7 @@ export type StartupByIdQueryVariables = Exact<{
 }>;
 
 
-export type StartupByIdQuery = { __typename?: 'Query', Startup?: { __typename?: 'Startup', id: string, isSubscribed?: boolean | null, serverURL?: string | null, title?: string | null, _status?: Startup__Status | null, description?: string | null, likeCount?: number | null, stage?: Startup_Stage | null, lookingFor?: Array<Startup_LookingFor> | null, alreadyHave?: Array<Startup_AlreadyHave> | null, createdAt?: any | null, updatedAt?: any | null, contractDeployments?: Array<{ __typename?: 'Startup_ContractDeployments', id?: string | null, chain?: Startup_ContractDeployments_Chain | null, network?: string | null, chainId?: string | null, deployedAt?: any | null, deploymentBlock?: number | null, tokenName?: string | null, tokenSymbol?: string | null, tokenDecimals?: number | null, initialSupply?: string | null, deployerWalletAddress?: string | null, poolManagerAddress?: string | null, positionManagerAddress?: string | null, permit2Address?: string | null, forwarderAddress?: string | null, timelockAddress?: string | null, timelockImplementationAddress?: string | null, exchangePoolAddress?: string | null, exchangePoolId?: string | null, tokenAddress?: string | null, swapRouterAddress?: string | null, rewardTokenAddress?: string | null, daoAddress?: string | null, tokenImplementationAddress?: string | null, swapRouterImplementationAddress?: string | null, rewardTokenImplementationAddress?: string | null, daoImplementationAddress?: string | null }> | null, fundsNeeded?: { __typename?: 'Startup_FundsNeeded', amount?: number | null, currency?: Startup_FundsNeeded_Currency | null } | null, company?: { __typename?: 'Company', id: string, serverURL?: string | null, name?: string | null, email?: any | null, cryptoAddresses?: { __typename?: 'Company_CryptoAddresses', chain?: Company_CryptoAddresses_Chain | null, address?: string | null } | null } | null, createdBy?: { __typename?: 'User', id: string } | null, identity?: { __typename?: 'Identity', id: string, serverURL?: string | null, name: string, description?: string | null, website?: string | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null } | null } | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null } | null, involvedUsers?: Array<{ __typename?: 'User', id: string, name: string, email: string }> | null } | null };
+export type StartupByIdQuery = { __typename?: 'Query', Startup?: { __typename?: 'Startup', id: string, isSubscribed?: boolean | null, serverURL?: string | null, title?: string | null, _status?: Startup__Status | null, description?: string | null, likeCount?: number | null, stage?: Startup_Stage | null, lookingFor?: Array<Startup_LookingFor> | null, alreadyHave?: Array<Startup_AlreadyHave> | null, createdAt?: any | null, updatedAt?: any | null, contractDeployments?: Array<{ __typename?: 'Startup_ContractDeployments', id?: string | null, chain?: Startup_ContractDeployments_Chain | null, network?: string | null, chainId?: string | null, deployedAt?: any | null, deploymentBlock?: number | null, tokenName?: string | null, tokenSymbol?: string | null, tokenDecimals?: number | null, initialSupply?: string | null, deployerWalletAddress?: string | null, poolManagerAddress?: string | null, positionManagerAddress?: string | null, permit2Address?: string | null, forwarderAddress?: string | null, timelockAddress?: string | null, timelockImplementationAddress?: string | null, exchangePoolAddress?: string | null, exchangePoolId?: string | null, tokenAddress?: string | null, swapRouterAddress?: string | null, rewardTokenAddress?: string | null, daoAddress?: string | null, tokenImplementationAddress?: string | null, swapRouterImplementationAddress?: string | null, rewardTokenImplementationAddress?: string | null, daoImplementationAddress?: string | null }> | null, fundsNeeded?: { __typename?: 'Startup_FundsNeeded', amount?: number | null, currency?: Startup_FundsNeeded_Currency | null } | null, company?: { __typename?: 'Company', id: string, serverURL?: string | null, name?: string | null, email?: any | null, cryptoAddresses?: { __typename?: 'Company_CryptoAddresses', chain?: Company_CryptoAddresses_Chain | null, address?: string | null } | null } | null, createdBy?: { __typename?: 'User', id: string } | null, identity?: { __typename?: 'Identity', id: string, serverURL?: string | null, name: string, description?: string | null, website?: string | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null, sizes?: { __typename?: 'Media_Sizes', thumbnail?: { __typename?: 'Media_Sizes_Thumbnail', url?: string | null } | null, square?: { __typename?: 'Media_Sizes_Square', url?: string | null } | null, medium?: { __typename?: 'Media_Sizes_Medium', url?: string | null } | null, large?: { __typename?: 'Media_Sizes_Large', url?: string | null } | null, xlarge?: { __typename?: 'Media_Sizes_Xlarge', url?: string | null } | null } | null } | null } | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null, sizes?: { __typename?: 'Media_Sizes', thumbnail?: { __typename?: 'Media_Sizes_Thumbnail', url?: string | null } | null, square?: { __typename?: 'Media_Sizes_Square', url?: string | null } | null, medium?: { __typename?: 'Media_Sizes_Medium', url?: string | null } | null, large?: { __typename?: 'Media_Sizes_Large', url?: string | null } | null, xlarge?: { __typename?: 'Media_Sizes_Xlarge', url?: string | null } | null } | null } | null, involvedUsers?: Array<{ __typename?: 'User', id: string, name: string, email: string }> | null } | null };
 
 export type ListStartupsByIdentityQueryVariables = Exact<{
   identityIds: Array<Scalars['JSON']['input']> | Scalars['JSON']['input'];
@@ -78694,7 +78768,7 @@ export type ListStartupsByIdentityQueryVariables = Exact<{
 }>;
 
 
-export type ListStartupsByIdentityQuery = { __typename?: 'Query', Startups?: { __typename?: 'Startups', totalDocs: number, hasNextPage: boolean, nextPage?: number | null, docs: Array<{ __typename?: 'Startup', id: string, isSubscribed?: boolean | null, serverURL?: string | null, title?: string | null, description?: string | null, hasLiked?: boolean | null, likeCount?: number | null, stage?: Startup_Stage | null, lookingFor?: Array<Startup_LookingFor> | null, company?: { __typename?: 'Company', id: string, serverURL?: string | null, name?: string | null, email?: any | null } | null, identity?: { __typename?: 'Identity', id: string, serverURL?: string | null, name: string, description?: string | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null } | null } | null, image?: { __typename?: 'Media', id: string, url?: string | null } | null }> } | null };
+export type ListStartupsByIdentityQuery = { __typename?: 'Query', Startups?: { __typename?: 'Startups', totalDocs: number, hasNextPage: boolean, nextPage?: number | null, docs: Array<{ __typename?: 'Startup', id: string, isSubscribed?: boolean | null, serverURL?: string | null, title?: string | null, description?: string | null, hasLiked?: boolean | null, likeCount?: number | null, stage?: Startup_Stage | null, lookingFor?: Array<Startup_LookingFor> | null, company?: { __typename?: 'Company', id: string, serverURL?: string | null, name?: string | null, email?: any | null } | null, identity?: { __typename?: 'Identity', id: string, serverURL?: string | null, name: string, description?: string | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null, sizes?: { __typename?: 'Media_Sizes', thumbnail?: { __typename?: 'Media_Sizes_Thumbnail', url?: string | null } | null, square?: { __typename?: 'Media_Sizes_Square', url?: string | null } | null, medium?: { __typename?: 'Media_Sizes_Medium', url?: string | null } | null, large?: { __typename?: 'Media_Sizes_Large', url?: string | null } | null, xlarge?: { __typename?: 'Media_Sizes_Xlarge', url?: string | null } | null } | null } | null } | null, image?: { __typename?: 'Media', id: string, url?: string | null, sizes?: { __typename?: 'Media_Sizes', thumbnail?: { __typename?: 'Media_Sizes_Thumbnail', url?: string | null } | null, square?: { __typename?: 'Media_Sizes_Square', url?: string | null } | null, medium?: { __typename?: 'Media_Sizes_Medium', url?: string | null } | null, large?: { __typename?: 'Media_Sizes_Large', url?: string | null } | null, xlarge?: { __typename?: 'Media_Sizes_Xlarge', url?: string | null } | null } | null } | null }> } | null };
 
 export type SaveVentureContractsMutationVariables = Exact<{
   id: Scalars['String']['input'];
@@ -78710,7 +78784,7 @@ export type CreateStartupMutationVariables = Exact<{
 }>;
 
 
-export type CreateStartupMutation = { __typename?: 'Mutation', createStartup?: { __typename?: 'Startup', id: string, title?: string | null, _status?: Startup__Status | null, image?: { __typename?: 'Media', id: string, url?: string | null } | null } | null };
+export type CreateStartupMutation = { __typename?: 'Mutation', createStartup?: { __typename?: 'Startup', id: string, title?: string | null, _status?: Startup__Status | null, image?: { __typename?: 'Media', id: string, url?: string | null, sizes?: { __typename?: 'Media_Sizes', thumbnail?: { __typename?: 'Media_Sizes_Thumbnail', url?: string | null } | null, square?: { __typename?: 'Media_Sizes_Square', url?: string | null } | null, medium?: { __typename?: 'Media_Sizes_Medium', url?: string | null } | null, large?: { __typename?: 'Media_Sizes_Large', url?: string | null } | null, xlarge?: { __typename?: 'Media_Sizes_Xlarge', url?: string | null } | null } | null } | null } | null };
 
 export type DeleteStartupMutationVariables = Exact<{
   id: Scalars['String']['input'];
@@ -78726,7 +78800,7 @@ export type ListStartupsQueryVariables = Exact<{
 }>;
 
 
-export type ListStartupsQuery = { __typename?: 'Query', Startups?: { __typename?: 'Startups', totalDocs: number, limit: number, totalPages: number, page: number, hasPrevPage: boolean, hasNextPage: boolean, prevPage?: number | null, nextPage?: number | null, docs: Array<{ __typename?: 'Startup', id: string, isSubscribed?: boolean | null, serverURL?: string | null, title?: string | null, description?: string | null, hasLiked?: boolean | null, likeCount?: number | null, stage?: Startup_Stage | null, lookingFor?: Array<Startup_LookingFor> | null, alreadyHave?: Array<Startup_AlreadyHave> | null, fundsNeeded?: { __typename?: 'Startup_FundsNeeded', amount?: number | null, currency?: Startup_FundsNeeded_Currency | null } | null, company?: { __typename?: 'Company', id: string, serverURL?: string | null, name?: string | null, email?: any | null, cryptoAddresses?: { __typename?: 'Company_CryptoAddresses', chain?: Company_CryptoAddresses_Chain | null, address?: string | null } | null } | null, identity?: { __typename?: 'Identity', id: string, serverURL?: string | null, name: string, description?: string | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null } | null } | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null } | null, involvedUsers?: Array<{ __typename?: 'User', id: string, name: string, email: string }> | null }> } | null };
+export type ListStartupsQuery = { __typename?: 'Query', Startups?: { __typename?: 'Startups', totalDocs: number, limit: number, totalPages: number, page: number, hasPrevPage: boolean, hasNextPage: boolean, prevPage?: number | null, nextPage?: number | null, docs: Array<{ __typename?: 'Startup', id: string, isSubscribed?: boolean | null, serverURL?: string | null, title?: string | null, description?: string | null, hasLiked?: boolean | null, likeCount?: number | null, stage?: Startup_Stage | null, lookingFor?: Array<Startup_LookingFor> | null, alreadyHave?: Array<Startup_AlreadyHave> | null, fundsNeeded?: { __typename?: 'Startup_FundsNeeded', amount?: number | null, currency?: Startup_FundsNeeded_Currency | null } | null, company?: { __typename?: 'Company', id: string, serverURL?: string | null, name?: string | null, email?: any | null, cryptoAddresses?: { __typename?: 'Company_CryptoAddresses', chain?: Company_CryptoAddresses_Chain | null, address?: string | null } | null } | null, identity?: { __typename?: 'Identity', id: string, serverURL?: string | null, name: string, description?: string | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null, sizes?: { __typename?: 'Media_Sizes', thumbnail?: { __typename?: 'Media_Sizes_Thumbnail', url?: string | null } | null, square?: { __typename?: 'Media_Sizes_Square', url?: string | null } | null, medium?: { __typename?: 'Media_Sizes_Medium', url?: string | null } | null, large?: { __typename?: 'Media_Sizes_Large', url?: string | null } | null, xlarge?: { __typename?: 'Media_Sizes_Xlarge', url?: string | null } | null } | null } | null } | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null, sizes?: { __typename?: 'Media_Sizes', thumbnail?: { __typename?: 'Media_Sizes_Thumbnail', url?: string | null } | null, square?: { __typename?: 'Media_Sizes_Square', url?: string | null } | null, medium?: { __typename?: 'Media_Sizes_Medium', url?: string | null } | null, large?: { __typename?: 'Media_Sizes_Large', url?: string | null } | null, xlarge?: { __typename?: 'Media_Sizes_Xlarge', url?: string | null } | null } | null } | null, involvedUsers?: Array<{ __typename?: 'User', id: string, name: string, email: string }> | null }> } | null };
 
 export type SearchStartupsQueryVariables = Exact<{
   searchTerm: Scalars['String']['input'];
@@ -78742,7 +78816,7 @@ export type SearchStartupsQuery = { __typename?: 'Query', Searches?: { __typenam
           | { __typename?: 'Job' }
           | { __typename?: 'Post' }
           | { __typename?: 'Product' }
-          | { __typename: 'Startup', id: string, isSubscribed?: boolean | null, serverURL?: string | null, title?: string | null, description?: string | null, likeCount?: number | null, stage?: Startup_Stage | null, lookingFor?: Array<Startup_LookingFor> | null, alreadyHave?: Array<Startup_AlreadyHave> | null, fundsNeeded?: { __typename?: 'Startup_FundsNeeded', amount?: number | null, currency?: Startup_FundsNeeded_Currency | null } | null, company?: { __typename?: 'Company', id: string, serverURL?: string | null, name?: string | null, cryptoAddresses?: { __typename?: 'Company_CryptoAddresses', chain?: Company_CryptoAddresses_Chain | null, address?: string | null } | null } | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null } | null, identity?: { __typename?: 'Identity', id: string, serverURL?: string | null, name: string, description?: string | null } | null }
+          | { __typename: 'Startup', id: string, isSubscribed?: boolean | null, serverURL?: string | null, title?: string | null, description?: string | null, likeCount?: number | null, stage?: Startup_Stage | null, lookingFor?: Array<Startup_LookingFor> | null, alreadyHave?: Array<Startup_AlreadyHave> | null, fundsNeeded?: { __typename?: 'Startup_FundsNeeded', amount?: number | null, currency?: Startup_FundsNeeded_Currency | null } | null, company?: { __typename?: 'Company', id: string, serverURL?: string | null, name?: string | null, cryptoAddresses?: { __typename?: 'Company_CryptoAddresses', chain?: Company_CryptoAddresses_Chain | null, address?: string | null } | null } | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null, sizes?: { __typename?: 'Media_Sizes', thumbnail?: { __typename?: 'Media_Sizes_Thumbnail', url?: string | null } | null, square?: { __typename?: 'Media_Sizes_Square', url?: string | null } | null, medium?: { __typename?: 'Media_Sizes_Medium', url?: string | null } | null, large?: { __typename?: 'Media_Sizes_Large', url?: string | null } | null, xlarge?: { __typename?: 'Media_Sizes_Xlarge', url?: string | null } | null } | null } | null, identity?: { __typename?: 'Identity', id: string, serverURL?: string | null, name: string, description?: string | null } | null }
          | null } | null }> } | null };
 
 export type UpdateStartupMutationVariables = Exact<{
@@ -78752,7 +78826,7 @@ export type UpdateStartupMutationVariables = Exact<{
 }>;
 
 
-export type UpdateStartupMutation = { __typename?: 'Mutation', updateStartup?: { __typename?: 'Startup', id: string, title?: string | null, _status?: Startup__Status | null, image?: { __typename?: 'Media', id: string, url?: string | null } | null } | null };
+export type UpdateStartupMutation = { __typename?: 'Mutation', updateStartup?: { __typename?: 'Startup', id: string, title?: string | null, _status?: Startup__Status | null, image?: { __typename?: 'Media', id: string, url?: string | null, sizes?: { __typename?: 'Media_Sizes', thumbnail?: { __typename?: 'Media_Sizes_Thumbnail', url?: string | null } | null, square?: { __typename?: 'Media_Sizes_Square', url?: string | null } | null, medium?: { __typename?: 'Media_Sizes_Medium', url?: string | null } | null, large?: { __typename?: 'Media_Sizes_Large', url?: string | null } | null, xlarge?: { __typename?: 'Media_Sizes_Xlarge', url?: string | null } | null } | null } | null } | null };
 
 export type SubscribeToCompanyUpdatesMutationVariables = Exact<{
   targetID: Scalars['String']['input'];
@@ -78801,7 +78875,7 @@ export type TribeCompaniesQueryVariables = Exact<{
 }>;
 
 
-export type TribeCompaniesQuery = { __typename?: 'Query', TribeCompanies: { __typename?: 'TribeRankedCompaniesPage', hasNextPage: boolean, limit: number, page: number, totalDocs: number, docs: Array<{ __typename?: 'TribeRankedCompanies', distance: number, score: number, doc: { __typename?: 'Company', id: string, isSubscribed?: boolean | null, serverURL?: string | null, name?: string | null, verification?: Company_Verification | null, isPrivate?: boolean | null, description?: string | null, hasLiked?: boolean | null, likeCount?: number | null, website?: string | null, phone?: string | null, email?: any | null, cryptoAddresses?: { __typename?: 'Company_CryptoAddresses', chain?: Company_CryptoAddresses_Chain | null, address?: string | null } | null, allowedIdentities?: Array<{ __typename?: 'Identity', id: string, serverURL?: string | null, name: string, description?: string | null }> | null, disallowedIdentities?: Array<{ __typename?: 'Identity', id: string, serverURL?: string | null, name: string, description?: string | null }> | null, identity?: { __typename?: 'Identity', id: string, serverURL?: string | null, name: string, description?: string | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null } | null } | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null } | null } }> } };
+export type TribeCompaniesQuery = { __typename?: 'Query', TribeCompanies: { __typename?: 'TribeRankedCompaniesPage', hasNextPage: boolean, limit: number, page: number, totalDocs: number, docs: Array<{ __typename?: 'TribeRankedCompanies', distance: number, score: number, doc: { __typename?: 'Company', id: string, isSubscribed?: boolean | null, serverURL?: string | null, name?: string | null, verification?: Company_Verification | null, isPrivate?: boolean | null, description?: string | null, hasLiked?: boolean | null, likeCount?: number | null, website?: string | null, phone?: string | null, email?: any | null, cryptoAddresses?: { __typename?: 'Company_CryptoAddresses', chain?: Company_CryptoAddresses_Chain | null, address?: string | null } | null, allowedIdentities?: Array<{ __typename?: 'Identity', id: string, serverURL?: string | null, name: string, description?: string | null }> | null, disallowedIdentities?: Array<{ __typename?: 'Identity', id: string, serverURL?: string | null, name: string, description?: string | null }> | null, identity?: { __typename?: 'Identity', id: string, serverURL?: string | null, name: string, description?: string | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null, sizes?: { __typename?: 'Media_Sizes', thumbnail?: { __typename?: 'Media_Sizes_Thumbnail', url?: string | null } | null, square?: { __typename?: 'Media_Sizes_Square', url?: string | null } | null, medium?: { __typename?: 'Media_Sizes_Medium', url?: string | null } | null, large?: { __typename?: 'Media_Sizes_Large', url?: string | null } | null, xlarge?: { __typename?: 'Media_Sizes_Xlarge', url?: string | null } | null } | null } | null } | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null, sizes?: { __typename?: 'Media_Sizes', thumbnail?: { __typename?: 'Media_Sizes_Thumbnail', url?: string | null } | null, square?: { __typename?: 'Media_Sizes_Square', url?: string | null } | null, medium?: { __typename?: 'Media_Sizes_Medium', url?: string | null } | null, large?: { __typename?: 'Media_Sizes_Large', url?: string | null } | null, xlarge?: { __typename?: 'Media_Sizes_Xlarge', url?: string | null } | null } | null } | null } }> } };
 
 export type TribeJobsQueryVariables = Exact<{
   tribes: Array<TribeDistanceInput> | TribeDistanceInput;
@@ -78810,14 +78884,14 @@ export type TribeJobsQueryVariables = Exact<{
 }>;
 
 
-export type TribeJobsQuery = { __typename?: 'Query', TribeJobs: { __typename?: 'TribeRankedJobsPage', hasNextPage: boolean, limit: number, page: number, totalDocs: number, docs: Array<{ __typename?: 'TribeRankedJobs', distance: number, score: number, doc: { __typename?: 'Job', id: string, isSubscribed?: boolean | null, serverURL?: string | null, title?: string | null, description?: string | null, hasLiked?: boolean | null, likeCount?: number | null, location?: string | null, employmentType?: Job_EmploymentType | null, positions?: number | null, postedAt?: any | null, isActive?: boolean | null, applyUrl?: string | null, bounty?: { __typename?: 'Job_Bounty', amount?: number | null, currency?: Job_Bounty_Currency | null } | null, allowedIdentities?: Array<{ __typename?: 'Identity', id: string, serverURL?: string | null, name: string, description?: string | null }> | null, disallowedIdentities?: Array<{ __typename?: 'Identity', id: string, serverURL?: string | null, name: string, description?: string | null }> | null, salaryRange?: { __typename?: 'Job_SalaryRange', min?: number | null, max?: number | null, currency?: Job_SalaryRange_Currency | null } | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null } | null, company?: { __typename?: 'Company', id: string, serverURL?: string | null, name?: string | null, description?: string | null, cryptoAddresses?: { __typename?: 'Company_CryptoAddresses', chain?: Company_CryptoAddresses_Chain | null, address?: string | null } | null, allowedIdentities?: Array<{ __typename?: 'Identity', id: string, serverURL?: string | null, name: string, description?: string | null }> | null, disallowedIdentities?: Array<{ __typename?: 'Identity', id: string, serverURL?: string | null, name: string, description?: string | null }> | null, identity?: { __typename?: 'Identity', id: string, serverURL?: string | null, name: string, description?: string | null } | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null } | null } | null } }> } };
+export type TribeJobsQuery = { __typename?: 'Query', TribeJobs: { __typename?: 'TribeRankedJobsPage', hasNextPage: boolean, limit: number, page: number, totalDocs: number, docs: Array<{ __typename?: 'TribeRankedJobs', distance: number, score: number, doc: { __typename?: 'Job', id: string, isSubscribed?: boolean | null, serverURL?: string | null, title?: string | null, description?: string | null, hasLiked?: boolean | null, likeCount?: number | null, location?: string | null, employmentType?: Job_EmploymentType | null, positions?: number | null, postedAt?: any | null, isActive?: boolean | null, applyUrl?: string | null, bounty?: { __typename?: 'Job_Bounty', amount?: number | null, currency?: Job_Bounty_Currency | null } | null, allowedIdentities?: Array<{ __typename?: 'Identity', id: string, serverURL?: string | null, name: string, description?: string | null }> | null, disallowedIdentities?: Array<{ __typename?: 'Identity', id: string, serverURL?: string | null, name: string, description?: string | null }> | null, salaryRange?: { __typename?: 'Job_SalaryRange', min?: number | null, max?: number | null, currency?: Job_SalaryRange_Currency | null } | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null, sizes?: { __typename?: 'Media_Sizes', thumbnail?: { __typename?: 'Media_Sizes_Thumbnail', url?: string | null } | null, square?: { __typename?: 'Media_Sizes_Square', url?: string | null } | null, medium?: { __typename?: 'Media_Sizes_Medium', url?: string | null } | null, large?: { __typename?: 'Media_Sizes_Large', url?: string | null } | null, xlarge?: { __typename?: 'Media_Sizes_Xlarge', url?: string | null } | null } | null } | null, company?: { __typename?: 'Company', id: string, serverURL?: string | null, name?: string | null, description?: string | null, cryptoAddresses?: { __typename?: 'Company_CryptoAddresses', chain?: Company_CryptoAddresses_Chain | null, address?: string | null } | null, allowedIdentities?: Array<{ __typename?: 'Identity', id: string, serverURL?: string | null, name: string, description?: string | null }> | null, disallowedIdentities?: Array<{ __typename?: 'Identity', id: string, serverURL?: string | null, name: string, description?: string | null }> | null, identity?: { __typename?: 'Identity', id: string, serverURL?: string | null, name: string, description?: string | null } | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null, sizes?: { __typename?: 'Media_Sizes', thumbnail?: { __typename?: 'Media_Sizes_Thumbnail', url?: string | null } | null, square?: { __typename?: 'Media_Sizes_Square', url?: string | null } | null, medium?: { __typename?: 'Media_Sizes_Medium', url?: string | null } | null, large?: { __typename?: 'Media_Sizes_Large', url?: string | null } | null, xlarge?: { __typename?: 'Media_Sizes_Xlarge', url?: string | null } | null } | null } | null } | null } }> } };
 
 export type TribeNetworkQueryVariables = Exact<{
   tribeId: Scalars['String']['input'];
 }>;
 
 
-export type TribeNetworkQuery = { __typename?: 'Query', TribeNetwork: Array<{ __typename?: 'TribeNetworkEntry', distance: number, tribe: { __typename?: 'Identity', id: string, isSubscribed?: boolean | null, serverURL?: string | null, slug?: string | null, hasLiked?: boolean | null, name: string, description?: string | null, website?: string | null, likeCount?: number | null, itemCount?: number | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null } | null } }> };
+export type TribeNetworkQuery = { __typename?: 'Query', TribeNetwork: Array<{ __typename?: 'TribeNetworkEntry', distance: number, tribe: { __typename?: 'Identity', id: string, isSubscribed?: boolean | null, serverURL?: string | null, slug?: string | null, hasLiked?: boolean | null, name: string, description?: string | null, website?: string | null, likeCount?: number | null, itemCount?: number | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null, sizes?: { __typename?: 'Media_Sizes', thumbnail?: { __typename?: 'Media_Sizes_Thumbnail', url?: string | null } | null, square?: { __typename?: 'Media_Sizes_Square', url?: string | null } | null, medium?: { __typename?: 'Media_Sizes_Medium', url?: string | null } | null, large?: { __typename?: 'Media_Sizes_Large', url?: string | null } | null, xlarge?: { __typename?: 'Media_Sizes_Xlarge', url?: string | null } | null } | null } | null } }> };
 
 export type TribePostsQueryVariables = Exact<{
   tribes: Array<TribeDistanceInput> | TribeDistanceInput;
@@ -78826,13 +78900,13 @@ export type TribePostsQueryVariables = Exact<{
 }>;
 
 
-export type TribePostsQuery = { __typename?: 'Query', TribePosts: { __typename?: 'TribeRankedPostsPage', hasNextPage: boolean, limit: number, page: number, totalDocs: number, docs: Array<{ __typename?: 'TribeRankedPosts', distance: number, score: number, doc: { __typename?: 'Post', id: string, serverURL?: string | null, title?: string | null, slug?: string | null, content?: string | null, repost?: string | null, publishedAt?: any | null, createdAt?: any | null, hasLiked?: boolean | null, likeCount?: number | null, hotScore?: number | null, heroImage?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null } | null, meta?: { __typename?: 'Post_Meta', description?: string | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null } | null } | null, company?: { __typename?: 'Company', id: string, serverURL?: string | null, name?: string | null, description?: string | null, cryptoAddresses?: { __typename?: 'Company_CryptoAddresses', chain?: Company_CryptoAddresses_Chain | null, address?: string | null } | null, identity?: { __typename?: 'Identity', id: string, serverURL?: string | null, name: string, description?: string | null } | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null } | null } | null, createdBy?: { __typename?: 'User', id: string, name: string } | null, relatedPosts?: Array<{ __typename?: 'Post_RelatedPosts_Relationship', relationTo?: Post_RelatedPosts_RelationTo | null, value?:
-            | { __typename: 'Company', id: string, name?: string | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null } | null }
-            | { __typename: 'Identity', id: string, identityName: string, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null } | null }
-            | { __typename: 'Job', id: string, title?: string | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null } | null, company?: { __typename?: 'Company', id: string, name?: string | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null } | null } | null }
-            | { __typename: 'Post', id: string, serverURL?: string | null, title?: string | null, slug?: string | null, repost?: string | null, heroImage?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null } | null, company?: { __typename?: 'Company', id: string, name?: string | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null } | null } | null }
-            | { __typename: 'Product', id: string, name?: string | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null } | null, company?: { __typename?: 'Company', id: string, name?: string | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null } | null } | null }
-            | { __typename: 'Startup', id: string, title?: string | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null } | null, company?: { __typename?: 'Company', id: string, name?: string | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null } | null } | null }
+export type TribePostsQuery = { __typename?: 'Query', TribePosts: { __typename?: 'TribeRankedPostsPage', hasNextPage: boolean, limit: number, page: number, totalDocs: number, docs: Array<{ __typename?: 'TribeRankedPosts', distance: number, score: number, doc: { __typename?: 'Post', id: string, serverURL?: string | null, title?: string | null, slug?: string | null, content?: string | null, repost?: string | null, publishedAt?: any | null, createdAt?: any | null, hasLiked?: boolean | null, likeCount?: number | null, hotScore?: number | null, heroImage?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null, sizes?: { __typename?: 'Media_Sizes', thumbnail?: { __typename?: 'Media_Sizes_Thumbnail', url?: string | null } | null, square?: { __typename?: 'Media_Sizes_Square', url?: string | null } | null, medium?: { __typename?: 'Media_Sizes_Medium', url?: string | null } | null, large?: { __typename?: 'Media_Sizes_Large', url?: string | null } | null, xlarge?: { __typename?: 'Media_Sizes_Xlarge', url?: string | null } | null } | null } | null, meta?: { __typename?: 'Post_Meta', description?: string | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null, sizes?: { __typename?: 'Media_Sizes', thumbnail?: { __typename?: 'Media_Sizes_Thumbnail', url?: string | null } | null, square?: { __typename?: 'Media_Sizes_Square', url?: string | null } | null, medium?: { __typename?: 'Media_Sizes_Medium', url?: string | null } | null, large?: { __typename?: 'Media_Sizes_Large', url?: string | null } | null, xlarge?: { __typename?: 'Media_Sizes_Xlarge', url?: string | null } | null } | null } | null } | null, company?: { __typename?: 'Company', id: string, serverURL?: string | null, name?: string | null, description?: string | null, cryptoAddresses?: { __typename?: 'Company_CryptoAddresses', chain?: Company_CryptoAddresses_Chain | null, address?: string | null } | null, identity?: { __typename?: 'Identity', id: string, serverURL?: string | null, name: string, description?: string | null } | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null, sizes?: { __typename?: 'Media_Sizes', thumbnail?: { __typename?: 'Media_Sizes_Thumbnail', url?: string | null } | null, square?: { __typename?: 'Media_Sizes_Square', url?: string | null } | null, medium?: { __typename?: 'Media_Sizes_Medium', url?: string | null } | null, large?: { __typename?: 'Media_Sizes_Large', url?: string | null } | null, xlarge?: { __typename?: 'Media_Sizes_Xlarge', url?: string | null } | null } | null } | null } | null, createdBy?: { __typename?: 'User', id: string, name: string } | null, relatedPosts?: Array<{ __typename?: 'Post_RelatedPosts_Relationship', relationTo?: Post_RelatedPosts_RelationTo | null, value?:
+            | { __typename: 'Company', id: string, name?: string | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null, sizes?: { __typename?: 'Media_Sizes', thumbnail?: { __typename?: 'Media_Sizes_Thumbnail', url?: string | null } | null, square?: { __typename?: 'Media_Sizes_Square', url?: string | null } | null, medium?: { __typename?: 'Media_Sizes_Medium', url?: string | null } | null, large?: { __typename?: 'Media_Sizes_Large', url?: string | null } | null, xlarge?: { __typename?: 'Media_Sizes_Xlarge', url?: string | null } | null } | null } | null }
+            | { __typename: 'Identity', id: string, identityName: string, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null, sizes?: { __typename?: 'Media_Sizes', thumbnail?: { __typename?: 'Media_Sizes_Thumbnail', url?: string | null } | null, square?: { __typename?: 'Media_Sizes_Square', url?: string | null } | null, medium?: { __typename?: 'Media_Sizes_Medium', url?: string | null } | null, large?: { __typename?: 'Media_Sizes_Large', url?: string | null } | null, xlarge?: { __typename?: 'Media_Sizes_Xlarge', url?: string | null } | null } | null } | null }
+            | { __typename: 'Job', id: string, title?: string | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null, sizes?: { __typename?: 'Media_Sizes', thumbnail?: { __typename?: 'Media_Sizes_Thumbnail', url?: string | null } | null, square?: { __typename?: 'Media_Sizes_Square', url?: string | null } | null, medium?: { __typename?: 'Media_Sizes_Medium', url?: string | null } | null, large?: { __typename?: 'Media_Sizes_Large', url?: string | null } | null, xlarge?: { __typename?: 'Media_Sizes_Xlarge', url?: string | null } | null } | null } | null, company?: { __typename?: 'Company', id: string, name?: string | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null, sizes?: { __typename?: 'Media_Sizes', thumbnail?: { __typename?: 'Media_Sizes_Thumbnail', url?: string | null } | null, square?: { __typename?: 'Media_Sizes_Square', url?: string | null } | null, medium?: { __typename?: 'Media_Sizes_Medium', url?: string | null } | null, large?: { __typename?: 'Media_Sizes_Large', url?: string | null } | null, xlarge?: { __typename?: 'Media_Sizes_Xlarge', url?: string | null } | null } | null } | null } | null }
+            | { __typename: 'Post', id: string, serverURL?: string | null, title?: string | null, slug?: string | null, repost?: string | null, heroImage?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null, sizes?: { __typename?: 'Media_Sizes', thumbnail?: { __typename?: 'Media_Sizes_Thumbnail', url?: string | null } | null, square?: { __typename?: 'Media_Sizes_Square', url?: string | null } | null, medium?: { __typename?: 'Media_Sizes_Medium', url?: string | null } | null, large?: { __typename?: 'Media_Sizes_Large', url?: string | null } | null, xlarge?: { __typename?: 'Media_Sizes_Xlarge', url?: string | null } | null } | null } | null, company?: { __typename?: 'Company', id: string, name?: string | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null, sizes?: { __typename?: 'Media_Sizes', thumbnail?: { __typename?: 'Media_Sizes_Thumbnail', url?: string | null } | null, square?: { __typename?: 'Media_Sizes_Square', url?: string | null } | null, medium?: { __typename?: 'Media_Sizes_Medium', url?: string | null } | null, large?: { __typename?: 'Media_Sizes_Large', url?: string | null } | null, xlarge?: { __typename?: 'Media_Sizes_Xlarge', url?: string | null } | null } | null } | null } | null }
+            | { __typename: 'Product', id: string, name?: string | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null, sizes?: { __typename?: 'Media_Sizes', thumbnail?: { __typename?: 'Media_Sizes_Thumbnail', url?: string | null } | null, square?: { __typename?: 'Media_Sizes_Square', url?: string | null } | null, medium?: { __typename?: 'Media_Sizes_Medium', url?: string | null } | null, large?: { __typename?: 'Media_Sizes_Large', url?: string | null } | null, xlarge?: { __typename?: 'Media_Sizes_Xlarge', url?: string | null } | null } | null } | null, company?: { __typename?: 'Company', id: string, name?: string | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null, sizes?: { __typename?: 'Media_Sizes', thumbnail?: { __typename?: 'Media_Sizes_Thumbnail', url?: string | null } | null, square?: { __typename?: 'Media_Sizes_Square', url?: string | null } | null, medium?: { __typename?: 'Media_Sizes_Medium', url?: string | null } | null, large?: { __typename?: 'Media_Sizes_Large', url?: string | null } | null, xlarge?: { __typename?: 'Media_Sizes_Xlarge', url?: string | null } | null } | null } | null } | null }
+            | { __typename: 'Startup', id: string, title?: string | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null, sizes?: { __typename?: 'Media_Sizes', thumbnail?: { __typename?: 'Media_Sizes_Thumbnail', url?: string | null } | null, square?: { __typename?: 'Media_Sizes_Square', url?: string | null } | null, medium?: { __typename?: 'Media_Sizes_Medium', url?: string | null } | null, large?: { __typename?: 'Media_Sizes_Large', url?: string | null } | null, xlarge?: { __typename?: 'Media_Sizes_Xlarge', url?: string | null } | null } | null } | null, company?: { __typename?: 'Company', id: string, name?: string | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null, sizes?: { __typename?: 'Media_Sizes', thumbnail?: { __typename?: 'Media_Sizes_Thumbnail', url?: string | null } | null, square?: { __typename?: 'Media_Sizes_Square', url?: string | null } | null, medium?: { __typename?: 'Media_Sizes_Medium', url?: string | null } | null, large?: { __typename?: 'Media_Sizes_Large', url?: string | null } | null, xlarge?: { __typename?: 'Media_Sizes_Xlarge', url?: string | null } | null } | null } | null } | null }
            | null }> | null, categories?: Array<{ __typename?: 'Category', id: string, title: string, slug: string }> | null } }> } };
 
 export type TribeProductsQueryVariables = Exact<{
@@ -78842,7 +78916,7 @@ export type TribeProductsQueryVariables = Exact<{
 }>;
 
 
-export type TribeProductsQuery = { __typename?: 'Query', TribeProducts: { __typename?: 'TribeRankedProductsPage', hasNextPage: boolean, limit: number, page: number, totalDocs: number, docs: Array<{ __typename?: 'TribeRankedProducts', distance: number, score: number, doc: { __typename?: 'Product', id: string, isSubscribed?: boolean | null, serverURL?: string | null, name?: string | null, inventory?: number | null, description?: string | null, hasLiked?: boolean | null, likeCount?: number | null, url?: string | null, orderable?: boolean | null, priceInUSDEnabled?: boolean | null, priceInUSD?: number | null, priceInETH?: string | null, priceInSOL?: string | null, priceInTRX?: string | null, cryptoAddresses?: { __typename?: 'Product_CryptoAddresses', chain?: Product_CryptoAddresses_Chain | null, address?: string | null } | null, properties?: Array<{ __typename?: 'Product_Properties', id?: string | null, key?: string | null, value?: string | null }> | null, parameters?: Array<{ __typename?: 'Product_Parameters', id?: string | null, name?: string | null, values?: Array<{ __typename?: 'Product_Parameters_Values', id?: string | null, key?: string | null, name?: string | null, default?: boolean | null }> | null }> | null, relatedProducts?: Array<{ __typename?: 'Product', id: string, name?: string | null, serverURL?: string | null }> | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null } | null, company?: { __typename?: 'Company', id: string, serverURL?: string | null, name?: string | null, description?: string | null, cryptoAddresses?: { __typename?: 'Company_CryptoAddresses', chain?: Company_CryptoAddresses_Chain | null, address?: string | null } | null, identity?: { __typename?: 'Identity', id: string, serverURL?: string | null, name: string, description?: string | null } | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null } | null } | null } }> } };
+export type TribeProductsQuery = { __typename?: 'Query', TribeProducts: { __typename?: 'TribeRankedProductsPage', hasNextPage: boolean, limit: number, page: number, totalDocs: number, docs: Array<{ __typename?: 'TribeRankedProducts', distance: number, score: number, doc: { __typename?: 'Product', id: string, isSubscribed?: boolean | null, serverURL?: string | null, name?: string | null, inventory?: number | null, description?: string | null, hasLiked?: boolean | null, likeCount?: number | null, url?: string | null, orderable?: boolean | null, priceInUSDEnabled?: boolean | null, priceInUSD?: number | null, priceInETH?: string | null, priceInSOL?: string | null, priceInTRX?: string | null, cryptoAddresses?: { __typename?: 'Product_CryptoAddresses', chain?: Product_CryptoAddresses_Chain | null, address?: string | null } | null, properties?: Array<{ __typename?: 'Product_Properties', id?: string | null, key?: string | null, value?: string | null }> | null, parameters?: Array<{ __typename?: 'Product_Parameters', id?: string | null, name?: string | null, values?: Array<{ __typename?: 'Product_Parameters_Values', id?: string | null, key?: string | null, name?: string | null, default?: boolean | null }> | null }> | null, relatedProducts?: Array<{ __typename?: 'Product', id: string, name?: string | null, serverURL?: string | null }> | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null, sizes?: { __typename?: 'Media_Sizes', thumbnail?: { __typename?: 'Media_Sizes_Thumbnail', url?: string | null } | null, square?: { __typename?: 'Media_Sizes_Square', url?: string | null } | null, medium?: { __typename?: 'Media_Sizes_Medium', url?: string | null } | null, large?: { __typename?: 'Media_Sizes_Large', url?: string | null } | null, xlarge?: { __typename?: 'Media_Sizes_Xlarge', url?: string | null } | null } | null } | null, company?: { __typename?: 'Company', id: string, serverURL?: string | null, name?: string | null, description?: string | null, cryptoAddresses?: { __typename?: 'Company_CryptoAddresses', chain?: Company_CryptoAddresses_Chain | null, address?: string | null } | null, identity?: { __typename?: 'Identity', id: string, serverURL?: string | null, name: string, description?: string | null } | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null, sizes?: { __typename?: 'Media_Sizes', thumbnail?: { __typename?: 'Media_Sizes_Thumbnail', url?: string | null } | null, square?: { __typename?: 'Media_Sizes_Square', url?: string | null } | null, medium?: { __typename?: 'Media_Sizes_Medium', url?: string | null } | null, large?: { __typename?: 'Media_Sizes_Large', url?: string | null } | null, xlarge?: { __typename?: 'Media_Sizes_Xlarge', url?: string | null } | null } | null } | null } | null } }> } };
 
 export type TribeStartupsQueryVariables = Exact<{
   tribes: Array<TribeDistanceInput> | TribeDistanceInput;
@@ -78851,7 +78925,7 @@ export type TribeStartupsQueryVariables = Exact<{
 }>;
 
 
-export type TribeStartupsQuery = { __typename?: 'Query', TribeStartups: { __typename?: 'TribeRankedStartupsPage', hasNextPage: boolean, limit: number, page: number, totalDocs: number, docs: Array<{ __typename?: 'TribeRankedStartups', distance: number, score: number, doc: { __typename?: 'Startup', id: string, isSubscribed?: boolean | null, serverURL?: string | null, title?: string | null, description?: string | null, hasLiked?: boolean | null, likeCount?: number | null, stage?: Startup_Stage | null, lookingFor?: Array<Startup_LookingFor> | null, alreadyHave?: Array<Startup_AlreadyHave> | null, fundsNeeded?: { __typename?: 'Startup_FundsNeeded', amount?: number | null, currency?: Startup_FundsNeeded_Currency | null } | null, company?: { __typename?: 'Company', id: string, serverURL?: string | null, name?: string | null, email?: any | null, cryptoAddresses?: { __typename?: 'Company_CryptoAddresses', chain?: Company_CryptoAddresses_Chain | null, address?: string | null } | null } | null, identity?: { __typename?: 'Identity', id: string, serverURL?: string | null, name: string, description?: string | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null } | null } | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null } | null, involvedUsers?: Array<{ __typename?: 'User', id: string, name: string, email: string }> | null } }> } };
+export type TribeStartupsQuery = { __typename?: 'Query', TribeStartups: { __typename?: 'TribeRankedStartupsPage', hasNextPage: boolean, limit: number, page: number, totalDocs: number, docs: Array<{ __typename?: 'TribeRankedStartups', distance: number, score: number, doc: { __typename?: 'Startup', id: string, isSubscribed?: boolean | null, serverURL?: string | null, title?: string | null, description?: string | null, hasLiked?: boolean | null, likeCount?: number | null, stage?: Startup_Stage | null, lookingFor?: Array<Startup_LookingFor> | null, alreadyHave?: Array<Startup_AlreadyHave> | null, fundsNeeded?: { __typename?: 'Startup_FundsNeeded', amount?: number | null, currency?: Startup_FundsNeeded_Currency | null } | null, company?: { __typename?: 'Company', id: string, serverURL?: string | null, name?: string | null, email?: any | null, cryptoAddresses?: { __typename?: 'Company_CryptoAddresses', chain?: Company_CryptoAddresses_Chain | null, address?: string | null } | null } | null, identity?: { __typename?: 'Identity', id: string, serverURL?: string | null, name: string, description?: string | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null, sizes?: { __typename?: 'Media_Sizes', thumbnail?: { __typename?: 'Media_Sizes_Thumbnail', url?: string | null } | null, square?: { __typename?: 'Media_Sizes_Square', url?: string | null } | null, medium?: { __typename?: 'Media_Sizes_Medium', url?: string | null } | null, large?: { __typename?: 'Media_Sizes_Large', url?: string | null } | null, xlarge?: { __typename?: 'Media_Sizes_Xlarge', url?: string | null } | null } | null } | null } | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null, sizes?: { __typename?: 'Media_Sizes', thumbnail?: { __typename?: 'Media_Sizes_Thumbnail', url?: string | null } | null, square?: { __typename?: 'Media_Sizes_Square', url?: string | null } | null, medium?: { __typename?: 'Media_Sizes_Medium', url?: string | null } | null, large?: { __typename?: 'Media_Sizes_Large', url?: string | null } | null, xlarge?: { __typename?: 'Media_Sizes_Xlarge', url?: string | null } | null } | null } | null, involvedUsers?: Array<{ __typename?: 'User', id: string, name: string, email: string }> | null } }> } };
 
 export type UnsubscribeFromCompanyUpdatesMutationVariables = Exact<{
   subscriptionID: Scalars['String']['input'];
@@ -78895,7 +78969,7 @@ export type UpdateCommentContentMutationVariables = Exact<{
 }>;
 
 
-export type UpdateCommentContentMutation = { __typename?: 'Mutation', updateComment?: { __typename?: 'Comment', id: string, content: string, updatedAt?: any | null, replyCount?: number | null, company?: { __typename?: 'Company', id: string, serverURL?: string | null, name?: string | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null } | null } | null } | null };
+export type UpdateCommentContentMutation = { __typename?: 'Mutation', updateComment?: { __typename?: 'Comment', id: string, content: string, updatedAt?: any | null, replyCount?: number | null, company?: { __typename?: 'Company', id: string, serverURL?: string | null, name?: string | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null, sizes?: { __typename?: 'Media_Sizes', thumbnail?: { __typename?: 'Media_Sizes_Thumbnail', url?: string | null } | null, square?: { __typename?: 'Media_Sizes_Square', url?: string | null } | null, medium?: { __typename?: 'Media_Sizes_Medium', url?: string | null } | null, large?: { __typename?: 'Media_Sizes_Large', url?: string | null } | null, xlarge?: { __typename?: 'Media_Sizes_Xlarge', url?: string | null } | null } | null } | null } | null } | null };
 
 export type MeUserQueryVariables = Exact<{ [key: string]: never; }>;
 
@@ -78971,7 +79045,27 @@ export type LikeVentureMutationVariables = Exact<{
 export type LikeVentureMutation = { __typename?: 'Mutation', setLikeState: { __typename?: 'LikeStateMutationResult', collection: LikeableCollectionMutation, hasLiked: boolean, id: string, likeCount: number } };
 
 
-
+export const MediaSizesFragmentDoc = `
+    fragment MediaSizes on Media {
+  sizes {
+    thumbnail {
+      url
+    }
+    square {
+      url
+    }
+    medium {
+      url
+    }
+    large {
+      url
+    }
+    xlarge {
+      url
+    }
+  }
+}
+    `;
 export const CartBySecretDocument = `
     query CartBySecret($secret: String!) {
   Carts(draft: false, limit: 1, where: {secret: {equals: $secret}}) {
@@ -79027,6 +79121,7 @@ export const CartBySecretDocument = `
           image {
             id
             url
+            ...MediaSizes
             alt
             filename
             width
@@ -79081,7 +79176,7 @@ export const CartBySecretDocument = `
     totalDocs
   }
 }
-    `;
+    ${MediaSizesFragmentDoc}`;
 
 export const useCartBySecretQuery = <
       TData = CartBySecretQuery,
@@ -79455,6 +79550,7 @@ export const CommentDetailDocument = `
       image {
         id
         url
+        ...MediaSizes
         alt
         filename
         width
@@ -79477,7 +79573,7 @@ export const CommentDetailDocument = `
     }
   }
 }
-    `;
+    ${MediaSizesFragmentDoc}`;
 
 export const useCommentDetailQuery = <
       TData = CommentDetailQuery,
@@ -79518,6 +79614,7 @@ export const CommentByIdDocument = `
       image {
         id
         url
+        ...MediaSizes
         alt
         filename
         width
@@ -79540,7 +79637,7 @@ export const CommentByIdDocument = `
     }
   }
 }
-    `;
+    ${MediaSizesFragmentDoc}`;
 
 export const useCommentByIdQuery = <
       TData = CommentByIdQuery,
@@ -79642,6 +79739,7 @@ export const ListCommentRepliesDocument = `
         image {
           id
           url
+          ...MediaSizes
           alt
           filename
           width
@@ -79666,7 +79764,7 @@ export const ListCommentRepliesDocument = `
     nextPage
   }
 }
-    `;
+    ${MediaSizesFragmentDoc}`;
 
 export const useListCommentRepliesQuery = <
       TData = ListCommentRepliesQuery,
@@ -79713,6 +79811,7 @@ export const ListCompaniesByCreatorDocument = `
       image {
         id
         url
+        ...MediaSizes
         alt
         filename
         width
@@ -79724,7 +79823,7 @@ export const ListCompaniesByCreatorDocument = `
     totalDocs
   }
 }
-    `;
+    ${MediaSizesFragmentDoc}`;
 
 export const useListCompaniesByCreatorQuery = <
       TData = ListCompaniesByCreatorQuery,
@@ -79793,6 +79892,7 @@ export const CompanyByIdDocument = `
       image {
         id
         url
+        ...MediaSizes
         alt
         filename
         width
@@ -79803,6 +79903,7 @@ export const CompanyByIdDocument = `
     image {
       id
       url
+      ...MediaSizes
       alt
       filename
       width
@@ -79812,6 +79913,7 @@ export const CompanyByIdDocument = `
     gallery {
       id
       url
+      ...MediaSizes
       thumbnailURL
       alt
       filename
@@ -79821,7 +79923,7 @@ export const CompanyByIdDocument = `
     }
   }
 }
-    `;
+    ${MediaSizesFragmentDoc}`;
 
 export const useCompanyByIdQuery = <
       TData = CompanyByIdQuery,
@@ -79890,6 +79992,7 @@ export const ListCompaniesByIdentityDocument = `
         image {
           id
           url
+          ...MediaSizes
           alt
           filename
           width
@@ -79900,6 +80003,7 @@ export const ListCompaniesByIdentityDocument = `
       image {
         id
         url
+        ...MediaSizes
         alt
         filename
         width
@@ -79917,7 +80021,7 @@ export const ListCompaniesByIdentityDocument = `
     nextPage
   }
 }
-    `;
+    ${MediaSizesFragmentDoc}`;
 
 export const useListCompaniesByIdentityQuery = <
       TData = ListCompaniesByIdentityQuery,
@@ -79992,6 +80096,7 @@ export const SearchCompaniesByIdentityDocument = `
               image {
                 id
                 url
+                ...MediaSizes
                 alt
                 filename
                 width
@@ -80002,6 +80107,7 @@ export const SearchCompaniesByIdentityDocument = `
             image {
               id
               url
+              ...MediaSizes
               alt
               filename
               width
@@ -80022,7 +80128,7 @@ export const SearchCompaniesByIdentityDocument = `
     nextPage
   }
 }
-    `;
+    ${MediaSizesFragmentDoc}`;
 
 export const useSearchCompaniesByIdentityQuery = <
       TData = SearchCompaniesByIdentityQuery,
@@ -80090,6 +80196,7 @@ export const ListCompaniesBySecondaryIdentityDocument = `
         image {
           id
           url
+          ...MediaSizes
           alt
           filename
           width
@@ -80100,6 +80207,7 @@ export const ListCompaniesBySecondaryIdentityDocument = `
       image {
         id
         url
+        ...MediaSizes
         alt
         filename
         width
@@ -80117,7 +80225,7 @@ export const ListCompaniesBySecondaryIdentityDocument = `
     nextPage
   }
 }
-    `;
+    ${MediaSizesFragmentDoc}`;
 
 export const useListCompaniesBySecondaryIdentityQuery = <
       TData = ListCompaniesBySecondaryIdentityQuery,
@@ -80185,6 +80293,7 @@ export const SearchCompaniesBySecondaryIdentityDocument = `
         image {
           id
           url
+          ...MediaSizes
           alt
           filename
           width
@@ -80195,6 +80304,7 @@ export const SearchCompaniesBySecondaryIdentityDocument = `
       image {
         id
         url
+        ...MediaSizes
         alt
         filename
         width
@@ -80212,7 +80322,7 @@ export const SearchCompaniesBySecondaryIdentityDocument = `
     nextPage
   }
 }
-    `;
+    ${MediaSizesFragmentDoc}`;
 
 export const useSearchCompaniesBySecondaryIdentityQuery = <
       TData = SearchCompaniesBySecondaryIdentityQuery,
@@ -80252,14 +80362,16 @@ export const CreateCompanyDocument = `
     image {
       id
       url
+      ...MediaSizes
     }
     gallery {
       id
       url
+      ...MediaSizes
     }
   }
 }
-    `;
+    ${MediaSizesFragmentDoc}`;
 
 export const useCreateCompanyMutation = <
       TError = unknown,
@@ -80401,6 +80513,7 @@ export const ListCompaniesDocument = `
         image {
           id
           url
+          ...MediaSizes
           alt
           filename
           width
@@ -80411,6 +80524,7 @@ export const ListCompaniesDocument = `
       image {
         id
         url
+        ...MediaSizes
         alt
         filename
         width
@@ -80428,7 +80542,7 @@ export const ListCompaniesDocument = `
     nextPage
   }
 }
-    `;
+    ${MediaSizesFragmentDoc}`;
 
 export const useListCompaniesQuery = <
       TData = ListCompaniesQuery,
@@ -80499,6 +80613,7 @@ export const SearchCompaniesDocument = `
             image {
               id
               url
+              ...MediaSizes
               alt
               filename
               width
@@ -80525,7 +80640,7 @@ export const SearchCompaniesDocument = `
     nextPage
   }
 }
-    `;
+    ${MediaSizesFragmentDoc}`;
 
 export const useSearchCompaniesQuery = <
       TData = SearchCompaniesQuery,
@@ -80565,14 +80680,16 @@ export const UpdateCompanyDocument = `
     image {
       id
       url
+      ...MediaSizes
     }
     gallery {
       id
       url
+      ...MediaSizes
     }
   }
 }
-    `;
+    ${MediaSizesFragmentDoc}`;
 
 export const useUpdateCompanyMutation = <
       TError = unknown,
@@ -80685,6 +80802,7 @@ export const CreateCommentDocument = `
       image {
         id
         url
+        ...MediaSizes
         alt
         filename
         width
@@ -80701,7 +80819,7 @@ export const CreateCommentDocument = `
     replyCount
   }
 }
-    `;
+    ${MediaSizesFragmentDoc}`;
 
 export const useCreateCommentMutation = <
       TError = unknown,
@@ -80733,6 +80851,7 @@ export const CreateReplyToCommentDocument = `
       image {
         id
         url
+        ...MediaSizes
         alt
         filename
         width
@@ -80752,7 +80871,7 @@ export const CreateReplyToCommentDocument = `
     replyCount
   }
 }
-    `;
+    ${MediaSizesFragmentDoc}`;
 
 export const useCreateReplyToCommentMutation = <
       TError = unknown,
@@ -80805,6 +80924,7 @@ export const EntityImageUrlsDocument = `
     docs {
       image {
         url
+        ...MediaSizes
       }
     }
   }
@@ -80817,6 +80937,7 @@ export const EntityImageUrlsDocument = `
     docs {
       image {
         url
+        ...MediaSizes
       }
     }
   }
@@ -80829,6 +80950,7 @@ export const EntityImageUrlsDocument = `
     docs {
       image {
         url
+        ...MediaSizes
       }
     }
   }
@@ -80836,11 +80958,12 @@ export const EntityImageUrlsDocument = `
     docs {
       image {
         url
+        ...MediaSizes
       }
     }
   }
 }
-    `;
+    ${MediaSizesFragmentDoc}`;
 
 export const useEntityImageUrlsQuery = <
       TData = EntityImageUrlsQuery,
@@ -80877,6 +81000,7 @@ export const IdentityByIdDocument = `
     image {
       id
       url
+      ...MediaSizes
       alt
       filename
       width
@@ -80885,7 +81009,7 @@ export const IdentityByIdDocument = `
     }
   }
 }
-    `;
+    ${MediaSizesFragmentDoc}`;
 
 export const useIdentityByIdQuery = <
       TData = IdentityByIdQuery,
@@ -81013,6 +81137,7 @@ export const ListIdentitiesDocument = `
       image {
         id
         url
+        ...MediaSizes
         alt
         filename
         width
@@ -81030,7 +81155,7 @@ export const ListIdentitiesDocument = `
     nextPage
   }
 }
-    `;
+    ${MediaSizesFragmentDoc}`;
 
 export const useListIdentitiesQuery = <
       TData = ListIdentitiesQuery,
@@ -81081,6 +81206,7 @@ export const SearchIdentitiesDocument = `
             image {
               id
               url
+              ...MediaSizes
               alt
               filename
               width
@@ -81101,7 +81227,7 @@ export const SearchIdentitiesDocument = `
     nextPage
   }
 }
-    `;
+    ${MediaSizesFragmentDoc}`;
 
 export const useSearchIdentitiesQuery = <
       TData = SearchIdentitiesQuery,
@@ -81228,6 +81354,7 @@ export const ListJobsByCompanyDocument = `
       image {
         id
         url
+        ...MediaSizes
         alt
         filename
         width
@@ -81245,7 +81372,7 @@ export const ListJobsByCompanyDocument = `
     nextPage
   }
 }
-    `;
+    ${MediaSizesFragmentDoc}`;
 
 export const useListJobsByCompanyQuery = <
       TData = ListJobsByCompanyQuery,
@@ -81340,6 +81467,7 @@ export const SearchJobsByCompanyDocument = `
             image {
               id
               url
+              ...MediaSizes
               alt
               filename
               width
@@ -81360,7 +81488,7 @@ export const SearchJobsByCompanyDocument = `
     nextPage
   }
 }
-    `;
+    ${MediaSizesFragmentDoc}`;
 
 export const useSearchJobsByCompanyQuery = <
       TData = SearchJobsByCompanyQuery,
@@ -81496,6 +81624,7 @@ export const JobByIdDocument = `
       image {
         id
         url
+        ...MediaSizes
         alt
         filename
         width
@@ -81506,6 +81635,7 @@ export const JobByIdDocument = `
     image {
       id
       url
+      ...MediaSizes
       alt
       filename
       width
@@ -81514,7 +81644,7 @@ export const JobByIdDocument = `
     }
   }
 }
-    `;
+    ${MediaSizesFragmentDoc}`;
 
 export const useJobByIdQuery = <
       TData = JobByIdQuery,
@@ -81582,6 +81712,7 @@ export const ListJobsBySecondaryIdentityDocument = `
       image {
         id
         url
+        ...MediaSizes
         alt
         filename
         width
@@ -81618,6 +81749,7 @@ export const ListJobsBySecondaryIdentityDocument = `
         image {
           id
           url
+          ...MediaSizes
           alt
           filename
           width
@@ -81636,7 +81768,7 @@ export const ListJobsBySecondaryIdentityDocument = `
     nextPage
   }
 }
-    `;
+    ${MediaSizesFragmentDoc}`;
 
 export const useListJobsBySecondaryIdentityQuery = <
       TData = ListJobsBySecondaryIdentityQuery,
@@ -81704,6 +81836,7 @@ export const SearchJobsBySecondaryIdentityDocument = `
       image {
         id
         url
+        ...MediaSizes
         alt
         filename
         width
@@ -81740,6 +81873,7 @@ export const SearchJobsBySecondaryIdentityDocument = `
         image {
           id
           url
+          ...MediaSizes
           alt
           filename
           width
@@ -81758,7 +81892,7 @@ export const SearchJobsBySecondaryIdentityDocument = `
     nextPage
   }
 }
-    `;
+    ${MediaSizesFragmentDoc}`;
 
 export const useSearchJobsBySecondaryIdentityQuery = <
       TData = SearchJobsBySecondaryIdentityQuery,
@@ -81793,10 +81927,11 @@ export const CreateJobDocument = `
     image {
       id
       url
+      ...MediaSizes
     }
   }
 }
-    `;
+    ${MediaSizesFragmentDoc}`;
 
 export const useCreateJobMutation = <
       TError = unknown,
@@ -81939,6 +82074,7 @@ export const ListJobsDocument = `
       image {
         id
         url
+        ...MediaSizes
         alt
         filename
         width
@@ -81975,6 +82111,7 @@ export const ListJobsDocument = `
         image {
           id
           url
+          ...MediaSizes
           alt
           filename
           width
@@ -81993,7 +82130,7 @@ export const ListJobsDocument = `
     nextPage
   }
 }
-    `;
+    ${MediaSizesFragmentDoc}`;
 
 export const useListJobsQuery = <
       TData = ListJobsQuery,
@@ -82060,6 +82197,7 @@ export const SearchJobsDocument = `
             image {
               id
               url
+              ...MediaSizes
               alt
               filename
               width
@@ -82096,6 +82234,7 @@ export const SearchJobsDocument = `
               image {
                 id
                 url
+                ...MediaSizes
                 alt
                 filename
                 width
@@ -82117,7 +82256,7 @@ export const SearchJobsDocument = `
     nextPage
   }
 }
-    `;
+    ${MediaSizesFragmentDoc}`;
 
 export const useSearchJobsQuery = <
       TData = SearchJobsQuery,
@@ -82152,10 +82291,11 @@ export const UpdateJobDocument = `
     image {
       id
       url
+      ...MediaSizes
     }
   }
 }
-    `;
+    ${MediaSizesFragmentDoc}`;
 
 export const useUpdateJobMutation = <
       TError = unknown,
@@ -82198,6 +82338,7 @@ export const ListCommentsByTargetDocument = `
         image {
           id
           url
+          ...MediaSizes
           alt
           filename
           width
@@ -82221,7 +82362,7 @@ export const ListCommentsByTargetDocument = `
     nextPage
   }
 }
-    `;
+    ${MediaSizesFragmentDoc}`;
 
 export const useListCommentsByTargetQuery = <
       TData = ListCommentsByTargetQuery,
@@ -82311,6 +82452,7 @@ export const ListJobsByIdentityDocument = `
         image {
           id
           url
+          ...MediaSizes
           alt
           filename
           width
@@ -82328,6 +82470,7 @@ export const ListJobsByIdentityDocument = `
       image {
         id
         url
+        ...MediaSizes
         alt
         filename
         width
@@ -82342,7 +82485,7 @@ export const ListJobsByIdentityDocument = `
     nextPage
   }
 }
-    `;
+    ${MediaSizesFragmentDoc}`;
 
 export const useListJobsByIdentityQuery = <
       TData = ListJobsByIdentityQuery,
@@ -82427,11 +82570,13 @@ export const ListProductsByIdentityDocument = `
         image {
           id
           url
+          ...MediaSizes
         }
       }
       image {
         id
         url
+        ...MediaSizes
       }
       _status
       createdAt
@@ -82441,7 +82586,7 @@ export const ListProductsByIdentityDocument = `
     nextPage
   }
 }
-    `;
+    ${MediaSizesFragmentDoc}`;
 
 export const useListProductsByIdentityQuery = <
       TData = ListProductsByIdentityQuery,
@@ -82489,6 +82634,7 @@ export const ListRepliesToCommentDocument = `
         image {
           id
           url
+          ...MediaSizes
           alt
           filename
           width
@@ -82512,7 +82658,7 @@ export const ListRepliesToCommentDocument = `
     nextPage
   }
 }
-    `;
+    ${MediaSizesFragmentDoc}`;
 
 export const useListRepliesToCommentQuery = <
       TData = ListRepliesToCommentQuery,
@@ -82849,6 +82995,7 @@ export const ListPostsByCompanyDocument = `
       heroImage {
         id
         url
+        ...MediaSizes
         alt
         filename
         width
@@ -82860,6 +83007,7 @@ export const ListPostsByCompanyDocument = `
         image {
           id
           url
+          ...MediaSizes
           alt
           filename
           width
@@ -82885,6 +83033,7 @@ export const ListPostsByCompanyDocument = `
         image {
           id
           url
+          ...MediaSizes
           alt
           filename
           width
@@ -82909,6 +83058,7 @@ export const ListPostsByCompanyDocument = `
             heroImage {
               id
               url
+              ...MediaSizes
               alt
               filename
               width
@@ -82921,6 +83071,7 @@ export const ListPostsByCompanyDocument = `
               image {
                 id
                 url
+                ...MediaSizes
                 alt
                 filename
                 width
@@ -82936,6 +83087,7 @@ export const ListPostsByCompanyDocument = `
             image {
               id
               url
+              ...MediaSizes
               alt
               filename
               width
@@ -82950,6 +83102,7 @@ export const ListPostsByCompanyDocument = `
             image {
               id
               url
+              ...MediaSizes
               alt
               filename
               width
@@ -82964,6 +83117,7 @@ export const ListPostsByCompanyDocument = `
             image {
               id
               url
+              ...MediaSizes
               alt
               filename
               width
@@ -82976,6 +83130,7 @@ export const ListPostsByCompanyDocument = `
               image {
                 id
                 url
+                ...MediaSizes
                 alt
                 filename
                 width
@@ -82991,6 +83146,7 @@ export const ListPostsByCompanyDocument = `
             image {
               id
               url
+              ...MediaSizes
               alt
               filename
               width
@@ -83003,6 +83159,7 @@ export const ListPostsByCompanyDocument = `
               image {
                 id
                 url
+                ...MediaSizes
                 alt
                 filename
                 width
@@ -83018,6 +83175,7 @@ export const ListPostsByCompanyDocument = `
             image {
               id
               url
+              ...MediaSizes
               alt
               filename
               width
@@ -83030,6 +83188,7 @@ export const ListPostsByCompanyDocument = `
               image {
                 id
                 url
+                ...MediaSizes
                 alt
                 filename
                 width
@@ -83058,7 +83217,7 @@ export const ListPostsByCompanyDocument = `
     nextPage
   }
 }
-    `;
+    ${MediaSizesFragmentDoc}`;
 
 export const useListPostsByCompanyQuery = <
       TData = ListPostsByCompanyQuery,
@@ -83092,6 +83251,7 @@ export const PostByIdDocument = `
     heroImage {
       id
       url
+      ...MediaSizes
       alt
       filename
       width
@@ -83105,6 +83265,7 @@ export const PostByIdDocument = `
       image {
         id
         url
+        ...MediaSizes
         alt
         filename
         width
@@ -83130,6 +83291,7 @@ export const PostByIdDocument = `
       image {
         id
         url
+        ...MediaSizes
         alt
         filename
         width
@@ -83154,6 +83316,7 @@ export const PostByIdDocument = `
           heroImage {
             id
             url
+            ...MediaSizes
             alt
             filename
             width
@@ -83166,6 +83329,7 @@ export const PostByIdDocument = `
             image {
               id
               url
+              ...MediaSizes
               alt
               filename
               width
@@ -83181,6 +83345,7 @@ export const PostByIdDocument = `
           image {
             id
             url
+            ...MediaSizes
             alt
             filename
             width
@@ -83195,6 +83360,7 @@ export const PostByIdDocument = `
           image {
             id
             url
+            ...MediaSizes
             alt
             filename
             width
@@ -83209,6 +83375,7 @@ export const PostByIdDocument = `
           image {
             id
             url
+            ...MediaSizes
             alt
             filename
             width
@@ -83221,6 +83388,7 @@ export const PostByIdDocument = `
             image {
               id
               url
+              ...MediaSizes
               alt
               filename
               width
@@ -83236,6 +83404,7 @@ export const PostByIdDocument = `
           image {
             id
             url
+            ...MediaSizes
             alt
             filename
             width
@@ -83248,6 +83417,7 @@ export const PostByIdDocument = `
             image {
               id
               url
+              ...MediaSizes
               alt
               filename
               width
@@ -83263,6 +83433,7 @@ export const PostByIdDocument = `
           image {
             id
             url
+            ...MediaSizes
             alt
             filename
             width
@@ -83275,6 +83446,7 @@ export const PostByIdDocument = `
             image {
               id
               url
+              ...MediaSizes
               alt
               filename
               width
@@ -83293,7 +83465,7 @@ export const PostByIdDocument = `
     _status
   }
 }
-    `;
+    ${MediaSizesFragmentDoc}`;
 
 export const usePostByIdQuery = <
       TData = PostByIdQuery,
@@ -83330,6 +83502,7 @@ export const CreatePostCommentDocument = `
       image {
         id
         url
+        ...MediaSizes
         alt
         filename
         width
@@ -83346,7 +83519,7 @@ export const CreatePostCommentDocument = `
     replyCount
   }
 }
-    `;
+    ${MediaSizesFragmentDoc}`;
 
 export const useCreatePostCommentMutation = <
       TError = unknown,
@@ -83412,6 +83585,7 @@ export const ListPostCommentsDocument = `
         image {
           id
           url
+          ...MediaSizes
           alt
           filename
           width
@@ -83435,7 +83609,7 @@ export const ListPostCommentsDocument = `
     nextPage
   }
 }
-    `;
+    ${MediaSizesFragmentDoc}`;
 
 export const useListPostCommentsQuery = <
       TData = ListPostCommentsQuery,
@@ -83482,6 +83656,7 @@ export const ListPostCommentRepliesDocument = `
         image {
           id
           url
+          ...MediaSizes
           alt
           filename
           width
@@ -83506,7 +83681,7 @@ export const ListPostCommentRepliesDocument = `
     nextPage
   }
 }
-    `;
+    ${MediaSizesFragmentDoc}`;
 
 export const useListPostCommentRepliesQuery = <
       TData = ListPostCommentRepliesQuery,
@@ -83543,6 +83718,7 @@ export const CreatePostReplyCommentDocument = `
       image {
         id
         url
+        ...MediaSizes
         alt
         filename
         width
@@ -83562,7 +83738,7 @@ export const CreatePostReplyCommentDocument = `
     replyCount
   }
 }
-    `;
+    ${MediaSizesFragmentDoc}`;
 
 export const useCreatePostReplyCommentMutation = <
       TError = unknown,
@@ -83618,6 +83794,7 @@ export const CreatePostDocument = `
     heroImage {
       id
       url
+      ...MediaSizes
       alt
       filename
       width
@@ -83631,6 +83808,7 @@ export const CreatePostDocument = `
       image {
         id
         url
+        ...MediaSizes
         alt
         filename
         width
@@ -83656,6 +83834,7 @@ export const CreatePostDocument = `
       image {
         id
         url
+        ...MediaSizes
         alt
         filename
         width
@@ -83675,7 +83854,7 @@ export const CreatePostDocument = `
     _status
   }
 }
-    `;
+    ${MediaSizesFragmentDoc}`;
 
 export const useCreatePostMutation = <
       TError = unknown,
@@ -83760,6 +83939,7 @@ export const ListHotPostsDocument = `
       heroImage {
         id
         url
+        ...MediaSizes
         alt
         filename
         width
@@ -83771,6 +83951,7 @@ export const ListHotPostsDocument = `
         image {
           id
           url
+          ...MediaSizes
           alt
           filename
           width
@@ -83796,6 +83977,7 @@ export const ListHotPostsDocument = `
         image {
           id
           url
+          ...MediaSizes
           alt
           filename
           width
@@ -83820,6 +84002,7 @@ export const ListHotPostsDocument = `
             heroImage {
               id
               url
+              ...MediaSizes
               alt
               filename
               width
@@ -83832,6 +84015,7 @@ export const ListHotPostsDocument = `
               image {
                 id
                 url
+                ...MediaSizes
                 alt
                 filename
                 width
@@ -83847,6 +84031,7 @@ export const ListHotPostsDocument = `
             image {
               id
               url
+              ...MediaSizes
               alt
               filename
               width
@@ -83861,6 +84046,7 @@ export const ListHotPostsDocument = `
             image {
               id
               url
+              ...MediaSizes
               alt
               filename
               width
@@ -83875,6 +84061,7 @@ export const ListHotPostsDocument = `
             image {
               id
               url
+              ...MediaSizes
               alt
               filename
               width
@@ -83887,6 +84074,7 @@ export const ListHotPostsDocument = `
               image {
                 id
                 url
+                ...MediaSizes
                 alt
                 filename
                 width
@@ -83902,6 +84090,7 @@ export const ListHotPostsDocument = `
             image {
               id
               url
+              ...MediaSizes
               alt
               filename
               width
@@ -83914,6 +84103,7 @@ export const ListHotPostsDocument = `
               image {
                 id
                 url
+                ...MediaSizes
                 alt
                 filename
                 width
@@ -83929,6 +84119,7 @@ export const ListHotPostsDocument = `
             image {
               id
               url
+              ...MediaSizes
               alt
               filename
               width
@@ -83941,6 +84132,7 @@ export const ListHotPostsDocument = `
               image {
                 id
                 url
+                ...MediaSizes
                 alt
                 filename
                 width
@@ -83970,7 +84162,7 @@ export const ListHotPostsDocument = `
     nextPage
   }
 }
-    `;
+    ${MediaSizesFragmentDoc}`;
 
 export const useListHotPostsQuery = <
       TData = ListHotPostsQuery,
@@ -84035,6 +84227,7 @@ export const ListPostsDocument = `
       heroImage {
         id
         url
+        ...MediaSizes
         alt
         filename
         width
@@ -84046,6 +84239,7 @@ export const ListPostsDocument = `
         image {
           id
           url
+          ...MediaSizes
           alt
           filename
           width
@@ -84071,6 +84265,7 @@ export const ListPostsDocument = `
         image {
           id
           url
+          ...MediaSizes
           alt
           filename
           width
@@ -84095,6 +84290,7 @@ export const ListPostsDocument = `
             heroImage {
               id
               url
+              ...MediaSizes
               alt
               filename
               width
@@ -84107,6 +84303,7 @@ export const ListPostsDocument = `
               image {
                 id
                 url
+                ...MediaSizes
                 alt
                 filename
                 width
@@ -84122,6 +84319,7 @@ export const ListPostsDocument = `
             image {
               id
               url
+              ...MediaSizes
               alt
               filename
               width
@@ -84136,6 +84334,7 @@ export const ListPostsDocument = `
             image {
               id
               url
+              ...MediaSizes
               alt
               filename
               width
@@ -84150,6 +84349,7 @@ export const ListPostsDocument = `
             image {
               id
               url
+              ...MediaSizes
               alt
               filename
               width
@@ -84162,6 +84362,7 @@ export const ListPostsDocument = `
               image {
                 id
                 url
+                ...MediaSizes
                 alt
                 filename
                 width
@@ -84177,6 +84378,7 @@ export const ListPostsDocument = `
             image {
               id
               url
+              ...MediaSizes
               alt
               filename
               width
@@ -84189,6 +84391,7 @@ export const ListPostsDocument = `
               image {
                 id
                 url
+                ...MediaSizes
                 alt
                 filename
                 width
@@ -84204,6 +84407,7 @@ export const ListPostsDocument = `
             image {
               id
               url
+              ...MediaSizes
               alt
               filename
               width
@@ -84216,6 +84420,7 @@ export const ListPostsDocument = `
               image {
                 id
                 url
+                ...MediaSizes
                 alt
                 filename
                 width
@@ -84244,7 +84449,7 @@ export const ListPostsDocument = `
     nextPage
   }
 }
-    `;
+    ${MediaSizesFragmentDoc}`;
 
 export const useListPostsQuery = <
       TData = ListPostsQuery,
@@ -84292,6 +84497,7 @@ export const SearchPostsDocument = `
             heroImage {
               id
               url
+              ...MediaSizes
               alt
               filename
               width
@@ -84303,6 +84509,7 @@ export const SearchPostsDocument = `
               image {
                 id
                 url
+                ...MediaSizes
                 alt
                 filename
                 width
@@ -84328,6 +84535,7 @@ export const SearchPostsDocument = `
               image {
                 id
                 url
+                ...MediaSizes
                 alt
                 filename
                 width
@@ -84352,6 +84560,7 @@ export const SearchPostsDocument = `
                   heroImage {
                     id
                     url
+                    ...MediaSizes
                     alt
                     filename
                     width
@@ -84364,6 +84573,7 @@ export const SearchPostsDocument = `
                     image {
                       id
                       url
+                      ...MediaSizes
                       alt
                       filename
                       width
@@ -84379,6 +84589,7 @@ export const SearchPostsDocument = `
                   image {
                     id
                     url
+                    ...MediaSizes
                     alt
                     filename
                     width
@@ -84393,6 +84604,7 @@ export const SearchPostsDocument = `
                   image {
                     id
                     url
+                    ...MediaSizes
                     alt
                     filename
                     width
@@ -84407,6 +84619,7 @@ export const SearchPostsDocument = `
                   image {
                     id
                     url
+                    ...MediaSizes
                     alt
                     filename
                     width
@@ -84419,6 +84632,7 @@ export const SearchPostsDocument = `
                     image {
                       id
                       url
+                      ...MediaSizes
                       alt
                       filename
                       width
@@ -84434,6 +84648,7 @@ export const SearchPostsDocument = `
                   image {
                     id
                     url
+                    ...MediaSizes
                     alt
                     filename
                     width
@@ -84446,6 +84661,7 @@ export const SearchPostsDocument = `
                     image {
                       id
                       url
+                      ...MediaSizes
                       alt
                       filename
                       width
@@ -84461,6 +84677,7 @@ export const SearchPostsDocument = `
                   image {
                     id
                     url
+                    ...MediaSizes
                     alt
                     filename
                     width
@@ -84473,6 +84690,7 @@ export const SearchPostsDocument = `
                     image {
                       id
                       url
+                      ...MediaSizes
                       alt
                       filename
                       width
@@ -84504,7 +84722,7 @@ export const SearchPostsDocument = `
     nextPage
   }
 }
-    `;
+    ${MediaSizesFragmentDoc}`;
 
 export const useSearchPostsQuery = <
       TData = SearchPostsQuery,
@@ -84538,6 +84756,7 @@ export const UpdatePostDocument = `
     heroImage {
       id
       url
+      ...MediaSizes
       alt
       filename
       width
@@ -84551,6 +84770,7 @@ export const UpdatePostDocument = `
       image {
         id
         url
+        ...MediaSizes
         alt
         filename
         width
@@ -84576,6 +84796,7 @@ export const UpdatePostDocument = `
       image {
         id
         url
+        ...MediaSizes
         alt
         filename
         width
@@ -84595,7 +84816,7 @@ export const UpdatePostDocument = `
     _status
   }
 }
-    `;
+    ${MediaSizesFragmentDoc}`;
 
 export const useUpdatePostMutation = <
       TError = unknown,
@@ -84664,6 +84885,7 @@ export const ListProductsByCompanyDocument = `
       image {
         id
         url
+        ...MediaSizes
         alt
         filename
         width
@@ -84697,7 +84919,7 @@ export const ListProductsByCompanyDocument = `
     nextPage
   }
 }
-    `;
+    ${MediaSizesFragmentDoc}`;
 
 export const useListProductsByCompanyQuery = <
       TData = ListProductsByCompanyQuery,
@@ -84773,6 +84995,7 @@ export const SearchProductsByCompanyDocument = `
             image {
               id
               url
+              ...MediaSizes
               alt
               filename
               width
@@ -84809,7 +85032,7 @@ export const SearchProductsByCompanyDocument = `
     nextPage
   }
 }
-    `;
+    ${MediaSizesFragmentDoc}`;
 
 export const useSearchProductsByCompanyQuery = <
       TData = SearchProductsByCompanyQuery,
@@ -84983,6 +85206,7 @@ export const ProductByIdDocument = `
       image {
         id
         url
+        ...MediaSizes
         alt
         filename
         width
@@ -85007,6 +85231,7 @@ export const ProductByIdDocument = `
         image {
           id
           url
+          ...MediaSizes
           alt
           filename
           width
@@ -85050,6 +85275,7 @@ export const ProductByIdDocument = `
       image {
         id
         url
+        ...MediaSizes
         filename
         mimeType
         width
@@ -85059,6 +85285,7 @@ export const ProductByIdDocument = `
     image {
       id
       url
+      ...MediaSizes
       filename
       width
       height
@@ -85067,6 +85294,7 @@ export const ProductByIdDocument = `
     gallery {
       id
       url
+      ...MediaSizes
       thumbnailURL
       alt
       filename
@@ -85076,7 +85304,7 @@ export const ProductByIdDocument = `
     }
   }
 }
-    `;
+    ${MediaSizesFragmentDoc}`;
 
 export const useProductByIdQuery = <
       TData = ProductByIdQuery,
@@ -85132,14 +85360,16 @@ export const CreateProductDocument = `
     image {
       id
       url
+      ...MediaSizes
     }
     gallery {
       id
       url
+      ...MediaSizes
     }
   }
 }
-    `;
+    ${MediaSizesFragmentDoc}`;
 
 export const useCreateProductMutation = <
       TError = unknown,
@@ -85287,6 +85517,7 @@ export const ListProductsDocument = `
       image {
         id
         url
+        ...MediaSizes
         alt
         filename
         width
@@ -85311,6 +85542,7 @@ export const ListProductsDocument = `
         image {
           id
           url
+          ...MediaSizes
           alt
           filename
           width
@@ -85329,7 +85561,7 @@ export const ListProductsDocument = `
     nextPage
   }
 }
-    `;
+    ${MediaSizesFragmentDoc}`;
 
 export const useListProductsQuery = <
       TData = ListProductsQuery,
@@ -85405,6 +85637,7 @@ export const SearchProductsDocument = `
             image {
               id
               url
+              ...MediaSizes
               alt
               filename
               width
@@ -85429,6 +85662,7 @@ export const SearchProductsDocument = `
               image {
                 id
                 url
+                ...MediaSizes
                 alt
                 filename
                 width
@@ -85450,7 +85684,7 @@ export const SearchProductsDocument = `
     nextPage
   }
 }
-    `;
+    ${MediaSizesFragmentDoc}`;
 
 export const useSearchProductsQuery = <
       TData = SearchProductsQuery,
@@ -85506,14 +85740,16 @@ export const UpdateProductDocument = `
     image {
       id
       url
+      ...MediaSizes
     }
     gallery {
       id
       url
+      ...MediaSizes
     }
   }
 }
-    `;
+    ${MediaSizesFragmentDoc}`;
 
 export const useUpdateProductMutation = <
       TError = unknown,
@@ -85976,6 +86212,7 @@ export const ListStartupsByCompanyDocument = `
         image {
           id
           url
+          ...MediaSizes
           alt
           filename
           width
@@ -85986,6 +86223,7 @@ export const ListStartupsByCompanyDocument = `
       image {
         id
         url
+        ...MediaSizes
         alt
         filename
         width
@@ -86008,7 +86246,7 @@ export const ListStartupsByCompanyDocument = `
     nextPage
   }
 }
-    `;
+    ${MediaSizesFragmentDoc}`;
 
 export const useListStartupsByCompanyQuery = <
       TData = ListStartupsByCompanyQuery,
@@ -86141,6 +86379,7 @@ export const StartupByIdDocument = `
       image {
         id
         url
+        ...MediaSizes
         alt
         filename
         width
@@ -86151,6 +86390,7 @@ export const StartupByIdDocument = `
     image {
       id
       url
+      ...MediaSizes
       alt
       filename
       width
@@ -86166,7 +86406,7 @@ export const StartupByIdDocument = `
     updatedAt
   }
 }
-    `;
+    ${MediaSizesFragmentDoc}`;
 
 export const useStartupByIdQuery = <
       TData = StartupByIdQuery,
@@ -86222,6 +86462,7 @@ export const ListStartupsByIdentityDocument = `
         image {
           id
           url
+          ...MediaSizes
           alt
           filename
           width
@@ -86232,6 +86473,7 @@ export const ListStartupsByIdentityDocument = `
       image {
         id
         url
+        ...MediaSizes
       }
     }
     totalDocs
@@ -86239,7 +86481,7 @@ export const ListStartupsByIdentityDocument = `
     nextPage
   }
 }
-    `;
+    ${MediaSizesFragmentDoc}`;
 
 export const useListStartupsByIdentityQuery = <
       TData = ListStartupsByIdentityQuery,
@@ -86300,10 +86542,11 @@ export const CreateStartupDocument = `
     image {
       id
       url
+      ...MediaSizes
     }
   }
 }
-    `;
+    ${MediaSizesFragmentDoc}`;
 
 export const useCreateStartupMutation = <
       TError = unknown,
@@ -86387,6 +86630,7 @@ export const ListStartupsDocument = `
         image {
           id
           url
+          ...MediaSizes
           alt
           filename
           width
@@ -86397,6 +86641,7 @@ export const ListStartupsDocument = `
       image {
         id
         url
+        ...MediaSizes
         alt
         filename
         width
@@ -86419,7 +86664,7 @@ export const ListStartupsDocument = `
     nextPage
   }
 }
-    `;
+    ${MediaSizesFragmentDoc}`;
 
 export const useListStartupsQuery = <
       TData = ListStartupsQuery,
@@ -86485,6 +86730,7 @@ export const SearchStartupsDocument = `
             image {
               id
               url
+              ...MediaSizes
               alt
               filename
               width
@@ -86511,7 +86757,7 @@ export const SearchStartupsDocument = `
     nextPage
   }
 }
-    `;
+    ${MediaSizesFragmentDoc}`;
 
 export const useSearchStartupsQuery = <
       TData = SearchStartupsQuery,
@@ -86543,10 +86789,11 @@ export const UpdateStartupDocument = `
     image {
       id
       url
+      ...MediaSizes
     }
   }
 }
-    `;
+    ${MediaSizesFragmentDoc}`;
 
 export const useUpdateStartupMutation = <
       TError = unknown,
@@ -86783,6 +87030,7 @@ export const TribeCompaniesDocument = `
           image {
             id
             url
+            ...MediaSizes
             alt
             filename
             width
@@ -86793,6 +87041,7 @@ export const TribeCompaniesDocument = `
         image {
           id
           url
+          ...MediaSizes
           alt
           filename
           width
@@ -86807,7 +87056,7 @@ export const TribeCompaniesDocument = `
     totalDocs
   }
 }
-    `;
+    ${MediaSizesFragmentDoc}`;
 
 export const useTribeCompaniesQuery = <
       TData = TribeCompaniesQuery,
@@ -86874,6 +87123,7 @@ export const TribeJobsDocument = `
         image {
           id
           url
+          ...MediaSizes
           alt
           filename
           width
@@ -86910,6 +87160,7 @@ export const TribeJobsDocument = `
           image {
             id
             url
+            ...MediaSizes
             alt
             filename
             width
@@ -86925,7 +87176,7 @@ export const TribeJobsDocument = `
     totalDocs
   }
 }
-    `;
+    ${MediaSizesFragmentDoc}`;
 
 export const useTribeJobsQuery = <
       TData = TribeJobsQuery,
@@ -86966,6 +87217,7 @@ export const TribeNetworkDocument = `
       image {
         id
         url
+        ...MediaSizes
         alt
         filename
         width
@@ -86975,7 +87227,7 @@ export const TribeNetworkDocument = `
     }
   }
 }
-    `;
+    ${MediaSizesFragmentDoc}`;
 
 export const useTribeNetworkQuery = <
       TData = TribeNetworkQuery,
@@ -87016,6 +87268,7 @@ export const TribePostsDocument = `
         heroImage {
           id
           url
+          ...MediaSizes
           alt
           filename
           width
@@ -87027,6 +87280,7 @@ export const TribePostsDocument = `
           image {
             id
             url
+            ...MediaSizes
             alt
             filename
             width
@@ -87052,6 +87306,7 @@ export const TribePostsDocument = `
           image {
             id
             url
+            ...MediaSizes
             alt
             filename
             width
@@ -87076,6 +87331,7 @@ export const TribePostsDocument = `
               heroImage {
                 id
                 url
+                ...MediaSizes
                 alt
                 filename
                 width
@@ -87088,6 +87344,7 @@ export const TribePostsDocument = `
                 image {
                   id
                   url
+                  ...MediaSizes
                   alt
                   filename
                   width
@@ -87103,6 +87360,7 @@ export const TribePostsDocument = `
               image {
                 id
                 url
+                ...MediaSizes
                 alt
                 filename
                 width
@@ -87117,6 +87375,7 @@ export const TribePostsDocument = `
               image {
                 id
                 url
+                ...MediaSizes
                 alt
                 filename
                 width
@@ -87131,6 +87390,7 @@ export const TribePostsDocument = `
               image {
                 id
                 url
+                ...MediaSizes
                 alt
                 filename
                 width
@@ -87143,6 +87403,7 @@ export const TribePostsDocument = `
                 image {
                   id
                   url
+                  ...MediaSizes
                   alt
                   filename
                   width
@@ -87158,6 +87419,7 @@ export const TribePostsDocument = `
               image {
                 id
                 url
+                ...MediaSizes
                 alt
                 filename
                 width
@@ -87170,6 +87432,7 @@ export const TribePostsDocument = `
                 image {
                   id
                   url
+                  ...MediaSizes
                   alt
                   filename
                   width
@@ -87185,6 +87448,7 @@ export const TribePostsDocument = `
               image {
                 id
                 url
+                ...MediaSizes
                 alt
                 filename
                 width
@@ -87197,6 +87461,7 @@ export const TribePostsDocument = `
                 image {
                   id
                   url
+                  ...MediaSizes
                   alt
                   filename
                   width
@@ -87223,7 +87488,7 @@ export const TribePostsDocument = `
     totalDocs
   }
 }
-    `;
+    ${MediaSizesFragmentDoc}`;
 
 export const useTribePostsQuery = <
       TData = TribePostsQuery,
@@ -87295,6 +87560,7 @@ export const TribeProductsDocument = `
         image {
           id
           url
+          ...MediaSizes
           alt
           filename
           width
@@ -87319,6 +87585,7 @@ export const TribeProductsDocument = `
           image {
             id
             url
+            ...MediaSizes
             alt
             filename
             width
@@ -87334,7 +87601,7 @@ export const TribeProductsDocument = `
     totalDocs
   }
 }
-    `;
+    ${MediaSizesFragmentDoc}`;
 
 export const useTribeProductsQuery = <
       TData = TribeProductsQuery,
@@ -87396,6 +87663,7 @@ export const TribeStartupsDocument = `
           image {
             id
             url
+            ...MediaSizes
             alt
             filename
             width
@@ -87406,6 +87674,7 @@ export const TribeStartupsDocument = `
         image {
           id
           url
+          ...MediaSizes
           alt
           filename
           width
@@ -87425,7 +87694,7 @@ export const TribeStartupsDocument = `
     totalDocs
   }
 }
-    `;
+    ${MediaSizesFragmentDoc}`;
 
 export const useTribeStartupsQuery = <
       TData = TribeStartupsQuery,
@@ -87582,6 +87851,7 @@ export const UpdateCommentContentDocument = `
       image {
         id
         url
+        ...MediaSizes
         alt
         filename
         width
@@ -87591,7 +87861,7 @@ export const UpdateCommentContentDocument = `
     }
   }
 }
-    `;
+    ${MediaSizesFragmentDoc}`;
 
 export const useUpdateCommentContentMutation = <
       TError = unknown,

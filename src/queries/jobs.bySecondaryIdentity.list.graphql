@@ -53,6 +53,7 @@ query ListJobsBySecondaryIdentity(
             image {
                 id
                 url
+                ...MediaSizes
                 alt
                 filename
                 width
@@ -89,6 +90,7 @@ query ListJobsBySecondaryIdentity(
                 image {
                     id
                     url
+                    ...MediaSizes
                     alt
                     filename
                     width

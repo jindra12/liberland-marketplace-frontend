@@ -12,6 +12,7 @@ query ListPosts($page: Int = 1, $limit: Int = 20, $sort: String = "-contentRankS
       heroImage {
         id
         url
+        ...MediaSizes
         alt
         filename
         width
@@ -23,6 +24,7 @@ query ListPosts($page: Int = 1, $limit: Int = 20, $sort: String = "-contentRankS
         image {
           id
           url
+          ...MediaSizes
           alt
           filename
           width
@@ -48,6 +50,7 @@ query ListPosts($page: Int = 1, $limit: Int = 20, $sort: String = "-contentRankS
         image {
           id
           url
+          ...MediaSizes
           alt
           filename
           width
@@ -72,6 +75,7 @@ query ListPosts($page: Int = 1, $limit: Int = 20, $sort: String = "-contentRankS
             heroImage {
               id
               url
+              ...MediaSizes
               alt
               filename
               width
@@ -84,6 +88,7 @@ query ListPosts($page: Int = 1, $limit: Int = 20, $sort: String = "-contentRankS
               image {
                 id
                 url
+                ...MediaSizes
                 alt
                 filename
                 width
@@ -99,6 +104,7 @@ query ListPosts($page: Int = 1, $limit: Int = 20, $sort: String = "-contentRankS
             image {
               id
               url
+              ...MediaSizes
               alt
               filename
               width
@@ -113,6 +119,7 @@ query ListPosts($page: Int = 1, $limit: Int = 20, $sort: String = "-contentRankS
             image {
               id
               url
+              ...MediaSizes
               alt
               filename
               width
@@ -127,6 +134,7 @@ query ListPosts($page: Int = 1, $limit: Int = 20, $sort: String = "-contentRankS
             image {
               id
               url
+              ...MediaSizes
               alt
               filename
               width
@@ -139,6 +147,7 @@ query ListPosts($page: Int = 1, $limit: Int = 20, $sort: String = "-contentRankS
               image {
                 id
                 url
+                ...MediaSizes
                 alt
                 filename
                 width
@@ -154,6 +163,7 @@ query ListPosts($page: Int = 1, $limit: Int = 20, $sort: String = "-contentRankS
             image {
               id
               url
+              ...MediaSizes
               alt
               filename
               width
@@ -166,6 +176,7 @@ query ListPosts($page: Int = 1, $limit: Int = 20, $sort: String = "-contentRankS
               image {
                 id
                 url
+                ...MediaSizes
                 alt
                 filename
                 width
@@ -181,6 +192,7 @@ query ListPosts($page: Int = 1, $limit: Int = 20, $sort: String = "-contentRankS
             image {
               id
               url
+              ...MediaSizes
               alt
               filename
               width
@@ -193,6 +205,7 @@ query ListPosts($page: Int = 1, $limit: Int = 20, $sort: String = "-contentRankS
               image {
                 id
                 url
+                ...MediaSizes
                 alt
                 filename
                 width

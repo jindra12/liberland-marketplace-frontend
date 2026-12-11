@@ -38,7 +38,7 @@ const JobDetail: React.FunctionComponent = () => {
                 const salary = formatSalary(job?.salaryRange?.min, job?.salaryRange?.max, job?.salaryRange?.currency);
                 const { bounty, positions, companyIdentity } = getJobMeta(job);
                 const empType = formatEmploymentType(job?.employmentType);
-                const imageSrc = getImage(job) || getImage(job?.company);
+                const imageSrc = getImage(job, "square") || getImage(job?.company, "square");
                 const avatarSize = md ? 192 : 112;
                 const isInactive = job?.isActive === false;
                 const postedAt = typeof job?.postedAt === "string" ? job.postedAt : undefined;

@@ -8,6 +8,7 @@ query PostById($id: String!, $draft: Boolean = false) {
     heroImage {
       id
       url
+      ...MediaSizes
       alt
       filename
       width
@@ -21,6 +22,7 @@ query PostById($id: String!, $draft: Boolean = false) {
       image {
         id
         url
+        ...MediaSizes
         alt
         filename
         width
@@ -46,6 +48,7 @@ query PostById($id: String!, $draft: Boolean = false) {
       image {
         id
         url
+        ...MediaSizes
         alt
         filename
         width
@@ -70,6 +73,7 @@ query PostById($id: String!, $draft: Boolean = false) {
           heroImage {
             id
             url
+            ...MediaSizes
             alt
             filename
             width
@@ -82,6 +86,7 @@ query PostById($id: String!, $draft: Boolean = false) {
             image {
               id
               url
+              ...MediaSizes
               alt
               filename
               width
@@ -97,6 +102,7 @@ query PostById($id: String!, $draft: Boolean = false) {
           image {
             id
             url
+            ...MediaSizes
             alt
             filename
             width
@@ -111,6 +117,7 @@ query PostById($id: String!, $draft: Boolean = false) {
           image {
             id
             url
+            ...MediaSizes
             alt
             filename
             width
@@ -125,6 +132,7 @@ query PostById($id: String!, $draft: Boolean = false) {
           image {
             id
             url
+            ...MediaSizes
             alt
             filename
             width
@@ -137,6 +145,7 @@ query PostById($id: String!, $draft: Boolean = false) {
             image {
               id
               url
+              ...MediaSizes
               alt
               filename
               width
@@ -152,6 +161,7 @@ query PostById($id: String!, $draft: Boolean = false) {
           image {
             id
             url
+            ...MediaSizes
             alt
             filename
             width
@@ -164,6 +174,7 @@ query PostById($id: String!, $draft: Boolean = false) {
             image {
               id
               url
+              ...MediaSizes
               alt
               filename
               width
@@ -179,6 +190,7 @@ query PostById($id: String!, $draft: Boolean = false) {
           image {
             id
             url
+            ...MediaSizes
             alt
             filename
             width
@@ -191,6 +203,7 @@ query PostById($id: String!, $draft: Boolean = false) {
             image {
               id
               url
+              ...MediaSizes
               alt
               filename
               width

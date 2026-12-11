@@ -19,7 +19,7 @@ export const TribeHomeHero: React.FunctionComponent<TribeHomeHeroProps> = (props
         return <Empty className="SplashPage__hero" description="This tribe could not be found." />;
     }
 
-    const imageSrc = getImage(props.tribe);
+    const imageSrc = getImage(props.tribe, "square");
 
     return (
         <Flex vertical gap={16} className="SplashPage__hero TribeHomePage__hero">

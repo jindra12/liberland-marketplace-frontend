@@ -1,0 +1,21 @@
+# The resized copies Payload generates for every image upload. The frontend picks the smallest
+# one that fits where the image is shown (see getMediaUrl) instead of loading the original.
+fragment MediaSizes on Media {
+    sizes {
+        thumbnail {
+            url
+        }
+        square {
+            url
+        }
+        medium {
+            url
+        }
+        large {
+            url
+        }
+        xlarge {
+            url
+        }
+    }
+}

@@ -9,6 +9,7 @@ mutation CreatePostComment($replyToPost: Comment_ReplyPostRelationshipInput!, $c
       image {
         id
         url
+        ...MediaSizes
         alt
         filename
         width

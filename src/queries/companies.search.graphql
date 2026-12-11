@@ -51,6 +51,7 @@ query SearchCompanies($searchTerm: String!, $page: Int = 1, $limit: Int = 20, $s
                         image {
                             id
                             url
+                            ...MediaSizes
                             alt
                             filename
                             width

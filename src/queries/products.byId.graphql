@@ -79,6 +79,7 @@ query ProductById($id: String!, $draft: Boolean = false) {
             image {
                 id
                 url
+                ...MediaSizes
                 alt
                 filename
                 width
@@ -103,6 +104,7 @@ query ProductById($id: String!, $draft: Boolean = false) {
                 image {
                     id
                     url
+                    ...MediaSizes
                     alt
                     filename
                     width
@@ -146,6 +148,7 @@ query ProductById($id: String!, $draft: Boolean = false) {
             image {
                 id
                 url
+                ...MediaSizes
                 filename
                 mimeType
                 width
@@ -155,6 +158,7 @@ query ProductById($id: String!, $draft: Boolean = false) {
         image {
             id
             url
+            ...MediaSizes
             filename
             width
             height
@@ -163,6 +167,7 @@ query ProductById($id: String!, $draft: Boolean = false) {
         gallery {
             id
             url
+            ...MediaSizes
             thumbnailURL
             alt
             filename

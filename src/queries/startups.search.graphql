@@ -40,6 +40,7 @@ query SearchStartups($searchTerm: String!, $page: Int = 1, $limit: Int = 20, $so
                         image {
                             id
                             url
+                            ...MediaSizes
                             alt
                             filename
                             width

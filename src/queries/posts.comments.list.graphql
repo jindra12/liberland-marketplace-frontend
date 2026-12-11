@@ -27,6 +27,7 @@ query ListPostComments($postId: String!, $limit: Int = 50, $page: Int = 1) {
         image {
           id
           url
+          ...MediaSizes
           alt
           filename
           width
