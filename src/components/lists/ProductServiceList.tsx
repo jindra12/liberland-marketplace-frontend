@@ -2,6 +2,7 @@ import * as React from "react";
 
 import { useListPage } from "../../hooks/useListPage";
 import { useListProductsQuery } from "../hooks";
+import { activeListingWhere, currentMinute } from "../listings/utils";
 import { CollectionListSkeleton } from "../LoadingSkeleton/CollectionListSkeleton";
 import { useListTribe } from "../tribeContext/useListTribe";
 
@@ -13,6 +14,7 @@ const AllProductsServicesList: React.FunctionComponent = () => {
     const query = useListProductsQuery({
         limit: 20,
         page,
+        where: activeListingWhere(currentMinute()),
     });
 
     return <ProductServiceListInternal source="query" page={page} query={query} setPage={setPage} />;

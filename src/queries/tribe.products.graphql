@@ -8,6 +8,21 @@ query TribeProducts($tribes: [TribeDistanceInput!]!, $page: Int = 1, $limit: Int
                 isSubscribed
                 serverURL
                 name
+                listingType
+                location
+                locationPoint
+                startsAt
+                endsAt
+                rentPeriod
+                recurrence
+                repeatDays
+                repeatUntil
+                timeZone
+                expiresAt
+                nextStartsAt
+                nextEndsAt
+                upcomingAvailability
+                isExpired
                 inventory
                 description
                 hasLiked

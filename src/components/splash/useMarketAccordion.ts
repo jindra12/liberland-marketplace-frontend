@@ -9,6 +9,7 @@ import {
     useListProductsQuery,
     useListStartupsQuery,
 } from "../hooks";
+import { activeListingWhere, currentMinute } from "../listings/utils";
 
 import { MARKET_ACCORDION_POSTS_QUERY_LIMIT, MARKET_ACCORDION_POSTS_SORT } from "./constants";
 import type { MarketAccordionModel } from "./types";
@@ -18,7 +19,7 @@ export const useMarketAccordion = (): MarketAccordionModel => {
     const { page, setPage } = useListPage("homepage-popular-posts");
     const companies = useListCompaniesQuery({ page: 1, limit: 7 });
     const jobs = useListJobsQuery({ page: 1, limit: 7 });
-    const products = useListProductsQuery({ page: 1, limit: 7 });
+    const products = useListProductsQuery({ page: 1, limit: 7, where: activeListingWhere(currentMinute()) });
     const ventures = useListStartupsQuery({ page: 1, limit: 7 });
     const tribes = useListIdentitiesQuery({ page: 1, limit: 7 });
     const posts = useHotPostsQuery({

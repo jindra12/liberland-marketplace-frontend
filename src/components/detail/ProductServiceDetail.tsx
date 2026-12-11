@@ -5,12 +5,15 @@ import { useParams } from "react-router-dom";
 import { EditOutlined, ShoppingOutlined } from "@ant-design/icons";
 import { Avatar, Button, Descriptions, Divider, Flex, Grid, Tag, Typography } from "antd";
 
-import { Comment_ReplyPostRelationshipInputRelationTo, Company, Product } from "../../generated/graphql";
+import { Comment_ReplyPostRelationshipInputRelationTo, Company, Product, Product_ListingType } from "../../generated/graphql";
 import { decodeServerUrlSegment, routes } from "../../routes";
 import { AddToCartButtonGuard } from "../cart/AddToCartButtonGuard";
 import { CartItemCount } from "../cart/CartItemCount";
 import { EntityCommentsSection } from "../comments/EntityCommentsSection";
 import { useCompanyByIdQuery, useProductByIdQuery } from "../hooks";
+import { ListingSummary } from "../listings/ListingSummary";
+import { bookingLinkLabel } from "../listings/utils";
+import { formatRentPeriod } from "../listings/utils";
 import { Loader } from "../Loader";
 import { RouteButton } from "../RouteButton";
 import { EntityDescription } from "../shared/EntityDescription";
@@ -59,7 +62,9 @@ const ProductServiceDetail: React.FunctionComponent = () => {
                 const disallowedIdentities = companyData?.disallowedIdentities || [];
                 const canPurchase = isProductPurchasable(product);
                 const orderNowLink = parseActionLink(product?.url);
-                const orderLink = parseActionLink(product?.url);
+                const isRent = product?.listingType === Product_ListingType.Rent;
+                // A rent's link is its booking page, already offered as the main button.
+                const orderLink = isRent ? undefined : parseActionLink(product?.url);
                 const shareTitle = product?.name ?? "Product";
                 const shareText = `Check out ${shareTitle} on NSwap.`;
                 const renderPurchaseControl = (block: boolean) => {
@@ -80,6 +85,20 @@ const ProductServiceDetail: React.FunctionComponent = () => {
                         );
                     }
 
+                    if (orderNowLink && isRent) {
+                        return (
+                            <Button
+                                block={block}
+                                type="primary"
+                                href={orderNowLink}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                size="large"
+                            >
+                                {bookingLinkLabel(orderNowLink)}
+                            </Button>
+                        );
+                    }
                     return orderNowLink ? (
                         <Button block={block} type="primary" href={orderNowLink} size="large">
                             Order Now!
@@ -126,7 +145,9 @@ const ProductServiceDetail: React.FunctionComponent = () => {
                                     {product?.id && (
                                         <Flex gap={12} align="center" wrap className="ProductDetail__purchaseMeta">
                                             {price && (
-                                                <Typography.Text className="ProductDetail__price">{`$${price}`}</Typography.Text>
+                                                <Typography.Text className="ProductDetail__price">
+                                                    {formatRentPeriod(product) ? `$${price} ${formatRentPeriod(product)}` : `$${price}`}
+                                                </Typography.Text>
                                             )}
                                             {inventory && <Tag icon={<ShoppingOutlined />}>Inventory: {inventory}</Tag>}
                                             <CartItemCount
@@ -135,6 +156,7 @@ const ProductServiceDetail: React.FunctionComponent = () => {
                                             />
                                         </Flex>
                                     )}
+                                    {product && <ListingSummary listing={product} />}
                                     {heroPurchaseControl && (
                                         <div className="ProductDetail__heroPurchase">{heroPurchaseControl}</div>
                                     )}

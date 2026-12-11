@@ -11,6 +11,21 @@ query ListProductsByCreator(
             isSubscribed
             serverURL
             name
+            listingType
+            location
+            locationPoint
+            startsAt
+            endsAt
+            rentPeriod
+            recurrence
+            repeatDays
+            repeatUntil
+            timeZone
+            expiresAt
+            nextStartsAt
+            nextEndsAt
+            upcomingAvailability
+            isExpired
             likeCount
             cryptoAddresses {
                 chain

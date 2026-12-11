@@ -14,6 +14,7 @@ import {
     useTribeProductsQuery,
     useTribeStartupsQuery,
 } from "../hooks";
+import { activeListingWhere, currentMinute } from "../listings/utils";
 import { TRIBE_FIRST_PAGE_SIZE } from "../tribeContext/constants";
 import { OtherTribesDivider, ShowAllTribesButton } from "../tribeContext/TribeFirstParts";
 import type { ActiveTribe } from "../tribeContext/types";
@@ -166,7 +167,7 @@ export const TribeFirstProductList: React.FunctionComponent<TribeFirstListProps>
     });
     const ownHasNextPage = Boolean(ownQuery.data?.TribeProducts?.hasNextPage);
     const othersQuery = useListProductsQuery(
-        { limit: TRIBE_FIRST_PAGE_SIZE, page: pages.others.page },
+        { limit: TRIBE_FIRST_PAGE_SIZE, page: pages.others.page, where: activeListingWhere(currentMinute()) },
         { enabled: !isMarketLoading && isTribeFeedDone(ownQuery, ownHasNextPage) },
     );
     const feed = useTribeFirstFeed({

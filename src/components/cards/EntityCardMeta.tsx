@@ -8,6 +8,8 @@ import { IdentityTagLink } from "../shared/IdentityTagLink";
 
 type EntityCardMetaProps = {
     price?: string | null;
+    /** What the price covers, such as "per night" for a rent. */
+    priceSuffix?: string | null;
     identity?: IdentityTagItem | null;
     serverURL?: string | null;
 };
@@ -15,7 +17,11 @@ type EntityCardMetaProps = {
 /** Price and tribe, shown on one row at the bottom of a card. */
 export const EntityCardMeta: React.FunctionComponent<EntityCardMetaProps> = (props) => (
     <>
-        {props.price && <Typography.Text className="EntityCard__price">{`$${props.price}`}</Typography.Text>}
+        {props.price && (
+            <Typography.Text className="EntityCard__price">
+                {props.priceSuffix ? `$${props.price} ${props.priceSuffix}` : `$${props.price}`}
+            </Typography.Text>
+        )}
         {props.identity?.name && (
             <IdentityTagLink
                 identity={props.identity}

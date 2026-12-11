@@ -65,7 +65,7 @@ export const PublishForms: React.FunctionComponent<PublishFormsProps> = (props) 
             return (
                 <div className="Publish">
                     {backButton}
-                    <Typography.Title level={3}>List a Product</Typography.Title>
+                    <Typography.Title level={3}>List a product, rent or event</Typography.Title>
                     <ProductForm mode="create" url={props.url} />
                 </div>
             );

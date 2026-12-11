@@ -1,13 +1,17 @@
 import * as React from "react";
 
 import { DollarOutlined } from "@ant-design/icons";
-import { Checkbox, Form, Input, InputNumber } from "antd";
+import { Form, Input, InputNumber } from "antd";
 import type { UploadFile } from "antd/es/upload/interface";
 
+import { Product_ListingType, Product_Recurrence } from "../../generated/graphql";
 import type { GalleryMedia } from "../../types";
 import { CompanyField } from "../CompanyField";
 import { LONG_TEXT_INPUT_MAX_LENGTH, TEXT_INPUT_MAX_LENGTH, buildMaxLengthRule } from "../form/constants";
 import { useCreateProductMutation, useUpdateProductMutation } from "../hooks";
+import { ListingFields } from "../listings/ListingFields";
+import type { ListingFormValues } from "../listings/types";
+import { buildListingInput } from "../listings/utils";
 import { ProductParametersField } from "../productParameters/ProductParametersField";
 import type { ProductParameterDraft } from "../productParameters/types";
 import { buildProductParametersInput } from "../productParameters/utils";
@@ -21,9 +25,11 @@ import { FormSubmitButtons } from "./FormSubmitButtons";
 import { GalleryUploadField } from "./GalleryUploadField";
 import { ImageUploadField } from "./ImageUploadField";
 import { MarkdownEditor } from "./MarkdownEditor";
+import { ProductOrderableField } from "./ProductOrderableField";
+import { ProductUrlField } from "./ProductUrlField";
 import { useEntityForm } from "./useEntityForm";
 
-interface ProductFormValues {
+interface ProductFormValues extends ListingFormValues {
     name: string | null;
     description?: string | null;
     priceInUSD?: string | number | null;
@@ -52,6 +58,8 @@ export const ProductForm: React.FunctionComponent<ProductFormProps> = (props) =>
     const defaults: Partial<ProductFormValues> = {
         ...props.initialValues,
         orderable: props.initialValues?.orderable ?? true,
+        listingType: props.initialValues?.listingType ?? Product_ListingType.Product,
+        recurrence: props.initialValues?.recurrence ?? Product_Recurrence.None,
     };
     const { form, draftRef, loading, onFinish } = useEntityForm({
         entityName: "Product",
@@ -78,6 +86,7 @@ export const ProductForm: React.FunctionComponent<ProductFormProps> = (props) =>
                 priceInUSD: values.priceInUSD ? toCents(Number(values.priceInUSD)) : null,
                 inventory: values.inventory,
                 orderable: values.orderable,
+                ...buildListingInput(values),
                 ...(imageId !== undefined && {
                     image: imageId,
                 }),
@@ -94,7 +103,7 @@ export const ProductForm: React.FunctionComponent<ProductFormProps> = (props) =>
             <FormNavigationGuard />
             <Form.Item
                 name="name"
-                label="Product Name"
+                label="Name"
                 rules={[
                     {
                         required: true,
@@ -105,6 +114,7 @@ export const ProductForm: React.FunctionComponent<ProductFormProps> = (props) =>
             >
                 <Input />
             </Form.Item>
+            <ListingFields />
             <Form.Item
                 name="description"
                 label="Description"
@@ -133,25 +143,11 @@ export const ProductForm: React.FunctionComponent<ProductFormProps> = (props) =>
                     className="Publish__fullWidth Publish__priceField"
                 />
             </Form.Item>
-            <Form.Item
-                name="url"
-                label="Product URL"
-                rules={[buildMaxLengthRule(TEXT_INPUT_MAX_LENGTH)]}
-                className="Publish__productUrlField"
-            >
-                <Input />
-            </Form.Item>
+            <ProductUrlField />
             <Form.Item name="inventory" label="Inventory" className="Publish__productInventoryField">
                 <InputNumber min={0} className="Publish__fullWidth" />
             </Form.Item>
-            <Form.Item
-                name="orderable"
-                valuePropName="checked"
-                extra="Allow customers to buy this product directly on Nswap. A payout wallet must be set on the product or its company."
-                className="Publish__productOrderableField"
-            >
-                <Checkbox>Allow purchases on Nswap</Checkbox>
-            </Form.Item>
+            <ProductOrderableField />
             <Form.Item
                 name="company"
                 label="Company"

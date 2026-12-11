@@ -3,6 +3,7 @@ import * as React from "react";
 import { useListPage } from "../../../hooks/useListPage";
 import { getMarketIds } from "../../../marketSearch/utils";
 import { useListProductsByIdentityQuery } from "../../hooks";
+import { activeListingWhere, currentMinute } from "../../listings/utils";
 import { ProductServiceListInternal } from "../../lists/ProductServiceListInternal";
 import { useTribeMarket } from "../../tribeContext/useTribeMarket";
 
@@ -16,7 +17,13 @@ export const IdentityProductsTab: React.FunctionComponent<IdentityDetailTabProps
         Boolean(props.serverURL),
     );
     const productsQuery = useListProductsByIdentityQuery(
-        { identityIds: market ? getMarketIds(market) : [props.identityId], page, limit: 20, url: props.serverURL },
+        {
+            identityIds: market ? getMarketIds(market) : [props.identityId],
+            page,
+            limit: 20,
+            url: props.serverURL,
+            where: activeListingWhere(currentMinute()),
+        },
         { enabled: Boolean(props.identityId) && !isLoading },
     );
 

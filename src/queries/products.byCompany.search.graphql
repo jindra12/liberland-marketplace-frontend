@@ -25,6 +25,21 @@ query SearchProductsByCompany(
                         isSubscribed
                         serverURL
                         name
+                        listingType
+                        location
+                        locationPoint
+                        startsAt
+                        endsAt
+                        rentPeriod
+                        recurrence
+                        repeatDays
+                        repeatUntil
+                        timeZone
+                        expiresAt
+                        nextStartsAt
+                        nextEndsAt
+                        upcomingAvailability
+                        isExpired
                         description
                         likeCount
                         cryptoAddresses {

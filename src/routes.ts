@@ -34,6 +34,16 @@ const jobs = {
     },
 };
 
+const rents = {
+    route: "/rents",
+    getLink: () => "/rents",
+};
+
+const events = {
+    route: "/events",
+    getLink: () => "/events",
+};
+
 const companies = {
     route: "/companies",
     getLink: () => "/companies",
@@ -216,6 +226,8 @@ export const routes = {
     companies,
     tribes,
     productsServices,
+    rents,
+    events,
     posts,
     syndication,
     syndicate,

@@ -6,6 +6,7 @@ import {
     useListStartupsByCompanyQuery,
     useListCommentsByTargetQuery,
 } from "../hooks";
+import { activeListingWhere, currentMinute } from "../listings/utils";
 import { COMMENT_RELATION_TO_QUERY_RELATION, ENTITY_COMMENTS_DEFAULT_LIMIT } from "../../constants";
 
 export const useCompanyTabCounts = (companyId: string | undefined, serverUrl: string) => {
@@ -14,7 +15,7 @@ export const useCompanyTabCounts = (companyId: string | undefined, serverUrl: st
     const jobsQuery = useListJobsByCompanyQuery({ companyId: companyId!, limit: 3, url: serverUrl }, { enabled });
     const postsQuery = useListPostsByCompanyQuery({ companyId: companyId!, limit: 1, url: serverUrl }, { enabled });
     const productsQuery = useListProductsByCompanyQuery(
-        { companyId: companyId!, limit: 3, url: serverUrl },
+        { companyId: companyId!, limit: 3, url: serverUrl, where: activeListingWhere(currentMinute()) },
         { enabled },
     );
     const startupsQuery = useListStartupsByCompanyQuery(
