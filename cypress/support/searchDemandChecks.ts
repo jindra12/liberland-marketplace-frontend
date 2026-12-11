@@ -37,11 +37,15 @@ export const searchDemandChecks = {
             props.content?.sections?.map((section) => [section.title, section.items.map((item) => item.name)]),
             [
                 ["Unmatched: searches that find nothing now", ["yacht charter", "goat cheese"]],
-                ["Most searched", ["coffee", "yacht charter"]],
+                ["Most searched", ["coffee", "yacht charter", "tea"]],
             ],
         );
         assert.equal(props.content?.sections?.[0].items[0].url, `${SITE_URL}/?q=yacht%20charter`);
         assert.match(props.content?.sections?.[1].items[0].description ?? "", /^Finds 3 listings now\. Searched 4 times by 3 people or agents \(MCP agent, Website\)/);
+        assert.match(
+            props.content?.sections?.[1].items[2].description ?? "",
+            /^Finds 1 listing now\. Searched 1 time by 1 person or agent \(MCP agent, Website\), last on 2026-12-10; found nothing 1 time\.$/,
+        );
         assert.equal(props.jsonLd[0]["@type"], "Dataset");
 
         const markdown = await renderSearchDemandPage(() => Response.json(searchDemandReport), { format: "markdown", days: "7" });
