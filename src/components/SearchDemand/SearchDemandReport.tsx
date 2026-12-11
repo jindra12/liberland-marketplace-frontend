@@ -36,7 +36,7 @@ export const SearchDemandReport: React.FunctionComponent<SearchDemandReportProps
             ]}
         />
         <Typography.Paragraph type="secondary">
-            {`Unmatched searches find no listing on NSwap today. Searches that look like contact details, links or identifiers are left out${props.report.hiddenSearches > 0 ? ` (${props.report.hiddenSearches} this period)` : ""}. Updated every five minutes; this view is from ${new Date(props.report.generatedAt).toUTCString()}. `}
+            {`Unmatched searches find no listing on NSwap today. Searches with no words, or that look like contact details, links or identifiers, are left out${props.report.hiddenSearches > 0 ? ` (${props.report.hiddenSearches} this period)` : ""}. Updated every five minutes; this view is from ${new Date(props.report.generatedAt).toUTCString()}. `}
             <Typography.Link href={buildSearchDemandApiUrl(props.report.days)}>Data as JSON</Typography.Link>
         </Typography.Paragraph>
     </Flex>
