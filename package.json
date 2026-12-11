@@ -150,6 +150,8 @@
         "test:ct:search-tracking:headed": "yarn cypress:run --component --browser chrome --headed --spec cypress/component/SearchTracking.cy.tsx",
         "test:ct:search-tracking-gateway": "yarn cypress:run --component --browser chrome --spec cypress/component/SearchTrackingGateway.cy.tsx",
         "test:ct:search-tracking-gateway:headed": "yarn cypress:run --component --browser chrome --headed --spec cypress/component/SearchTrackingGateway.cy.tsx",
+        "test:ct:search-demand": "yarn cypress:run --component --browser chrome --spec cypress/component/SearchDemand.cy.tsx",
+        "test:ct:search-demand:headed": "yarn cypress:run --component --browser chrome --headed --spec cypress/component/SearchDemand.cy.tsx",
         "test:ct:tribe-search": "yarn cypress:run --component --browser chrome --spec cypress/component/TribeSearch.cy.tsx",
         "test:ct:tribe-search:headed": "yarn cypress:run --component --browser chrome --headed --spec cypress/component/TribeSearch.cy.tsx",
         "test:ct:security": "yarn cypress:run --component --browser chrome --spec cypress/component/Security.cy.tsx",

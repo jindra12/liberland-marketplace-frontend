@@ -200,6 +200,9 @@ Nswap can discover, search, list, view, and navigate between these entity types:
 - Identities and tribes: https://nswap.io/tribes
 - Posts: https://nswap.io/posts
 - Syndicated servers: https://nswap.io/syndication
+- Search demand: https://nswap.io/search-demand (?days=7, 30 or 90) lists what
+  people and agents search for and which searches still find nothing; JSON at
+  https://backend.nswap.io/api/analytics/search-demand/public?days=30
 
 Detail pages are linked from collection pages and expose the source backend when
 content comes from a syndicated server. Related links may lead from a company to

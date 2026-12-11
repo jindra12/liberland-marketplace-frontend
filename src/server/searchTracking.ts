@@ -5,6 +5,7 @@ import { TrackAnalyticsEventDocument } from "../generated/graphql";
 import type { TrackAnalyticsEventMutation, TrackAnalyticsEventMutationVariables } from "../generated/graphql";
 
 import type { MarketSearchResult } from "./marketSearch/types";
+import { routes } from "../routes";
 import { getClientRateLimitKey } from "./security/rateLimits";
 import { fetchServerQuery } from "./utils";
 
@@ -138,8 +139,19 @@ export const countMarketSearchResults = (result: MarketSearchResult) =>
  * page never runs its JavaScript, so this is the only record of its search; the browser skips the search it loaded
  * with, so a person is not counted twice. Crawlers and searches that failed in every category are not recorded.
  */
+/**
+ * A search opened from the search demand page checks a demand already counted; counting it again would let the page
+ * inflate the demand it reports.
+ */
+export const isFromSearchDemandPage = (referer: string | undefined) =>
+    referer !== undefined && URL.canParse(referer) && new URL(referer).pathname === routes.searchDemand.route;
+
 export const trackPageSearch = async (request: IncomingMessage, result: MarketSearchResult) => {
-    if (isCrawlerRequest(request.headers["user-agent"]) || result.categories.every((category) => category.failed)) {
+    if (
+        isCrawlerRequest(request.headers["user-agent"]) ||
+        isFromSearchDemandPage(request.headers.referer) ||
+        result.categories.every((category) => category.failed)
+    ) {
         return;
     }
     await trackServerSearch({

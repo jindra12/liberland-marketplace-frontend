@@ -20,6 +20,7 @@ import { gatewayRoutingChecks } from "./cypress/support/security-regressions/gat
 import { gatewayTransportChecks } from "./cypress/support/security-regressions/http/utils";
 import { publicMarketplaceChecks } from "./cypress/support/publicMarketplaceChecks";
 import { searchTrackingChecks } from "./cypress/support/searchTrackingChecks";
+import { searchDemandChecks } from "./cypress/support/searchDemandChecks";
 
 const envFilePath = fs.existsSync(path.resolve(".env")) ? ".env" : "dev.env";
 const envFile = fs.readFileSync(path.resolve(envFilePath), "utf8");
@@ -105,6 +106,7 @@ export default defineConfig({
                 ...tribeSearchChecks,
                 ...marketSearchChecks,
                 ...searchTrackingChecks,
+                ...searchDemandChecks,
                 ...tribeHomeChecks,
                 ...detailPageChecks,
                 ...sitemapChecks,
