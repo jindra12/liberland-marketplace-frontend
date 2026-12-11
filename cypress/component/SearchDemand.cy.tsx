@@ -20,8 +20,9 @@ describe("Search demand page", () => {
         });
         cy.contains("tr", "goat cheese").should("be.visible");
         cy.contains("1 this period").should("be.visible");
-        cy.contains("Most searched (2)").click();
+        cy.contains("Most searched (3)").click();
         cy.contains("tr", "coffee").contains("3 listings").should("be.visible");
+        cy.contains("tr", "tea").contains("1 listing").should("not.contain", "listings");
         cy.contains("Last 7 days").click();
         cy.wait("@report").its("request.url").should("match", /days=7$/);
     });

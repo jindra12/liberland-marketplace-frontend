@@ -13,6 +13,7 @@ import {
     buildSearchDemandApiUrl,
     buildTermSearchLink,
     fetchSearchDemand,
+    formatCount,
     formatSearchSources,
     parseSearchDemandDays,
 } from "../components/SearchDemand/utils";
@@ -26,12 +27,12 @@ const DAY_IN_MS = 24 * 60 * 60 * 1000;
 
 const toPublicItem = (term: SearchDemandTerm): PublicPageItem => ({
     name: term.term,
-    description: `${term.matchesNow === 0 ? "Finds nothing now." : `Finds ${term.matchesNow} listings now.`} Searched ${term.searches} times by ${term.searchers} people or agents (${formatSearchSources(term.sources)}), last on ${term.lastSearchedOn}; found nothing ${term.noResultSearches} times.`,
+    description: `${term.matchesNow === 0 ? "Finds nothing now." : `Finds ${formatCount(term.matchesNow, "listing", "listings")} now.`} Searched ${formatCount(term.searches, "time", "times")} by ${formatCount(term.searchers, "person or agent", "people or agents")} (${formatSearchSources(term.sources)}), last on ${term.lastSearchedOn}; found nothing ${formatCount(term.noResultSearches, "time", "times")}.`,
     url: `${SITE_URL}${buildTermSearchLink(term.term)}`,
 });
 
 const summarize = (report: SearchDemand) =>
-    `Last ${report.days} days: ${report.overview.searches} searches by ${report.overview.searchers} people or agents, ${report.overview.noResultSearches} of them found nothing; ${report.unmatched.length} searches still find nothing.`;
+    `Last ${report.days} days: ${formatCount(report.overview.searches, "search", "searches")} by ${formatCount(report.overview.searchers, "person or agent", "people or agents")}, ${report.overview.noResultSearches} of them found nothing; ${formatCount(report.unmatched.length, "search still finds", "searches still find")} nothing.`;
 
 /** The page as text, JSON-LD and markdown, for readers that never run its JavaScript. */
 export const buildSearchDemandMetadata = (days: number, report: SearchDemand | null): CollectionPageProps => {

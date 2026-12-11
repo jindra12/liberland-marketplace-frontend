@@ -50,5 +50,9 @@ export const parseSearchDemandDays = (value: string | string[] | null | undefine
 
 export const buildTermSearchLink = (term: string) => `${routes.home.getLink()}?q=${encodeURIComponent(term)}`;
 
+/** "1 listing", "3 listings". */
+export const formatCount = (count: number, singular: string, plural: string) =>
+    `${count} ${count === 1 ? singular : plural}`;
+
 export const formatSearchSources = (sources: string[]) =>
     sources.map((source) => SEARCH_DEMAND_SOURCE_LABELS.get(source) ?? source).join(", ");

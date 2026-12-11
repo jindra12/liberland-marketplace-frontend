@@ -4,7 +4,7 @@ import { Table, Tag, Typography } from "antd";
 import type { TableColumnsType } from "antd";
 
 import type { SearchDemandTableProps, SearchDemandTerm } from "./types";
-import { buildTermSearchLink, formatSearchSources } from "./utils";
+import { buildTermSearchLink, formatCount, formatSearchSources } from "./utils";
 
 const SEARCH_DEMAND_COLUMNS: TableColumnsType<SearchDemandTerm> = [
     {
@@ -20,7 +20,7 @@ const SEARCH_DEMAND_COLUMNS: TableColumnsType<SearchDemandTerm> = [
         title: "Finds now",
         dataIndex: "matchesNow",
         render: (matchesNow: number) =>
-            matchesNow === 0 ? <Tag color="red">Nothing</Tag> : <Tag color="green">{`${matchesNow} listings`}</Tag>,
+            matchesNow === 0 ? <Tag color="red">Nothing</Tag> : <Tag color="green">{formatCount(matchesNow, "listing", "listings")}</Tag>,
     },
     { title: "Last searched", dataIndex: "lastSearchedOn" },
     { title: "From", dataIndex: "sources", render: (sources: string[]) => formatSearchSources(sources) },
