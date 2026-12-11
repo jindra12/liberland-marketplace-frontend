@@ -16,6 +16,7 @@ query ListCommentReplies($parentCommentId: JSON!, $limit: Int = 100, $page: Int 
                 image {
                     id
                     url
+                    ...MediaSizes
                     alt
                     filename
                     width

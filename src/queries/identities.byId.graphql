@@ -11,6 +11,7 @@ query IdentityById($id: String!) {
         image {
             id
             url
+            ...MediaSizes
             alt
             filename
             width

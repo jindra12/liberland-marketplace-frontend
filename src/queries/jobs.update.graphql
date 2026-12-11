@@ -9,6 +9,7 @@ mutation UpdateJob($id: String!, $data: mutationJobUpdateInput!, $draft: Boolean
         image {
             id
             url
+            ...MediaSizes
         }
     }
 }

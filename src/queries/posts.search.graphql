@@ -22,6 +22,7 @@ query SearchPosts($searchTerm: String!, $page: Int = 1, $limit: Int = 20, $sort:
             heroImage {
               id
               url
+              ...MediaSizes
               alt
               filename
               width
@@ -33,6 +34,7 @@ query SearchPosts($searchTerm: String!, $page: Int = 1, $limit: Int = 20, $sort:
               image {
                 id
                 url
+                ...MediaSizes
                 alt
                 filename
                 width
@@ -58,6 +60,7 @@ query SearchPosts($searchTerm: String!, $page: Int = 1, $limit: Int = 20, $sort:
               image {
                 id
                 url
+                ...MediaSizes
                 alt
                 filename
                 width
@@ -82,6 +85,7 @@ query SearchPosts($searchTerm: String!, $page: Int = 1, $limit: Int = 20, $sort:
                   heroImage {
                     id
                     url
+                    ...MediaSizes
                     alt
                     filename
                     width
@@ -94,6 +98,7 @@ query SearchPosts($searchTerm: String!, $page: Int = 1, $limit: Int = 20, $sort:
                     image {
                       id
                       url
+                      ...MediaSizes
                       alt
                       filename
                       width
@@ -109,6 +114,7 @@ query SearchPosts($searchTerm: String!, $page: Int = 1, $limit: Int = 20, $sort:
                   image {
                     id
                     url
+                    ...MediaSizes
                     alt
                     filename
                     width
@@ -123,6 +129,7 @@ query SearchPosts($searchTerm: String!, $page: Int = 1, $limit: Int = 20, $sort:
                   image {
                     id
                     url
+                    ...MediaSizes
                     alt
                     filename
                     width
@@ -137,6 +144,7 @@ query SearchPosts($searchTerm: String!, $page: Int = 1, $limit: Int = 20, $sort:
                   image {
                     id
                     url
+                    ...MediaSizes
                     alt
                     filename
                     width
@@ -149,6 +157,7 @@ query SearchPosts($searchTerm: String!, $page: Int = 1, $limit: Int = 20, $sort:
                     image {
                       id
                       url
+                      ...MediaSizes
                       alt
                       filename
                       width
@@ -164,6 +173,7 @@ query SearchPosts($searchTerm: String!, $page: Int = 1, $limit: Int = 20, $sort:
                   image {
                     id
                     url
+                    ...MediaSizes
                     alt
                     filename
                     width
@@ -176,6 +186,7 @@ query SearchPosts($searchTerm: String!, $page: Int = 1, $limit: Int = 20, $sort:
                     image {
                       id
                       url
+                      ...MediaSizes
                       alt
                       filename
                       width
@@ -191,6 +202,7 @@ query SearchPosts($searchTerm: String!, $page: Int = 1, $limit: Int = 20, $sort:
                   image {
                     id
                     url
+                    ...MediaSizes
                     alt
                     filename
                     width
@@ -203,6 +215,7 @@ query SearchPosts($searchTerm: String!, $page: Int = 1, $limit: Int = 20, $sort:
                     image {
                       id
                       url
+                      ...MediaSizes
                       alt
                       filename
                       width

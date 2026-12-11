@@ -61,6 +61,7 @@ query TribeProducts($tribes: [TribeDistanceInput!]!, $page: Int = 1, $limit: Int
                 image {
                     id
                     url
+                    ...MediaSizes
                     alt
                     filename
                     width
@@ -85,6 +86,7 @@ query TribeProducts($tribes: [TribeDistanceInput!]!, $page: Int = 1, $limit: Int
                     image {
                         id
                         url
+                        ...MediaSizes
                         alt
                         filename
                         width

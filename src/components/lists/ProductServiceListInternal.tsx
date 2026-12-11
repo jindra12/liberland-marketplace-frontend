@@ -112,7 +112,7 @@ export const ProductServiceListInternal: React.FunctionComponent<ProductServiceL
                 cover: (product) => (
                     <EntityCover
                         to={routes.productsServices.detail.getLink(product as Product)}
-                        src={getImage(product)}
+                        src={getImage(product, "medium")}
                         fallbackSrc={getImage(product.company)}
                         name={product.name || "Product"}
                     />

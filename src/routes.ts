@@ -203,6 +203,11 @@ const ventures = {
     },
 };
 
+const searchDemand = {
+    route: "/search-demand",
+    getLink: () => "/search-demand",
+};
+
 const unsubscribe = {
     route: "/unsubscribe",
     getLink: () => "/unsubscribe",
@@ -239,6 +244,7 @@ export const routes = {
     pay,
     ventures,
     unsubscribe,
+    searchDemand,
     authCallback,
     comments,
 } as const;

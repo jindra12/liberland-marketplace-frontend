@@ -6,6 +6,7 @@ mutation CreateStartup($data: mutationStartupInput!, $draft: Boolean!) {
         image {
             id
             url
+            ...MediaSizes
         }
     }
 }

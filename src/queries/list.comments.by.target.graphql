@@ -28,6 +28,7 @@ query ListCommentsByTarget($targetId: String!, $relationTo: String!, $limit: Int
                 image {
                     id
                     url
+                    ...MediaSizes
                     alt
                     filename
                     width

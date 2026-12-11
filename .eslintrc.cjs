@@ -89,6 +89,7 @@ module.exports = {
                 "src/components/Syndication.tsx",
                 "src/components/TribeHome.tsx",
                 "src/components/Unsubscribe/*.tsx",
+                "src/components/SearchDemand/SearchDemand.tsx",
                 "src/components/detail/*.tsx",
                 "src/components/edit/*.tsx",
             ],

@@ -46,7 +46,7 @@ const ProductServiceDetail: React.FunctionComponent = () => {
         <Loader query={query}>
             {(data) => {
                 const product = data.Product;
-                const imageSrc = getImage(product) || getImage(product?.company);
+                const imageSrc = getImage(product, "square") || getImage(product?.company, "square");
                 const companyData = companyQuery.data?.Company;
                 const properties = (product?.properties ?? []).filter((property) => property?.key || property?.value);
                 const inventoryCount = typeof product?.inventory === "number" ? product.inventory : undefined;

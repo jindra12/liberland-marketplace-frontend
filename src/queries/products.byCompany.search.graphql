@@ -71,6 +71,7 @@ query SearchProductsByCompany(
                         image {
                             id
                             url
+                            ...MediaSizes
                             alt
                             filename
                             width

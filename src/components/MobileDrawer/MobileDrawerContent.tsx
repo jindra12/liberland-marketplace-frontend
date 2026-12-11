@@ -1,6 +1,6 @@
 import * as React from "react";
 
-import { GlobalOutlined, PlusOutlined, UserOutlined } from "@ant-design/icons";
+import { GlobalOutlined, PlusOutlined, RiseOutlined, UserOutlined } from "@ant-design/icons";
 import { Button, Menu } from "antd";
 
 import { routes } from "../../routes";
@@ -29,6 +29,9 @@ export const MobileDrawerContent: React.FunctionComponent<MobileDrawerContentPro
                     Search
                 </SearchButton>
                 <DisclaimersButton block onClick={props.model.onOpenDisclaimers} />
+                <RouteButton to={routes.searchDemand.route} block type="default" icon={<RiseOutlined />}>
+                    Search demand
+                </RouteButton>
                 {props.model.showSyndication ? (
                     <RouteButton to={routes.syndication.route} block type="default" icon={<GlobalOutlined />}>
                         Syndication

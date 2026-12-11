@@ -43,7 +43,7 @@ export const ProductServiceCard: React.FunctionComponent<ProductServiceCardProps
                         cover={
                             <EntityCover
                                 to={detailPath}
-                                src={getImage(product)}
+                                src={getImage(product, "medium")}
                                 fallbackSrc={getImage(product.company)}
                                 name={name}
                             />

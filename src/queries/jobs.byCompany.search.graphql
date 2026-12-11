@@ -75,6 +75,7 @@ query SearchJobsByCompany(
                         image {
                             id
                             url
+                            ...MediaSizes
                             alt
                             filename
                             width

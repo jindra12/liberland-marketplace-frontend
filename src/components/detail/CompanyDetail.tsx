@@ -41,7 +41,7 @@ const CompanyDetail: React.FunctionComponent = () => {
         <Loader query={company}>
             {(data) => {
                 const companyData = data.Company;
-                const imageSrc = getImage(companyData);
+                const imageSrc = getImage(companyData, "square");
                 const avatarSize = md ? 120 : 72;
                 const shareTitle = companyData?.name ?? "Company";
                 const shareText = `Check out ${shareTitle} on NSwap.`;

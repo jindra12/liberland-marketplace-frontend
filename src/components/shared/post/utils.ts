@@ -1,6 +1,9 @@
 import { stripMarkdownToText } from "../../../utils/markdown/utils";
 import { Post_RelatedPosts_RelationTo, Post_RelatedPostsRelationshipInputRelationTo } from "../../../generated/graphql";
 
+import type { MediaSize, MediaUrls } from "../../../types";
+import { getMediaUrl } from "../image/utils";
+
 import type { PostDoc, PostRelatedTarget, RelatedTargetInputSelection, RelatedTargetSelection } from "./types";
 
 type RelatedTargetEntity = {
@@ -9,15 +12,21 @@ type RelatedTargetEntity = {
     name?: string | null;
     identityName?: string | null;
     serverURL?: string | null;
-    image?: { url?: string | null } | null;
-    heroImage?: { url?: string | null } | null;
+    image?: MediaUrls | null;
+    heroImage?: MediaUrls | null;
     company?: {
-        image?: { url?: string | null } | null;
+        image?: MediaUrls | null;
         serverURL?: string | null;
     } | null;
 };
 
-const toAbsoluteImageUrl = (url: string | null | undefined, serverURL: string | null | undefined): string => {
+const toAbsoluteImageUrl = (
+    media: MediaUrls | null | undefined,
+    serverURL: string | null | undefined,
+    size: MediaSize,
+): string => {
+    const url = getMediaUrl(media, size);
+
     if (!url || !serverURL) {
         return url && /^https?:\/\//.test(url) ? url : "";
     }
@@ -30,9 +39,10 @@ const toAbsoluteImageUrl = (url: string | null | undefined, serverURL: string | 
 };
 
 const getCompanyImageUrl = (
-    company: { image?: { url?: string | null } | null; serverURL?: string | null } | null | undefined,
+    company: { image?: MediaUrls | null; serverURL?: string | null } | null | undefined,
+    size: MediaSize,
 ): string => {
-    return toAbsoluteImageUrl(company?.image?.url, company?.serverURL);
+    return toAbsoluteImageUrl(company?.image, company?.serverURL, size);
 };
 
 const getRelatedSelectionLabel = (related: RelatedTargetEntity, relationTo: Post_RelatedPosts_RelationTo): string => {
@@ -59,7 +69,7 @@ export const getPostHeroImageUrl = (post?: PostDoc | null): string => {
         return "";
     }
 
-    const directImage = toAbsoluteImageUrl(post.heroImage?.url, post.serverURL || post.company?.serverURL);
+    const directImage = toAbsoluteImageUrl(post.heroImage, post.serverURL || post.company?.serverURL, "large");
     if (directImage) {
         return directImage;
     }
@@ -68,13 +78,13 @@ export const getPostHeroImageUrl = (post?: PostDoc | null): string => {
     return relatedImage || "";
 };
 
-/** The post's own picture only, without the related-entity or company-logo fallbacks. */
+/** The post's own picture only, without the related-entity or company-logo fallbacks. Sized for the news-list thumb. */
 export const getPostOwnImageUrl = (post?: PostDoc | null): string => {
     if (!post) {
         return "";
     }
 
-    return toAbsoluteImageUrl(post.heroImage?.url, post.serverURL || post.company?.serverURL);
+    return toAbsoluteImageUrl(post.heroImage, post.serverURL || post.company?.serverURL, "thumbnail");
 };
 
 /** Plain-text teaser for news lists: the SEO description when set, otherwise the body without markdown. */
@@ -85,9 +95,10 @@ export const getPostExcerpt = (post?: PostDoc | null): string => {
 };
 
 export const getPostCompanyImageUrl = (post?: PostDoc | null): string => {
-    return getCompanyImageUrl(post?.company);
+    return getCompanyImageUrl(post?.company, "thumbnail");
 };
 
+/** A related entity's picture, sized for the post hero it stands in for. */
 export const getRelatedTargetImageUrl = (related?: PostRelatedTarget | null): string => {
     if (!related?.value || !related.relationTo) {
         return "";
@@ -98,20 +109,20 @@ export const getRelatedTargetImageUrl = (related?: PostRelatedTarget | null): st
     switch (related.relationTo) {
         case Post_RelatedPosts_RelationTo.Posts:
             return (
-                toAbsoluteImageUrl(relatedValue.heroImage?.url, relatedValue.serverURL) ||
-                getCompanyImageUrl(relatedValue.company)
+                toAbsoluteImageUrl(relatedValue.heroImage, relatedValue.serverURL, "large") ||
+                getCompanyImageUrl(relatedValue.company, "large")
             );
         case Post_RelatedPosts_RelationTo.Companies:
-            return getCompanyImageUrl(relatedValue);
+            return getCompanyImageUrl(relatedValue, "large");
         case Post_RelatedPosts_RelationTo.Jobs:
         case Post_RelatedPosts_RelationTo.Products:
         case Post_RelatedPosts_RelationTo.Startups:
             return (
-                toAbsoluteImageUrl(relatedValue.image?.url, relatedValue.serverURL) ||
-                getCompanyImageUrl(relatedValue.company)
+                toAbsoluteImageUrl(relatedValue.image, relatedValue.serverURL, "large") ||
+                getCompanyImageUrl(relatedValue.company, "large")
             );
         case Post_RelatedPosts_RelationTo.Identities:
-            return toAbsoluteImageUrl(relatedValue.image?.url, relatedValue.serverURL);
+            return toAbsoluteImageUrl(relatedValue.image, relatedValue.serverURL, "large");
         default:
             return "";
     }
