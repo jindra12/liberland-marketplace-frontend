@@ -11,6 +11,7 @@ mutation UpdateCommentContent($id: String!, $company: String!, $content: String!
             image {
                 id
                 url
+                ...MediaSizes
                 alt
                 filename
                 width

@@ -38,6 +38,7 @@ query ListJobs($page: Int = 1, $limit: Int = 20, $sort: String = "-contentRankSc
             image {
                 id
                 url
+                ...MediaSizes
                 alt
                 filename
                 width
@@ -74,6 +75,7 @@ query ListJobs($page: Int = 1, $limit: Int = 20, $sort: String = "-contentRankSc
                 image {
                     id
                     url
+                    ...MediaSizes
                     alt
                     filename
                     width

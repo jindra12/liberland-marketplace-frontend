@@ -3,6 +3,7 @@ query EntityImageUrls {
         docs {
             image {
                 url
+                ...MediaSizes
             }
         }
     }
@@ -10,6 +11,7 @@ query EntityImageUrls {
         docs {
             image {
                 url
+                ...MediaSizes
             }
         }
     }
@@ -17,6 +19,7 @@ query EntityImageUrls {
         docs {
             image {
                 url
+                ...MediaSizes
             }
         }
     }
@@ -24,6 +27,7 @@ query EntityImageUrls {
         docs {
             image {
                 url
+                ...MediaSizes
             }
         }
     }

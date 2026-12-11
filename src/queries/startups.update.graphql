@@ -6,6 +6,7 @@ mutation UpdateStartup($id: String!, $data: mutationStartupUpdateInput!, $draft:
         image {
             id
             url
+            ...MediaSizes
         }
     }
 }

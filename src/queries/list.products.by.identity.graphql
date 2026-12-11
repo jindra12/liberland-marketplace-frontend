@@ -59,11 +59,13 @@ query ListProductsByIdentity($identityIds: [String!]!, $limit: Int = 50, $page: 
                 image {
                     id
                     url
+                    ...MediaSizes
                 }
             }
             image {
                 id
                 url
+                ...MediaSizes
             }
             _status
             createdAt

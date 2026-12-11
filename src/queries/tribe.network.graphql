@@ -15,6 +15,7 @@ query TribeNetwork($tribeId: String!) {
             image {
                 id
                 url
+                ...MediaSizes
                 alt
                 filename
                 width

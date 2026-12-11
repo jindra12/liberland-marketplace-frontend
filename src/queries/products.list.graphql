@@ -43,6 +43,7 @@ query ListProducts($page: Int = 1, $limit: Int = 20, $sort: String = "-contentRa
             image {
                 id
                 url
+                ...MediaSizes
                 alt
                 filename
                 width
@@ -67,6 +68,7 @@ query ListProducts($page: Int = 1, $limit: Int = 20, $sort: String = "-contentRa
                 image {
                     id
                     url
+                    ...MediaSizes
                     alt
                     filename
                     width

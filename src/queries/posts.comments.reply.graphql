@@ -14,6 +14,7 @@ mutation CreatePostReplyComment(
       image {
         id
         url
+        ...MediaSizes
         alt
         filename
         width

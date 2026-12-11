@@ -14,10 +14,12 @@ mutation UpdateCompany($id: String!, $data: mutationCompanyUpdateInput!, $draft:
         image {
             id
             url
+            ...MediaSizes
         }
         gallery {
             id
             url
+            ...MediaSizes
         }
     }
 }

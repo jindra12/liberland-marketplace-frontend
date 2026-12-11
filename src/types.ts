@@ -10,6 +10,7 @@ import type {
     ListProductsByCompanyQuery,
     ListProductsByIdentityQuery,
     ListProductsQuery,
+    MediaSizesFragment,
     ProductByIdQuery,
     Product,
     Startup,
@@ -35,9 +36,18 @@ export type SyndicationDoc = {
 export type SearchScope = "jobs" | "companies" | "identities" | "products" | "startups" | "posts";
 export type SearchOption = { key: string; value: string; id: string; label?: ReactNode; image?: string | null };
 export type DocType = Partial<Identity | Company | Job | Product | Startup>;
-export type GalleryMedia = {
-    id: string;
+/**
+ * Payload's resized copies of an image upload, narrowest first: thumbnail 300px wide, square a 500x500
+ * centre crop (what a square or round avatar shows anyway), medium 900px, large 1400px, xlarge 1920px wide.
+ */
+export type MediaSize = "thumbnail" | "square" | "medium" | "large" | "xlarge";
+/** A media upload's original URL plus the resized copies from the `MediaSizes` fragment. */
+export type MediaUrls = {
     url?: string | null;
+    sizes?: MediaSizesFragment["sizes"];
+};
+export type GalleryMedia = MediaUrls & {
+    id: string;
     thumbnailURL?: string | null;
     alt?: string | null;
     filename?: string | null;
@@ -50,7 +60,7 @@ export type GalleryImage = {
 };
 export type ImageDoc = {
     __typename?: "Company" | "Identity" | "Job" | "Product" | "Startup";
-    image?: { url?: string | null } | null;
+    image?: MediaUrls | null;
     serverURL?: string | null;
 } | null;
 

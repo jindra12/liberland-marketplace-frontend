@@ -7,6 +7,7 @@ import {
 } from "../../constants";
 import type { AuthProfile } from "../../types";
 import { formatPrettyDate } from "../../utils/date";
+import { getMediaUrl } from "../shared/image/utils";
 import type { CommentCurrentUser, CommentThread } from "./types";
 
 const getCommentTimestamp = (comment: Pick<CommentThread, "updatedAt" | "createdAt">): string | undefined => {
@@ -27,11 +28,13 @@ export const getCommentDisplayName = (comment: CommentThread): string => {
 };
 
 const getCompanyAvatarUrl = (company: CommentThread["company"]): string => {
-    if (!company?.image?.url || !company.serverURL) {
+    const url = getMediaUrl(company?.image, "thumbnail");
+
+    if (!url || !company?.serverURL) {
         return ENTITY_COMMENTS_DEFAULT_AVATAR_URL;
     }
 
-    return new URL(company.image.url, company.serverURL).toString();
+    return new URL(url, company.serverURL).toString();
 };
 
 export const getCommentAvatarUrl = (comment: CommentThread): string => getCompanyAvatarUrl(comment.company);

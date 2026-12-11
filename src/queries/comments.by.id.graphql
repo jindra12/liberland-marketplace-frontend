@@ -15,6 +15,7 @@ query CommentById($id: String!) {
             image {
                 id
                 url
+                ...MediaSizes
                 alt
                 filename
                 width

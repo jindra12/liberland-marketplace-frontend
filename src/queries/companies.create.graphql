@@ -14,10 +14,12 @@ mutation CreateCompany($data: mutationCompanyInput!, $draft: Boolean!) {
         image {
             id
             url
+            ...MediaSizes
         }
         gallery {
             id
             url
+            ...MediaSizes
         }
     }
 }

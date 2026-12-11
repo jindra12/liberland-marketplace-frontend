@@ -66,6 +66,7 @@ query JobById($id: String!, $draft: Boolean = false) {
             image {
                 id
                 url
+                ...MediaSizes
                 alt
                 filename
                 width
@@ -76,6 +77,7 @@ query JobById($id: String!, $draft: Boolean = false) {
         image {
             id
             url
+            ...MediaSizes
             alt
             filename
             width

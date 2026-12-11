@@ -55,6 +55,7 @@ query SearchCompaniesBySecondaryIdentity(
                 image {
                     id
                     url
+                    ...MediaSizes
                     alt
                     filename
                     width
@@ -65,6 +66,7 @@ query SearchCompaniesBySecondaryIdentity(
             image {
                 id
                 url
+                ...MediaSizes
                 alt
                 filename
                 width
