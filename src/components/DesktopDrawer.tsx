@@ -3,7 +3,7 @@ import * as React from "react";
 import { useAuth } from "react-oidc-context";
 import { useLocation, useNavigate } from "react-router-dom";
 
-import { GlobalOutlined, MenuOutlined, UserOutlined } from "@ant-design/icons";
+import { GlobalOutlined, MenuOutlined, RiseOutlined, UserOutlined } from "@ant-design/icons";
 import { Button, Drawer } from "antd";
 
 import { routes } from "../routes";
@@ -49,6 +49,9 @@ export const DesktopDrawer: React.FunctionComponent = () => {
                         Search
                     </SearchButton>
                     <DisclaimersButton block onClick={() => setDesktopActionsOpen(false)} />
+                    <RouteButton to={routes.searchDemand.route} block type="default" icon={<RiseOutlined />}>
+                        Search demand
+                    </RouteButton>
                     {urls.length > 1 ? (
                         <RouteButton to={routes.syndication.route} block type="default" icon={<GlobalOutlined />}>
                             Syndication

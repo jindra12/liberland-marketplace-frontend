@@ -130,10 +130,13 @@ const withMcpClient = async (check: (client: Client) => Promise<void>) => {
 const failingSearchBackend: SearchBackend = async () => Response.json({ errors: [{ message: "Search is down" }] });
 
 /** Opens `/?q=coffee beans` as the given reader would, recording the search the page runs. */
-const openSearchPage = async (userAgent: string) => {
+const openSearchPage = async (userAgent: string, referer?: string) => {
     const { fetchHomepageMetadata } = await import("../../src/server/homepage/utils");
     const { trackPageSearch } = await import("../../src/server/searchTracking");
-    const { req } = createMocks<NextApiRequest, NextApiResponse>({ method: "GET", headers: { "user-agent": userAgent } });
+    const { req } = createMocks<NextApiRequest, NextApiResponse>({
+        method: "GET",
+        headers: { "user-agent": userAgent, ...(referer ? { referer } : {}) },
+    });
     return fetchHomepageMetadata("coffee beans", source, (result) => trackPageSearch(req, result));
 };
 
@@ -160,8 +163,13 @@ export const searchTrackingChecks = {
                 await openSearchPage("Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)");
                 await openSearchPage("Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; GPTBot/1.2)");
                 assert.equal(tracked.length, 1, "Crawlers indexing the page are not searching");
-                await openSearchPage("Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/131.0 Safari/537.36");
+                const chrome = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/131.0 Safari/537.36";
+                await openSearchPage(chrome);
                 assert.equal(tracked.length, 2, "A person loading the page is searching");
+                await openSearchPage(chrome, "https://nswap.io/search-demand?days=30");
+                assert.equal(tracked.length, 2, "Checking a search listed on the search demand page adds no demand");
+                await openSearchPage(chrome, "https://nswap.io/tribes/liberterra");
+                assert.equal(tracked.length, 3, "A search opened from any other page counts");
             },
         );
         return withSearchBackends(failingSearchBackend, async (tracked) => {
