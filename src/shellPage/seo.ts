@@ -394,6 +394,36 @@ export const SEO_BY_ROUTE: Record<string, SeoConfig> = {
             ["products", "services", "orderable items", "inventory", "prices"],
         ),
     },
+    "/rents": {
+        title: "Rents | NSwap",
+        description: buildCollectionDescription(
+            "Find places, vehicles and equipment to rent by location and dates, across syndicated endpoints.",
+            ["search near a place or your own location", "filter by the dates you need", "book through the seller"],
+        ),
+        paginate: true,
+        keywords: ["rent", "rentals", "for rent", "rent near me", "accommodation", "equipment rental"],
+        buildJsonLd: buildCollectionJsonLd(
+            "Rents",
+            "/rents",
+            "Rentals with a location and an availability window; expired ones are hidden.",
+            ["rentals", "for rent", "locations", "availability"],
+        ),
+    },
+    "/events": {
+        title: "Events | NSwap",
+        description: buildCollectionDescription(
+            "Find upcoming events by place and date, across syndicated endpoints.",
+            ["search near a place or your own location", "filter by date", "get tickets from the organiser"],
+        ),
+        paginate: true,
+        keywords: ["events", "upcoming events", "events near me", "meetups", "tickets"],
+        buildJsonLd: buildCollectionJsonLd(
+            "Events",
+            "/events",
+            "Upcoming events with a location, start and end; past events are hidden.",
+            ["events", "meetups", "tickets", "locations"],
+        ),
+    },
     "/products-services/[id]": {
         title: "Product or service detail | NSwap",
         description: "View a specific product/service listing with pricing and availability details.",

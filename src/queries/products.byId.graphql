@@ -2,6 +2,32 @@ query ProductById($id: String!, $draft: Boolean = false) {
     Product(id: $id, draft: $draft) {
         id
         isSubscribed
+        listingType
+        location
+        locationPoint
+        startsAt
+        endsAt
+        rentPeriod
+        recurrence
+        repeatDays
+        repeatUntil
+        timeZone
+        expiresAt
+        nextStartsAt
+        nextEndsAt
+        upcomingAvailability
+        availability {
+            from
+            until
+        }
+        calendarImports {
+            id
+            label
+            url
+            lastSyncedAt
+            lastError
+        }
+        isExpired
         inventory
         likeCount
         enableVariants

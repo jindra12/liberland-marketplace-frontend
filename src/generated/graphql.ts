@@ -54,6 +54,7 @@ export type Access = {
   pages?: Maybe<PagesAccess>;
   payload_folders?: Maybe<Payload_FoldersAccess>;
   payload_jobs?: Maybe<Payload_JobsAccess>;
+  payload_jobs_stats?: Maybe<Payload_Jobs_StatsAccess>;
   payload_kv?: Maybe<Payload_KvAccess>;
   payload_locked_documents?: Maybe<Payload_Locked_DocumentsAccess>;
   payload_preferences?: Maybe<Payload_PreferencesAccess>;
@@ -15185,6 +15186,11 @@ export type FormsUpdateDocAccess = {
   where?: Maybe<Scalars['JSONObject']['output']>;
 };
 
+export type GeoJsonObject = {
+  coordinates?: InputMaybe<Scalars['JSON']['input']>;
+  type?: InputMaybe<Scalars['String']['input']>;
+};
+
 export type Header = {
   __typename?: 'Header';
   createdAt?: Maybe<Scalars['DateTime']['output']>;
@@ -27252,6 +27258,7 @@ export type Mutation = {
   updatePage?: Maybe<Page>;
   updatePayloadFolder?: Maybe<PayloadFolder>;
   updatePayloadJob?: Maybe<PayloadJob>;
+  updatePayloadJobsStat?: Maybe<PayloadJobsStat>;
   updatePayloadKv?: Maybe<PayloadKv>;
   updatePayloadLockedDocument?: Maybe<PayloadLockedDocument>;
   updatePayloadPreference?: Maybe<PayloadPreference>;
@@ -28602,6 +28609,12 @@ export type MutationUpdatePayloadJobArgs = {
   draft?: InputMaybe<Scalars['Boolean']['input']>;
   id: Scalars['String']['input'];
   trash?: InputMaybe<Scalars['Boolean']['input']>;
+};
+
+
+export type MutationUpdatePayloadJobsStatArgs = {
+  data: MutationPayloadJobsStatInput;
+  draft?: InputMaybe<Scalars['Boolean']['input']>;
 };
 
 
@@ -39019,6 +39032,7 @@ export type PayloadJob = {
   id: Scalars['String']['output'];
   input?: Maybe<Scalars['JSON']['output']>;
   log?: Maybe<Array<PayloadJob_Log>>;
+  meta?: Maybe<Scalars['JSON']['output']>;
   processing?: Maybe<Scalars['Boolean']['output']>;
   queue?: Maybe<Scalars['String']['output']>;
   taskSlug?: Maybe<PayloadJob_TaskSlug>;
@@ -39033,7 +39047,8 @@ export enum PayloadJobUpdate_Log_TaskSlug_MutationInput {
   DeliverPaymentWebhook = 'deliverPaymentWebhook',
   Inline = 'inline',
   SchedulePublish = 'schedulePublish',
-  SendNotificationEmail = 'sendNotificationEmail'
+  SendNotificationEmail = 'sendNotificationEmail',
+  SyncRentCalendars = 'syncRentCalendars'
 }
 
 export enum PayloadJobUpdate_TaskSlug_MutationInput {
@@ -39041,7 +39056,8 @@ export enum PayloadJobUpdate_TaskSlug_MutationInput {
   DeliverPaymentWebhook = 'deliverPaymentWebhook',
   Inline = 'inline',
   SchedulePublish = 'schedulePublish',
-  SendNotificationEmail = 'sendNotificationEmail'
+  SendNotificationEmail = 'sendNotificationEmail',
+  SyncRentCalendars = 'syncRentCalendars'
 }
 
 export type PayloadJob_Log = {
@@ -39067,7 +39083,8 @@ export enum PayloadJob_Log_TaskSlug {
   DeliverPaymentWebhook = 'deliverPaymentWebhook',
   Inline = 'inline',
   SchedulePublish = 'schedulePublish',
-  SendNotificationEmail = 'sendNotificationEmail'
+  SendNotificationEmail = 'sendNotificationEmail',
+  SyncRentCalendars = 'syncRentCalendars'
 }
 
 export enum PayloadJob_Log_TaskSlug_MutationInput {
@@ -39075,7 +39092,8 @@ export enum PayloadJob_Log_TaskSlug_MutationInput {
   DeliverPaymentWebhook = 'deliverPaymentWebhook',
   Inline = 'inline',
   SchedulePublish = 'schedulePublish',
-  SendNotificationEmail = 'sendNotificationEmail'
+  SendNotificationEmail = 'sendNotificationEmail',
+  SyncRentCalendars = 'syncRentCalendars'
 }
 
 export type PayloadJob_CompletedAt_Operator = {
@@ -39235,7 +39253,8 @@ export enum PayloadJob_Log__TaskSlug_Input {
   DeliverPaymentWebhook = 'deliverPaymentWebhook',
   Inline = 'inline',
   SchedulePublish = 'schedulePublish',
-  SendNotificationEmail = 'sendNotificationEmail'
+  SendNotificationEmail = 'sendNotificationEmail',
+  SyncRentCalendars = 'syncRentCalendars'
 }
 
 export type PayloadJob_Log__TaskSlug_Operator = {
@@ -39244,6 +39263,16 @@ export type PayloadJob_Log__TaskSlug_Operator = {
   in?: InputMaybe<Array<InputMaybe<PayloadJob_Log__TaskSlug_Input>>>;
   not_equals?: InputMaybe<PayloadJob_Log__TaskSlug_Input>;
   not_in?: InputMaybe<Array<InputMaybe<PayloadJob_Log__TaskSlug_Input>>>;
+};
+
+export type PayloadJob_Meta_Operator = {
+  contains?: InputMaybe<Scalars['JSON']['input']>;
+  equals?: InputMaybe<Scalars['JSON']['input']>;
+  exists?: InputMaybe<Scalars['Boolean']['input']>;
+  intersects?: InputMaybe<Scalars['JSON']['input']>;
+  like?: InputMaybe<Scalars['JSON']['input']>;
+  not_equals?: InputMaybe<Scalars['JSON']['input']>;
+  within?: InputMaybe<Scalars['JSON']['input']>;
 };
 
 export type PayloadJob_Processing_Operator = {
@@ -39268,7 +39297,8 @@ export enum PayloadJob_TaskSlug {
   DeliverPaymentWebhook = 'deliverPaymentWebhook',
   Inline = 'inline',
   SchedulePublish = 'schedulePublish',
-  SendNotificationEmail = 'sendNotificationEmail'
+  SendNotificationEmail = 'sendNotificationEmail',
+  SyncRentCalendars = 'syncRentCalendars'
 }
 
 export enum PayloadJob_TaskSlug_Input {
@@ -39276,7 +39306,8 @@ export enum PayloadJob_TaskSlug_Input {
   DeliverPaymentWebhook = 'deliverPaymentWebhook',
   Inline = 'inline',
   SchedulePublish = 'schedulePublish',
-  SendNotificationEmail = 'sendNotificationEmail'
+  SendNotificationEmail = 'sendNotificationEmail',
+  SyncRentCalendars = 'syncRentCalendars'
 }
 
 export enum PayloadJob_TaskSlug_MutationInput {
@@ -39284,7 +39315,8 @@ export enum PayloadJob_TaskSlug_MutationInput {
   DeliverPaymentWebhook = 'deliverPaymentWebhook',
   Inline = 'inline',
   SchedulePublish = 'schedulePublish',
-  SendNotificationEmail = 'sendNotificationEmail'
+  SendNotificationEmail = 'sendNotificationEmail',
+  SyncRentCalendars = 'syncRentCalendars'
 }
 
 export type PayloadJob_TaskSlug_Operator = {
@@ -39357,6 +39389,7 @@ export type PayloadJob_Where = {
   log__state?: InputMaybe<PayloadJob_Log__State_Operator>;
   log__taskID?: InputMaybe<PayloadJob_Log__TaskId_Operator>;
   log__taskSlug?: InputMaybe<PayloadJob_Log__TaskSlug_Operator>;
+  meta?: InputMaybe<PayloadJob_Meta_Operator>;
   processing?: InputMaybe<PayloadJob_Processing_Operator>;
   queue?: InputMaybe<PayloadJob_Queue_Operator>;
   taskSlug?: InputMaybe<PayloadJob_TaskSlug_Operator>;
@@ -39385,6 +39418,7 @@ export type PayloadJob_Where_And = {
   log__state?: InputMaybe<PayloadJob_Log__State_Operator>;
   log__taskID?: InputMaybe<PayloadJob_Log__TaskId_Operator>;
   log__taskSlug?: InputMaybe<PayloadJob_Log__TaskSlug_Operator>;
+  meta?: InputMaybe<PayloadJob_Meta_Operator>;
   processing?: InputMaybe<PayloadJob_Processing_Operator>;
   queue?: InputMaybe<PayloadJob_Queue_Operator>;
   taskSlug?: InputMaybe<PayloadJob_TaskSlug_Operator>;
@@ -39413,6 +39447,7 @@ export type PayloadJob_Where_Or = {
   log__state?: InputMaybe<PayloadJob_Log__State_Operator>;
   log__taskID?: InputMaybe<PayloadJob_Log__TaskId_Operator>;
   log__taskSlug?: InputMaybe<PayloadJob_Log__TaskSlug_Operator>;
+  meta?: InputMaybe<PayloadJob_Meta_Operator>;
   processing?: InputMaybe<PayloadJob_Processing_Operator>;
   queue?: InputMaybe<PayloadJob_Queue_Operator>;
   taskSlug?: InputMaybe<PayloadJob_TaskSlug_Operator>;
@@ -39470,6 +39505,7 @@ export type PayloadJobsDocAccessFields = {
   hasError?: Maybe<PayloadJobsDocAccessFields_HasError>;
   input?: Maybe<PayloadJobsDocAccessFields_Input>;
   log?: Maybe<PayloadJobsDocAccessFields_Log>;
+  meta?: Maybe<PayloadJobsDocAccessFields_Meta>;
   processing?: Maybe<PayloadJobsDocAccessFields_Processing>;
   queue?: Maybe<PayloadJobsDocAccessFields_Queue>;
   taskSlug?: Maybe<PayloadJobsDocAccessFields_TaskSlug>;
@@ -39941,6 +39977,34 @@ export type PayloadJobsDocAccessFields_Log_TaskSlug_Update = {
   permission: Scalars['Boolean']['output'];
 };
 
+export type PayloadJobsDocAccessFields_Meta = {
+  __typename?: 'PayloadJobsDocAccessFields_meta';
+  create?: Maybe<PayloadJobsDocAccessFields_Meta_Create>;
+  delete?: Maybe<PayloadJobsDocAccessFields_Meta_Delete>;
+  read?: Maybe<PayloadJobsDocAccessFields_Meta_Read>;
+  update?: Maybe<PayloadJobsDocAccessFields_Meta_Update>;
+};
+
+export type PayloadJobsDocAccessFields_Meta_Create = {
+  __typename?: 'PayloadJobsDocAccessFields_meta_Create';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type PayloadJobsDocAccessFields_Meta_Delete = {
+  __typename?: 'PayloadJobsDocAccessFields_meta_Delete';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type PayloadJobsDocAccessFields_Meta_Read = {
+  __typename?: 'PayloadJobsDocAccessFields_meta_Read';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type PayloadJobsDocAccessFields_Meta_Update = {
+  __typename?: 'PayloadJobsDocAccessFields_meta_Update';
+  permission: Scalars['Boolean']['output'];
+};
+
 export type PayloadJobsDocAccessFields_Processing = {
   __typename?: 'PayloadJobsDocAccessFields_processing';
   create?: Maybe<PayloadJobsDocAccessFields_Processing_Create>;
@@ -40146,6 +40210,7 @@ export type PayloadJobsFields = {
   hasError?: Maybe<PayloadJobsFields_HasError>;
   input?: Maybe<PayloadJobsFields_Input>;
   log?: Maybe<PayloadJobsFields_Log>;
+  meta?: Maybe<PayloadJobsFields_Meta>;
   processing?: Maybe<PayloadJobsFields_Processing>;
   queue?: Maybe<PayloadJobsFields_Queue>;
   taskSlug?: Maybe<PayloadJobsFields_TaskSlug>;
@@ -40617,6 +40682,34 @@ export type PayloadJobsFields_Log_TaskSlug_Update = {
   permission: Scalars['Boolean']['output'];
 };
 
+export type PayloadJobsFields_Meta = {
+  __typename?: 'PayloadJobsFields_meta';
+  create?: Maybe<PayloadJobsFields_Meta_Create>;
+  delete?: Maybe<PayloadJobsFields_Meta_Delete>;
+  read?: Maybe<PayloadJobsFields_Meta_Read>;
+  update?: Maybe<PayloadJobsFields_Meta_Update>;
+};
+
+export type PayloadJobsFields_Meta_Create = {
+  __typename?: 'PayloadJobsFields_meta_Create';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type PayloadJobsFields_Meta_Delete = {
+  __typename?: 'PayloadJobsFields_meta_Delete';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type PayloadJobsFields_Meta_Read = {
+  __typename?: 'PayloadJobsFields_meta_Read';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type PayloadJobsFields_Meta_Update = {
+  __typename?: 'PayloadJobsFields_meta_Update';
+  permission: Scalars['Boolean']['output'];
+};
+
 export type PayloadJobsFields_Processing = {
   __typename?: 'PayloadJobsFields_processing';
   create?: Maybe<PayloadJobsFields_Processing_Create>;
@@ -40821,6 +40914,219 @@ export type PayloadJobsReadAccess = {
 
 export type PayloadJobsReadDocAccess = {
   __typename?: 'PayloadJobsReadDocAccess';
+  permission: Scalars['Boolean']['output'];
+  where?: Maybe<Scalars['JSONObject']['output']>;
+};
+
+export type PayloadJobsStat = {
+  __typename?: 'PayloadJobsStat';
+  createdAt?: Maybe<Scalars['DateTime']['output']>;
+  stats?: Maybe<Scalars['JSON']['output']>;
+  updatedAt?: Maybe<Scalars['DateTime']['output']>;
+};
+
+export type PayloadJobsStatsDocAccessFields = {
+  __typename?: 'PayloadJobsStatsDocAccessFields';
+  createdAt?: Maybe<PayloadJobsStatsDocAccessFields_CreatedAt>;
+  stats?: Maybe<PayloadJobsStatsDocAccessFields_Stats>;
+  updatedAt?: Maybe<PayloadJobsStatsDocAccessFields_UpdatedAt>;
+};
+
+export type PayloadJobsStatsDocAccessFields_CreatedAt = {
+  __typename?: 'PayloadJobsStatsDocAccessFields_createdAt';
+  create?: Maybe<PayloadJobsStatsDocAccessFields_CreatedAt_Create>;
+  delete?: Maybe<PayloadJobsStatsDocAccessFields_CreatedAt_Delete>;
+  read?: Maybe<PayloadJobsStatsDocAccessFields_CreatedAt_Read>;
+  update?: Maybe<PayloadJobsStatsDocAccessFields_CreatedAt_Update>;
+};
+
+export type PayloadJobsStatsDocAccessFields_CreatedAt_Create = {
+  __typename?: 'PayloadJobsStatsDocAccessFields_createdAt_Create';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type PayloadJobsStatsDocAccessFields_CreatedAt_Delete = {
+  __typename?: 'PayloadJobsStatsDocAccessFields_createdAt_Delete';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type PayloadJobsStatsDocAccessFields_CreatedAt_Read = {
+  __typename?: 'PayloadJobsStatsDocAccessFields_createdAt_Read';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type PayloadJobsStatsDocAccessFields_CreatedAt_Update = {
+  __typename?: 'PayloadJobsStatsDocAccessFields_createdAt_Update';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type PayloadJobsStatsDocAccessFields_Stats = {
+  __typename?: 'PayloadJobsStatsDocAccessFields_stats';
+  create?: Maybe<PayloadJobsStatsDocAccessFields_Stats_Create>;
+  delete?: Maybe<PayloadJobsStatsDocAccessFields_Stats_Delete>;
+  read?: Maybe<PayloadJobsStatsDocAccessFields_Stats_Read>;
+  update?: Maybe<PayloadJobsStatsDocAccessFields_Stats_Update>;
+};
+
+export type PayloadJobsStatsDocAccessFields_Stats_Create = {
+  __typename?: 'PayloadJobsStatsDocAccessFields_stats_Create';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type PayloadJobsStatsDocAccessFields_Stats_Delete = {
+  __typename?: 'PayloadJobsStatsDocAccessFields_stats_Delete';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type PayloadJobsStatsDocAccessFields_Stats_Read = {
+  __typename?: 'PayloadJobsStatsDocAccessFields_stats_Read';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type PayloadJobsStatsDocAccessFields_Stats_Update = {
+  __typename?: 'PayloadJobsStatsDocAccessFields_stats_Update';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type PayloadJobsStatsDocAccessFields_UpdatedAt = {
+  __typename?: 'PayloadJobsStatsDocAccessFields_updatedAt';
+  create?: Maybe<PayloadJobsStatsDocAccessFields_UpdatedAt_Create>;
+  delete?: Maybe<PayloadJobsStatsDocAccessFields_UpdatedAt_Delete>;
+  read?: Maybe<PayloadJobsStatsDocAccessFields_UpdatedAt_Read>;
+  update?: Maybe<PayloadJobsStatsDocAccessFields_UpdatedAt_Update>;
+};
+
+export type PayloadJobsStatsDocAccessFields_UpdatedAt_Create = {
+  __typename?: 'PayloadJobsStatsDocAccessFields_updatedAt_Create';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type PayloadJobsStatsDocAccessFields_UpdatedAt_Delete = {
+  __typename?: 'PayloadJobsStatsDocAccessFields_updatedAt_Delete';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type PayloadJobsStatsDocAccessFields_UpdatedAt_Read = {
+  __typename?: 'PayloadJobsStatsDocAccessFields_updatedAt_Read';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type PayloadJobsStatsDocAccessFields_UpdatedAt_Update = {
+  __typename?: 'PayloadJobsStatsDocAccessFields_updatedAt_Update';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type PayloadJobsStatsFields = {
+  __typename?: 'PayloadJobsStatsFields';
+  createdAt?: Maybe<PayloadJobsStatsFields_CreatedAt>;
+  stats?: Maybe<PayloadJobsStatsFields_Stats>;
+  updatedAt?: Maybe<PayloadJobsStatsFields_UpdatedAt>;
+};
+
+export type PayloadJobsStatsFields_CreatedAt = {
+  __typename?: 'PayloadJobsStatsFields_createdAt';
+  create?: Maybe<PayloadJobsStatsFields_CreatedAt_Create>;
+  delete?: Maybe<PayloadJobsStatsFields_CreatedAt_Delete>;
+  read?: Maybe<PayloadJobsStatsFields_CreatedAt_Read>;
+  update?: Maybe<PayloadJobsStatsFields_CreatedAt_Update>;
+};
+
+export type PayloadJobsStatsFields_CreatedAt_Create = {
+  __typename?: 'PayloadJobsStatsFields_createdAt_Create';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type PayloadJobsStatsFields_CreatedAt_Delete = {
+  __typename?: 'PayloadJobsStatsFields_createdAt_Delete';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type PayloadJobsStatsFields_CreatedAt_Read = {
+  __typename?: 'PayloadJobsStatsFields_createdAt_Read';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type PayloadJobsStatsFields_CreatedAt_Update = {
+  __typename?: 'PayloadJobsStatsFields_createdAt_Update';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type PayloadJobsStatsFields_Stats = {
+  __typename?: 'PayloadJobsStatsFields_stats';
+  create?: Maybe<PayloadJobsStatsFields_Stats_Create>;
+  delete?: Maybe<PayloadJobsStatsFields_Stats_Delete>;
+  read?: Maybe<PayloadJobsStatsFields_Stats_Read>;
+  update?: Maybe<PayloadJobsStatsFields_Stats_Update>;
+};
+
+export type PayloadJobsStatsFields_Stats_Create = {
+  __typename?: 'PayloadJobsStatsFields_stats_Create';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type PayloadJobsStatsFields_Stats_Delete = {
+  __typename?: 'PayloadJobsStatsFields_stats_Delete';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type PayloadJobsStatsFields_Stats_Read = {
+  __typename?: 'PayloadJobsStatsFields_stats_Read';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type PayloadJobsStatsFields_Stats_Update = {
+  __typename?: 'PayloadJobsStatsFields_stats_Update';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type PayloadJobsStatsFields_UpdatedAt = {
+  __typename?: 'PayloadJobsStatsFields_updatedAt';
+  create?: Maybe<PayloadJobsStatsFields_UpdatedAt_Create>;
+  delete?: Maybe<PayloadJobsStatsFields_UpdatedAt_Delete>;
+  read?: Maybe<PayloadJobsStatsFields_UpdatedAt_Read>;
+  update?: Maybe<PayloadJobsStatsFields_UpdatedAt_Update>;
+};
+
+export type PayloadJobsStatsFields_UpdatedAt_Create = {
+  __typename?: 'PayloadJobsStatsFields_updatedAt_Create';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type PayloadJobsStatsFields_UpdatedAt_Delete = {
+  __typename?: 'PayloadJobsStatsFields_updatedAt_Delete';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type PayloadJobsStatsFields_UpdatedAt_Read = {
+  __typename?: 'PayloadJobsStatsFields_updatedAt_Read';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type PayloadJobsStatsFields_UpdatedAt_Update = {
+  __typename?: 'PayloadJobsStatsFields_updatedAt_Update';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type PayloadJobsStatsReadAccess = {
+  __typename?: 'PayloadJobsStatsReadAccess';
+  permission: Scalars['Boolean']['output'];
+  where?: Maybe<Scalars['JSONObject']['output']>;
+};
+
+export type PayloadJobsStatsReadDocAccess = {
+  __typename?: 'PayloadJobsStatsReadDocAccess';
+  permission: Scalars['Boolean']['output'];
+  where?: Maybe<Scalars['JSONObject']['output']>;
+};
+
+export type PayloadJobsStatsUpdateAccess = {
+  __typename?: 'PayloadJobsStatsUpdateAccess';
+  permission: Scalars['Boolean']['output'];
+  where?: Maybe<Scalars['JSONObject']['output']>;
+};
+
+export type PayloadJobsStatsUpdateDocAccess = {
+  __typename?: 'PayloadJobsStatsUpdateDocAccess';
   permission: Scalars['Boolean']['output'];
   where?: Maybe<Scalars['JSONObject']['output']>;
 };
@@ -46016,6 +46322,10 @@ export type PostsUpdateDocAccess = {
 export type Product = {
   __typename?: 'Product';
   _status?: Maybe<Product__Status>;
+  availability?: Maybe<Array<Product_Availability>>;
+  availableNights?: Maybe<Array<Scalars['String']['output']>>;
+  blockedNights?: Maybe<Array<Product_BlockedNights>>;
+  calendarImports?: Maybe<Array<Product_CalendarImports>>;
   company?: Maybe<Company>;
   companyIdentityId?: Maybe<Scalars['String']['output']>;
   completenessScore?: Maybe<Scalars['Float']['output']>;
@@ -46026,16 +46336,24 @@ export type Product = {
   deletedAt?: Maybe<Scalars['DateTime']['output']>;
   description?: Maybe<Scalars['String']['output']>;
   enableVariants?: Maybe<Scalars['Boolean']['output']>;
+  endsAt?: Maybe<Scalars['DateTime']['output']>;
+  expiresAt?: Maybe<Scalars['DateTime']['output']>;
   gallery?: Maybe<Array<Media>>;
   hasLiked?: Maybe<Scalars['Boolean']['output']>;
   id: Scalars['String']['output'];
   image?: Maybe<Media>;
   inventory?: Maybe<Scalars['Float']['output']>;
   inventoryApplications?: Maybe<Array<Scalars['String']['output']>>;
+  isExpired?: Maybe<Scalars['Boolean']['output']>;
   isSubscribed?: Maybe<Scalars['Boolean']['output']>;
   lastLikeAt?: Maybe<Scalars['DateTime']['output']>;
   likeCount?: Maybe<Scalars['Float']['output']>;
+  listingType?: Maybe<Product_ListingType>;
+  location?: Maybe<Scalars['String']['output']>;
+  locationPoint?: Maybe<Array<Scalars['Float']['output']>>;
   name?: Maybe<Scalars['String']['output']>;
+  nextEndsAt?: Maybe<Scalars['DateTime']['output']>;
+  nextStartsAt?: Maybe<Scalars['DateTime']['output']>;
   operationalUpdatedAt?: Maybe<Scalars['DateTime']['output']>;
   orderable?: Maybe<Scalars['Boolean']['output']>;
   parameters?: Maybe<Array<Product_Parameters>>;
@@ -46048,10 +46366,17 @@ export type Product = {
   publicationNotifiedAt?: Maybe<Scalars['DateTime']['output']>;
   purchaseApplications?: Maybe<Array<Scalars['String']['output']>>;
   purchaseCount?: Maybe<Scalars['Float']['output']>;
+  recurrence?: Maybe<Product_Recurrence>;
   relatedProducts?: Maybe<Array<Product>>;
+  rentPeriod?: Maybe<Product_RentPeriod>;
+  repeatDays?: Maybe<Array<Product_RepeatDays>>;
+  repeatUntil?: Maybe<Scalars['DateTime']['output']>;
   serverURL?: Maybe<Scalars['String']['output']>;
+  startsAt?: Maybe<Scalars['DateTime']['output']>;
   subscriberCount?: Maybe<Scalars['Float']['output']>;
+  timeZone?: Maybe<Scalars['String']['output']>;
   unlimitedInventory?: Maybe<Scalars['Boolean']['output']>;
+  upcomingAvailability?: Maybe<Scalars['JSON']['output']>;
   updatedAt?: Maybe<Scalars['DateTime']['output']>;
   url?: Maybe<Scalars['String']['output']>;
   variantTypes?: Maybe<Array<VariantType>>;
@@ -46552,6 +46877,35 @@ export enum ProductUpdate__Status_MutationInput {
   Published = 'published'
 }
 
+export enum ProductUpdate_ListingType_MutationInput {
+  Event = 'event',
+  Product = 'product',
+  Rent = 'rent'
+}
+
+export enum ProductUpdate_Recurrence_MutationInput {
+  None = 'none',
+  Weekly = 'weekly'
+}
+
+export enum ProductUpdate_RentPeriod_MutationInput {
+  Day = 'day',
+  Hour = 'hour',
+  Month = 'month',
+  Night = 'night',
+  Week = 'week'
+}
+
+export enum ProductUpdate_RepeatDays_MutationInput {
+  Fri = 'fri',
+  Mon = 'mon',
+  Sat = 'sat',
+  Sun = 'sun',
+  Thu = 'thu',
+  Tue = 'tue',
+  Wed = 'wed'
+}
+
 export type ProductVersion = {
   __typename?: 'ProductVersion';
   autosave?: Maybe<Scalars['Boolean']['output']>;
@@ -46571,6 +46925,10 @@ export type ProductVersionParentArgs = {
 export type ProductVersion_Version = {
   __typename?: 'ProductVersion_Version';
   _status?: Maybe<ProductVersion_Version__Status>;
+  availability?: Maybe<Array<ProductVersion_Version_Availability>>;
+  availableNights?: Maybe<Array<Scalars['String']['output']>>;
+  blockedNights?: Maybe<Array<ProductVersion_Version_BlockedNights>>;
+  calendarImports?: Maybe<Array<ProductVersion_Version_CalendarImports>>;
   company?: Maybe<Company>;
   companyIdentityId?: Maybe<Scalars['String']['output']>;
   completenessScore?: Maybe<Scalars['Float']['output']>;
@@ -46581,15 +46939,23 @@ export type ProductVersion_Version = {
   deletedAt?: Maybe<Scalars['DateTime']['output']>;
   description?: Maybe<Scalars['String']['output']>;
   enableVariants?: Maybe<Scalars['Boolean']['output']>;
+  endsAt?: Maybe<Scalars['DateTime']['output']>;
+  expiresAt?: Maybe<Scalars['DateTime']['output']>;
   gallery?: Maybe<Array<Media>>;
   hasLiked?: Maybe<Scalars['Boolean']['output']>;
   image?: Maybe<Media>;
   inventory?: Maybe<Scalars['Float']['output']>;
   inventoryApplications?: Maybe<Array<Scalars['String']['output']>>;
+  isExpired?: Maybe<Scalars['Boolean']['output']>;
   isSubscribed?: Maybe<Scalars['Boolean']['output']>;
   lastLikeAt?: Maybe<Scalars['DateTime']['output']>;
   likeCount?: Maybe<Scalars['Float']['output']>;
+  listingType?: Maybe<ProductVersion_Version_ListingType>;
+  location?: Maybe<Scalars['String']['output']>;
+  locationPoint?: Maybe<Array<Scalars['Float']['output']>>;
   name?: Maybe<Scalars['String']['output']>;
+  nextEndsAt?: Maybe<Scalars['DateTime']['output']>;
+  nextStartsAt?: Maybe<Scalars['DateTime']['output']>;
   operationalUpdatedAt?: Maybe<Scalars['DateTime']['output']>;
   orderable?: Maybe<Scalars['Boolean']['output']>;
   parameters?: Maybe<Array<ProductVersion_Version_Parameters>>;
@@ -46602,10 +46968,17 @@ export type ProductVersion_Version = {
   publicationNotifiedAt?: Maybe<Scalars['DateTime']['output']>;
   purchaseApplications?: Maybe<Array<Scalars['String']['output']>>;
   purchaseCount?: Maybe<Scalars['Float']['output']>;
+  recurrence?: Maybe<ProductVersion_Version_Recurrence>;
   relatedProducts?: Maybe<Array<Product>>;
+  rentPeriod?: Maybe<ProductVersion_Version_RentPeriod>;
+  repeatDays?: Maybe<Array<ProductVersion_Version_RepeatDays>>;
+  repeatUntil?: Maybe<Scalars['DateTime']['output']>;
   serverURL?: Maybe<Scalars['String']['output']>;
+  startsAt?: Maybe<Scalars['DateTime']['output']>;
   subscriberCount?: Maybe<Scalars['Float']['output']>;
+  timeZone?: Maybe<Scalars['String']['output']>;
   unlimitedInventory?: Maybe<Scalars['Boolean']['output']>;
+  upcomingAvailability?: Maybe<Scalars['JSON']['output']>;
   updatedAt?: Maybe<Scalars['DateTime']['output']>;
   url?: Maybe<Scalars['String']['output']>;
   variantTypes?: Maybe<Array<VariantType>>;
@@ -46629,6 +47002,31 @@ export type ProductVersion_VersionVariantsArgs = {
   page?: InputMaybe<Scalars['Int']['input']>;
   sort?: InputMaybe<Scalars['String']['input']>;
   where?: InputMaybe<Variant_Where>;
+};
+
+export type ProductVersion_Version_Availability = {
+  __typename?: 'ProductVersion_Version_Availability';
+  from?: Maybe<Scalars['DateTime']['output']>;
+  id?: Maybe<Scalars['String']['output']>;
+  until?: Maybe<Scalars['DateTime']['output']>;
+};
+
+export type ProductVersion_Version_BlockedNights = {
+  __typename?: 'ProductVersion_Version_BlockedNights';
+  from?: Maybe<Scalars['DateTime']['output']>;
+  id?: Maybe<Scalars['String']['output']>;
+  importId?: Maybe<Scalars['String']['output']>;
+  label?: Maybe<Scalars['String']['output']>;
+  until?: Maybe<Scalars['DateTime']['output']>;
+};
+
+export type ProductVersion_Version_CalendarImports = {
+  __typename?: 'ProductVersion_Version_CalendarImports';
+  id?: Maybe<Scalars['String']['output']>;
+  label?: Maybe<Scalars['String']['output']>;
+  lastError?: Maybe<Scalars['String']['output']>;
+  lastSyncedAt?: Maybe<Scalars['DateTime']['output']>;
+  url?: Maybe<Scalars['String']['output']>;
 };
 
 export type ProductVersion_Version_CryptoAddresses = {
@@ -46676,6 +47074,60 @@ export enum ProductVersion_Version__Status {
   Draft = 'draft',
   Published = 'published'
 }
+
+export enum ProductVersion_Version_ListingType {
+  Event = 'event',
+  Product = 'product',
+  Rent = 'rent'
+}
+
+export enum ProductVersion_Version_Recurrence {
+  None = 'none',
+  Weekly = 'weekly'
+}
+
+export enum ProductVersion_Version_RentPeriod {
+  Day = 'day',
+  Hour = 'hour',
+  Month = 'month',
+  Night = 'night',
+  Week = 'week'
+}
+
+export enum ProductVersion_Version_RepeatDays {
+  Fri = 'fri',
+  Mon = 'mon',
+  Sat = 'sat',
+  Sun = 'sun',
+  Thu = 'thu',
+  Tue = 'tue',
+  Wed = 'wed'
+}
+
+export type Product_Availability = {
+  __typename?: 'Product_Availability';
+  from?: Maybe<Scalars['DateTime']['output']>;
+  id?: Maybe<Scalars['String']['output']>;
+  until?: Maybe<Scalars['DateTime']['output']>;
+};
+
+export type Product_BlockedNights = {
+  __typename?: 'Product_BlockedNights';
+  from?: Maybe<Scalars['DateTime']['output']>;
+  id?: Maybe<Scalars['String']['output']>;
+  importId?: Maybe<Scalars['String']['output']>;
+  label?: Maybe<Scalars['String']['output']>;
+  until?: Maybe<Scalars['DateTime']['output']>;
+};
+
+export type Product_CalendarImports = {
+  __typename?: 'Product_CalendarImports';
+  id?: Maybe<Scalars['String']['output']>;
+  label?: Maybe<Scalars['String']['output']>;
+  lastError?: Maybe<Scalars['String']['output']>;
+  lastSyncedAt?: Maybe<Scalars['DateTime']['output']>;
+  url?: Maybe<Scalars['String']['output']>;
+};
 
 export type Product_CryptoAddresses = {
   __typename?: 'Product_CryptoAddresses';
@@ -46746,6 +47198,159 @@ export type Product__Status_Operator = {
   in?: InputMaybe<Array<InputMaybe<Product__Status_Input>>>;
   not_equals?: InputMaybe<Product__Status_Input>;
   not_in?: InputMaybe<Array<InputMaybe<Product__Status_Input>>>;
+};
+
+export type Product_Availability__From_Operator = {
+  equals?: InputMaybe<Scalars['DateTime']['input']>;
+  greater_than?: InputMaybe<Scalars['DateTime']['input']>;
+  greater_than_equal?: InputMaybe<Scalars['DateTime']['input']>;
+  less_than?: InputMaybe<Scalars['DateTime']['input']>;
+  less_than_equal?: InputMaybe<Scalars['DateTime']['input']>;
+  like?: InputMaybe<Scalars['DateTime']['input']>;
+  not_equals?: InputMaybe<Scalars['DateTime']['input']>;
+};
+
+export type Product_Availability__Id_Operator = {
+  all?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  contains?: InputMaybe<Scalars['String']['input']>;
+  equals?: InputMaybe<Scalars['String']['input']>;
+  exists?: InputMaybe<Scalars['Boolean']['input']>;
+  in?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  like?: InputMaybe<Scalars['String']['input']>;
+  not_equals?: InputMaybe<Scalars['String']['input']>;
+  not_in?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+};
+
+export type Product_Availability__Until_Operator = {
+  equals?: InputMaybe<Scalars['DateTime']['input']>;
+  exists?: InputMaybe<Scalars['Boolean']['input']>;
+  greater_than?: InputMaybe<Scalars['DateTime']['input']>;
+  greater_than_equal?: InputMaybe<Scalars['DateTime']['input']>;
+  less_than?: InputMaybe<Scalars['DateTime']['input']>;
+  less_than_equal?: InputMaybe<Scalars['DateTime']['input']>;
+  like?: InputMaybe<Scalars['DateTime']['input']>;
+  not_equals?: InputMaybe<Scalars['DateTime']['input']>;
+};
+
+export type Product_AvailableNights_Operator = {
+  all?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  contains?: InputMaybe<Scalars['String']['input']>;
+  equals?: InputMaybe<Scalars['String']['input']>;
+  exists?: InputMaybe<Scalars['Boolean']['input']>;
+  in?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  like?: InputMaybe<Scalars['String']['input']>;
+  not_equals?: InputMaybe<Scalars['String']['input']>;
+  not_in?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+};
+
+export type Product_BlockedNights__From_Operator = {
+  equals?: InputMaybe<Scalars['DateTime']['input']>;
+  exists?: InputMaybe<Scalars['Boolean']['input']>;
+  greater_than?: InputMaybe<Scalars['DateTime']['input']>;
+  greater_than_equal?: InputMaybe<Scalars['DateTime']['input']>;
+  less_than?: InputMaybe<Scalars['DateTime']['input']>;
+  less_than_equal?: InputMaybe<Scalars['DateTime']['input']>;
+  like?: InputMaybe<Scalars['DateTime']['input']>;
+  not_equals?: InputMaybe<Scalars['DateTime']['input']>;
+};
+
+export type Product_BlockedNights__Id_Operator = {
+  all?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  contains?: InputMaybe<Scalars['String']['input']>;
+  equals?: InputMaybe<Scalars['String']['input']>;
+  exists?: InputMaybe<Scalars['Boolean']['input']>;
+  in?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  like?: InputMaybe<Scalars['String']['input']>;
+  not_equals?: InputMaybe<Scalars['String']['input']>;
+  not_in?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+};
+
+export type Product_BlockedNights__ImportId_Operator = {
+  all?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  contains?: InputMaybe<Scalars['String']['input']>;
+  equals?: InputMaybe<Scalars['String']['input']>;
+  exists?: InputMaybe<Scalars['Boolean']['input']>;
+  in?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  like?: InputMaybe<Scalars['String']['input']>;
+  not_equals?: InputMaybe<Scalars['String']['input']>;
+  not_in?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+};
+
+export type Product_BlockedNights__Label_Operator = {
+  all?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  contains?: InputMaybe<Scalars['String']['input']>;
+  equals?: InputMaybe<Scalars['String']['input']>;
+  exists?: InputMaybe<Scalars['Boolean']['input']>;
+  in?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  like?: InputMaybe<Scalars['String']['input']>;
+  not_equals?: InputMaybe<Scalars['String']['input']>;
+  not_in?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+};
+
+export type Product_BlockedNights__Until_Operator = {
+  equals?: InputMaybe<Scalars['DateTime']['input']>;
+  exists?: InputMaybe<Scalars['Boolean']['input']>;
+  greater_than?: InputMaybe<Scalars['DateTime']['input']>;
+  greater_than_equal?: InputMaybe<Scalars['DateTime']['input']>;
+  less_than?: InputMaybe<Scalars['DateTime']['input']>;
+  less_than_equal?: InputMaybe<Scalars['DateTime']['input']>;
+  like?: InputMaybe<Scalars['DateTime']['input']>;
+  not_equals?: InputMaybe<Scalars['DateTime']['input']>;
+};
+
+export type Product_CalendarImports__Id_Operator = {
+  all?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  contains?: InputMaybe<Scalars['String']['input']>;
+  equals?: InputMaybe<Scalars['String']['input']>;
+  exists?: InputMaybe<Scalars['Boolean']['input']>;
+  in?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  like?: InputMaybe<Scalars['String']['input']>;
+  not_equals?: InputMaybe<Scalars['String']['input']>;
+  not_in?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+};
+
+export type Product_CalendarImports__Label_Operator = {
+  all?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  contains?: InputMaybe<Scalars['String']['input']>;
+  equals?: InputMaybe<Scalars['String']['input']>;
+  exists?: InputMaybe<Scalars['Boolean']['input']>;
+  in?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  like?: InputMaybe<Scalars['String']['input']>;
+  not_equals?: InputMaybe<Scalars['String']['input']>;
+  not_in?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+};
+
+export type Product_CalendarImports__LastError_Operator = {
+  all?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  contains?: InputMaybe<Scalars['String']['input']>;
+  equals?: InputMaybe<Scalars['String']['input']>;
+  exists?: InputMaybe<Scalars['Boolean']['input']>;
+  in?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  like?: InputMaybe<Scalars['String']['input']>;
+  not_equals?: InputMaybe<Scalars['String']['input']>;
+  not_in?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+};
+
+export type Product_CalendarImports__LastSyncedAt_Operator = {
+  equals?: InputMaybe<Scalars['DateTime']['input']>;
+  exists?: InputMaybe<Scalars['Boolean']['input']>;
+  greater_than?: InputMaybe<Scalars['DateTime']['input']>;
+  greater_than_equal?: InputMaybe<Scalars['DateTime']['input']>;
+  less_than?: InputMaybe<Scalars['DateTime']['input']>;
+  less_than_equal?: InputMaybe<Scalars['DateTime']['input']>;
+  like?: InputMaybe<Scalars['DateTime']['input']>;
+  not_equals?: InputMaybe<Scalars['DateTime']['input']>;
+};
+
+export type Product_CalendarImports__Url_Operator = {
+  all?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  contains?: InputMaybe<Scalars['String']['input']>;
+  equals?: InputMaybe<Scalars['String']['input']>;
+  exists?: InputMaybe<Scalars['Boolean']['input']>;
+  in?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  like?: InputMaybe<Scalars['String']['input']>;
+  not_equals?: InputMaybe<Scalars['String']['input']>;
+  not_in?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
 };
 
 export type Product_CompanyIdentityId_Operator = {
@@ -46859,6 +47464,28 @@ export type Product_EnableVariants_Operator = {
   not_equals?: InputMaybe<Scalars['Boolean']['input']>;
 };
 
+export type Product_EndsAt_Operator = {
+  equals?: InputMaybe<Scalars['DateTime']['input']>;
+  exists?: InputMaybe<Scalars['Boolean']['input']>;
+  greater_than?: InputMaybe<Scalars['DateTime']['input']>;
+  greater_than_equal?: InputMaybe<Scalars['DateTime']['input']>;
+  less_than?: InputMaybe<Scalars['DateTime']['input']>;
+  less_than_equal?: InputMaybe<Scalars['DateTime']['input']>;
+  like?: InputMaybe<Scalars['DateTime']['input']>;
+  not_equals?: InputMaybe<Scalars['DateTime']['input']>;
+};
+
+export type Product_ExpiresAt_Operator = {
+  equals?: InputMaybe<Scalars['DateTime']['input']>;
+  exists?: InputMaybe<Scalars['Boolean']['input']>;
+  greater_than?: InputMaybe<Scalars['DateTime']['input']>;
+  greater_than_equal?: InputMaybe<Scalars['DateTime']['input']>;
+  less_than?: InputMaybe<Scalars['DateTime']['input']>;
+  less_than_equal?: InputMaybe<Scalars['DateTime']['input']>;
+  like?: InputMaybe<Scalars['DateTime']['input']>;
+  not_equals?: InputMaybe<Scalars['DateTime']['input']>;
+};
+
 export type Product_Gallery_Operator = {
   all?: InputMaybe<Array<InputMaybe<Scalars['JSON']['input']>>>;
   equals?: InputMaybe<Scalars['JSON']['input']>;
@@ -46904,6 +47531,12 @@ export type Product_Inventory_Operator = {
   not_equals?: InputMaybe<Scalars['Float']['input']>;
 };
 
+export type Product_IsExpired_Operator = {
+  equals?: InputMaybe<Scalars['Boolean']['input']>;
+  exists?: InputMaybe<Scalars['Boolean']['input']>;
+  not_equals?: InputMaybe<Scalars['Boolean']['input']>;
+};
+
 export type Product_IsSubscribed_Operator = {
   equals?: InputMaybe<Scalars['Boolean']['input']>;
   exists?: InputMaybe<Scalars['Boolean']['input']>;
@@ -46931,6 +47564,57 @@ export type Product_LikeCount_Operator = {
   not_equals?: InputMaybe<Scalars['Float']['input']>;
 };
 
+export enum Product_ListingType {
+  Event = 'event',
+  Product = 'product',
+  Rent = 'rent'
+}
+
+export enum Product_ListingType_Input {
+  Event = 'event',
+  Product = 'product',
+  Rent = 'rent'
+}
+
+export enum Product_ListingType_MutationInput {
+  Event = 'event',
+  Product = 'product',
+  Rent = 'rent'
+}
+
+export type Product_ListingType_Operator = {
+  all?: InputMaybe<Array<InputMaybe<Product_ListingType_Input>>>;
+  equals?: InputMaybe<Product_ListingType_Input>;
+  exists?: InputMaybe<Scalars['Boolean']['input']>;
+  in?: InputMaybe<Array<InputMaybe<Product_ListingType_Input>>>;
+  not_equals?: InputMaybe<Product_ListingType_Input>;
+  not_in?: InputMaybe<Array<InputMaybe<Product_ListingType_Input>>>;
+};
+
+export type Product_LocationPoint_Operator = {
+  equals?: InputMaybe<Array<InputMaybe<Scalars['Float']['input']>>>;
+  exists?: InputMaybe<Scalars['Boolean']['input']>;
+  greater_than?: InputMaybe<Array<InputMaybe<Scalars['Float']['input']>>>;
+  greater_than_equal?: InputMaybe<Array<InputMaybe<Scalars['Float']['input']>>>;
+  intersects?: InputMaybe<GeoJsonObject>;
+  less_than?: InputMaybe<Array<InputMaybe<Scalars['Float']['input']>>>;
+  less_than_equal?: InputMaybe<Array<InputMaybe<Scalars['Float']['input']>>>;
+  near?: InputMaybe<Array<InputMaybe<Scalars['Float']['input']>>>;
+  not_equals?: InputMaybe<Array<InputMaybe<Scalars['Float']['input']>>>;
+  within?: InputMaybe<GeoJsonObject>;
+};
+
+export type Product_Location_Operator = {
+  all?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  contains?: InputMaybe<Scalars['String']['input']>;
+  equals?: InputMaybe<Scalars['String']['input']>;
+  exists?: InputMaybe<Scalars['Boolean']['input']>;
+  in?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  like?: InputMaybe<Scalars['String']['input']>;
+  not_equals?: InputMaybe<Scalars['String']['input']>;
+  not_in?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+};
+
 export type Product_Name_Operator = {
   all?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
   contains?: InputMaybe<Scalars['String']['input']>;
@@ -46939,6 +47623,28 @@ export type Product_Name_Operator = {
   like?: InputMaybe<Scalars['String']['input']>;
   not_equals?: InputMaybe<Scalars['String']['input']>;
   not_in?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+};
+
+export type Product_NextEndsAt_Operator = {
+  equals?: InputMaybe<Scalars['DateTime']['input']>;
+  exists?: InputMaybe<Scalars['Boolean']['input']>;
+  greater_than?: InputMaybe<Scalars['DateTime']['input']>;
+  greater_than_equal?: InputMaybe<Scalars['DateTime']['input']>;
+  less_than?: InputMaybe<Scalars['DateTime']['input']>;
+  less_than_equal?: InputMaybe<Scalars['DateTime']['input']>;
+  like?: InputMaybe<Scalars['DateTime']['input']>;
+  not_equals?: InputMaybe<Scalars['DateTime']['input']>;
+};
+
+export type Product_NextStartsAt_Operator = {
+  equals?: InputMaybe<Scalars['DateTime']['input']>;
+  exists?: InputMaybe<Scalars['Boolean']['input']>;
+  greater_than?: InputMaybe<Scalars['DateTime']['input']>;
+  greater_than_equal?: InputMaybe<Scalars['DateTime']['input']>;
+  less_than?: InputMaybe<Scalars['DateTime']['input']>;
+  less_than_equal?: InputMaybe<Scalars['DateTime']['input']>;
+  like?: InputMaybe<Scalars['DateTime']['input']>;
+  not_equals?: InputMaybe<Scalars['DateTime']['input']>;
 };
 
 export type Product_Orderable_Operator = {
@@ -47096,6 +47802,30 @@ export type Product_PurchaseCount_Operator = {
   not_equals?: InputMaybe<Scalars['Float']['input']>;
 };
 
+export enum Product_Recurrence {
+  None = 'none',
+  Weekly = 'weekly'
+}
+
+export enum Product_Recurrence_Input {
+  None = 'none',
+  Weekly = 'weekly'
+}
+
+export enum Product_Recurrence_MutationInput {
+  None = 'none',
+  Weekly = 'weekly'
+}
+
+export type Product_Recurrence_Operator = {
+  all?: InputMaybe<Array<InputMaybe<Product_Recurrence_Input>>>;
+  equals?: InputMaybe<Product_Recurrence_Input>;
+  exists?: InputMaybe<Scalars['Boolean']['input']>;
+  in?: InputMaybe<Array<InputMaybe<Product_Recurrence_Input>>>;
+  not_equals?: InputMaybe<Product_Recurrence_Input>;
+  not_in?: InputMaybe<Array<InputMaybe<Product_Recurrence_Input>>>;
+};
+
 export type Product_RelatedProducts_Operator = {
   all?: InputMaybe<Array<InputMaybe<Scalars['JSON']['input']>>>;
   equals?: InputMaybe<Scalars['JSON']['input']>;
@@ -47103,6 +47833,89 @@ export type Product_RelatedProducts_Operator = {
   in?: InputMaybe<Array<InputMaybe<Scalars['JSON']['input']>>>;
   not_equals?: InputMaybe<Scalars['JSON']['input']>;
   not_in?: InputMaybe<Array<InputMaybe<Scalars['JSON']['input']>>>;
+};
+
+export enum Product_RentPeriod {
+  Day = 'day',
+  Hour = 'hour',
+  Month = 'month',
+  Night = 'night',
+  Week = 'week'
+}
+
+export enum Product_RentPeriod_Input {
+  Day = 'day',
+  Hour = 'hour',
+  Month = 'month',
+  Night = 'night',
+  Week = 'week'
+}
+
+export enum Product_RentPeriod_MutationInput {
+  Day = 'day',
+  Hour = 'hour',
+  Month = 'month',
+  Night = 'night',
+  Week = 'week'
+}
+
+export type Product_RentPeriod_Operator = {
+  all?: InputMaybe<Array<InputMaybe<Product_RentPeriod_Input>>>;
+  equals?: InputMaybe<Product_RentPeriod_Input>;
+  exists?: InputMaybe<Scalars['Boolean']['input']>;
+  in?: InputMaybe<Array<InputMaybe<Product_RentPeriod_Input>>>;
+  not_equals?: InputMaybe<Product_RentPeriod_Input>;
+  not_in?: InputMaybe<Array<InputMaybe<Product_RentPeriod_Input>>>;
+};
+
+export enum Product_RepeatDays {
+  Fri = 'fri',
+  Mon = 'mon',
+  Sat = 'sat',
+  Sun = 'sun',
+  Thu = 'thu',
+  Tue = 'tue',
+  Wed = 'wed'
+}
+
+export enum Product_RepeatDays_Input {
+  Fri = 'fri',
+  Mon = 'mon',
+  Sat = 'sat',
+  Sun = 'sun',
+  Thu = 'thu',
+  Tue = 'tue',
+  Wed = 'wed'
+}
+
+export enum Product_RepeatDays_MutationInput {
+  Fri = 'fri',
+  Mon = 'mon',
+  Sat = 'sat',
+  Sun = 'sun',
+  Thu = 'thu',
+  Tue = 'tue',
+  Wed = 'wed'
+}
+
+export type Product_RepeatDays_Operator = {
+  all?: InputMaybe<Array<InputMaybe<Product_RepeatDays_Input>>>;
+  equals?: InputMaybe<Product_RepeatDays_Input>;
+  exists?: InputMaybe<Scalars['Boolean']['input']>;
+  in?: InputMaybe<Array<InputMaybe<Product_RepeatDays_Input>>>;
+  not_equals?: InputMaybe<Product_RepeatDays_Input>;
+  not_in?: InputMaybe<Array<InputMaybe<Product_RepeatDays_Input>>>;
+};
+
+export type Product_RepeatUntil_Operator = {
+  equals?: InputMaybe<Scalars['DateTime']['input']>;
+  exists?: InputMaybe<Scalars['Boolean']['input']>;
+  greater_than?: InputMaybe<Scalars['DateTime']['input']>;
+  greater_than_equal?: InputMaybe<Scalars['DateTime']['input']>;
+  less_than?: InputMaybe<Scalars['DateTime']['input']>;
+  less_than_equal?: InputMaybe<Scalars['DateTime']['input']>;
+  like?: InputMaybe<Scalars['DateTime']['input']>;
+  not_equals?: InputMaybe<Scalars['DateTime']['input']>;
 };
 
 export type Product_ServerUrl_Operator = {
@@ -47116,6 +47929,17 @@ export type Product_ServerUrl_Operator = {
   not_in?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
 };
 
+export type Product_StartsAt_Operator = {
+  equals?: InputMaybe<Scalars['DateTime']['input']>;
+  exists?: InputMaybe<Scalars['Boolean']['input']>;
+  greater_than?: InputMaybe<Scalars['DateTime']['input']>;
+  greater_than_equal?: InputMaybe<Scalars['DateTime']['input']>;
+  less_than?: InputMaybe<Scalars['DateTime']['input']>;
+  less_than_equal?: InputMaybe<Scalars['DateTime']['input']>;
+  like?: InputMaybe<Scalars['DateTime']['input']>;
+  not_equals?: InputMaybe<Scalars['DateTime']['input']>;
+};
+
 export type Product_SubscriberCount_Operator = {
   equals?: InputMaybe<Scalars['Float']['input']>;
   exists?: InputMaybe<Scalars['Boolean']['input']>;
@@ -47126,10 +47950,31 @@ export type Product_SubscriberCount_Operator = {
   not_equals?: InputMaybe<Scalars['Float']['input']>;
 };
 
+export type Product_TimeZone_Operator = {
+  all?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  contains?: InputMaybe<Scalars['String']['input']>;
+  equals?: InputMaybe<Scalars['String']['input']>;
+  exists?: InputMaybe<Scalars['Boolean']['input']>;
+  in?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  like?: InputMaybe<Scalars['String']['input']>;
+  not_equals?: InputMaybe<Scalars['String']['input']>;
+  not_in?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+};
+
 export type Product_UnlimitedInventory_Operator = {
   equals?: InputMaybe<Scalars['Boolean']['input']>;
   exists?: InputMaybe<Scalars['Boolean']['input']>;
   not_equals?: InputMaybe<Scalars['Boolean']['input']>;
+};
+
+export type Product_UpcomingAvailability_Operator = {
+  contains?: InputMaybe<Scalars['JSON']['input']>;
+  equals?: InputMaybe<Scalars['JSON']['input']>;
+  exists?: InputMaybe<Scalars['Boolean']['input']>;
+  intersects?: InputMaybe<Scalars['JSON']['input']>;
+  like?: InputMaybe<Scalars['JSON']['input']>;
+  not_equals?: InputMaybe<Scalars['JSON']['input']>;
+  within?: InputMaybe<Scalars['JSON']['input']>;
 };
 
 export type Product_UpdatedAt_Operator = {
@@ -47167,6 +48012,20 @@ export type Product_Where = {
   AND?: InputMaybe<Array<InputMaybe<Product_Where_And>>>;
   OR?: InputMaybe<Array<InputMaybe<Product_Where_Or>>>;
   _status?: InputMaybe<Product__Status_Operator>;
+  availability__from?: InputMaybe<Product_Availability__From_Operator>;
+  availability__id?: InputMaybe<Product_Availability__Id_Operator>;
+  availability__until?: InputMaybe<Product_Availability__Until_Operator>;
+  availableNights?: InputMaybe<Product_AvailableNights_Operator>;
+  blockedNights__from?: InputMaybe<Product_BlockedNights__From_Operator>;
+  blockedNights__id?: InputMaybe<Product_BlockedNights__Id_Operator>;
+  blockedNights__importId?: InputMaybe<Product_BlockedNights__ImportId_Operator>;
+  blockedNights__label?: InputMaybe<Product_BlockedNights__Label_Operator>;
+  blockedNights__until?: InputMaybe<Product_BlockedNights__Until_Operator>;
+  calendarImports__id?: InputMaybe<Product_CalendarImports__Id_Operator>;
+  calendarImports__label?: InputMaybe<Product_CalendarImports__Label_Operator>;
+  calendarImports__lastError?: InputMaybe<Product_CalendarImports__LastError_Operator>;
+  calendarImports__lastSyncedAt?: InputMaybe<Product_CalendarImports__LastSyncedAt_Operator>;
+  calendarImports__url?: InputMaybe<Product_CalendarImports__Url_Operator>;
   company?: InputMaybe<Product_Company_Operator>;
   companyIdentityId?: InputMaybe<Product_CompanyIdentityId_Operator>;
   completenessScore?: InputMaybe<Product_CompletenessScore_Operator>;
@@ -47178,15 +48037,23 @@ export type Product_Where = {
   deletedAt?: InputMaybe<Product_DeletedAt_Operator>;
   description?: InputMaybe<Product_Description_Operator>;
   enableVariants?: InputMaybe<Product_EnableVariants_Operator>;
+  endsAt?: InputMaybe<Product_EndsAt_Operator>;
+  expiresAt?: InputMaybe<Product_ExpiresAt_Operator>;
   gallery?: InputMaybe<Product_Gallery_Operator>;
   hasLiked?: InputMaybe<Product_HasLiked_Operator>;
   id?: InputMaybe<Product_Id_Operator>;
   image?: InputMaybe<Product_Image_Operator>;
   inventory?: InputMaybe<Product_Inventory_Operator>;
+  isExpired?: InputMaybe<Product_IsExpired_Operator>;
   isSubscribed?: InputMaybe<Product_IsSubscribed_Operator>;
   lastLikeAt?: InputMaybe<Product_LastLikeAt_Operator>;
   likeCount?: InputMaybe<Product_LikeCount_Operator>;
+  listingType?: InputMaybe<Product_ListingType_Operator>;
+  location?: InputMaybe<Product_Location_Operator>;
+  locationPoint?: InputMaybe<Product_LocationPoint_Operator>;
   name?: InputMaybe<Product_Name_Operator>;
+  nextEndsAt?: InputMaybe<Product_NextEndsAt_Operator>;
+  nextStartsAt?: InputMaybe<Product_NextStartsAt_Operator>;
   orderable?: InputMaybe<Product_Orderable_Operator>;
   parameters__id?: InputMaybe<Product_Parameters__Id_Operator>;
   parameters__name?: InputMaybe<Product_Parameters__Name_Operator>;
@@ -47203,10 +48070,17 @@ export type Product_Where = {
   properties__key?: InputMaybe<Product_Properties__Key_Operator>;
   properties__value?: InputMaybe<Product_Properties__Value_Operator>;
   purchaseCount?: InputMaybe<Product_PurchaseCount_Operator>;
+  recurrence?: InputMaybe<Product_Recurrence_Operator>;
   relatedProducts?: InputMaybe<Product_RelatedProducts_Operator>;
+  rentPeriod?: InputMaybe<Product_RentPeriod_Operator>;
+  repeatDays?: InputMaybe<Product_RepeatDays_Operator>;
+  repeatUntil?: InputMaybe<Product_RepeatUntil_Operator>;
   serverURL?: InputMaybe<Product_ServerUrl_Operator>;
+  startsAt?: InputMaybe<Product_StartsAt_Operator>;
   subscriberCount?: InputMaybe<Product_SubscriberCount_Operator>;
+  timeZone?: InputMaybe<Product_TimeZone_Operator>;
   unlimitedInventory?: InputMaybe<Product_UnlimitedInventory_Operator>;
+  upcomingAvailability?: InputMaybe<Product_UpcomingAvailability_Operator>;
   updatedAt?: InputMaybe<Product_UpdatedAt_Operator>;
   url?: InputMaybe<Product_Url_Operator>;
   variantTypes?: InputMaybe<Product_VariantTypes_Operator>;
@@ -47216,6 +48090,20 @@ export type Product_Where_And = {
   AND?: InputMaybe<Array<InputMaybe<Product_Where_And>>>;
   OR?: InputMaybe<Array<InputMaybe<Product_Where_Or>>>;
   _status?: InputMaybe<Product__Status_Operator>;
+  availability__from?: InputMaybe<Product_Availability__From_Operator>;
+  availability__id?: InputMaybe<Product_Availability__Id_Operator>;
+  availability__until?: InputMaybe<Product_Availability__Until_Operator>;
+  availableNights?: InputMaybe<Product_AvailableNights_Operator>;
+  blockedNights__from?: InputMaybe<Product_BlockedNights__From_Operator>;
+  blockedNights__id?: InputMaybe<Product_BlockedNights__Id_Operator>;
+  blockedNights__importId?: InputMaybe<Product_BlockedNights__ImportId_Operator>;
+  blockedNights__label?: InputMaybe<Product_BlockedNights__Label_Operator>;
+  blockedNights__until?: InputMaybe<Product_BlockedNights__Until_Operator>;
+  calendarImports__id?: InputMaybe<Product_CalendarImports__Id_Operator>;
+  calendarImports__label?: InputMaybe<Product_CalendarImports__Label_Operator>;
+  calendarImports__lastError?: InputMaybe<Product_CalendarImports__LastError_Operator>;
+  calendarImports__lastSyncedAt?: InputMaybe<Product_CalendarImports__LastSyncedAt_Operator>;
+  calendarImports__url?: InputMaybe<Product_CalendarImports__Url_Operator>;
   company?: InputMaybe<Product_Company_Operator>;
   companyIdentityId?: InputMaybe<Product_CompanyIdentityId_Operator>;
   completenessScore?: InputMaybe<Product_CompletenessScore_Operator>;
@@ -47227,15 +48115,23 @@ export type Product_Where_And = {
   deletedAt?: InputMaybe<Product_DeletedAt_Operator>;
   description?: InputMaybe<Product_Description_Operator>;
   enableVariants?: InputMaybe<Product_EnableVariants_Operator>;
+  endsAt?: InputMaybe<Product_EndsAt_Operator>;
+  expiresAt?: InputMaybe<Product_ExpiresAt_Operator>;
   gallery?: InputMaybe<Product_Gallery_Operator>;
   hasLiked?: InputMaybe<Product_HasLiked_Operator>;
   id?: InputMaybe<Product_Id_Operator>;
   image?: InputMaybe<Product_Image_Operator>;
   inventory?: InputMaybe<Product_Inventory_Operator>;
+  isExpired?: InputMaybe<Product_IsExpired_Operator>;
   isSubscribed?: InputMaybe<Product_IsSubscribed_Operator>;
   lastLikeAt?: InputMaybe<Product_LastLikeAt_Operator>;
   likeCount?: InputMaybe<Product_LikeCount_Operator>;
+  listingType?: InputMaybe<Product_ListingType_Operator>;
+  location?: InputMaybe<Product_Location_Operator>;
+  locationPoint?: InputMaybe<Product_LocationPoint_Operator>;
   name?: InputMaybe<Product_Name_Operator>;
+  nextEndsAt?: InputMaybe<Product_NextEndsAt_Operator>;
+  nextStartsAt?: InputMaybe<Product_NextStartsAt_Operator>;
   orderable?: InputMaybe<Product_Orderable_Operator>;
   parameters__id?: InputMaybe<Product_Parameters__Id_Operator>;
   parameters__name?: InputMaybe<Product_Parameters__Name_Operator>;
@@ -47252,10 +48148,17 @@ export type Product_Where_And = {
   properties__key?: InputMaybe<Product_Properties__Key_Operator>;
   properties__value?: InputMaybe<Product_Properties__Value_Operator>;
   purchaseCount?: InputMaybe<Product_PurchaseCount_Operator>;
+  recurrence?: InputMaybe<Product_Recurrence_Operator>;
   relatedProducts?: InputMaybe<Product_RelatedProducts_Operator>;
+  rentPeriod?: InputMaybe<Product_RentPeriod_Operator>;
+  repeatDays?: InputMaybe<Product_RepeatDays_Operator>;
+  repeatUntil?: InputMaybe<Product_RepeatUntil_Operator>;
   serverURL?: InputMaybe<Product_ServerUrl_Operator>;
+  startsAt?: InputMaybe<Product_StartsAt_Operator>;
   subscriberCount?: InputMaybe<Product_SubscriberCount_Operator>;
+  timeZone?: InputMaybe<Product_TimeZone_Operator>;
   unlimitedInventory?: InputMaybe<Product_UnlimitedInventory_Operator>;
+  upcomingAvailability?: InputMaybe<Product_UpcomingAvailability_Operator>;
   updatedAt?: InputMaybe<Product_UpdatedAt_Operator>;
   url?: InputMaybe<Product_Url_Operator>;
   variantTypes?: InputMaybe<Product_VariantTypes_Operator>;
@@ -47265,6 +48168,20 @@ export type Product_Where_Or = {
   AND?: InputMaybe<Array<InputMaybe<Product_Where_And>>>;
   OR?: InputMaybe<Array<InputMaybe<Product_Where_Or>>>;
   _status?: InputMaybe<Product__Status_Operator>;
+  availability__from?: InputMaybe<Product_Availability__From_Operator>;
+  availability__id?: InputMaybe<Product_Availability__Id_Operator>;
+  availability__until?: InputMaybe<Product_Availability__Until_Operator>;
+  availableNights?: InputMaybe<Product_AvailableNights_Operator>;
+  blockedNights__from?: InputMaybe<Product_BlockedNights__From_Operator>;
+  blockedNights__id?: InputMaybe<Product_BlockedNights__Id_Operator>;
+  blockedNights__importId?: InputMaybe<Product_BlockedNights__ImportId_Operator>;
+  blockedNights__label?: InputMaybe<Product_BlockedNights__Label_Operator>;
+  blockedNights__until?: InputMaybe<Product_BlockedNights__Until_Operator>;
+  calendarImports__id?: InputMaybe<Product_CalendarImports__Id_Operator>;
+  calendarImports__label?: InputMaybe<Product_CalendarImports__Label_Operator>;
+  calendarImports__lastError?: InputMaybe<Product_CalendarImports__LastError_Operator>;
+  calendarImports__lastSyncedAt?: InputMaybe<Product_CalendarImports__LastSyncedAt_Operator>;
+  calendarImports__url?: InputMaybe<Product_CalendarImports__Url_Operator>;
   company?: InputMaybe<Product_Company_Operator>;
   companyIdentityId?: InputMaybe<Product_CompanyIdentityId_Operator>;
   completenessScore?: InputMaybe<Product_CompletenessScore_Operator>;
@@ -47276,15 +48193,23 @@ export type Product_Where_Or = {
   deletedAt?: InputMaybe<Product_DeletedAt_Operator>;
   description?: InputMaybe<Product_Description_Operator>;
   enableVariants?: InputMaybe<Product_EnableVariants_Operator>;
+  endsAt?: InputMaybe<Product_EndsAt_Operator>;
+  expiresAt?: InputMaybe<Product_ExpiresAt_Operator>;
   gallery?: InputMaybe<Product_Gallery_Operator>;
   hasLiked?: InputMaybe<Product_HasLiked_Operator>;
   id?: InputMaybe<Product_Id_Operator>;
   image?: InputMaybe<Product_Image_Operator>;
   inventory?: InputMaybe<Product_Inventory_Operator>;
+  isExpired?: InputMaybe<Product_IsExpired_Operator>;
   isSubscribed?: InputMaybe<Product_IsSubscribed_Operator>;
   lastLikeAt?: InputMaybe<Product_LastLikeAt_Operator>;
   likeCount?: InputMaybe<Product_LikeCount_Operator>;
+  listingType?: InputMaybe<Product_ListingType_Operator>;
+  location?: InputMaybe<Product_Location_Operator>;
+  locationPoint?: InputMaybe<Product_LocationPoint_Operator>;
   name?: InputMaybe<Product_Name_Operator>;
+  nextEndsAt?: InputMaybe<Product_NextEndsAt_Operator>;
+  nextStartsAt?: InputMaybe<Product_NextStartsAt_Operator>;
   orderable?: InputMaybe<Product_Orderable_Operator>;
   parameters__id?: InputMaybe<Product_Parameters__Id_Operator>;
   parameters__name?: InputMaybe<Product_Parameters__Name_Operator>;
@@ -47301,10 +48226,17 @@ export type Product_Where_Or = {
   properties__key?: InputMaybe<Product_Properties__Key_Operator>;
   properties__value?: InputMaybe<Product_Properties__Value_Operator>;
   purchaseCount?: InputMaybe<Product_PurchaseCount_Operator>;
+  recurrence?: InputMaybe<Product_Recurrence_Operator>;
   relatedProducts?: InputMaybe<Product_RelatedProducts_Operator>;
+  rentPeriod?: InputMaybe<Product_RentPeriod_Operator>;
+  repeatDays?: InputMaybe<Product_RepeatDays_Operator>;
+  repeatUntil?: InputMaybe<Product_RepeatUntil_Operator>;
   serverURL?: InputMaybe<Product_ServerUrl_Operator>;
+  startsAt?: InputMaybe<Product_StartsAt_Operator>;
   subscriberCount?: InputMaybe<Product_SubscriberCount_Operator>;
+  timeZone?: InputMaybe<Product_TimeZone_Operator>;
   unlimitedInventory?: InputMaybe<Product_UnlimitedInventory_Operator>;
+  upcomingAvailability?: InputMaybe<Product_UpcomingAvailability_Operator>;
   updatedAt?: InputMaybe<Product_UpdatedAt_Operator>;
   url?: InputMaybe<Product_Url_Operator>;
   variantTypes?: InputMaybe<Product_VariantTypes_Operator>;
@@ -47352,6 +48284,10 @@ export type ProductsDeleteDocAccess = {
 export type ProductsDocAccessFields = {
   __typename?: 'ProductsDocAccessFields';
   _status?: Maybe<ProductsDocAccessFields__Status>;
+  availability?: Maybe<ProductsDocAccessFields_Availability>;
+  availableNights?: Maybe<ProductsDocAccessFields_AvailableNights>;
+  blockedNights?: Maybe<ProductsDocAccessFields_BlockedNights>;
+  calendarImports?: Maybe<ProductsDocAccessFields_CalendarImports>;
   company?: Maybe<ProductsDocAccessFields_Company>;
   companyIdentityId?: Maybe<ProductsDocAccessFields_CompanyIdentityId>;
   completenessScore?: Maybe<ProductsDocAccessFields_CompletenessScore>;
@@ -47362,14 +48298,22 @@ export type ProductsDocAccessFields = {
   deletedAt?: Maybe<ProductsDocAccessFields_DeletedAt>;
   description?: Maybe<ProductsDocAccessFields_Description>;
   enableVariants?: Maybe<ProductsDocAccessFields_EnableVariants>;
+  endsAt?: Maybe<ProductsDocAccessFields_EndsAt>;
+  expiresAt?: Maybe<ProductsDocAccessFields_ExpiresAt>;
   gallery?: Maybe<ProductsDocAccessFields_Gallery>;
   hasLiked?: Maybe<ProductsDocAccessFields_HasLiked>;
   image?: Maybe<ProductsDocAccessFields_Image>;
   inventory?: Maybe<ProductsDocAccessFields_Inventory>;
+  isExpired?: Maybe<ProductsDocAccessFields_IsExpired>;
   isSubscribed?: Maybe<ProductsDocAccessFields_IsSubscribed>;
   lastLikeAt?: Maybe<ProductsDocAccessFields_LastLikeAt>;
   likeCount?: Maybe<ProductsDocAccessFields_LikeCount>;
+  listingType?: Maybe<ProductsDocAccessFields_ListingType>;
+  location?: Maybe<ProductsDocAccessFields_Location>;
+  locationPoint?: Maybe<ProductsDocAccessFields_LocationPoint>;
   name?: Maybe<ProductsDocAccessFields_Name>;
+  nextEndsAt?: Maybe<ProductsDocAccessFields_NextEndsAt>;
+  nextStartsAt?: Maybe<ProductsDocAccessFields_NextStartsAt>;
   orderable?: Maybe<ProductsDocAccessFields_Orderable>;
   parameters?: Maybe<ProductsDocAccessFields_Parameters>;
   priceInETH?: Maybe<ProductsDocAccessFields_PriceInEth>;
@@ -47379,10 +48323,17 @@ export type ProductsDocAccessFields = {
   priceInUSDEnabled?: Maybe<ProductsDocAccessFields_PriceInUsdEnabled>;
   properties?: Maybe<ProductsDocAccessFields_Properties>;
   purchaseCount?: Maybe<ProductsDocAccessFields_PurchaseCount>;
+  recurrence?: Maybe<ProductsDocAccessFields_Recurrence>;
   relatedProducts?: Maybe<ProductsDocAccessFields_RelatedProducts>;
+  rentPeriod?: Maybe<ProductsDocAccessFields_RentPeriod>;
+  repeatDays?: Maybe<ProductsDocAccessFields_RepeatDays>;
+  repeatUntil?: Maybe<ProductsDocAccessFields_RepeatUntil>;
   serverURL?: Maybe<ProductsDocAccessFields_ServerUrl>;
+  startsAt?: Maybe<ProductsDocAccessFields_StartsAt>;
   subscriberCount?: Maybe<ProductsDocAccessFields_SubscriberCount>;
+  timeZone?: Maybe<ProductsDocAccessFields_TimeZone>;
   unlimitedInventory?: Maybe<ProductsDocAccessFields_UnlimitedInventory>;
+  upcomingAvailability?: Maybe<ProductsDocAccessFields_UpcomingAvailability>;
   updatedAt?: Maybe<ProductsDocAccessFields_UpdatedAt>;
   url?: Maybe<ProductsDocAccessFields_Url>;
   variantTypes?: Maybe<ProductsDocAccessFields_VariantTypes>;
@@ -47414,6 +48365,510 @@ export type ProductsDocAccessFields__Status_Read = {
 
 export type ProductsDocAccessFields__Status_Update = {
   __typename?: 'ProductsDocAccessFields__status_Update';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type ProductsDocAccessFields_Availability = {
+  __typename?: 'ProductsDocAccessFields_availability';
+  create?: Maybe<ProductsDocAccessFields_Availability_Create>;
+  delete?: Maybe<ProductsDocAccessFields_Availability_Delete>;
+  fields?: Maybe<ProductsDocAccessFields_Availability_Fields>;
+  read?: Maybe<ProductsDocAccessFields_Availability_Read>;
+  update?: Maybe<ProductsDocAccessFields_Availability_Update>;
+};
+
+export type ProductsDocAccessFields_Availability_Create = {
+  __typename?: 'ProductsDocAccessFields_availability_Create';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type ProductsDocAccessFields_Availability_Delete = {
+  __typename?: 'ProductsDocAccessFields_availability_Delete';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type ProductsDocAccessFields_Availability_Fields = {
+  __typename?: 'ProductsDocAccessFields_availability_Fields';
+  from?: Maybe<ProductsDocAccessFields_Availability_From>;
+  id?: Maybe<ProductsDocAccessFields_Availability_Id>;
+  until?: Maybe<ProductsDocAccessFields_Availability_Until>;
+};
+
+export type ProductsDocAccessFields_Availability_Read = {
+  __typename?: 'ProductsDocAccessFields_availability_Read';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type ProductsDocAccessFields_Availability_Update = {
+  __typename?: 'ProductsDocAccessFields_availability_Update';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type ProductsDocAccessFields_Availability_From = {
+  __typename?: 'ProductsDocAccessFields_availability_from';
+  create?: Maybe<ProductsDocAccessFields_Availability_From_Create>;
+  delete?: Maybe<ProductsDocAccessFields_Availability_From_Delete>;
+  read?: Maybe<ProductsDocAccessFields_Availability_From_Read>;
+  update?: Maybe<ProductsDocAccessFields_Availability_From_Update>;
+};
+
+export type ProductsDocAccessFields_Availability_From_Create = {
+  __typename?: 'ProductsDocAccessFields_availability_from_Create';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type ProductsDocAccessFields_Availability_From_Delete = {
+  __typename?: 'ProductsDocAccessFields_availability_from_Delete';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type ProductsDocAccessFields_Availability_From_Read = {
+  __typename?: 'ProductsDocAccessFields_availability_from_Read';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type ProductsDocAccessFields_Availability_From_Update = {
+  __typename?: 'ProductsDocAccessFields_availability_from_Update';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type ProductsDocAccessFields_Availability_Id = {
+  __typename?: 'ProductsDocAccessFields_availability_id';
+  create?: Maybe<ProductsDocAccessFields_Availability_Id_Create>;
+  delete?: Maybe<ProductsDocAccessFields_Availability_Id_Delete>;
+  read?: Maybe<ProductsDocAccessFields_Availability_Id_Read>;
+  update?: Maybe<ProductsDocAccessFields_Availability_Id_Update>;
+};
+
+export type ProductsDocAccessFields_Availability_Id_Create = {
+  __typename?: 'ProductsDocAccessFields_availability_id_Create';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type ProductsDocAccessFields_Availability_Id_Delete = {
+  __typename?: 'ProductsDocAccessFields_availability_id_Delete';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type ProductsDocAccessFields_Availability_Id_Read = {
+  __typename?: 'ProductsDocAccessFields_availability_id_Read';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type ProductsDocAccessFields_Availability_Id_Update = {
+  __typename?: 'ProductsDocAccessFields_availability_id_Update';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type ProductsDocAccessFields_Availability_Until = {
+  __typename?: 'ProductsDocAccessFields_availability_until';
+  create?: Maybe<ProductsDocAccessFields_Availability_Until_Create>;
+  delete?: Maybe<ProductsDocAccessFields_Availability_Until_Delete>;
+  read?: Maybe<ProductsDocAccessFields_Availability_Until_Read>;
+  update?: Maybe<ProductsDocAccessFields_Availability_Until_Update>;
+};
+
+export type ProductsDocAccessFields_Availability_Until_Create = {
+  __typename?: 'ProductsDocAccessFields_availability_until_Create';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type ProductsDocAccessFields_Availability_Until_Delete = {
+  __typename?: 'ProductsDocAccessFields_availability_until_Delete';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type ProductsDocAccessFields_Availability_Until_Read = {
+  __typename?: 'ProductsDocAccessFields_availability_until_Read';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type ProductsDocAccessFields_Availability_Until_Update = {
+  __typename?: 'ProductsDocAccessFields_availability_until_Update';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type ProductsDocAccessFields_AvailableNights = {
+  __typename?: 'ProductsDocAccessFields_availableNights';
+  create?: Maybe<ProductsDocAccessFields_AvailableNights_Create>;
+  delete?: Maybe<ProductsDocAccessFields_AvailableNights_Delete>;
+  read?: Maybe<ProductsDocAccessFields_AvailableNights_Read>;
+  update?: Maybe<ProductsDocAccessFields_AvailableNights_Update>;
+};
+
+export type ProductsDocAccessFields_AvailableNights_Create = {
+  __typename?: 'ProductsDocAccessFields_availableNights_Create';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type ProductsDocAccessFields_AvailableNights_Delete = {
+  __typename?: 'ProductsDocAccessFields_availableNights_Delete';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type ProductsDocAccessFields_AvailableNights_Read = {
+  __typename?: 'ProductsDocAccessFields_availableNights_Read';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type ProductsDocAccessFields_AvailableNights_Update = {
+  __typename?: 'ProductsDocAccessFields_availableNights_Update';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type ProductsDocAccessFields_BlockedNights = {
+  __typename?: 'ProductsDocAccessFields_blockedNights';
+  create?: Maybe<ProductsDocAccessFields_BlockedNights_Create>;
+  delete?: Maybe<ProductsDocAccessFields_BlockedNights_Delete>;
+  fields?: Maybe<ProductsDocAccessFields_BlockedNights_Fields>;
+  read?: Maybe<ProductsDocAccessFields_BlockedNights_Read>;
+  update?: Maybe<ProductsDocAccessFields_BlockedNights_Update>;
+};
+
+export type ProductsDocAccessFields_BlockedNights_Create = {
+  __typename?: 'ProductsDocAccessFields_blockedNights_Create';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type ProductsDocAccessFields_BlockedNights_Delete = {
+  __typename?: 'ProductsDocAccessFields_blockedNights_Delete';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type ProductsDocAccessFields_BlockedNights_Fields = {
+  __typename?: 'ProductsDocAccessFields_blockedNights_Fields';
+  from?: Maybe<ProductsDocAccessFields_BlockedNights_From>;
+  id?: Maybe<ProductsDocAccessFields_BlockedNights_Id>;
+  importId?: Maybe<ProductsDocAccessFields_BlockedNights_ImportId>;
+  label?: Maybe<ProductsDocAccessFields_BlockedNights_Label>;
+  until?: Maybe<ProductsDocAccessFields_BlockedNights_Until>;
+};
+
+export type ProductsDocAccessFields_BlockedNights_Read = {
+  __typename?: 'ProductsDocAccessFields_blockedNights_Read';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type ProductsDocAccessFields_BlockedNights_Update = {
+  __typename?: 'ProductsDocAccessFields_blockedNights_Update';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type ProductsDocAccessFields_BlockedNights_From = {
+  __typename?: 'ProductsDocAccessFields_blockedNights_from';
+  create?: Maybe<ProductsDocAccessFields_BlockedNights_From_Create>;
+  delete?: Maybe<ProductsDocAccessFields_BlockedNights_From_Delete>;
+  read?: Maybe<ProductsDocAccessFields_BlockedNights_From_Read>;
+  update?: Maybe<ProductsDocAccessFields_BlockedNights_From_Update>;
+};
+
+export type ProductsDocAccessFields_BlockedNights_From_Create = {
+  __typename?: 'ProductsDocAccessFields_blockedNights_from_Create';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type ProductsDocAccessFields_BlockedNights_From_Delete = {
+  __typename?: 'ProductsDocAccessFields_blockedNights_from_Delete';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type ProductsDocAccessFields_BlockedNights_From_Read = {
+  __typename?: 'ProductsDocAccessFields_blockedNights_from_Read';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type ProductsDocAccessFields_BlockedNights_From_Update = {
+  __typename?: 'ProductsDocAccessFields_blockedNights_from_Update';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type ProductsDocAccessFields_BlockedNights_Id = {
+  __typename?: 'ProductsDocAccessFields_blockedNights_id';
+  create?: Maybe<ProductsDocAccessFields_BlockedNights_Id_Create>;
+  delete?: Maybe<ProductsDocAccessFields_BlockedNights_Id_Delete>;
+  read?: Maybe<ProductsDocAccessFields_BlockedNights_Id_Read>;
+  update?: Maybe<ProductsDocAccessFields_BlockedNights_Id_Update>;
+};
+
+export type ProductsDocAccessFields_BlockedNights_Id_Create = {
+  __typename?: 'ProductsDocAccessFields_blockedNights_id_Create';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type ProductsDocAccessFields_BlockedNights_Id_Delete = {
+  __typename?: 'ProductsDocAccessFields_blockedNights_id_Delete';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type ProductsDocAccessFields_BlockedNights_Id_Read = {
+  __typename?: 'ProductsDocAccessFields_blockedNights_id_Read';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type ProductsDocAccessFields_BlockedNights_Id_Update = {
+  __typename?: 'ProductsDocAccessFields_blockedNights_id_Update';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type ProductsDocAccessFields_BlockedNights_ImportId = {
+  __typename?: 'ProductsDocAccessFields_blockedNights_importId';
+  create?: Maybe<ProductsDocAccessFields_BlockedNights_ImportId_Create>;
+  delete?: Maybe<ProductsDocAccessFields_BlockedNights_ImportId_Delete>;
+  read?: Maybe<ProductsDocAccessFields_BlockedNights_ImportId_Read>;
+  update?: Maybe<ProductsDocAccessFields_BlockedNights_ImportId_Update>;
+};
+
+export type ProductsDocAccessFields_BlockedNights_ImportId_Create = {
+  __typename?: 'ProductsDocAccessFields_blockedNights_importId_Create';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type ProductsDocAccessFields_BlockedNights_ImportId_Delete = {
+  __typename?: 'ProductsDocAccessFields_blockedNights_importId_Delete';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type ProductsDocAccessFields_BlockedNights_ImportId_Read = {
+  __typename?: 'ProductsDocAccessFields_blockedNights_importId_Read';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type ProductsDocAccessFields_BlockedNights_ImportId_Update = {
+  __typename?: 'ProductsDocAccessFields_blockedNights_importId_Update';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type ProductsDocAccessFields_BlockedNights_Label = {
+  __typename?: 'ProductsDocAccessFields_blockedNights_label';
+  create?: Maybe<ProductsDocAccessFields_BlockedNights_Label_Create>;
+  delete?: Maybe<ProductsDocAccessFields_BlockedNights_Label_Delete>;
+  read?: Maybe<ProductsDocAccessFields_BlockedNights_Label_Read>;
+  update?: Maybe<ProductsDocAccessFields_BlockedNights_Label_Update>;
+};
+
+export type ProductsDocAccessFields_BlockedNights_Label_Create = {
+  __typename?: 'ProductsDocAccessFields_blockedNights_label_Create';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type ProductsDocAccessFields_BlockedNights_Label_Delete = {
+  __typename?: 'ProductsDocAccessFields_blockedNights_label_Delete';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type ProductsDocAccessFields_BlockedNights_Label_Read = {
+  __typename?: 'ProductsDocAccessFields_blockedNights_label_Read';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type ProductsDocAccessFields_BlockedNights_Label_Update = {
+  __typename?: 'ProductsDocAccessFields_blockedNights_label_Update';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type ProductsDocAccessFields_BlockedNights_Until = {
+  __typename?: 'ProductsDocAccessFields_blockedNights_until';
+  create?: Maybe<ProductsDocAccessFields_BlockedNights_Until_Create>;
+  delete?: Maybe<ProductsDocAccessFields_BlockedNights_Until_Delete>;
+  read?: Maybe<ProductsDocAccessFields_BlockedNights_Until_Read>;
+  update?: Maybe<ProductsDocAccessFields_BlockedNights_Until_Update>;
+};
+
+export type ProductsDocAccessFields_BlockedNights_Until_Create = {
+  __typename?: 'ProductsDocAccessFields_blockedNights_until_Create';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type ProductsDocAccessFields_BlockedNights_Until_Delete = {
+  __typename?: 'ProductsDocAccessFields_blockedNights_until_Delete';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type ProductsDocAccessFields_BlockedNights_Until_Read = {
+  __typename?: 'ProductsDocAccessFields_blockedNights_until_Read';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type ProductsDocAccessFields_BlockedNights_Until_Update = {
+  __typename?: 'ProductsDocAccessFields_blockedNights_until_Update';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type ProductsDocAccessFields_CalendarImports = {
+  __typename?: 'ProductsDocAccessFields_calendarImports';
+  create?: Maybe<ProductsDocAccessFields_CalendarImports_Create>;
+  delete?: Maybe<ProductsDocAccessFields_CalendarImports_Delete>;
+  fields?: Maybe<ProductsDocAccessFields_CalendarImports_Fields>;
+  read?: Maybe<ProductsDocAccessFields_CalendarImports_Read>;
+  update?: Maybe<ProductsDocAccessFields_CalendarImports_Update>;
+};
+
+export type ProductsDocAccessFields_CalendarImports_Create = {
+  __typename?: 'ProductsDocAccessFields_calendarImports_Create';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type ProductsDocAccessFields_CalendarImports_Delete = {
+  __typename?: 'ProductsDocAccessFields_calendarImports_Delete';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type ProductsDocAccessFields_CalendarImports_Fields = {
+  __typename?: 'ProductsDocAccessFields_calendarImports_Fields';
+  id?: Maybe<ProductsDocAccessFields_CalendarImports_Id>;
+  label?: Maybe<ProductsDocAccessFields_CalendarImports_Label>;
+  lastError?: Maybe<ProductsDocAccessFields_CalendarImports_LastError>;
+  lastSyncedAt?: Maybe<ProductsDocAccessFields_CalendarImports_LastSyncedAt>;
+  url?: Maybe<ProductsDocAccessFields_CalendarImports_Url>;
+};
+
+export type ProductsDocAccessFields_CalendarImports_Read = {
+  __typename?: 'ProductsDocAccessFields_calendarImports_Read';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type ProductsDocAccessFields_CalendarImports_Update = {
+  __typename?: 'ProductsDocAccessFields_calendarImports_Update';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type ProductsDocAccessFields_CalendarImports_Id = {
+  __typename?: 'ProductsDocAccessFields_calendarImports_id';
+  create?: Maybe<ProductsDocAccessFields_CalendarImports_Id_Create>;
+  delete?: Maybe<ProductsDocAccessFields_CalendarImports_Id_Delete>;
+  read?: Maybe<ProductsDocAccessFields_CalendarImports_Id_Read>;
+  update?: Maybe<ProductsDocAccessFields_CalendarImports_Id_Update>;
+};
+
+export type ProductsDocAccessFields_CalendarImports_Id_Create = {
+  __typename?: 'ProductsDocAccessFields_calendarImports_id_Create';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type ProductsDocAccessFields_CalendarImports_Id_Delete = {
+  __typename?: 'ProductsDocAccessFields_calendarImports_id_Delete';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type ProductsDocAccessFields_CalendarImports_Id_Read = {
+  __typename?: 'ProductsDocAccessFields_calendarImports_id_Read';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type ProductsDocAccessFields_CalendarImports_Id_Update = {
+  __typename?: 'ProductsDocAccessFields_calendarImports_id_Update';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type ProductsDocAccessFields_CalendarImports_Label = {
+  __typename?: 'ProductsDocAccessFields_calendarImports_label';
+  create?: Maybe<ProductsDocAccessFields_CalendarImports_Label_Create>;
+  delete?: Maybe<ProductsDocAccessFields_CalendarImports_Label_Delete>;
+  read?: Maybe<ProductsDocAccessFields_CalendarImports_Label_Read>;
+  update?: Maybe<ProductsDocAccessFields_CalendarImports_Label_Update>;
+};
+
+export type ProductsDocAccessFields_CalendarImports_Label_Create = {
+  __typename?: 'ProductsDocAccessFields_calendarImports_label_Create';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type ProductsDocAccessFields_CalendarImports_Label_Delete = {
+  __typename?: 'ProductsDocAccessFields_calendarImports_label_Delete';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type ProductsDocAccessFields_CalendarImports_Label_Read = {
+  __typename?: 'ProductsDocAccessFields_calendarImports_label_Read';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type ProductsDocAccessFields_CalendarImports_Label_Update = {
+  __typename?: 'ProductsDocAccessFields_calendarImports_label_Update';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type ProductsDocAccessFields_CalendarImports_LastError = {
+  __typename?: 'ProductsDocAccessFields_calendarImports_lastError';
+  create?: Maybe<ProductsDocAccessFields_CalendarImports_LastError_Create>;
+  delete?: Maybe<ProductsDocAccessFields_CalendarImports_LastError_Delete>;
+  read?: Maybe<ProductsDocAccessFields_CalendarImports_LastError_Read>;
+  update?: Maybe<ProductsDocAccessFields_CalendarImports_LastError_Update>;
+};
+
+export type ProductsDocAccessFields_CalendarImports_LastError_Create = {
+  __typename?: 'ProductsDocAccessFields_calendarImports_lastError_Create';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type ProductsDocAccessFields_CalendarImports_LastError_Delete = {
+  __typename?: 'ProductsDocAccessFields_calendarImports_lastError_Delete';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type ProductsDocAccessFields_CalendarImports_LastError_Read = {
+  __typename?: 'ProductsDocAccessFields_calendarImports_lastError_Read';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type ProductsDocAccessFields_CalendarImports_LastError_Update = {
+  __typename?: 'ProductsDocAccessFields_calendarImports_lastError_Update';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type ProductsDocAccessFields_CalendarImports_LastSyncedAt = {
+  __typename?: 'ProductsDocAccessFields_calendarImports_lastSyncedAt';
+  create?: Maybe<ProductsDocAccessFields_CalendarImports_LastSyncedAt_Create>;
+  delete?: Maybe<ProductsDocAccessFields_CalendarImports_LastSyncedAt_Delete>;
+  read?: Maybe<ProductsDocAccessFields_CalendarImports_LastSyncedAt_Read>;
+  update?: Maybe<ProductsDocAccessFields_CalendarImports_LastSyncedAt_Update>;
+};
+
+export type ProductsDocAccessFields_CalendarImports_LastSyncedAt_Create = {
+  __typename?: 'ProductsDocAccessFields_calendarImports_lastSyncedAt_Create';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type ProductsDocAccessFields_CalendarImports_LastSyncedAt_Delete = {
+  __typename?: 'ProductsDocAccessFields_calendarImports_lastSyncedAt_Delete';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type ProductsDocAccessFields_CalendarImports_LastSyncedAt_Read = {
+  __typename?: 'ProductsDocAccessFields_calendarImports_lastSyncedAt_Read';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type ProductsDocAccessFields_CalendarImports_LastSyncedAt_Update = {
+  __typename?: 'ProductsDocAccessFields_calendarImports_lastSyncedAt_Update';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type ProductsDocAccessFields_CalendarImports_Url = {
+  __typename?: 'ProductsDocAccessFields_calendarImports_url';
+  create?: Maybe<ProductsDocAccessFields_CalendarImports_Url_Create>;
+  delete?: Maybe<ProductsDocAccessFields_CalendarImports_Url_Delete>;
+  read?: Maybe<ProductsDocAccessFields_CalendarImports_Url_Read>;
+  update?: Maybe<ProductsDocAccessFields_CalendarImports_Url_Update>;
+};
+
+export type ProductsDocAccessFields_CalendarImports_Url_Create = {
+  __typename?: 'ProductsDocAccessFields_calendarImports_url_Create';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type ProductsDocAccessFields_CalendarImports_Url_Delete = {
+  __typename?: 'ProductsDocAccessFields_calendarImports_url_Delete';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type ProductsDocAccessFields_CalendarImports_Url_Read = {
+  __typename?: 'ProductsDocAccessFields_calendarImports_url_Read';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type ProductsDocAccessFields_CalendarImports_Url_Update = {
+  __typename?: 'ProductsDocAccessFields_calendarImports_url_Update';
   permission: Scalars['Boolean']['output'];
 };
 
@@ -47760,6 +49215,62 @@ export type ProductsDocAccessFields_EnableVariants_Update = {
   permission: Scalars['Boolean']['output'];
 };
 
+export type ProductsDocAccessFields_EndsAt = {
+  __typename?: 'ProductsDocAccessFields_endsAt';
+  create?: Maybe<ProductsDocAccessFields_EndsAt_Create>;
+  delete?: Maybe<ProductsDocAccessFields_EndsAt_Delete>;
+  read?: Maybe<ProductsDocAccessFields_EndsAt_Read>;
+  update?: Maybe<ProductsDocAccessFields_EndsAt_Update>;
+};
+
+export type ProductsDocAccessFields_EndsAt_Create = {
+  __typename?: 'ProductsDocAccessFields_endsAt_Create';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type ProductsDocAccessFields_EndsAt_Delete = {
+  __typename?: 'ProductsDocAccessFields_endsAt_Delete';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type ProductsDocAccessFields_EndsAt_Read = {
+  __typename?: 'ProductsDocAccessFields_endsAt_Read';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type ProductsDocAccessFields_EndsAt_Update = {
+  __typename?: 'ProductsDocAccessFields_endsAt_Update';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type ProductsDocAccessFields_ExpiresAt = {
+  __typename?: 'ProductsDocAccessFields_expiresAt';
+  create?: Maybe<ProductsDocAccessFields_ExpiresAt_Create>;
+  delete?: Maybe<ProductsDocAccessFields_ExpiresAt_Delete>;
+  read?: Maybe<ProductsDocAccessFields_ExpiresAt_Read>;
+  update?: Maybe<ProductsDocAccessFields_ExpiresAt_Update>;
+};
+
+export type ProductsDocAccessFields_ExpiresAt_Create = {
+  __typename?: 'ProductsDocAccessFields_expiresAt_Create';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type ProductsDocAccessFields_ExpiresAt_Delete = {
+  __typename?: 'ProductsDocAccessFields_expiresAt_Delete';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type ProductsDocAccessFields_ExpiresAt_Read = {
+  __typename?: 'ProductsDocAccessFields_expiresAt_Read';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type ProductsDocAccessFields_ExpiresAt_Update = {
+  __typename?: 'ProductsDocAccessFields_expiresAt_Update';
+  permission: Scalars['Boolean']['output'];
+};
+
 export type ProductsDocAccessFields_Gallery = {
   __typename?: 'ProductsDocAccessFields_gallery';
   create?: Maybe<ProductsDocAccessFields_Gallery_Create>;
@@ -47872,6 +49383,34 @@ export type ProductsDocAccessFields_Inventory_Update = {
   permission: Scalars['Boolean']['output'];
 };
 
+export type ProductsDocAccessFields_IsExpired = {
+  __typename?: 'ProductsDocAccessFields_isExpired';
+  create?: Maybe<ProductsDocAccessFields_IsExpired_Create>;
+  delete?: Maybe<ProductsDocAccessFields_IsExpired_Delete>;
+  read?: Maybe<ProductsDocAccessFields_IsExpired_Read>;
+  update?: Maybe<ProductsDocAccessFields_IsExpired_Update>;
+};
+
+export type ProductsDocAccessFields_IsExpired_Create = {
+  __typename?: 'ProductsDocAccessFields_isExpired_Create';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type ProductsDocAccessFields_IsExpired_Delete = {
+  __typename?: 'ProductsDocAccessFields_isExpired_Delete';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type ProductsDocAccessFields_IsExpired_Read = {
+  __typename?: 'ProductsDocAccessFields_isExpired_Read';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type ProductsDocAccessFields_IsExpired_Update = {
+  __typename?: 'ProductsDocAccessFields_isExpired_Update';
+  permission: Scalars['Boolean']['output'];
+};
+
 export type ProductsDocAccessFields_IsSubscribed = {
   __typename?: 'ProductsDocAccessFields_isSubscribed';
   create?: Maybe<ProductsDocAccessFields_IsSubscribed_Create>;
@@ -47956,6 +49495,90 @@ export type ProductsDocAccessFields_LikeCount_Update = {
   permission: Scalars['Boolean']['output'];
 };
 
+export type ProductsDocAccessFields_ListingType = {
+  __typename?: 'ProductsDocAccessFields_listingType';
+  create?: Maybe<ProductsDocAccessFields_ListingType_Create>;
+  delete?: Maybe<ProductsDocAccessFields_ListingType_Delete>;
+  read?: Maybe<ProductsDocAccessFields_ListingType_Read>;
+  update?: Maybe<ProductsDocAccessFields_ListingType_Update>;
+};
+
+export type ProductsDocAccessFields_ListingType_Create = {
+  __typename?: 'ProductsDocAccessFields_listingType_Create';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type ProductsDocAccessFields_ListingType_Delete = {
+  __typename?: 'ProductsDocAccessFields_listingType_Delete';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type ProductsDocAccessFields_ListingType_Read = {
+  __typename?: 'ProductsDocAccessFields_listingType_Read';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type ProductsDocAccessFields_ListingType_Update = {
+  __typename?: 'ProductsDocAccessFields_listingType_Update';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type ProductsDocAccessFields_Location = {
+  __typename?: 'ProductsDocAccessFields_location';
+  create?: Maybe<ProductsDocAccessFields_Location_Create>;
+  delete?: Maybe<ProductsDocAccessFields_Location_Delete>;
+  read?: Maybe<ProductsDocAccessFields_Location_Read>;
+  update?: Maybe<ProductsDocAccessFields_Location_Update>;
+};
+
+export type ProductsDocAccessFields_LocationPoint = {
+  __typename?: 'ProductsDocAccessFields_locationPoint';
+  create?: Maybe<ProductsDocAccessFields_LocationPoint_Create>;
+  delete?: Maybe<ProductsDocAccessFields_LocationPoint_Delete>;
+  read?: Maybe<ProductsDocAccessFields_LocationPoint_Read>;
+  update?: Maybe<ProductsDocAccessFields_LocationPoint_Update>;
+};
+
+export type ProductsDocAccessFields_LocationPoint_Create = {
+  __typename?: 'ProductsDocAccessFields_locationPoint_Create';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type ProductsDocAccessFields_LocationPoint_Delete = {
+  __typename?: 'ProductsDocAccessFields_locationPoint_Delete';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type ProductsDocAccessFields_LocationPoint_Read = {
+  __typename?: 'ProductsDocAccessFields_locationPoint_Read';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type ProductsDocAccessFields_LocationPoint_Update = {
+  __typename?: 'ProductsDocAccessFields_locationPoint_Update';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type ProductsDocAccessFields_Location_Create = {
+  __typename?: 'ProductsDocAccessFields_location_Create';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type ProductsDocAccessFields_Location_Delete = {
+  __typename?: 'ProductsDocAccessFields_location_Delete';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type ProductsDocAccessFields_Location_Read = {
+  __typename?: 'ProductsDocAccessFields_location_Read';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type ProductsDocAccessFields_Location_Update = {
+  __typename?: 'ProductsDocAccessFields_location_Update';
+  permission: Scalars['Boolean']['output'];
+};
+
 export type ProductsDocAccessFields_Name = {
   __typename?: 'ProductsDocAccessFields_name';
   create?: Maybe<ProductsDocAccessFields_Name_Create>;
@@ -47981,6 +49604,62 @@ export type ProductsDocAccessFields_Name_Read = {
 
 export type ProductsDocAccessFields_Name_Update = {
   __typename?: 'ProductsDocAccessFields_name_Update';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type ProductsDocAccessFields_NextEndsAt = {
+  __typename?: 'ProductsDocAccessFields_nextEndsAt';
+  create?: Maybe<ProductsDocAccessFields_NextEndsAt_Create>;
+  delete?: Maybe<ProductsDocAccessFields_NextEndsAt_Delete>;
+  read?: Maybe<ProductsDocAccessFields_NextEndsAt_Read>;
+  update?: Maybe<ProductsDocAccessFields_NextEndsAt_Update>;
+};
+
+export type ProductsDocAccessFields_NextEndsAt_Create = {
+  __typename?: 'ProductsDocAccessFields_nextEndsAt_Create';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type ProductsDocAccessFields_NextEndsAt_Delete = {
+  __typename?: 'ProductsDocAccessFields_nextEndsAt_Delete';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type ProductsDocAccessFields_NextEndsAt_Read = {
+  __typename?: 'ProductsDocAccessFields_nextEndsAt_Read';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type ProductsDocAccessFields_NextEndsAt_Update = {
+  __typename?: 'ProductsDocAccessFields_nextEndsAt_Update';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type ProductsDocAccessFields_NextStartsAt = {
+  __typename?: 'ProductsDocAccessFields_nextStartsAt';
+  create?: Maybe<ProductsDocAccessFields_NextStartsAt_Create>;
+  delete?: Maybe<ProductsDocAccessFields_NextStartsAt_Delete>;
+  read?: Maybe<ProductsDocAccessFields_NextStartsAt_Read>;
+  update?: Maybe<ProductsDocAccessFields_NextStartsAt_Update>;
+};
+
+export type ProductsDocAccessFields_NextStartsAt_Create = {
+  __typename?: 'ProductsDocAccessFields_nextStartsAt_Create';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type ProductsDocAccessFields_NextStartsAt_Delete = {
+  __typename?: 'ProductsDocAccessFields_nextStartsAt_Delete';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type ProductsDocAccessFields_NextStartsAt_Read = {
+  __typename?: 'ProductsDocAccessFields_nextStartsAt_Read';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type ProductsDocAccessFields_NextStartsAt_Update = {
+  __typename?: 'ProductsDocAccessFields_nextStartsAt_Update';
   permission: Scalars['Boolean']['output'];
 };
 
@@ -48541,6 +50220,34 @@ export type ProductsDocAccessFields_PurchaseCount_Update = {
   permission: Scalars['Boolean']['output'];
 };
 
+export type ProductsDocAccessFields_Recurrence = {
+  __typename?: 'ProductsDocAccessFields_recurrence';
+  create?: Maybe<ProductsDocAccessFields_Recurrence_Create>;
+  delete?: Maybe<ProductsDocAccessFields_Recurrence_Delete>;
+  read?: Maybe<ProductsDocAccessFields_Recurrence_Read>;
+  update?: Maybe<ProductsDocAccessFields_Recurrence_Update>;
+};
+
+export type ProductsDocAccessFields_Recurrence_Create = {
+  __typename?: 'ProductsDocAccessFields_recurrence_Create';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type ProductsDocAccessFields_Recurrence_Delete = {
+  __typename?: 'ProductsDocAccessFields_recurrence_Delete';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type ProductsDocAccessFields_Recurrence_Read = {
+  __typename?: 'ProductsDocAccessFields_recurrence_Read';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type ProductsDocAccessFields_Recurrence_Update = {
+  __typename?: 'ProductsDocAccessFields_recurrence_Update';
+  permission: Scalars['Boolean']['output'];
+};
+
 export type ProductsDocAccessFields_RelatedProducts = {
   __typename?: 'ProductsDocAccessFields_relatedProducts';
   create?: Maybe<ProductsDocAccessFields_RelatedProducts_Create>;
@@ -48566,6 +50273,90 @@ export type ProductsDocAccessFields_RelatedProducts_Read = {
 
 export type ProductsDocAccessFields_RelatedProducts_Update = {
   __typename?: 'ProductsDocAccessFields_relatedProducts_Update';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type ProductsDocAccessFields_RentPeriod = {
+  __typename?: 'ProductsDocAccessFields_rentPeriod';
+  create?: Maybe<ProductsDocAccessFields_RentPeriod_Create>;
+  delete?: Maybe<ProductsDocAccessFields_RentPeriod_Delete>;
+  read?: Maybe<ProductsDocAccessFields_RentPeriod_Read>;
+  update?: Maybe<ProductsDocAccessFields_RentPeriod_Update>;
+};
+
+export type ProductsDocAccessFields_RentPeriod_Create = {
+  __typename?: 'ProductsDocAccessFields_rentPeriod_Create';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type ProductsDocAccessFields_RentPeriod_Delete = {
+  __typename?: 'ProductsDocAccessFields_rentPeriod_Delete';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type ProductsDocAccessFields_RentPeriod_Read = {
+  __typename?: 'ProductsDocAccessFields_rentPeriod_Read';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type ProductsDocAccessFields_RentPeriod_Update = {
+  __typename?: 'ProductsDocAccessFields_rentPeriod_Update';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type ProductsDocAccessFields_RepeatDays = {
+  __typename?: 'ProductsDocAccessFields_repeatDays';
+  create?: Maybe<ProductsDocAccessFields_RepeatDays_Create>;
+  delete?: Maybe<ProductsDocAccessFields_RepeatDays_Delete>;
+  read?: Maybe<ProductsDocAccessFields_RepeatDays_Read>;
+  update?: Maybe<ProductsDocAccessFields_RepeatDays_Update>;
+};
+
+export type ProductsDocAccessFields_RepeatDays_Create = {
+  __typename?: 'ProductsDocAccessFields_repeatDays_Create';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type ProductsDocAccessFields_RepeatDays_Delete = {
+  __typename?: 'ProductsDocAccessFields_repeatDays_Delete';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type ProductsDocAccessFields_RepeatDays_Read = {
+  __typename?: 'ProductsDocAccessFields_repeatDays_Read';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type ProductsDocAccessFields_RepeatDays_Update = {
+  __typename?: 'ProductsDocAccessFields_repeatDays_Update';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type ProductsDocAccessFields_RepeatUntil = {
+  __typename?: 'ProductsDocAccessFields_repeatUntil';
+  create?: Maybe<ProductsDocAccessFields_RepeatUntil_Create>;
+  delete?: Maybe<ProductsDocAccessFields_RepeatUntil_Delete>;
+  read?: Maybe<ProductsDocAccessFields_RepeatUntil_Read>;
+  update?: Maybe<ProductsDocAccessFields_RepeatUntil_Update>;
+};
+
+export type ProductsDocAccessFields_RepeatUntil_Create = {
+  __typename?: 'ProductsDocAccessFields_repeatUntil_Create';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type ProductsDocAccessFields_RepeatUntil_Delete = {
+  __typename?: 'ProductsDocAccessFields_repeatUntil_Delete';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type ProductsDocAccessFields_RepeatUntil_Read = {
+  __typename?: 'ProductsDocAccessFields_repeatUntil_Read';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type ProductsDocAccessFields_RepeatUntil_Update = {
+  __typename?: 'ProductsDocAccessFields_repeatUntil_Update';
   permission: Scalars['Boolean']['output'];
 };
 
@@ -48597,6 +50388,34 @@ export type ProductsDocAccessFields_ServerUrl_Update = {
   permission: Scalars['Boolean']['output'];
 };
 
+export type ProductsDocAccessFields_StartsAt = {
+  __typename?: 'ProductsDocAccessFields_startsAt';
+  create?: Maybe<ProductsDocAccessFields_StartsAt_Create>;
+  delete?: Maybe<ProductsDocAccessFields_StartsAt_Delete>;
+  read?: Maybe<ProductsDocAccessFields_StartsAt_Read>;
+  update?: Maybe<ProductsDocAccessFields_StartsAt_Update>;
+};
+
+export type ProductsDocAccessFields_StartsAt_Create = {
+  __typename?: 'ProductsDocAccessFields_startsAt_Create';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type ProductsDocAccessFields_StartsAt_Delete = {
+  __typename?: 'ProductsDocAccessFields_startsAt_Delete';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type ProductsDocAccessFields_StartsAt_Read = {
+  __typename?: 'ProductsDocAccessFields_startsAt_Read';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type ProductsDocAccessFields_StartsAt_Update = {
+  __typename?: 'ProductsDocAccessFields_startsAt_Update';
+  permission: Scalars['Boolean']['output'];
+};
+
 export type ProductsDocAccessFields_SubscriberCount = {
   __typename?: 'ProductsDocAccessFields_subscriberCount';
   create?: Maybe<ProductsDocAccessFields_SubscriberCount_Create>;
@@ -48625,6 +50444,34 @@ export type ProductsDocAccessFields_SubscriberCount_Update = {
   permission: Scalars['Boolean']['output'];
 };
 
+export type ProductsDocAccessFields_TimeZone = {
+  __typename?: 'ProductsDocAccessFields_timeZone';
+  create?: Maybe<ProductsDocAccessFields_TimeZone_Create>;
+  delete?: Maybe<ProductsDocAccessFields_TimeZone_Delete>;
+  read?: Maybe<ProductsDocAccessFields_TimeZone_Read>;
+  update?: Maybe<ProductsDocAccessFields_TimeZone_Update>;
+};
+
+export type ProductsDocAccessFields_TimeZone_Create = {
+  __typename?: 'ProductsDocAccessFields_timeZone_Create';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type ProductsDocAccessFields_TimeZone_Delete = {
+  __typename?: 'ProductsDocAccessFields_timeZone_Delete';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type ProductsDocAccessFields_TimeZone_Read = {
+  __typename?: 'ProductsDocAccessFields_timeZone_Read';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type ProductsDocAccessFields_TimeZone_Update = {
+  __typename?: 'ProductsDocAccessFields_timeZone_Update';
+  permission: Scalars['Boolean']['output'];
+};
+
 export type ProductsDocAccessFields_UnlimitedInventory = {
   __typename?: 'ProductsDocAccessFields_unlimitedInventory';
   create?: Maybe<ProductsDocAccessFields_UnlimitedInventory_Create>;
@@ -48650,6 +50497,34 @@ export type ProductsDocAccessFields_UnlimitedInventory_Read = {
 
 export type ProductsDocAccessFields_UnlimitedInventory_Update = {
   __typename?: 'ProductsDocAccessFields_unlimitedInventory_Update';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type ProductsDocAccessFields_UpcomingAvailability = {
+  __typename?: 'ProductsDocAccessFields_upcomingAvailability';
+  create?: Maybe<ProductsDocAccessFields_UpcomingAvailability_Create>;
+  delete?: Maybe<ProductsDocAccessFields_UpcomingAvailability_Delete>;
+  read?: Maybe<ProductsDocAccessFields_UpcomingAvailability_Read>;
+  update?: Maybe<ProductsDocAccessFields_UpcomingAvailability_Update>;
+};
+
+export type ProductsDocAccessFields_UpcomingAvailability_Create = {
+  __typename?: 'ProductsDocAccessFields_upcomingAvailability_Create';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type ProductsDocAccessFields_UpcomingAvailability_Delete = {
+  __typename?: 'ProductsDocAccessFields_upcomingAvailability_Delete';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type ProductsDocAccessFields_UpcomingAvailability_Read = {
+  __typename?: 'ProductsDocAccessFields_upcomingAvailability_Read';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type ProductsDocAccessFields_UpcomingAvailability_Update = {
+  __typename?: 'ProductsDocAccessFields_upcomingAvailability_Update';
   permission: Scalars['Boolean']['output'];
 };
 
@@ -48768,6 +50643,10 @@ export type ProductsDocAccessFields_Variants_Update = {
 export type ProductsFields = {
   __typename?: 'ProductsFields';
   _status?: Maybe<ProductsFields__Status>;
+  availability?: Maybe<ProductsFields_Availability>;
+  availableNights?: Maybe<ProductsFields_AvailableNights>;
+  blockedNights?: Maybe<ProductsFields_BlockedNights>;
+  calendarImports?: Maybe<ProductsFields_CalendarImports>;
   company?: Maybe<ProductsFields_Company>;
   companyIdentityId?: Maybe<ProductsFields_CompanyIdentityId>;
   completenessScore?: Maybe<ProductsFields_CompletenessScore>;
@@ -48778,14 +50657,22 @@ export type ProductsFields = {
   deletedAt?: Maybe<ProductsFields_DeletedAt>;
   description?: Maybe<ProductsFields_Description>;
   enableVariants?: Maybe<ProductsFields_EnableVariants>;
+  endsAt?: Maybe<ProductsFields_EndsAt>;
+  expiresAt?: Maybe<ProductsFields_ExpiresAt>;
   gallery?: Maybe<ProductsFields_Gallery>;
   hasLiked?: Maybe<ProductsFields_HasLiked>;
   image?: Maybe<ProductsFields_Image>;
   inventory?: Maybe<ProductsFields_Inventory>;
+  isExpired?: Maybe<ProductsFields_IsExpired>;
   isSubscribed?: Maybe<ProductsFields_IsSubscribed>;
   lastLikeAt?: Maybe<ProductsFields_LastLikeAt>;
   likeCount?: Maybe<ProductsFields_LikeCount>;
+  listingType?: Maybe<ProductsFields_ListingType>;
+  location?: Maybe<ProductsFields_Location>;
+  locationPoint?: Maybe<ProductsFields_LocationPoint>;
   name?: Maybe<ProductsFields_Name>;
+  nextEndsAt?: Maybe<ProductsFields_NextEndsAt>;
+  nextStartsAt?: Maybe<ProductsFields_NextStartsAt>;
   orderable?: Maybe<ProductsFields_Orderable>;
   parameters?: Maybe<ProductsFields_Parameters>;
   priceInETH?: Maybe<ProductsFields_PriceInEth>;
@@ -48795,10 +50682,17 @@ export type ProductsFields = {
   priceInUSDEnabled?: Maybe<ProductsFields_PriceInUsdEnabled>;
   properties?: Maybe<ProductsFields_Properties>;
   purchaseCount?: Maybe<ProductsFields_PurchaseCount>;
+  recurrence?: Maybe<ProductsFields_Recurrence>;
   relatedProducts?: Maybe<ProductsFields_RelatedProducts>;
+  rentPeriod?: Maybe<ProductsFields_RentPeriod>;
+  repeatDays?: Maybe<ProductsFields_RepeatDays>;
+  repeatUntil?: Maybe<ProductsFields_RepeatUntil>;
   serverURL?: Maybe<ProductsFields_ServerUrl>;
+  startsAt?: Maybe<ProductsFields_StartsAt>;
   subscriberCount?: Maybe<ProductsFields_SubscriberCount>;
+  timeZone?: Maybe<ProductsFields_TimeZone>;
   unlimitedInventory?: Maybe<ProductsFields_UnlimitedInventory>;
+  upcomingAvailability?: Maybe<ProductsFields_UpcomingAvailability>;
   updatedAt?: Maybe<ProductsFields_UpdatedAt>;
   url?: Maybe<ProductsFields_Url>;
   variantTypes?: Maybe<ProductsFields_VariantTypes>;
@@ -48830,6 +50724,510 @@ export type ProductsFields__Status_Read = {
 
 export type ProductsFields__Status_Update = {
   __typename?: 'ProductsFields__status_Update';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type ProductsFields_Availability = {
+  __typename?: 'ProductsFields_availability';
+  create?: Maybe<ProductsFields_Availability_Create>;
+  delete?: Maybe<ProductsFields_Availability_Delete>;
+  fields?: Maybe<ProductsFields_Availability_Fields>;
+  read?: Maybe<ProductsFields_Availability_Read>;
+  update?: Maybe<ProductsFields_Availability_Update>;
+};
+
+export type ProductsFields_Availability_Create = {
+  __typename?: 'ProductsFields_availability_Create';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type ProductsFields_Availability_Delete = {
+  __typename?: 'ProductsFields_availability_Delete';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type ProductsFields_Availability_Fields = {
+  __typename?: 'ProductsFields_availability_Fields';
+  from?: Maybe<ProductsFields_Availability_From>;
+  id?: Maybe<ProductsFields_Availability_Id>;
+  until?: Maybe<ProductsFields_Availability_Until>;
+};
+
+export type ProductsFields_Availability_Read = {
+  __typename?: 'ProductsFields_availability_Read';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type ProductsFields_Availability_Update = {
+  __typename?: 'ProductsFields_availability_Update';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type ProductsFields_Availability_From = {
+  __typename?: 'ProductsFields_availability_from';
+  create?: Maybe<ProductsFields_Availability_From_Create>;
+  delete?: Maybe<ProductsFields_Availability_From_Delete>;
+  read?: Maybe<ProductsFields_Availability_From_Read>;
+  update?: Maybe<ProductsFields_Availability_From_Update>;
+};
+
+export type ProductsFields_Availability_From_Create = {
+  __typename?: 'ProductsFields_availability_from_Create';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type ProductsFields_Availability_From_Delete = {
+  __typename?: 'ProductsFields_availability_from_Delete';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type ProductsFields_Availability_From_Read = {
+  __typename?: 'ProductsFields_availability_from_Read';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type ProductsFields_Availability_From_Update = {
+  __typename?: 'ProductsFields_availability_from_Update';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type ProductsFields_Availability_Id = {
+  __typename?: 'ProductsFields_availability_id';
+  create?: Maybe<ProductsFields_Availability_Id_Create>;
+  delete?: Maybe<ProductsFields_Availability_Id_Delete>;
+  read?: Maybe<ProductsFields_Availability_Id_Read>;
+  update?: Maybe<ProductsFields_Availability_Id_Update>;
+};
+
+export type ProductsFields_Availability_Id_Create = {
+  __typename?: 'ProductsFields_availability_id_Create';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type ProductsFields_Availability_Id_Delete = {
+  __typename?: 'ProductsFields_availability_id_Delete';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type ProductsFields_Availability_Id_Read = {
+  __typename?: 'ProductsFields_availability_id_Read';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type ProductsFields_Availability_Id_Update = {
+  __typename?: 'ProductsFields_availability_id_Update';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type ProductsFields_Availability_Until = {
+  __typename?: 'ProductsFields_availability_until';
+  create?: Maybe<ProductsFields_Availability_Until_Create>;
+  delete?: Maybe<ProductsFields_Availability_Until_Delete>;
+  read?: Maybe<ProductsFields_Availability_Until_Read>;
+  update?: Maybe<ProductsFields_Availability_Until_Update>;
+};
+
+export type ProductsFields_Availability_Until_Create = {
+  __typename?: 'ProductsFields_availability_until_Create';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type ProductsFields_Availability_Until_Delete = {
+  __typename?: 'ProductsFields_availability_until_Delete';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type ProductsFields_Availability_Until_Read = {
+  __typename?: 'ProductsFields_availability_until_Read';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type ProductsFields_Availability_Until_Update = {
+  __typename?: 'ProductsFields_availability_until_Update';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type ProductsFields_AvailableNights = {
+  __typename?: 'ProductsFields_availableNights';
+  create?: Maybe<ProductsFields_AvailableNights_Create>;
+  delete?: Maybe<ProductsFields_AvailableNights_Delete>;
+  read?: Maybe<ProductsFields_AvailableNights_Read>;
+  update?: Maybe<ProductsFields_AvailableNights_Update>;
+};
+
+export type ProductsFields_AvailableNights_Create = {
+  __typename?: 'ProductsFields_availableNights_Create';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type ProductsFields_AvailableNights_Delete = {
+  __typename?: 'ProductsFields_availableNights_Delete';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type ProductsFields_AvailableNights_Read = {
+  __typename?: 'ProductsFields_availableNights_Read';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type ProductsFields_AvailableNights_Update = {
+  __typename?: 'ProductsFields_availableNights_Update';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type ProductsFields_BlockedNights = {
+  __typename?: 'ProductsFields_blockedNights';
+  create?: Maybe<ProductsFields_BlockedNights_Create>;
+  delete?: Maybe<ProductsFields_BlockedNights_Delete>;
+  fields?: Maybe<ProductsFields_BlockedNights_Fields>;
+  read?: Maybe<ProductsFields_BlockedNights_Read>;
+  update?: Maybe<ProductsFields_BlockedNights_Update>;
+};
+
+export type ProductsFields_BlockedNights_Create = {
+  __typename?: 'ProductsFields_blockedNights_Create';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type ProductsFields_BlockedNights_Delete = {
+  __typename?: 'ProductsFields_blockedNights_Delete';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type ProductsFields_BlockedNights_Fields = {
+  __typename?: 'ProductsFields_blockedNights_Fields';
+  from?: Maybe<ProductsFields_BlockedNights_From>;
+  id?: Maybe<ProductsFields_BlockedNights_Id>;
+  importId?: Maybe<ProductsFields_BlockedNights_ImportId>;
+  label?: Maybe<ProductsFields_BlockedNights_Label>;
+  until?: Maybe<ProductsFields_BlockedNights_Until>;
+};
+
+export type ProductsFields_BlockedNights_Read = {
+  __typename?: 'ProductsFields_blockedNights_Read';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type ProductsFields_BlockedNights_Update = {
+  __typename?: 'ProductsFields_blockedNights_Update';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type ProductsFields_BlockedNights_From = {
+  __typename?: 'ProductsFields_blockedNights_from';
+  create?: Maybe<ProductsFields_BlockedNights_From_Create>;
+  delete?: Maybe<ProductsFields_BlockedNights_From_Delete>;
+  read?: Maybe<ProductsFields_BlockedNights_From_Read>;
+  update?: Maybe<ProductsFields_BlockedNights_From_Update>;
+};
+
+export type ProductsFields_BlockedNights_From_Create = {
+  __typename?: 'ProductsFields_blockedNights_from_Create';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type ProductsFields_BlockedNights_From_Delete = {
+  __typename?: 'ProductsFields_blockedNights_from_Delete';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type ProductsFields_BlockedNights_From_Read = {
+  __typename?: 'ProductsFields_blockedNights_from_Read';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type ProductsFields_BlockedNights_From_Update = {
+  __typename?: 'ProductsFields_blockedNights_from_Update';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type ProductsFields_BlockedNights_Id = {
+  __typename?: 'ProductsFields_blockedNights_id';
+  create?: Maybe<ProductsFields_BlockedNights_Id_Create>;
+  delete?: Maybe<ProductsFields_BlockedNights_Id_Delete>;
+  read?: Maybe<ProductsFields_BlockedNights_Id_Read>;
+  update?: Maybe<ProductsFields_BlockedNights_Id_Update>;
+};
+
+export type ProductsFields_BlockedNights_Id_Create = {
+  __typename?: 'ProductsFields_blockedNights_id_Create';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type ProductsFields_BlockedNights_Id_Delete = {
+  __typename?: 'ProductsFields_blockedNights_id_Delete';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type ProductsFields_BlockedNights_Id_Read = {
+  __typename?: 'ProductsFields_blockedNights_id_Read';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type ProductsFields_BlockedNights_Id_Update = {
+  __typename?: 'ProductsFields_blockedNights_id_Update';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type ProductsFields_BlockedNights_ImportId = {
+  __typename?: 'ProductsFields_blockedNights_importId';
+  create?: Maybe<ProductsFields_BlockedNights_ImportId_Create>;
+  delete?: Maybe<ProductsFields_BlockedNights_ImportId_Delete>;
+  read?: Maybe<ProductsFields_BlockedNights_ImportId_Read>;
+  update?: Maybe<ProductsFields_BlockedNights_ImportId_Update>;
+};
+
+export type ProductsFields_BlockedNights_ImportId_Create = {
+  __typename?: 'ProductsFields_blockedNights_importId_Create';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type ProductsFields_BlockedNights_ImportId_Delete = {
+  __typename?: 'ProductsFields_blockedNights_importId_Delete';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type ProductsFields_BlockedNights_ImportId_Read = {
+  __typename?: 'ProductsFields_blockedNights_importId_Read';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type ProductsFields_BlockedNights_ImportId_Update = {
+  __typename?: 'ProductsFields_blockedNights_importId_Update';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type ProductsFields_BlockedNights_Label = {
+  __typename?: 'ProductsFields_blockedNights_label';
+  create?: Maybe<ProductsFields_BlockedNights_Label_Create>;
+  delete?: Maybe<ProductsFields_BlockedNights_Label_Delete>;
+  read?: Maybe<ProductsFields_BlockedNights_Label_Read>;
+  update?: Maybe<ProductsFields_BlockedNights_Label_Update>;
+};
+
+export type ProductsFields_BlockedNights_Label_Create = {
+  __typename?: 'ProductsFields_blockedNights_label_Create';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type ProductsFields_BlockedNights_Label_Delete = {
+  __typename?: 'ProductsFields_blockedNights_label_Delete';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type ProductsFields_BlockedNights_Label_Read = {
+  __typename?: 'ProductsFields_blockedNights_label_Read';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type ProductsFields_BlockedNights_Label_Update = {
+  __typename?: 'ProductsFields_blockedNights_label_Update';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type ProductsFields_BlockedNights_Until = {
+  __typename?: 'ProductsFields_blockedNights_until';
+  create?: Maybe<ProductsFields_BlockedNights_Until_Create>;
+  delete?: Maybe<ProductsFields_BlockedNights_Until_Delete>;
+  read?: Maybe<ProductsFields_BlockedNights_Until_Read>;
+  update?: Maybe<ProductsFields_BlockedNights_Until_Update>;
+};
+
+export type ProductsFields_BlockedNights_Until_Create = {
+  __typename?: 'ProductsFields_blockedNights_until_Create';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type ProductsFields_BlockedNights_Until_Delete = {
+  __typename?: 'ProductsFields_blockedNights_until_Delete';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type ProductsFields_BlockedNights_Until_Read = {
+  __typename?: 'ProductsFields_blockedNights_until_Read';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type ProductsFields_BlockedNights_Until_Update = {
+  __typename?: 'ProductsFields_blockedNights_until_Update';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type ProductsFields_CalendarImports = {
+  __typename?: 'ProductsFields_calendarImports';
+  create?: Maybe<ProductsFields_CalendarImports_Create>;
+  delete?: Maybe<ProductsFields_CalendarImports_Delete>;
+  fields?: Maybe<ProductsFields_CalendarImports_Fields>;
+  read?: Maybe<ProductsFields_CalendarImports_Read>;
+  update?: Maybe<ProductsFields_CalendarImports_Update>;
+};
+
+export type ProductsFields_CalendarImports_Create = {
+  __typename?: 'ProductsFields_calendarImports_Create';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type ProductsFields_CalendarImports_Delete = {
+  __typename?: 'ProductsFields_calendarImports_Delete';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type ProductsFields_CalendarImports_Fields = {
+  __typename?: 'ProductsFields_calendarImports_Fields';
+  id?: Maybe<ProductsFields_CalendarImports_Id>;
+  label?: Maybe<ProductsFields_CalendarImports_Label>;
+  lastError?: Maybe<ProductsFields_CalendarImports_LastError>;
+  lastSyncedAt?: Maybe<ProductsFields_CalendarImports_LastSyncedAt>;
+  url?: Maybe<ProductsFields_CalendarImports_Url>;
+};
+
+export type ProductsFields_CalendarImports_Read = {
+  __typename?: 'ProductsFields_calendarImports_Read';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type ProductsFields_CalendarImports_Update = {
+  __typename?: 'ProductsFields_calendarImports_Update';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type ProductsFields_CalendarImports_Id = {
+  __typename?: 'ProductsFields_calendarImports_id';
+  create?: Maybe<ProductsFields_CalendarImports_Id_Create>;
+  delete?: Maybe<ProductsFields_CalendarImports_Id_Delete>;
+  read?: Maybe<ProductsFields_CalendarImports_Id_Read>;
+  update?: Maybe<ProductsFields_CalendarImports_Id_Update>;
+};
+
+export type ProductsFields_CalendarImports_Id_Create = {
+  __typename?: 'ProductsFields_calendarImports_id_Create';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type ProductsFields_CalendarImports_Id_Delete = {
+  __typename?: 'ProductsFields_calendarImports_id_Delete';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type ProductsFields_CalendarImports_Id_Read = {
+  __typename?: 'ProductsFields_calendarImports_id_Read';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type ProductsFields_CalendarImports_Id_Update = {
+  __typename?: 'ProductsFields_calendarImports_id_Update';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type ProductsFields_CalendarImports_Label = {
+  __typename?: 'ProductsFields_calendarImports_label';
+  create?: Maybe<ProductsFields_CalendarImports_Label_Create>;
+  delete?: Maybe<ProductsFields_CalendarImports_Label_Delete>;
+  read?: Maybe<ProductsFields_CalendarImports_Label_Read>;
+  update?: Maybe<ProductsFields_CalendarImports_Label_Update>;
+};
+
+export type ProductsFields_CalendarImports_Label_Create = {
+  __typename?: 'ProductsFields_calendarImports_label_Create';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type ProductsFields_CalendarImports_Label_Delete = {
+  __typename?: 'ProductsFields_calendarImports_label_Delete';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type ProductsFields_CalendarImports_Label_Read = {
+  __typename?: 'ProductsFields_calendarImports_label_Read';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type ProductsFields_CalendarImports_Label_Update = {
+  __typename?: 'ProductsFields_calendarImports_label_Update';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type ProductsFields_CalendarImports_LastError = {
+  __typename?: 'ProductsFields_calendarImports_lastError';
+  create?: Maybe<ProductsFields_CalendarImports_LastError_Create>;
+  delete?: Maybe<ProductsFields_CalendarImports_LastError_Delete>;
+  read?: Maybe<ProductsFields_CalendarImports_LastError_Read>;
+  update?: Maybe<ProductsFields_CalendarImports_LastError_Update>;
+};
+
+export type ProductsFields_CalendarImports_LastError_Create = {
+  __typename?: 'ProductsFields_calendarImports_lastError_Create';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type ProductsFields_CalendarImports_LastError_Delete = {
+  __typename?: 'ProductsFields_calendarImports_lastError_Delete';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type ProductsFields_CalendarImports_LastError_Read = {
+  __typename?: 'ProductsFields_calendarImports_lastError_Read';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type ProductsFields_CalendarImports_LastError_Update = {
+  __typename?: 'ProductsFields_calendarImports_lastError_Update';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type ProductsFields_CalendarImports_LastSyncedAt = {
+  __typename?: 'ProductsFields_calendarImports_lastSyncedAt';
+  create?: Maybe<ProductsFields_CalendarImports_LastSyncedAt_Create>;
+  delete?: Maybe<ProductsFields_CalendarImports_LastSyncedAt_Delete>;
+  read?: Maybe<ProductsFields_CalendarImports_LastSyncedAt_Read>;
+  update?: Maybe<ProductsFields_CalendarImports_LastSyncedAt_Update>;
+};
+
+export type ProductsFields_CalendarImports_LastSyncedAt_Create = {
+  __typename?: 'ProductsFields_calendarImports_lastSyncedAt_Create';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type ProductsFields_CalendarImports_LastSyncedAt_Delete = {
+  __typename?: 'ProductsFields_calendarImports_lastSyncedAt_Delete';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type ProductsFields_CalendarImports_LastSyncedAt_Read = {
+  __typename?: 'ProductsFields_calendarImports_lastSyncedAt_Read';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type ProductsFields_CalendarImports_LastSyncedAt_Update = {
+  __typename?: 'ProductsFields_calendarImports_lastSyncedAt_Update';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type ProductsFields_CalendarImports_Url = {
+  __typename?: 'ProductsFields_calendarImports_url';
+  create?: Maybe<ProductsFields_CalendarImports_Url_Create>;
+  delete?: Maybe<ProductsFields_CalendarImports_Url_Delete>;
+  read?: Maybe<ProductsFields_CalendarImports_Url_Read>;
+  update?: Maybe<ProductsFields_CalendarImports_Url_Update>;
+};
+
+export type ProductsFields_CalendarImports_Url_Create = {
+  __typename?: 'ProductsFields_calendarImports_url_Create';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type ProductsFields_CalendarImports_Url_Delete = {
+  __typename?: 'ProductsFields_calendarImports_url_Delete';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type ProductsFields_CalendarImports_Url_Read = {
+  __typename?: 'ProductsFields_calendarImports_url_Read';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type ProductsFields_CalendarImports_Url_Update = {
+  __typename?: 'ProductsFields_calendarImports_url_Update';
   permission: Scalars['Boolean']['output'];
 };
 
@@ -49176,6 +51574,62 @@ export type ProductsFields_EnableVariants_Update = {
   permission: Scalars['Boolean']['output'];
 };
 
+export type ProductsFields_EndsAt = {
+  __typename?: 'ProductsFields_endsAt';
+  create?: Maybe<ProductsFields_EndsAt_Create>;
+  delete?: Maybe<ProductsFields_EndsAt_Delete>;
+  read?: Maybe<ProductsFields_EndsAt_Read>;
+  update?: Maybe<ProductsFields_EndsAt_Update>;
+};
+
+export type ProductsFields_EndsAt_Create = {
+  __typename?: 'ProductsFields_endsAt_Create';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type ProductsFields_EndsAt_Delete = {
+  __typename?: 'ProductsFields_endsAt_Delete';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type ProductsFields_EndsAt_Read = {
+  __typename?: 'ProductsFields_endsAt_Read';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type ProductsFields_EndsAt_Update = {
+  __typename?: 'ProductsFields_endsAt_Update';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type ProductsFields_ExpiresAt = {
+  __typename?: 'ProductsFields_expiresAt';
+  create?: Maybe<ProductsFields_ExpiresAt_Create>;
+  delete?: Maybe<ProductsFields_ExpiresAt_Delete>;
+  read?: Maybe<ProductsFields_ExpiresAt_Read>;
+  update?: Maybe<ProductsFields_ExpiresAt_Update>;
+};
+
+export type ProductsFields_ExpiresAt_Create = {
+  __typename?: 'ProductsFields_expiresAt_Create';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type ProductsFields_ExpiresAt_Delete = {
+  __typename?: 'ProductsFields_expiresAt_Delete';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type ProductsFields_ExpiresAt_Read = {
+  __typename?: 'ProductsFields_expiresAt_Read';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type ProductsFields_ExpiresAt_Update = {
+  __typename?: 'ProductsFields_expiresAt_Update';
+  permission: Scalars['Boolean']['output'];
+};
+
 export type ProductsFields_Gallery = {
   __typename?: 'ProductsFields_gallery';
   create?: Maybe<ProductsFields_Gallery_Create>;
@@ -49288,6 +51742,34 @@ export type ProductsFields_Inventory_Update = {
   permission: Scalars['Boolean']['output'];
 };
 
+export type ProductsFields_IsExpired = {
+  __typename?: 'ProductsFields_isExpired';
+  create?: Maybe<ProductsFields_IsExpired_Create>;
+  delete?: Maybe<ProductsFields_IsExpired_Delete>;
+  read?: Maybe<ProductsFields_IsExpired_Read>;
+  update?: Maybe<ProductsFields_IsExpired_Update>;
+};
+
+export type ProductsFields_IsExpired_Create = {
+  __typename?: 'ProductsFields_isExpired_Create';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type ProductsFields_IsExpired_Delete = {
+  __typename?: 'ProductsFields_isExpired_Delete';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type ProductsFields_IsExpired_Read = {
+  __typename?: 'ProductsFields_isExpired_Read';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type ProductsFields_IsExpired_Update = {
+  __typename?: 'ProductsFields_isExpired_Update';
+  permission: Scalars['Boolean']['output'];
+};
+
 export type ProductsFields_IsSubscribed = {
   __typename?: 'ProductsFields_isSubscribed';
   create?: Maybe<ProductsFields_IsSubscribed_Create>;
@@ -49372,6 +51854,90 @@ export type ProductsFields_LikeCount_Update = {
   permission: Scalars['Boolean']['output'];
 };
 
+export type ProductsFields_ListingType = {
+  __typename?: 'ProductsFields_listingType';
+  create?: Maybe<ProductsFields_ListingType_Create>;
+  delete?: Maybe<ProductsFields_ListingType_Delete>;
+  read?: Maybe<ProductsFields_ListingType_Read>;
+  update?: Maybe<ProductsFields_ListingType_Update>;
+};
+
+export type ProductsFields_ListingType_Create = {
+  __typename?: 'ProductsFields_listingType_Create';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type ProductsFields_ListingType_Delete = {
+  __typename?: 'ProductsFields_listingType_Delete';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type ProductsFields_ListingType_Read = {
+  __typename?: 'ProductsFields_listingType_Read';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type ProductsFields_ListingType_Update = {
+  __typename?: 'ProductsFields_listingType_Update';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type ProductsFields_Location = {
+  __typename?: 'ProductsFields_location';
+  create?: Maybe<ProductsFields_Location_Create>;
+  delete?: Maybe<ProductsFields_Location_Delete>;
+  read?: Maybe<ProductsFields_Location_Read>;
+  update?: Maybe<ProductsFields_Location_Update>;
+};
+
+export type ProductsFields_LocationPoint = {
+  __typename?: 'ProductsFields_locationPoint';
+  create?: Maybe<ProductsFields_LocationPoint_Create>;
+  delete?: Maybe<ProductsFields_LocationPoint_Delete>;
+  read?: Maybe<ProductsFields_LocationPoint_Read>;
+  update?: Maybe<ProductsFields_LocationPoint_Update>;
+};
+
+export type ProductsFields_LocationPoint_Create = {
+  __typename?: 'ProductsFields_locationPoint_Create';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type ProductsFields_LocationPoint_Delete = {
+  __typename?: 'ProductsFields_locationPoint_Delete';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type ProductsFields_LocationPoint_Read = {
+  __typename?: 'ProductsFields_locationPoint_Read';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type ProductsFields_LocationPoint_Update = {
+  __typename?: 'ProductsFields_locationPoint_Update';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type ProductsFields_Location_Create = {
+  __typename?: 'ProductsFields_location_Create';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type ProductsFields_Location_Delete = {
+  __typename?: 'ProductsFields_location_Delete';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type ProductsFields_Location_Read = {
+  __typename?: 'ProductsFields_location_Read';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type ProductsFields_Location_Update = {
+  __typename?: 'ProductsFields_location_Update';
+  permission: Scalars['Boolean']['output'];
+};
+
 export type ProductsFields_Name = {
   __typename?: 'ProductsFields_name';
   create?: Maybe<ProductsFields_Name_Create>;
@@ -49397,6 +51963,62 @@ export type ProductsFields_Name_Read = {
 
 export type ProductsFields_Name_Update = {
   __typename?: 'ProductsFields_name_Update';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type ProductsFields_NextEndsAt = {
+  __typename?: 'ProductsFields_nextEndsAt';
+  create?: Maybe<ProductsFields_NextEndsAt_Create>;
+  delete?: Maybe<ProductsFields_NextEndsAt_Delete>;
+  read?: Maybe<ProductsFields_NextEndsAt_Read>;
+  update?: Maybe<ProductsFields_NextEndsAt_Update>;
+};
+
+export type ProductsFields_NextEndsAt_Create = {
+  __typename?: 'ProductsFields_nextEndsAt_Create';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type ProductsFields_NextEndsAt_Delete = {
+  __typename?: 'ProductsFields_nextEndsAt_Delete';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type ProductsFields_NextEndsAt_Read = {
+  __typename?: 'ProductsFields_nextEndsAt_Read';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type ProductsFields_NextEndsAt_Update = {
+  __typename?: 'ProductsFields_nextEndsAt_Update';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type ProductsFields_NextStartsAt = {
+  __typename?: 'ProductsFields_nextStartsAt';
+  create?: Maybe<ProductsFields_NextStartsAt_Create>;
+  delete?: Maybe<ProductsFields_NextStartsAt_Delete>;
+  read?: Maybe<ProductsFields_NextStartsAt_Read>;
+  update?: Maybe<ProductsFields_NextStartsAt_Update>;
+};
+
+export type ProductsFields_NextStartsAt_Create = {
+  __typename?: 'ProductsFields_nextStartsAt_Create';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type ProductsFields_NextStartsAt_Delete = {
+  __typename?: 'ProductsFields_nextStartsAt_Delete';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type ProductsFields_NextStartsAt_Read = {
+  __typename?: 'ProductsFields_nextStartsAt_Read';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type ProductsFields_NextStartsAt_Update = {
+  __typename?: 'ProductsFields_nextStartsAt_Update';
   permission: Scalars['Boolean']['output'];
 };
 
@@ -49957,6 +52579,34 @@ export type ProductsFields_PurchaseCount_Update = {
   permission: Scalars['Boolean']['output'];
 };
 
+export type ProductsFields_Recurrence = {
+  __typename?: 'ProductsFields_recurrence';
+  create?: Maybe<ProductsFields_Recurrence_Create>;
+  delete?: Maybe<ProductsFields_Recurrence_Delete>;
+  read?: Maybe<ProductsFields_Recurrence_Read>;
+  update?: Maybe<ProductsFields_Recurrence_Update>;
+};
+
+export type ProductsFields_Recurrence_Create = {
+  __typename?: 'ProductsFields_recurrence_Create';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type ProductsFields_Recurrence_Delete = {
+  __typename?: 'ProductsFields_recurrence_Delete';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type ProductsFields_Recurrence_Read = {
+  __typename?: 'ProductsFields_recurrence_Read';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type ProductsFields_Recurrence_Update = {
+  __typename?: 'ProductsFields_recurrence_Update';
+  permission: Scalars['Boolean']['output'];
+};
+
 export type ProductsFields_RelatedProducts = {
   __typename?: 'ProductsFields_relatedProducts';
   create?: Maybe<ProductsFields_RelatedProducts_Create>;
@@ -49982,6 +52632,90 @@ export type ProductsFields_RelatedProducts_Read = {
 
 export type ProductsFields_RelatedProducts_Update = {
   __typename?: 'ProductsFields_relatedProducts_Update';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type ProductsFields_RentPeriod = {
+  __typename?: 'ProductsFields_rentPeriod';
+  create?: Maybe<ProductsFields_RentPeriod_Create>;
+  delete?: Maybe<ProductsFields_RentPeriod_Delete>;
+  read?: Maybe<ProductsFields_RentPeriod_Read>;
+  update?: Maybe<ProductsFields_RentPeriod_Update>;
+};
+
+export type ProductsFields_RentPeriod_Create = {
+  __typename?: 'ProductsFields_rentPeriod_Create';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type ProductsFields_RentPeriod_Delete = {
+  __typename?: 'ProductsFields_rentPeriod_Delete';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type ProductsFields_RentPeriod_Read = {
+  __typename?: 'ProductsFields_rentPeriod_Read';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type ProductsFields_RentPeriod_Update = {
+  __typename?: 'ProductsFields_rentPeriod_Update';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type ProductsFields_RepeatDays = {
+  __typename?: 'ProductsFields_repeatDays';
+  create?: Maybe<ProductsFields_RepeatDays_Create>;
+  delete?: Maybe<ProductsFields_RepeatDays_Delete>;
+  read?: Maybe<ProductsFields_RepeatDays_Read>;
+  update?: Maybe<ProductsFields_RepeatDays_Update>;
+};
+
+export type ProductsFields_RepeatDays_Create = {
+  __typename?: 'ProductsFields_repeatDays_Create';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type ProductsFields_RepeatDays_Delete = {
+  __typename?: 'ProductsFields_repeatDays_Delete';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type ProductsFields_RepeatDays_Read = {
+  __typename?: 'ProductsFields_repeatDays_Read';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type ProductsFields_RepeatDays_Update = {
+  __typename?: 'ProductsFields_repeatDays_Update';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type ProductsFields_RepeatUntil = {
+  __typename?: 'ProductsFields_repeatUntil';
+  create?: Maybe<ProductsFields_RepeatUntil_Create>;
+  delete?: Maybe<ProductsFields_RepeatUntil_Delete>;
+  read?: Maybe<ProductsFields_RepeatUntil_Read>;
+  update?: Maybe<ProductsFields_RepeatUntil_Update>;
+};
+
+export type ProductsFields_RepeatUntil_Create = {
+  __typename?: 'ProductsFields_repeatUntil_Create';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type ProductsFields_RepeatUntil_Delete = {
+  __typename?: 'ProductsFields_repeatUntil_Delete';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type ProductsFields_RepeatUntil_Read = {
+  __typename?: 'ProductsFields_repeatUntil_Read';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type ProductsFields_RepeatUntil_Update = {
+  __typename?: 'ProductsFields_repeatUntil_Update';
   permission: Scalars['Boolean']['output'];
 };
 
@@ -50013,6 +52747,34 @@ export type ProductsFields_ServerUrl_Update = {
   permission: Scalars['Boolean']['output'];
 };
 
+export type ProductsFields_StartsAt = {
+  __typename?: 'ProductsFields_startsAt';
+  create?: Maybe<ProductsFields_StartsAt_Create>;
+  delete?: Maybe<ProductsFields_StartsAt_Delete>;
+  read?: Maybe<ProductsFields_StartsAt_Read>;
+  update?: Maybe<ProductsFields_StartsAt_Update>;
+};
+
+export type ProductsFields_StartsAt_Create = {
+  __typename?: 'ProductsFields_startsAt_Create';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type ProductsFields_StartsAt_Delete = {
+  __typename?: 'ProductsFields_startsAt_Delete';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type ProductsFields_StartsAt_Read = {
+  __typename?: 'ProductsFields_startsAt_Read';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type ProductsFields_StartsAt_Update = {
+  __typename?: 'ProductsFields_startsAt_Update';
+  permission: Scalars['Boolean']['output'];
+};
+
 export type ProductsFields_SubscriberCount = {
   __typename?: 'ProductsFields_subscriberCount';
   create?: Maybe<ProductsFields_SubscriberCount_Create>;
@@ -50041,6 +52803,34 @@ export type ProductsFields_SubscriberCount_Update = {
   permission: Scalars['Boolean']['output'];
 };
 
+export type ProductsFields_TimeZone = {
+  __typename?: 'ProductsFields_timeZone';
+  create?: Maybe<ProductsFields_TimeZone_Create>;
+  delete?: Maybe<ProductsFields_TimeZone_Delete>;
+  read?: Maybe<ProductsFields_TimeZone_Read>;
+  update?: Maybe<ProductsFields_TimeZone_Update>;
+};
+
+export type ProductsFields_TimeZone_Create = {
+  __typename?: 'ProductsFields_timeZone_Create';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type ProductsFields_TimeZone_Delete = {
+  __typename?: 'ProductsFields_timeZone_Delete';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type ProductsFields_TimeZone_Read = {
+  __typename?: 'ProductsFields_timeZone_Read';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type ProductsFields_TimeZone_Update = {
+  __typename?: 'ProductsFields_timeZone_Update';
+  permission: Scalars['Boolean']['output'];
+};
+
 export type ProductsFields_UnlimitedInventory = {
   __typename?: 'ProductsFields_unlimitedInventory';
   create?: Maybe<ProductsFields_UnlimitedInventory_Create>;
@@ -50066,6 +52856,34 @@ export type ProductsFields_UnlimitedInventory_Read = {
 
 export type ProductsFields_UnlimitedInventory_Update = {
   __typename?: 'ProductsFields_unlimitedInventory_Update';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type ProductsFields_UpcomingAvailability = {
+  __typename?: 'ProductsFields_upcomingAvailability';
+  create?: Maybe<ProductsFields_UpcomingAvailability_Create>;
+  delete?: Maybe<ProductsFields_UpcomingAvailability_Delete>;
+  read?: Maybe<ProductsFields_UpcomingAvailability_Read>;
+  update?: Maybe<ProductsFields_UpcomingAvailability_Update>;
+};
+
+export type ProductsFields_UpcomingAvailability_Create = {
+  __typename?: 'ProductsFields_upcomingAvailability_Create';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type ProductsFields_UpcomingAvailability_Delete = {
+  __typename?: 'ProductsFields_upcomingAvailability_Delete';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type ProductsFields_UpcomingAvailability_Read = {
+  __typename?: 'ProductsFields_upcomingAvailability_Read';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type ProductsFields_UpcomingAvailability_Update = {
+  __typename?: 'ProductsFields_upcomingAvailability_Update';
   permission: Scalars['Boolean']['output'];
 };
 
@@ -50276,6 +53094,7 @@ export type Query = {
   PayloadFolders?: Maybe<PayloadFolders>;
   PayloadJob?: Maybe<PayloadJob>;
   PayloadJobs?: Maybe<PayloadJobs>;
+  PayloadJobsStat?: Maybe<PayloadJobsStat>;
   PayloadKv?: Maybe<PayloadKv>;
   PayloadKvs?: Maybe<PayloadKvs>;
   PayloadLockedDocument?: Maybe<PayloadLockedDocument>;
@@ -50416,6 +53235,7 @@ export type Query = {
   docAccessPage?: Maybe<PagesDocAccess>;
   docAccessPayloadFolder?: Maybe<Payload_FoldersDocAccess>;
   docAccessPayloadJob?: Maybe<Payload_JobsDocAccess>;
+  docAccessPayloadJobsStat?: Maybe<Payload_Jobs_StatsDocAccess>;
   docAccessPayloadKv?: Maybe<Payload_KvDocAccess>;
   docAccessPayloadLockedDocument?: Maybe<Payload_Locked_DocumentsDocAccess>;
   docAccessPayloadPreference?: Maybe<Payload_PreferencesDocAccess>;
@@ -51013,6 +53833,12 @@ export type QueryPayloadJobsArgs = {
   sort?: InputMaybe<Scalars['String']['input']>;
   trash?: InputMaybe<Scalars['Boolean']['input']>;
   where?: InputMaybe<PayloadJob_Where>;
+};
+
+
+export type QueryPayloadJobsStatArgs = {
+  draft?: InputMaybe<Scalars['Boolean']['input']>;
+  select?: InputMaybe<Scalars['Boolean']['input']>;
 };
 
 
@@ -53665,6 +56491,7 @@ export type Search = {
   categories?: Maybe<Array<Search_Categories>>;
   createdAt?: Maybe<Scalars['DateTime']['output']>;
   doc?: Maybe<Search_Doc_Relationship>;
+  expiresAt?: Maybe<Scalars['DateTime']['output']>;
   id: Scalars['String']['output'];
   keywords?: Maybe<Scalars['String']['output']>;
   meta?: Maybe<Search_Meta>;
@@ -53708,6 +56535,7 @@ export type SearchDocAccessFields = {
   categories?: Maybe<SearchDocAccessFields_Categories>;
   createdAt?: Maybe<SearchDocAccessFields_CreatedAt>;
   doc?: Maybe<SearchDocAccessFields_Doc>;
+  expiresAt?: Maybe<SearchDocAccessFields_ExpiresAt>;
   keywords?: Maybe<SearchDocAccessFields_Keywords>;
   meta?: Maybe<SearchDocAccessFields_Meta>;
   priority?: Maybe<SearchDocAccessFields_Priority>;
@@ -53918,6 +56746,34 @@ export type SearchDocAccessFields_Doc_Read = {
 
 export type SearchDocAccessFields_Doc_Update = {
   __typename?: 'SearchDocAccessFields_doc_Update';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type SearchDocAccessFields_ExpiresAt = {
+  __typename?: 'SearchDocAccessFields_expiresAt';
+  create?: Maybe<SearchDocAccessFields_ExpiresAt_Create>;
+  delete?: Maybe<SearchDocAccessFields_ExpiresAt_Delete>;
+  read?: Maybe<SearchDocAccessFields_ExpiresAt_Read>;
+  update?: Maybe<SearchDocAccessFields_ExpiresAt_Update>;
+};
+
+export type SearchDocAccessFields_ExpiresAt_Create = {
+  __typename?: 'SearchDocAccessFields_expiresAt_Create';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type SearchDocAccessFields_ExpiresAt_Delete = {
+  __typename?: 'SearchDocAccessFields_expiresAt_Delete';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type SearchDocAccessFields_ExpiresAt_Read = {
+  __typename?: 'SearchDocAccessFields_expiresAt_Read';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type SearchDocAccessFields_ExpiresAt_Update = {
+  __typename?: 'SearchDocAccessFields_expiresAt_Update';
   permission: Scalars['Boolean']['output'];
 };
 
@@ -54186,6 +57042,7 @@ export type SearchFields = {
   categories?: Maybe<SearchFields_Categories>;
   createdAt?: Maybe<SearchFields_CreatedAt>;
   doc?: Maybe<SearchFields_Doc>;
+  expiresAt?: Maybe<SearchFields_ExpiresAt>;
   keywords?: Maybe<SearchFields_Keywords>;
   meta?: Maybe<SearchFields_Meta>;
   priority?: Maybe<SearchFields_Priority>;
@@ -54396,6 +57253,34 @@ export type SearchFields_Doc_Read = {
 
 export type SearchFields_Doc_Update = {
   __typename?: 'SearchFields_doc_Update';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type SearchFields_ExpiresAt = {
+  __typename?: 'SearchFields_expiresAt';
+  create?: Maybe<SearchFields_ExpiresAt_Create>;
+  delete?: Maybe<SearchFields_ExpiresAt_Delete>;
+  read?: Maybe<SearchFields_ExpiresAt_Read>;
+  update?: Maybe<SearchFields_ExpiresAt_Update>;
+};
+
+export type SearchFields_ExpiresAt_Create = {
+  __typename?: 'SearchFields_expiresAt_Create';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type SearchFields_ExpiresAt_Delete = {
+  __typename?: 'SearchFields_expiresAt_Delete';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type SearchFields_ExpiresAt_Read = {
+  __typename?: 'SearchFields_expiresAt_Read';
+  permission: Scalars['Boolean']['output'];
+};
+
+export type SearchFields_ExpiresAt_Update = {
+  __typename?: 'SearchFields_expiresAt_Update';
   permission: Scalars['Boolean']['output'];
 };
 
@@ -54812,6 +57697,17 @@ export enum Search_Doc_Relation_RelationTo {
   Startups = 'startups'
 }
 
+export type Search_ExpiresAt_Operator = {
+  equals?: InputMaybe<Scalars['DateTime']['input']>;
+  exists?: InputMaybe<Scalars['Boolean']['input']>;
+  greater_than?: InputMaybe<Scalars['DateTime']['input']>;
+  greater_than_equal?: InputMaybe<Scalars['DateTime']['input']>;
+  less_than?: InputMaybe<Scalars['DateTime']['input']>;
+  less_than_equal?: InputMaybe<Scalars['DateTime']['input']>;
+  like?: InputMaybe<Scalars['DateTime']['input']>;
+  not_equals?: InputMaybe<Scalars['DateTime']['input']>;
+};
+
 export type Search_Id_Operator = {
   all?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
   contains?: InputMaybe<Scalars['String']['input']>;
@@ -54914,6 +57810,7 @@ export type Search_Where = {
   categories__title?: InputMaybe<Search_Categories__Title_Operator>;
   createdAt?: InputMaybe<Search_CreatedAt_Operator>;
   doc?: InputMaybe<Search_Doc_Relation>;
+  expiresAt?: InputMaybe<Search_ExpiresAt_Operator>;
   id?: InputMaybe<Search_Id_Operator>;
   keywords?: InputMaybe<Search_Keywords_Operator>;
   meta__description?: InputMaybe<Search_Meta__Description_Operator>;
@@ -54934,6 +57831,7 @@ export type Search_Where_And = {
   categories__title?: InputMaybe<Search_Categories__Title_Operator>;
   createdAt?: InputMaybe<Search_CreatedAt_Operator>;
   doc?: InputMaybe<Search_Doc_Relation>;
+  expiresAt?: InputMaybe<Search_ExpiresAt_Operator>;
   id?: InputMaybe<Search_Id_Operator>;
   keywords?: InputMaybe<Search_Keywords_Operator>;
   meta__description?: InputMaybe<Search_Meta__Description_Operator>;
@@ -54954,6 +57852,7 @@ export type Search_Where_Or = {
   categories__title?: InputMaybe<Search_Categories__Title_Operator>;
   createdAt?: InputMaybe<Search_CreatedAt_Operator>;
   doc?: InputMaybe<Search_Doc_Relation>;
+  expiresAt?: InputMaybe<Search_ExpiresAt_Operator>;
   id?: InputMaybe<Search_Id_Operator>;
   keywords?: InputMaybe<Search_Keywords_Operator>;
   meta__description?: InputMaybe<Search_Meta__Description_Operator>;
@@ -72338,6 +75237,7 @@ export type MutationPayloadJobInput = {
   hasError?: InputMaybe<Scalars['Boolean']['input']>;
   input?: InputMaybe<Scalars['JSON']['input']>;
   log?: InputMaybe<Array<InputMaybe<MutationPayloadJob_LogInput>>>;
+  meta?: InputMaybe<Scalars['JSON']['input']>;
   processing?: InputMaybe<Scalars['Boolean']['input']>;
   queue?: InputMaybe<Scalars['String']['input']>;
   taskSlug?: InputMaybe<PayloadJob_TaskSlug_MutationInput>;
@@ -72355,6 +75255,7 @@ export type MutationPayloadJobUpdateInput = {
   hasError?: InputMaybe<Scalars['Boolean']['input']>;
   input?: InputMaybe<Scalars['JSON']['input']>;
   log?: InputMaybe<Array<InputMaybe<MutationPayloadJobUpdate_LogInput>>>;
+  meta?: InputMaybe<Scalars['JSON']['input']>;
   processing?: InputMaybe<Scalars['Boolean']['input']>;
   queue?: InputMaybe<Scalars['String']['input']>;
   taskSlug?: InputMaybe<PayloadJobUpdate_TaskSlug_MutationInput>;
@@ -72386,6 +75287,12 @@ export type MutationPayloadJob_LogInput = {
   state: Scalars['String']['input'];
   taskID: Scalars['String']['input'];
   taskSlug: PayloadJob_Log_TaskSlug_MutationInput;
+};
+
+export type MutationPayloadJobsStatInput = {
+  createdAt?: InputMaybe<Scalars['String']['input']>;
+  stats?: InputMaybe<Scalars['JSON']['input']>;
+  updatedAt?: InputMaybe<Scalars['String']['input']>;
 };
 
 export type MutationPayloadKvInput = {
@@ -72560,6 +75467,10 @@ export type MutationPost_PopulatedAuthorsInput = {
 
 export type MutationProductInput = {
   _status?: InputMaybe<Product__Status_MutationInput>;
+  availability?: InputMaybe<Array<InputMaybe<MutationProduct_AvailabilityInput>>>;
+  availableNights?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  blockedNights?: InputMaybe<Array<InputMaybe<MutationProduct_BlockedNightsInput>>>;
+  calendarImports?: InputMaybe<Array<InputMaybe<MutationProduct_CalendarImportsInput>>>;
   company?: InputMaybe<Scalars['String']['input']>;
   companyIdentityId?: InputMaybe<Scalars['String']['input']>;
   completenessScore?: InputMaybe<Scalars['Float']['input']>;
@@ -72570,15 +75481,23 @@ export type MutationProductInput = {
   deletedAt?: InputMaybe<Scalars['String']['input']>;
   description?: InputMaybe<Scalars['String']['input']>;
   enableVariants?: InputMaybe<Scalars['Boolean']['input']>;
+  endsAt?: InputMaybe<Scalars['String']['input']>;
+  expiresAt?: InputMaybe<Scalars['String']['input']>;
   gallery?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
   hasLiked?: InputMaybe<Scalars['Boolean']['input']>;
   image?: InputMaybe<Scalars['String']['input']>;
   inventory?: InputMaybe<Scalars['Float']['input']>;
   inventoryApplications?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  isExpired?: InputMaybe<Scalars['Boolean']['input']>;
   isSubscribed?: InputMaybe<Scalars['Boolean']['input']>;
   lastLikeAt?: InputMaybe<Scalars['String']['input']>;
   likeCount?: InputMaybe<Scalars['Float']['input']>;
+  listingType?: InputMaybe<Product_ListingType_MutationInput>;
+  location?: InputMaybe<Scalars['String']['input']>;
+  locationPoint?: InputMaybe<Array<InputMaybe<Scalars['Float']['input']>>>;
   name: Scalars['String']['input'];
+  nextEndsAt?: InputMaybe<Scalars['String']['input']>;
+  nextStartsAt?: InputMaybe<Scalars['String']['input']>;
   operationalUpdatedAt?: InputMaybe<Scalars['String']['input']>;
   orderable?: InputMaybe<Scalars['Boolean']['input']>;
   parameters?: InputMaybe<Array<InputMaybe<MutationProduct_ParametersInput>>>;
@@ -72591,10 +75510,17 @@ export type MutationProductInput = {
   publicationNotifiedAt?: InputMaybe<Scalars['String']['input']>;
   purchaseApplications?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
   purchaseCount?: InputMaybe<Scalars['Float']['input']>;
+  recurrence?: InputMaybe<Product_Recurrence_MutationInput>;
   relatedProducts?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  rentPeriod?: InputMaybe<Product_RentPeriod_MutationInput>;
+  repeatDays?: InputMaybe<Array<InputMaybe<Product_RepeatDays_MutationInput>>>;
+  repeatUntil?: InputMaybe<Scalars['String']['input']>;
   serverURL?: InputMaybe<Scalars['String']['input']>;
+  startsAt?: InputMaybe<Scalars['String']['input']>;
   subscriberCount?: InputMaybe<Scalars['Float']['input']>;
+  timeZone?: InputMaybe<Scalars['String']['input']>;
   unlimitedInventory?: InputMaybe<Scalars['Boolean']['input']>;
+  upcomingAvailability?: InputMaybe<Scalars['JSON']['input']>;
   updatedAt?: InputMaybe<Scalars['String']['input']>;
   url?: InputMaybe<Scalars['String']['input']>;
   variantTypes?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
@@ -72618,6 +75544,10 @@ export type MutationProductLikeUpdateInput = {
 
 export type MutationProductUpdateInput = {
   _status?: InputMaybe<ProductUpdate__Status_MutationInput>;
+  availability?: InputMaybe<Array<InputMaybe<MutationProductUpdate_AvailabilityInput>>>;
+  availableNights?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  blockedNights?: InputMaybe<Array<InputMaybe<MutationProductUpdate_BlockedNightsInput>>>;
+  calendarImports?: InputMaybe<Array<InputMaybe<MutationProductUpdate_CalendarImportsInput>>>;
   company?: InputMaybe<Scalars['String']['input']>;
   companyIdentityId?: InputMaybe<Scalars['String']['input']>;
   completenessScore?: InputMaybe<Scalars['Float']['input']>;
@@ -72628,15 +75558,23 @@ export type MutationProductUpdateInput = {
   deletedAt?: InputMaybe<Scalars['String']['input']>;
   description?: InputMaybe<Scalars['String']['input']>;
   enableVariants?: InputMaybe<Scalars['Boolean']['input']>;
+  endsAt?: InputMaybe<Scalars['String']['input']>;
+  expiresAt?: InputMaybe<Scalars['String']['input']>;
   gallery?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
   hasLiked?: InputMaybe<Scalars['Boolean']['input']>;
   image?: InputMaybe<Scalars['String']['input']>;
   inventory?: InputMaybe<Scalars['Float']['input']>;
   inventoryApplications?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  isExpired?: InputMaybe<Scalars['Boolean']['input']>;
   isSubscribed?: InputMaybe<Scalars['Boolean']['input']>;
   lastLikeAt?: InputMaybe<Scalars['String']['input']>;
   likeCount?: InputMaybe<Scalars['Float']['input']>;
+  listingType?: InputMaybe<ProductUpdate_ListingType_MutationInput>;
+  location?: InputMaybe<Scalars['String']['input']>;
+  locationPoint?: InputMaybe<Array<InputMaybe<Scalars['Float']['input']>>>;
   name?: InputMaybe<Scalars['String']['input']>;
+  nextEndsAt?: InputMaybe<Scalars['String']['input']>;
+  nextStartsAt?: InputMaybe<Scalars['String']['input']>;
   operationalUpdatedAt?: InputMaybe<Scalars['String']['input']>;
   orderable?: InputMaybe<Scalars['Boolean']['input']>;
   parameters?: InputMaybe<Array<InputMaybe<MutationProductUpdate_ParametersInput>>>;
@@ -72649,13 +75587,42 @@ export type MutationProductUpdateInput = {
   publicationNotifiedAt?: InputMaybe<Scalars['String']['input']>;
   purchaseApplications?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
   purchaseCount?: InputMaybe<Scalars['Float']['input']>;
+  recurrence?: InputMaybe<ProductUpdate_Recurrence_MutationInput>;
   relatedProducts?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  rentPeriod?: InputMaybe<ProductUpdate_RentPeriod_MutationInput>;
+  repeatDays?: InputMaybe<Array<InputMaybe<ProductUpdate_RepeatDays_MutationInput>>>;
+  repeatUntil?: InputMaybe<Scalars['String']['input']>;
   serverURL?: InputMaybe<Scalars['String']['input']>;
+  startsAt?: InputMaybe<Scalars['String']['input']>;
   subscriberCount?: InputMaybe<Scalars['Float']['input']>;
+  timeZone?: InputMaybe<Scalars['String']['input']>;
   unlimitedInventory?: InputMaybe<Scalars['Boolean']['input']>;
+  upcomingAvailability?: InputMaybe<Scalars['JSON']['input']>;
   updatedAt?: InputMaybe<Scalars['String']['input']>;
   url?: InputMaybe<Scalars['String']['input']>;
   variantTypes?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+};
+
+export type MutationProductUpdate_AvailabilityInput = {
+  from: Scalars['String']['input'];
+  id?: InputMaybe<Scalars['String']['input']>;
+  until?: InputMaybe<Scalars['String']['input']>;
+};
+
+export type MutationProductUpdate_BlockedNightsInput = {
+  from?: InputMaybe<Scalars['String']['input']>;
+  id?: InputMaybe<Scalars['String']['input']>;
+  importId?: InputMaybe<Scalars['String']['input']>;
+  label?: InputMaybe<Scalars['String']['input']>;
+  until?: InputMaybe<Scalars['String']['input']>;
+};
+
+export type MutationProductUpdate_CalendarImportsInput = {
+  id?: InputMaybe<Scalars['String']['input']>;
+  label?: InputMaybe<Scalars['String']['input']>;
+  lastError?: InputMaybe<Scalars['String']['input']>;
+  lastSyncedAt?: InputMaybe<Scalars['String']['input']>;
+  url?: InputMaybe<Scalars['String']['input']>;
 };
 
 export type MutationProductUpdate_CryptoAddressesInput = {
@@ -72680,6 +75647,28 @@ export type MutationProductUpdate_PropertiesInput = {
   id?: InputMaybe<Scalars['String']['input']>;
   key: Scalars['String']['input'];
   value?: InputMaybe<Scalars['String']['input']>;
+};
+
+export type MutationProduct_AvailabilityInput = {
+  from: Scalars['String']['input'];
+  id?: InputMaybe<Scalars['String']['input']>;
+  until?: InputMaybe<Scalars['String']['input']>;
+};
+
+export type MutationProduct_BlockedNightsInput = {
+  from?: InputMaybe<Scalars['String']['input']>;
+  id?: InputMaybe<Scalars['String']['input']>;
+  importId?: InputMaybe<Scalars['String']['input']>;
+  label?: InputMaybe<Scalars['String']['input']>;
+  until?: InputMaybe<Scalars['String']['input']>;
+};
+
+export type MutationProduct_CalendarImportsInput = {
+  id?: InputMaybe<Scalars['String']['input']>;
+  label?: InputMaybe<Scalars['String']['input']>;
+  lastError?: InputMaybe<Scalars['String']['input']>;
+  lastSyncedAt?: InputMaybe<Scalars['String']['input']>;
+  url?: InputMaybe<Scalars['String']['input']>;
 };
 
 export type MutationProduct_CryptoAddressesInput = {
@@ -72756,6 +75745,7 @@ export type MutationSearchInput = {
   categories?: InputMaybe<Array<InputMaybe<MutationSearch_CategoriesInput>>>;
   createdAt?: InputMaybe<Scalars['String']['input']>;
   doc?: InputMaybe<Search_DocRelationshipInput>;
+  expiresAt?: InputMaybe<Scalars['String']['input']>;
   keywords?: InputMaybe<Scalars['String']['input']>;
   meta?: InputMaybe<MutationSearch_MetaInput>;
   priority?: InputMaybe<Scalars['Float']['input']>;
@@ -72768,6 +75758,7 @@ export type MutationSearchUpdateInput = {
   categories?: InputMaybe<Array<InputMaybe<MutationSearchUpdate_CategoriesInput>>>;
   createdAt?: InputMaybe<Scalars['String']['input']>;
   doc?: InputMaybe<SearchUpdate_DocRelationshipInput>;
+  expiresAt?: InputMaybe<Scalars['String']['input']>;
   keywords?: InputMaybe<Scalars['String']['input']>;
   meta?: InputMaybe<MutationSearchUpdate_MetaInput>;
   priority?: InputMaybe<Scalars['Float']['input']>;
@@ -73434,6 +76425,20 @@ export type Payload_JobsDocAccess = {
   fields?: Maybe<PayloadJobsDocAccessFields>;
   read?: Maybe<PayloadJobsReadDocAccess>;
   update?: Maybe<PayloadJobsUpdateDocAccess>;
+};
+
+export type Payload_Jobs_StatsAccess = {
+  __typename?: 'payload_jobs_statsAccess';
+  fields?: Maybe<PayloadJobsStatsFields>;
+  read?: Maybe<PayloadJobsStatsReadAccess>;
+  update?: Maybe<PayloadJobsStatsUpdateAccess>;
+};
+
+export type Payload_Jobs_StatsDocAccess = {
+  __typename?: 'payload_jobs_statsDocAccess';
+  fields?: Maybe<PayloadJobsStatsDocAccessFields>;
+  read?: Maybe<PayloadJobsStatsReadDocAccess>;
+  update?: Maybe<PayloadJobsStatsUpdateDocAccess>;
 };
 
 export type Payload_KvAccess = {
@@ -75895,6 +78900,159 @@ export type VersionsProduct_Version___Status_Operator = {
   not_in?: InputMaybe<Array<InputMaybe<VersionsProduct_Version___Status_Input>>>;
 };
 
+export type VersionsProduct_Version__Availability__From_Operator = {
+  equals?: InputMaybe<Scalars['DateTime']['input']>;
+  greater_than?: InputMaybe<Scalars['DateTime']['input']>;
+  greater_than_equal?: InputMaybe<Scalars['DateTime']['input']>;
+  less_than?: InputMaybe<Scalars['DateTime']['input']>;
+  less_than_equal?: InputMaybe<Scalars['DateTime']['input']>;
+  like?: InputMaybe<Scalars['DateTime']['input']>;
+  not_equals?: InputMaybe<Scalars['DateTime']['input']>;
+};
+
+export type VersionsProduct_Version__Availability__Id_Operator = {
+  all?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  contains?: InputMaybe<Scalars['String']['input']>;
+  equals?: InputMaybe<Scalars['String']['input']>;
+  exists?: InputMaybe<Scalars['Boolean']['input']>;
+  in?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  like?: InputMaybe<Scalars['String']['input']>;
+  not_equals?: InputMaybe<Scalars['String']['input']>;
+  not_in?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+};
+
+export type VersionsProduct_Version__Availability__Until_Operator = {
+  equals?: InputMaybe<Scalars['DateTime']['input']>;
+  exists?: InputMaybe<Scalars['Boolean']['input']>;
+  greater_than?: InputMaybe<Scalars['DateTime']['input']>;
+  greater_than_equal?: InputMaybe<Scalars['DateTime']['input']>;
+  less_than?: InputMaybe<Scalars['DateTime']['input']>;
+  less_than_equal?: InputMaybe<Scalars['DateTime']['input']>;
+  like?: InputMaybe<Scalars['DateTime']['input']>;
+  not_equals?: InputMaybe<Scalars['DateTime']['input']>;
+};
+
+export type VersionsProduct_Version__AvailableNights_Operator = {
+  all?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  contains?: InputMaybe<Scalars['String']['input']>;
+  equals?: InputMaybe<Scalars['String']['input']>;
+  exists?: InputMaybe<Scalars['Boolean']['input']>;
+  in?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  like?: InputMaybe<Scalars['String']['input']>;
+  not_equals?: InputMaybe<Scalars['String']['input']>;
+  not_in?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+};
+
+export type VersionsProduct_Version__BlockedNights__From_Operator = {
+  equals?: InputMaybe<Scalars['DateTime']['input']>;
+  exists?: InputMaybe<Scalars['Boolean']['input']>;
+  greater_than?: InputMaybe<Scalars['DateTime']['input']>;
+  greater_than_equal?: InputMaybe<Scalars['DateTime']['input']>;
+  less_than?: InputMaybe<Scalars['DateTime']['input']>;
+  less_than_equal?: InputMaybe<Scalars['DateTime']['input']>;
+  like?: InputMaybe<Scalars['DateTime']['input']>;
+  not_equals?: InputMaybe<Scalars['DateTime']['input']>;
+};
+
+export type VersionsProduct_Version__BlockedNights__Id_Operator = {
+  all?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  contains?: InputMaybe<Scalars['String']['input']>;
+  equals?: InputMaybe<Scalars['String']['input']>;
+  exists?: InputMaybe<Scalars['Boolean']['input']>;
+  in?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  like?: InputMaybe<Scalars['String']['input']>;
+  not_equals?: InputMaybe<Scalars['String']['input']>;
+  not_in?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+};
+
+export type VersionsProduct_Version__BlockedNights__ImportId_Operator = {
+  all?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  contains?: InputMaybe<Scalars['String']['input']>;
+  equals?: InputMaybe<Scalars['String']['input']>;
+  exists?: InputMaybe<Scalars['Boolean']['input']>;
+  in?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  like?: InputMaybe<Scalars['String']['input']>;
+  not_equals?: InputMaybe<Scalars['String']['input']>;
+  not_in?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+};
+
+export type VersionsProduct_Version__BlockedNights__Label_Operator = {
+  all?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  contains?: InputMaybe<Scalars['String']['input']>;
+  equals?: InputMaybe<Scalars['String']['input']>;
+  exists?: InputMaybe<Scalars['Boolean']['input']>;
+  in?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  like?: InputMaybe<Scalars['String']['input']>;
+  not_equals?: InputMaybe<Scalars['String']['input']>;
+  not_in?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+};
+
+export type VersionsProduct_Version__BlockedNights__Until_Operator = {
+  equals?: InputMaybe<Scalars['DateTime']['input']>;
+  exists?: InputMaybe<Scalars['Boolean']['input']>;
+  greater_than?: InputMaybe<Scalars['DateTime']['input']>;
+  greater_than_equal?: InputMaybe<Scalars['DateTime']['input']>;
+  less_than?: InputMaybe<Scalars['DateTime']['input']>;
+  less_than_equal?: InputMaybe<Scalars['DateTime']['input']>;
+  like?: InputMaybe<Scalars['DateTime']['input']>;
+  not_equals?: InputMaybe<Scalars['DateTime']['input']>;
+};
+
+export type VersionsProduct_Version__CalendarImports__Id_Operator = {
+  all?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  contains?: InputMaybe<Scalars['String']['input']>;
+  equals?: InputMaybe<Scalars['String']['input']>;
+  exists?: InputMaybe<Scalars['Boolean']['input']>;
+  in?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  like?: InputMaybe<Scalars['String']['input']>;
+  not_equals?: InputMaybe<Scalars['String']['input']>;
+  not_in?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+};
+
+export type VersionsProduct_Version__CalendarImports__Label_Operator = {
+  all?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  contains?: InputMaybe<Scalars['String']['input']>;
+  equals?: InputMaybe<Scalars['String']['input']>;
+  exists?: InputMaybe<Scalars['Boolean']['input']>;
+  in?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  like?: InputMaybe<Scalars['String']['input']>;
+  not_equals?: InputMaybe<Scalars['String']['input']>;
+  not_in?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+};
+
+export type VersionsProduct_Version__CalendarImports__LastError_Operator = {
+  all?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  contains?: InputMaybe<Scalars['String']['input']>;
+  equals?: InputMaybe<Scalars['String']['input']>;
+  exists?: InputMaybe<Scalars['Boolean']['input']>;
+  in?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  like?: InputMaybe<Scalars['String']['input']>;
+  not_equals?: InputMaybe<Scalars['String']['input']>;
+  not_in?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+};
+
+export type VersionsProduct_Version__CalendarImports__LastSyncedAt_Operator = {
+  equals?: InputMaybe<Scalars['DateTime']['input']>;
+  exists?: InputMaybe<Scalars['Boolean']['input']>;
+  greater_than?: InputMaybe<Scalars['DateTime']['input']>;
+  greater_than_equal?: InputMaybe<Scalars['DateTime']['input']>;
+  less_than?: InputMaybe<Scalars['DateTime']['input']>;
+  less_than_equal?: InputMaybe<Scalars['DateTime']['input']>;
+  like?: InputMaybe<Scalars['DateTime']['input']>;
+  not_equals?: InputMaybe<Scalars['DateTime']['input']>;
+};
+
+export type VersionsProduct_Version__CalendarImports__Url_Operator = {
+  all?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  contains?: InputMaybe<Scalars['String']['input']>;
+  equals?: InputMaybe<Scalars['String']['input']>;
+  exists?: InputMaybe<Scalars['Boolean']['input']>;
+  in?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  like?: InputMaybe<Scalars['String']['input']>;
+  not_equals?: InputMaybe<Scalars['String']['input']>;
+  not_in?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+};
+
 export type VersionsProduct_Version__CompanyIdentityId_Operator = {
   all?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
   contains?: InputMaybe<Scalars['String']['input']>;
@@ -76006,6 +79164,28 @@ export type VersionsProduct_Version__EnableVariants_Operator = {
   not_equals?: InputMaybe<Scalars['Boolean']['input']>;
 };
 
+export type VersionsProduct_Version__EndsAt_Operator = {
+  equals?: InputMaybe<Scalars['DateTime']['input']>;
+  exists?: InputMaybe<Scalars['Boolean']['input']>;
+  greater_than?: InputMaybe<Scalars['DateTime']['input']>;
+  greater_than_equal?: InputMaybe<Scalars['DateTime']['input']>;
+  less_than?: InputMaybe<Scalars['DateTime']['input']>;
+  less_than_equal?: InputMaybe<Scalars['DateTime']['input']>;
+  like?: InputMaybe<Scalars['DateTime']['input']>;
+  not_equals?: InputMaybe<Scalars['DateTime']['input']>;
+};
+
+export type VersionsProduct_Version__ExpiresAt_Operator = {
+  equals?: InputMaybe<Scalars['DateTime']['input']>;
+  exists?: InputMaybe<Scalars['Boolean']['input']>;
+  greater_than?: InputMaybe<Scalars['DateTime']['input']>;
+  greater_than_equal?: InputMaybe<Scalars['DateTime']['input']>;
+  less_than?: InputMaybe<Scalars['DateTime']['input']>;
+  less_than_equal?: InputMaybe<Scalars['DateTime']['input']>;
+  like?: InputMaybe<Scalars['DateTime']['input']>;
+  not_equals?: InputMaybe<Scalars['DateTime']['input']>;
+};
+
 export type VersionsProduct_Version__Gallery_Operator = {
   all?: InputMaybe<Array<InputMaybe<Scalars['JSON']['input']>>>;
   equals?: InputMaybe<Scalars['JSON']['input']>;
@@ -76051,6 +79231,12 @@ export type VersionsProduct_Version__Inventory_Operator = {
   not_equals?: InputMaybe<Scalars['Float']['input']>;
 };
 
+export type VersionsProduct_Version__IsExpired_Operator = {
+  equals?: InputMaybe<Scalars['Boolean']['input']>;
+  exists?: InputMaybe<Scalars['Boolean']['input']>;
+  not_equals?: InputMaybe<Scalars['Boolean']['input']>;
+};
+
 export type VersionsProduct_Version__IsSubscribed_Operator = {
   equals?: InputMaybe<Scalars['Boolean']['input']>;
   exists?: InputMaybe<Scalars['Boolean']['input']>;
@@ -76078,6 +79264,45 @@ export type VersionsProduct_Version__LikeCount_Operator = {
   not_equals?: InputMaybe<Scalars['Float']['input']>;
 };
 
+export enum VersionsProduct_Version__ListingType_Input {
+  Event = 'event',
+  Product = 'product',
+  Rent = 'rent'
+}
+
+export type VersionsProduct_Version__ListingType_Operator = {
+  all?: InputMaybe<Array<InputMaybe<VersionsProduct_Version__ListingType_Input>>>;
+  equals?: InputMaybe<VersionsProduct_Version__ListingType_Input>;
+  exists?: InputMaybe<Scalars['Boolean']['input']>;
+  in?: InputMaybe<Array<InputMaybe<VersionsProduct_Version__ListingType_Input>>>;
+  not_equals?: InputMaybe<VersionsProduct_Version__ListingType_Input>;
+  not_in?: InputMaybe<Array<InputMaybe<VersionsProduct_Version__ListingType_Input>>>;
+};
+
+export type VersionsProduct_Version__LocationPoint_Operator = {
+  equals?: InputMaybe<Array<InputMaybe<Scalars['Float']['input']>>>;
+  exists?: InputMaybe<Scalars['Boolean']['input']>;
+  greater_than?: InputMaybe<Array<InputMaybe<Scalars['Float']['input']>>>;
+  greater_than_equal?: InputMaybe<Array<InputMaybe<Scalars['Float']['input']>>>;
+  intersects?: InputMaybe<GeoJsonObject>;
+  less_than?: InputMaybe<Array<InputMaybe<Scalars['Float']['input']>>>;
+  less_than_equal?: InputMaybe<Array<InputMaybe<Scalars['Float']['input']>>>;
+  near?: InputMaybe<Array<InputMaybe<Scalars['Float']['input']>>>;
+  not_equals?: InputMaybe<Array<InputMaybe<Scalars['Float']['input']>>>;
+  within?: InputMaybe<GeoJsonObject>;
+};
+
+export type VersionsProduct_Version__Location_Operator = {
+  all?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  contains?: InputMaybe<Scalars['String']['input']>;
+  equals?: InputMaybe<Scalars['String']['input']>;
+  exists?: InputMaybe<Scalars['Boolean']['input']>;
+  in?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  like?: InputMaybe<Scalars['String']['input']>;
+  not_equals?: InputMaybe<Scalars['String']['input']>;
+  not_in?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+};
+
 export type VersionsProduct_Version__Name_Operator = {
   all?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
   contains?: InputMaybe<Scalars['String']['input']>;
@@ -76086,6 +79311,28 @@ export type VersionsProduct_Version__Name_Operator = {
   like?: InputMaybe<Scalars['String']['input']>;
   not_equals?: InputMaybe<Scalars['String']['input']>;
   not_in?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+};
+
+export type VersionsProduct_Version__NextEndsAt_Operator = {
+  equals?: InputMaybe<Scalars['DateTime']['input']>;
+  exists?: InputMaybe<Scalars['Boolean']['input']>;
+  greater_than?: InputMaybe<Scalars['DateTime']['input']>;
+  greater_than_equal?: InputMaybe<Scalars['DateTime']['input']>;
+  less_than?: InputMaybe<Scalars['DateTime']['input']>;
+  less_than_equal?: InputMaybe<Scalars['DateTime']['input']>;
+  like?: InputMaybe<Scalars['DateTime']['input']>;
+  not_equals?: InputMaybe<Scalars['DateTime']['input']>;
+};
+
+export type VersionsProduct_Version__NextStartsAt_Operator = {
+  equals?: InputMaybe<Scalars['DateTime']['input']>;
+  exists?: InputMaybe<Scalars['Boolean']['input']>;
+  greater_than?: InputMaybe<Scalars['DateTime']['input']>;
+  greater_than_equal?: InputMaybe<Scalars['DateTime']['input']>;
+  less_than?: InputMaybe<Scalars['DateTime']['input']>;
+  less_than_equal?: InputMaybe<Scalars['DateTime']['input']>;
+  like?: InputMaybe<Scalars['DateTime']['input']>;
+  not_equals?: InputMaybe<Scalars['DateTime']['input']>;
 };
 
 export type VersionsProduct_Version__OperationalUpdatedAt_Operator = {
@@ -76276,6 +79523,20 @@ export type VersionsProduct_Version__PurchaseCount_Operator = {
   not_equals?: InputMaybe<Scalars['Float']['input']>;
 };
 
+export enum VersionsProduct_Version__Recurrence_Input {
+  None = 'none',
+  Weekly = 'weekly'
+}
+
+export type VersionsProduct_Version__Recurrence_Operator = {
+  all?: InputMaybe<Array<InputMaybe<VersionsProduct_Version__Recurrence_Input>>>;
+  equals?: InputMaybe<VersionsProduct_Version__Recurrence_Input>;
+  exists?: InputMaybe<Scalars['Boolean']['input']>;
+  in?: InputMaybe<Array<InputMaybe<VersionsProduct_Version__Recurrence_Input>>>;
+  not_equals?: InputMaybe<VersionsProduct_Version__Recurrence_Input>;
+  not_in?: InputMaybe<Array<InputMaybe<VersionsProduct_Version__Recurrence_Input>>>;
+};
+
 export type VersionsProduct_Version__RelatedProducts_Operator = {
   all?: InputMaybe<Array<InputMaybe<Scalars['JSON']['input']>>>;
   equals?: InputMaybe<Scalars['JSON']['input']>;
@@ -76283,6 +79544,53 @@ export type VersionsProduct_Version__RelatedProducts_Operator = {
   in?: InputMaybe<Array<InputMaybe<Scalars['JSON']['input']>>>;
   not_equals?: InputMaybe<Scalars['JSON']['input']>;
   not_in?: InputMaybe<Array<InputMaybe<Scalars['JSON']['input']>>>;
+};
+
+export enum VersionsProduct_Version__RentPeriod_Input {
+  Day = 'day',
+  Hour = 'hour',
+  Month = 'month',
+  Night = 'night',
+  Week = 'week'
+}
+
+export type VersionsProduct_Version__RentPeriod_Operator = {
+  all?: InputMaybe<Array<InputMaybe<VersionsProduct_Version__RentPeriod_Input>>>;
+  equals?: InputMaybe<VersionsProduct_Version__RentPeriod_Input>;
+  exists?: InputMaybe<Scalars['Boolean']['input']>;
+  in?: InputMaybe<Array<InputMaybe<VersionsProduct_Version__RentPeriod_Input>>>;
+  not_equals?: InputMaybe<VersionsProduct_Version__RentPeriod_Input>;
+  not_in?: InputMaybe<Array<InputMaybe<VersionsProduct_Version__RentPeriod_Input>>>;
+};
+
+export enum VersionsProduct_Version__RepeatDays_Input {
+  Fri = 'fri',
+  Mon = 'mon',
+  Sat = 'sat',
+  Sun = 'sun',
+  Thu = 'thu',
+  Tue = 'tue',
+  Wed = 'wed'
+}
+
+export type VersionsProduct_Version__RepeatDays_Operator = {
+  all?: InputMaybe<Array<InputMaybe<VersionsProduct_Version__RepeatDays_Input>>>;
+  equals?: InputMaybe<VersionsProduct_Version__RepeatDays_Input>;
+  exists?: InputMaybe<Scalars['Boolean']['input']>;
+  in?: InputMaybe<Array<InputMaybe<VersionsProduct_Version__RepeatDays_Input>>>;
+  not_equals?: InputMaybe<VersionsProduct_Version__RepeatDays_Input>;
+  not_in?: InputMaybe<Array<InputMaybe<VersionsProduct_Version__RepeatDays_Input>>>;
+};
+
+export type VersionsProduct_Version__RepeatUntil_Operator = {
+  equals?: InputMaybe<Scalars['DateTime']['input']>;
+  exists?: InputMaybe<Scalars['Boolean']['input']>;
+  greater_than?: InputMaybe<Scalars['DateTime']['input']>;
+  greater_than_equal?: InputMaybe<Scalars['DateTime']['input']>;
+  less_than?: InputMaybe<Scalars['DateTime']['input']>;
+  less_than_equal?: InputMaybe<Scalars['DateTime']['input']>;
+  like?: InputMaybe<Scalars['DateTime']['input']>;
+  not_equals?: InputMaybe<Scalars['DateTime']['input']>;
 };
 
 export type VersionsProduct_Version__ServerUrl_Operator = {
@@ -76296,6 +79604,17 @@ export type VersionsProduct_Version__ServerUrl_Operator = {
   not_in?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
 };
 
+export type VersionsProduct_Version__StartsAt_Operator = {
+  equals?: InputMaybe<Scalars['DateTime']['input']>;
+  exists?: InputMaybe<Scalars['Boolean']['input']>;
+  greater_than?: InputMaybe<Scalars['DateTime']['input']>;
+  greater_than_equal?: InputMaybe<Scalars['DateTime']['input']>;
+  less_than?: InputMaybe<Scalars['DateTime']['input']>;
+  less_than_equal?: InputMaybe<Scalars['DateTime']['input']>;
+  like?: InputMaybe<Scalars['DateTime']['input']>;
+  not_equals?: InputMaybe<Scalars['DateTime']['input']>;
+};
+
 export type VersionsProduct_Version__SubscriberCount_Operator = {
   equals?: InputMaybe<Scalars['Float']['input']>;
   exists?: InputMaybe<Scalars['Boolean']['input']>;
@@ -76306,10 +79625,31 @@ export type VersionsProduct_Version__SubscriberCount_Operator = {
   not_equals?: InputMaybe<Scalars['Float']['input']>;
 };
 
+export type VersionsProduct_Version__TimeZone_Operator = {
+  all?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  contains?: InputMaybe<Scalars['String']['input']>;
+  equals?: InputMaybe<Scalars['String']['input']>;
+  exists?: InputMaybe<Scalars['Boolean']['input']>;
+  in?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  like?: InputMaybe<Scalars['String']['input']>;
+  not_equals?: InputMaybe<Scalars['String']['input']>;
+  not_in?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+};
+
 export type VersionsProduct_Version__UnlimitedInventory_Operator = {
   equals?: InputMaybe<Scalars['Boolean']['input']>;
   exists?: InputMaybe<Scalars['Boolean']['input']>;
   not_equals?: InputMaybe<Scalars['Boolean']['input']>;
+};
+
+export type VersionsProduct_Version__UpcomingAvailability_Operator = {
+  contains?: InputMaybe<Scalars['JSON']['input']>;
+  equals?: InputMaybe<Scalars['JSON']['input']>;
+  exists?: InputMaybe<Scalars['Boolean']['input']>;
+  intersects?: InputMaybe<Scalars['JSON']['input']>;
+  like?: InputMaybe<Scalars['JSON']['input']>;
+  not_equals?: InputMaybe<Scalars['JSON']['input']>;
+  within?: InputMaybe<Scalars['JSON']['input']>;
 };
 
 export type VersionsProduct_Version__UpdatedAt_Operator = {
@@ -76353,6 +79693,20 @@ export type VersionsProduct_Where = {
   parent?: InputMaybe<VersionsProduct_Parent_Operator>;
   updatedAt?: InputMaybe<VersionsProduct_UpdatedAt_Operator>;
   version___status?: InputMaybe<VersionsProduct_Version___Status_Operator>;
+  version__availability__from?: InputMaybe<VersionsProduct_Version__Availability__From_Operator>;
+  version__availability__id?: InputMaybe<VersionsProduct_Version__Availability__Id_Operator>;
+  version__availability__until?: InputMaybe<VersionsProduct_Version__Availability__Until_Operator>;
+  version__availableNights?: InputMaybe<VersionsProduct_Version__AvailableNights_Operator>;
+  version__blockedNights__from?: InputMaybe<VersionsProduct_Version__BlockedNights__From_Operator>;
+  version__blockedNights__id?: InputMaybe<VersionsProduct_Version__BlockedNights__Id_Operator>;
+  version__blockedNights__importId?: InputMaybe<VersionsProduct_Version__BlockedNights__ImportId_Operator>;
+  version__blockedNights__label?: InputMaybe<VersionsProduct_Version__BlockedNights__Label_Operator>;
+  version__blockedNights__until?: InputMaybe<VersionsProduct_Version__BlockedNights__Until_Operator>;
+  version__calendarImports__id?: InputMaybe<VersionsProduct_Version__CalendarImports__Id_Operator>;
+  version__calendarImports__label?: InputMaybe<VersionsProduct_Version__CalendarImports__Label_Operator>;
+  version__calendarImports__lastError?: InputMaybe<VersionsProduct_Version__CalendarImports__LastError_Operator>;
+  version__calendarImports__lastSyncedAt?: InputMaybe<VersionsProduct_Version__CalendarImports__LastSyncedAt_Operator>;
+  version__calendarImports__url?: InputMaybe<VersionsProduct_Version__CalendarImports__Url_Operator>;
   version__company?: InputMaybe<VersionsProduct_Version__Company_Operator>;
   version__companyIdentityId?: InputMaybe<VersionsProduct_Version__CompanyIdentityId_Operator>;
   version__completenessScore?: InputMaybe<VersionsProduct_Version__CompletenessScore_Operator>;
@@ -76364,15 +79718,23 @@ export type VersionsProduct_Where = {
   version__deletedAt?: InputMaybe<VersionsProduct_Version__DeletedAt_Operator>;
   version__description?: InputMaybe<VersionsProduct_Version__Description_Operator>;
   version__enableVariants?: InputMaybe<VersionsProduct_Version__EnableVariants_Operator>;
+  version__endsAt?: InputMaybe<VersionsProduct_Version__EndsAt_Operator>;
+  version__expiresAt?: InputMaybe<VersionsProduct_Version__ExpiresAt_Operator>;
   version__gallery?: InputMaybe<VersionsProduct_Version__Gallery_Operator>;
   version__hasLiked?: InputMaybe<VersionsProduct_Version__HasLiked_Operator>;
   version__image?: InputMaybe<VersionsProduct_Version__Image_Operator>;
   version__inventory?: InputMaybe<VersionsProduct_Version__Inventory_Operator>;
   version__inventoryApplications?: InputMaybe<VersionsProduct_Version__InventoryApplications_Operator>;
+  version__isExpired?: InputMaybe<VersionsProduct_Version__IsExpired_Operator>;
   version__isSubscribed?: InputMaybe<VersionsProduct_Version__IsSubscribed_Operator>;
   version__lastLikeAt?: InputMaybe<VersionsProduct_Version__LastLikeAt_Operator>;
   version__likeCount?: InputMaybe<VersionsProduct_Version__LikeCount_Operator>;
+  version__listingType?: InputMaybe<VersionsProduct_Version__ListingType_Operator>;
+  version__location?: InputMaybe<VersionsProduct_Version__Location_Operator>;
+  version__locationPoint?: InputMaybe<VersionsProduct_Version__LocationPoint_Operator>;
   version__name?: InputMaybe<VersionsProduct_Version__Name_Operator>;
+  version__nextEndsAt?: InputMaybe<VersionsProduct_Version__NextEndsAt_Operator>;
+  version__nextStartsAt?: InputMaybe<VersionsProduct_Version__NextStartsAt_Operator>;
   version__operationalUpdatedAt?: InputMaybe<VersionsProduct_Version__OperationalUpdatedAt_Operator>;
   version__orderable?: InputMaybe<VersionsProduct_Version__Orderable_Operator>;
   version__parameters__id?: InputMaybe<VersionsProduct_Version__Parameters__Id_Operator>;
@@ -76392,10 +79754,17 @@ export type VersionsProduct_Where = {
   version__publicationNotifiedAt?: InputMaybe<VersionsProduct_Version__PublicationNotifiedAt_Operator>;
   version__purchaseApplications?: InputMaybe<VersionsProduct_Version__PurchaseApplications_Operator>;
   version__purchaseCount?: InputMaybe<VersionsProduct_Version__PurchaseCount_Operator>;
+  version__recurrence?: InputMaybe<VersionsProduct_Version__Recurrence_Operator>;
   version__relatedProducts?: InputMaybe<VersionsProduct_Version__RelatedProducts_Operator>;
+  version__rentPeriod?: InputMaybe<VersionsProduct_Version__RentPeriod_Operator>;
+  version__repeatDays?: InputMaybe<VersionsProduct_Version__RepeatDays_Operator>;
+  version__repeatUntil?: InputMaybe<VersionsProduct_Version__RepeatUntil_Operator>;
   version__serverURL?: InputMaybe<VersionsProduct_Version__ServerUrl_Operator>;
+  version__startsAt?: InputMaybe<VersionsProduct_Version__StartsAt_Operator>;
   version__subscriberCount?: InputMaybe<VersionsProduct_Version__SubscriberCount_Operator>;
+  version__timeZone?: InputMaybe<VersionsProduct_Version__TimeZone_Operator>;
   version__unlimitedInventory?: InputMaybe<VersionsProduct_Version__UnlimitedInventory_Operator>;
+  version__upcomingAvailability?: InputMaybe<VersionsProduct_Version__UpcomingAvailability_Operator>;
   version__updatedAt?: InputMaybe<VersionsProduct_Version__UpdatedAt_Operator>;
   version__url?: InputMaybe<VersionsProduct_Version__Url_Operator>;
   version__variantTypes?: InputMaybe<VersionsProduct_Version__VariantTypes_Operator>;
@@ -76411,6 +79780,20 @@ export type VersionsProduct_Where_And = {
   parent?: InputMaybe<VersionsProduct_Parent_Operator>;
   updatedAt?: InputMaybe<VersionsProduct_UpdatedAt_Operator>;
   version___status?: InputMaybe<VersionsProduct_Version___Status_Operator>;
+  version__availability__from?: InputMaybe<VersionsProduct_Version__Availability__From_Operator>;
+  version__availability__id?: InputMaybe<VersionsProduct_Version__Availability__Id_Operator>;
+  version__availability__until?: InputMaybe<VersionsProduct_Version__Availability__Until_Operator>;
+  version__availableNights?: InputMaybe<VersionsProduct_Version__AvailableNights_Operator>;
+  version__blockedNights__from?: InputMaybe<VersionsProduct_Version__BlockedNights__From_Operator>;
+  version__blockedNights__id?: InputMaybe<VersionsProduct_Version__BlockedNights__Id_Operator>;
+  version__blockedNights__importId?: InputMaybe<VersionsProduct_Version__BlockedNights__ImportId_Operator>;
+  version__blockedNights__label?: InputMaybe<VersionsProduct_Version__BlockedNights__Label_Operator>;
+  version__blockedNights__until?: InputMaybe<VersionsProduct_Version__BlockedNights__Until_Operator>;
+  version__calendarImports__id?: InputMaybe<VersionsProduct_Version__CalendarImports__Id_Operator>;
+  version__calendarImports__label?: InputMaybe<VersionsProduct_Version__CalendarImports__Label_Operator>;
+  version__calendarImports__lastError?: InputMaybe<VersionsProduct_Version__CalendarImports__LastError_Operator>;
+  version__calendarImports__lastSyncedAt?: InputMaybe<VersionsProduct_Version__CalendarImports__LastSyncedAt_Operator>;
+  version__calendarImports__url?: InputMaybe<VersionsProduct_Version__CalendarImports__Url_Operator>;
   version__company?: InputMaybe<VersionsProduct_Version__Company_Operator>;
   version__companyIdentityId?: InputMaybe<VersionsProduct_Version__CompanyIdentityId_Operator>;
   version__completenessScore?: InputMaybe<VersionsProduct_Version__CompletenessScore_Operator>;
@@ -76422,15 +79805,23 @@ export type VersionsProduct_Where_And = {
   version__deletedAt?: InputMaybe<VersionsProduct_Version__DeletedAt_Operator>;
   version__description?: InputMaybe<VersionsProduct_Version__Description_Operator>;
   version__enableVariants?: InputMaybe<VersionsProduct_Version__EnableVariants_Operator>;
+  version__endsAt?: InputMaybe<VersionsProduct_Version__EndsAt_Operator>;
+  version__expiresAt?: InputMaybe<VersionsProduct_Version__ExpiresAt_Operator>;
   version__gallery?: InputMaybe<VersionsProduct_Version__Gallery_Operator>;
   version__hasLiked?: InputMaybe<VersionsProduct_Version__HasLiked_Operator>;
   version__image?: InputMaybe<VersionsProduct_Version__Image_Operator>;
   version__inventory?: InputMaybe<VersionsProduct_Version__Inventory_Operator>;
   version__inventoryApplications?: InputMaybe<VersionsProduct_Version__InventoryApplications_Operator>;
+  version__isExpired?: InputMaybe<VersionsProduct_Version__IsExpired_Operator>;
   version__isSubscribed?: InputMaybe<VersionsProduct_Version__IsSubscribed_Operator>;
   version__lastLikeAt?: InputMaybe<VersionsProduct_Version__LastLikeAt_Operator>;
   version__likeCount?: InputMaybe<VersionsProduct_Version__LikeCount_Operator>;
+  version__listingType?: InputMaybe<VersionsProduct_Version__ListingType_Operator>;
+  version__location?: InputMaybe<VersionsProduct_Version__Location_Operator>;
+  version__locationPoint?: InputMaybe<VersionsProduct_Version__LocationPoint_Operator>;
   version__name?: InputMaybe<VersionsProduct_Version__Name_Operator>;
+  version__nextEndsAt?: InputMaybe<VersionsProduct_Version__NextEndsAt_Operator>;
+  version__nextStartsAt?: InputMaybe<VersionsProduct_Version__NextStartsAt_Operator>;
   version__operationalUpdatedAt?: InputMaybe<VersionsProduct_Version__OperationalUpdatedAt_Operator>;
   version__orderable?: InputMaybe<VersionsProduct_Version__Orderable_Operator>;
   version__parameters__id?: InputMaybe<VersionsProduct_Version__Parameters__Id_Operator>;
@@ -76450,10 +79841,17 @@ export type VersionsProduct_Where_And = {
   version__publicationNotifiedAt?: InputMaybe<VersionsProduct_Version__PublicationNotifiedAt_Operator>;
   version__purchaseApplications?: InputMaybe<VersionsProduct_Version__PurchaseApplications_Operator>;
   version__purchaseCount?: InputMaybe<VersionsProduct_Version__PurchaseCount_Operator>;
+  version__recurrence?: InputMaybe<VersionsProduct_Version__Recurrence_Operator>;
   version__relatedProducts?: InputMaybe<VersionsProduct_Version__RelatedProducts_Operator>;
+  version__rentPeriod?: InputMaybe<VersionsProduct_Version__RentPeriod_Operator>;
+  version__repeatDays?: InputMaybe<VersionsProduct_Version__RepeatDays_Operator>;
+  version__repeatUntil?: InputMaybe<VersionsProduct_Version__RepeatUntil_Operator>;
   version__serverURL?: InputMaybe<VersionsProduct_Version__ServerUrl_Operator>;
+  version__startsAt?: InputMaybe<VersionsProduct_Version__StartsAt_Operator>;
   version__subscriberCount?: InputMaybe<VersionsProduct_Version__SubscriberCount_Operator>;
+  version__timeZone?: InputMaybe<VersionsProduct_Version__TimeZone_Operator>;
   version__unlimitedInventory?: InputMaybe<VersionsProduct_Version__UnlimitedInventory_Operator>;
+  version__upcomingAvailability?: InputMaybe<VersionsProduct_Version__UpcomingAvailability_Operator>;
   version__updatedAt?: InputMaybe<VersionsProduct_Version__UpdatedAt_Operator>;
   version__url?: InputMaybe<VersionsProduct_Version__Url_Operator>;
   version__variantTypes?: InputMaybe<VersionsProduct_Version__VariantTypes_Operator>;
@@ -76469,6 +79867,20 @@ export type VersionsProduct_Where_Or = {
   parent?: InputMaybe<VersionsProduct_Parent_Operator>;
   updatedAt?: InputMaybe<VersionsProduct_UpdatedAt_Operator>;
   version___status?: InputMaybe<VersionsProduct_Version___Status_Operator>;
+  version__availability__from?: InputMaybe<VersionsProduct_Version__Availability__From_Operator>;
+  version__availability__id?: InputMaybe<VersionsProduct_Version__Availability__Id_Operator>;
+  version__availability__until?: InputMaybe<VersionsProduct_Version__Availability__Until_Operator>;
+  version__availableNights?: InputMaybe<VersionsProduct_Version__AvailableNights_Operator>;
+  version__blockedNights__from?: InputMaybe<VersionsProduct_Version__BlockedNights__From_Operator>;
+  version__blockedNights__id?: InputMaybe<VersionsProduct_Version__BlockedNights__Id_Operator>;
+  version__blockedNights__importId?: InputMaybe<VersionsProduct_Version__BlockedNights__ImportId_Operator>;
+  version__blockedNights__label?: InputMaybe<VersionsProduct_Version__BlockedNights__Label_Operator>;
+  version__blockedNights__until?: InputMaybe<VersionsProduct_Version__BlockedNights__Until_Operator>;
+  version__calendarImports__id?: InputMaybe<VersionsProduct_Version__CalendarImports__Id_Operator>;
+  version__calendarImports__label?: InputMaybe<VersionsProduct_Version__CalendarImports__Label_Operator>;
+  version__calendarImports__lastError?: InputMaybe<VersionsProduct_Version__CalendarImports__LastError_Operator>;
+  version__calendarImports__lastSyncedAt?: InputMaybe<VersionsProduct_Version__CalendarImports__LastSyncedAt_Operator>;
+  version__calendarImports__url?: InputMaybe<VersionsProduct_Version__CalendarImports__Url_Operator>;
   version__company?: InputMaybe<VersionsProduct_Version__Company_Operator>;
   version__companyIdentityId?: InputMaybe<VersionsProduct_Version__CompanyIdentityId_Operator>;
   version__completenessScore?: InputMaybe<VersionsProduct_Version__CompletenessScore_Operator>;
@@ -76480,15 +79892,23 @@ export type VersionsProduct_Where_Or = {
   version__deletedAt?: InputMaybe<VersionsProduct_Version__DeletedAt_Operator>;
   version__description?: InputMaybe<VersionsProduct_Version__Description_Operator>;
   version__enableVariants?: InputMaybe<VersionsProduct_Version__EnableVariants_Operator>;
+  version__endsAt?: InputMaybe<VersionsProduct_Version__EndsAt_Operator>;
+  version__expiresAt?: InputMaybe<VersionsProduct_Version__ExpiresAt_Operator>;
   version__gallery?: InputMaybe<VersionsProduct_Version__Gallery_Operator>;
   version__hasLiked?: InputMaybe<VersionsProduct_Version__HasLiked_Operator>;
   version__image?: InputMaybe<VersionsProduct_Version__Image_Operator>;
   version__inventory?: InputMaybe<VersionsProduct_Version__Inventory_Operator>;
   version__inventoryApplications?: InputMaybe<VersionsProduct_Version__InventoryApplications_Operator>;
+  version__isExpired?: InputMaybe<VersionsProduct_Version__IsExpired_Operator>;
   version__isSubscribed?: InputMaybe<VersionsProduct_Version__IsSubscribed_Operator>;
   version__lastLikeAt?: InputMaybe<VersionsProduct_Version__LastLikeAt_Operator>;
   version__likeCount?: InputMaybe<VersionsProduct_Version__LikeCount_Operator>;
+  version__listingType?: InputMaybe<VersionsProduct_Version__ListingType_Operator>;
+  version__location?: InputMaybe<VersionsProduct_Version__Location_Operator>;
+  version__locationPoint?: InputMaybe<VersionsProduct_Version__LocationPoint_Operator>;
   version__name?: InputMaybe<VersionsProduct_Version__Name_Operator>;
+  version__nextEndsAt?: InputMaybe<VersionsProduct_Version__NextEndsAt_Operator>;
+  version__nextStartsAt?: InputMaybe<VersionsProduct_Version__NextStartsAt_Operator>;
   version__operationalUpdatedAt?: InputMaybe<VersionsProduct_Version__OperationalUpdatedAt_Operator>;
   version__orderable?: InputMaybe<VersionsProduct_Version__Orderable_Operator>;
   version__parameters__id?: InputMaybe<VersionsProduct_Version__Parameters__Id_Operator>;
@@ -76508,10 +79928,17 @@ export type VersionsProduct_Where_Or = {
   version__publicationNotifiedAt?: InputMaybe<VersionsProduct_Version__PublicationNotifiedAt_Operator>;
   version__purchaseApplications?: InputMaybe<VersionsProduct_Version__PurchaseApplications_Operator>;
   version__purchaseCount?: InputMaybe<VersionsProduct_Version__PurchaseCount_Operator>;
+  version__recurrence?: InputMaybe<VersionsProduct_Version__Recurrence_Operator>;
   version__relatedProducts?: InputMaybe<VersionsProduct_Version__RelatedProducts_Operator>;
+  version__rentPeriod?: InputMaybe<VersionsProduct_Version__RentPeriod_Operator>;
+  version__repeatDays?: InputMaybe<VersionsProduct_Version__RepeatDays_Operator>;
+  version__repeatUntil?: InputMaybe<VersionsProduct_Version__RepeatUntil_Operator>;
   version__serverURL?: InputMaybe<VersionsProduct_Version__ServerUrl_Operator>;
+  version__startsAt?: InputMaybe<VersionsProduct_Version__StartsAt_Operator>;
   version__subscriberCount?: InputMaybe<VersionsProduct_Version__SubscriberCount_Operator>;
+  version__timeZone?: InputMaybe<VersionsProduct_Version__TimeZone_Operator>;
   version__unlimitedInventory?: InputMaybe<VersionsProduct_Version__UnlimitedInventory_Operator>;
+  version__upcomingAvailability?: InputMaybe<VersionsProduct_Version__UpcomingAvailability_Operator>;
   version__updatedAt?: InputMaybe<VersionsProduct_Version__UpdatedAt_Operator>;
   version__url?: InputMaybe<VersionsProduct_Version__Url_Operator>;
   version__variantTypes?: InputMaybe<VersionsProduct_Version__VariantTypes_Operator>;
@@ -78331,10 +81758,11 @@ export type ListProductsByIdentityQueryVariables = Exact<{
   limit?: InputMaybe<Scalars['Int']['input']>;
   page?: InputMaybe<Scalars['Int']['input']>;
   sort?: InputMaybe<Scalars['String']['input']>;
+  where?: InputMaybe<Product_Where_And>;
 }>;
 
 
-export type ListProductsByIdentityQuery = { __typename?: 'Query', Products?: { __typename?: 'Products', totalDocs: number, hasNextPage: boolean, nextPage?: number | null, docs: Array<{ __typename?: 'Product', id: string, isSubscribed?: boolean | null, serverURL?: string | null, name?: string | null, description?: string | null, inventory?: number | null, hasLiked?: boolean | null, likeCount?: number | null, orderable?: boolean | null, url?: string | null, companyIdentityId?: string | null, priceInUSDEnabled?: boolean | null, priceInUSD?: number | null, priceInETH?: string | null, priceInSOL?: string | null, priceInTRX?: string | null, _status?: Product__Status | null, createdAt?: any | null, cryptoAddresses?: { __typename?: 'Product_CryptoAddresses', chain?: Product_CryptoAddresses_Chain | null, address?: string | null } | null, parameters?: Array<{ __typename?: 'Product_Parameters', id?: string | null, name?: string | null, values?: Array<{ __typename?: 'Product_Parameters_Values', id?: string | null, key?: string | null, name?: string | null, default?: boolean | null }> | null }> | null, relatedProducts?: Array<{ __typename?: 'Product', id: string, name?: string | null, serverURL?: string | null }> | null, company?: { __typename?: 'Company', id: string, serverURL?: string | null, name?: string | null, cryptoAddresses?: { __typename?: 'Company_CryptoAddresses', chain?: Company_CryptoAddresses_Chain | null, address?: string | null } | null, identity?: { __typename?: 'Identity', id: string, serverURL?: string | null, name: string, description?: string | null } | null, image?: { __typename?: 'Media', id: string, url?: string | null, sizes?: { __typename?: 'Media_Sizes', thumbnail?: { __typename?: 'Media_Sizes_Thumbnail', url?: string | null } | null, square?: { __typename?: 'Media_Sizes_Square', url?: string | null } | null, medium?: { __typename?: 'Media_Sizes_Medium', url?: string | null } | null, large?: { __typename?: 'Media_Sizes_Large', url?: string | null } | null, xlarge?: { __typename?: 'Media_Sizes_Xlarge', url?: string | null } | null } | null } | null } | null, image?: { __typename?: 'Media', id: string, url?: string | null, sizes?: { __typename?: 'Media_Sizes', thumbnail?: { __typename?: 'Media_Sizes_Thumbnail', url?: string | null } | null, square?: { __typename?: 'Media_Sizes_Square', url?: string | null } | null, medium?: { __typename?: 'Media_Sizes_Medium', url?: string | null } | null, large?: { __typename?: 'Media_Sizes_Large', url?: string | null } | null, xlarge?: { __typename?: 'Media_Sizes_Xlarge', url?: string | null } | null } | null } | null }> } | null };
+export type ListProductsByIdentityQuery = { __typename?: 'Query', Products?: { __typename?: 'Products', totalDocs: number, hasNextPage: boolean, nextPage?: number | null, docs: Array<{ __typename?: 'Product', id: string, isSubscribed?: boolean | null, serverURL?: string | null, name?: string | null, listingType?: Product_ListingType | null, location?: string | null, locationPoint?: Array<number> | null, startsAt?: any | null, endsAt?: any | null, rentPeriod?: Product_RentPeriod | null, recurrence?: Product_Recurrence | null, repeatDays?: Array<Product_RepeatDays> | null, repeatUntil?: any | null, timeZone?: string | null, expiresAt?: any | null, nextStartsAt?: any | null, nextEndsAt?: any | null, upcomingAvailability?: any | null, isExpired?: boolean | null, description?: string | null, inventory?: number | null, hasLiked?: boolean | null, likeCount?: number | null, orderable?: boolean | null, url?: string | null, companyIdentityId?: string | null, priceInUSDEnabled?: boolean | null, priceInUSD?: number | null, priceInETH?: string | null, priceInSOL?: string | null, priceInTRX?: string | null, _status?: Product__Status | null, createdAt?: any | null, cryptoAddresses?: { __typename?: 'Product_CryptoAddresses', chain?: Product_CryptoAddresses_Chain | null, address?: string | null } | null, parameters?: Array<{ __typename?: 'Product_Parameters', id?: string | null, name?: string | null, values?: Array<{ __typename?: 'Product_Parameters_Values', id?: string | null, key?: string | null, name?: string | null, default?: boolean | null }> | null }> | null, relatedProducts?: Array<{ __typename?: 'Product', id: string, name?: string | null, serverURL?: string | null }> | null, company?: { __typename?: 'Company', id: string, serverURL?: string | null, name?: string | null, cryptoAddresses?: { __typename?: 'Company_CryptoAddresses', chain?: Company_CryptoAddresses_Chain | null, address?: string | null } | null, identity?: { __typename?: 'Identity', id: string, serverURL?: string | null, name: string, description?: string | null } | null, image?: { __typename?: 'Media', id: string, url?: string | null, sizes?: { __typename?: 'Media_Sizes', thumbnail?: { __typename?: 'Media_Sizes_Thumbnail', url?: string | null } | null, square?: { __typename?: 'Media_Sizes_Square', url?: string | null } | null, medium?: { __typename?: 'Media_Sizes_Medium', url?: string | null } | null, large?: { __typename?: 'Media_Sizes_Large', url?: string | null } | null, xlarge?: { __typename?: 'Media_Sizes_Xlarge', url?: string | null } | null } | null } | null } | null, image?: { __typename?: 'Media', id: string, url?: string | null, sizes?: { __typename?: 'Media_Sizes', thumbnail?: { __typename?: 'Media_Sizes_Thumbnail', url?: string | null } | null, square?: { __typename?: 'Media_Sizes_Square', url?: string | null } | null, medium?: { __typename?: 'Media_Sizes_Medium', url?: string | null } | null, large?: { __typename?: 'Media_Sizes_Large', url?: string | null } | null, xlarge?: { __typename?: 'Media_Sizes_Xlarge', url?: string | null } | null } | null } | null }> } | null };
 
 export type ListRepliesToCommentQueryVariables = Exact<{
   parentCommentId: Scalars['JSON']['input'];
@@ -78560,10 +81988,11 @@ export type ListProductsByCompanyQueryVariables = Exact<{
   page?: InputMaybe<Scalars['Int']['input']>;
   limit?: InputMaybe<Scalars['Int']['input']>;
   sort?: InputMaybe<Scalars['String']['input']>;
+  where?: InputMaybe<Product_Where_And>;
 }>;
 
 
-export type ListProductsByCompanyQuery = { __typename?: 'Query', Products?: { __typename?: 'Products', totalDocs: number, limit: number, totalPages: number, page: number, hasPrevPage: boolean, hasNextPage: boolean, prevPage?: number | null, nextPage?: number | null, docs: Array<{ __typename?: 'Product', id: string, isSubscribed?: boolean | null, serverURL?: string | null, name?: string | null, inventory?: number | null, description?: string | null, likeCount?: number | null, url?: string | null, orderable?: boolean | null, priceInUSDEnabled?: boolean | null, priceInUSD?: number | null, priceInETH?: string | null, priceInSOL?: string | null, priceInTRX?: string | null, cryptoAddresses?: { __typename?: 'Product_CryptoAddresses', chain?: Product_CryptoAddresses_Chain | null, address?: string | null } | null, properties?: Array<{ __typename?: 'Product_Properties', id?: string | null, key?: string | null, value?: string | null }> | null, parameters?: Array<{ __typename?: 'Product_Parameters', id?: string | null, name?: string | null, values?: Array<{ __typename?: 'Product_Parameters_Values', id?: string | null, key?: string | null, name?: string | null, default?: boolean | null }> | null }> | null, relatedProducts?: Array<{ __typename?: 'Product', id: string, name?: string | null, serverURL?: string | null }> | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null, sizes?: { __typename?: 'Media_Sizes', thumbnail?: { __typename?: 'Media_Sizes_Thumbnail', url?: string | null } | null, square?: { __typename?: 'Media_Sizes_Square', url?: string | null } | null, medium?: { __typename?: 'Media_Sizes_Medium', url?: string | null } | null, large?: { __typename?: 'Media_Sizes_Large', url?: string | null } | null, xlarge?: { __typename?: 'Media_Sizes_Xlarge', url?: string | null } | null } | null } | null, company?: { __typename?: 'Company', id: string, serverURL?: string | null, name?: string | null, description?: string | null, cryptoAddresses?: { __typename?: 'Company_CryptoAddresses', chain?: Company_CryptoAddresses_Chain | null, address?: string | null } | null, identity?: { __typename?: 'Identity', id: string, serverURL?: string | null, name: string, description?: string | null } | null } | null }> } | null };
+export type ListProductsByCompanyQuery = { __typename?: 'Query', Products?: { __typename?: 'Products', totalDocs: number, limit: number, totalPages: number, page: number, hasPrevPage: boolean, hasNextPage: boolean, prevPage?: number | null, nextPage?: number | null, docs: Array<{ __typename?: 'Product', id: string, isSubscribed?: boolean | null, serverURL?: string | null, name?: string | null, listingType?: Product_ListingType | null, location?: string | null, locationPoint?: Array<number> | null, startsAt?: any | null, endsAt?: any | null, rentPeriod?: Product_RentPeriod | null, recurrence?: Product_Recurrence | null, repeatDays?: Array<Product_RepeatDays> | null, repeatUntil?: any | null, timeZone?: string | null, expiresAt?: any | null, nextStartsAt?: any | null, nextEndsAt?: any | null, upcomingAvailability?: any | null, isExpired?: boolean | null, inventory?: number | null, description?: string | null, likeCount?: number | null, url?: string | null, orderable?: boolean | null, priceInUSDEnabled?: boolean | null, priceInUSD?: number | null, priceInETH?: string | null, priceInSOL?: string | null, priceInTRX?: string | null, cryptoAddresses?: { __typename?: 'Product_CryptoAddresses', chain?: Product_CryptoAddresses_Chain | null, address?: string | null } | null, properties?: Array<{ __typename?: 'Product_Properties', id?: string | null, key?: string | null, value?: string | null }> | null, parameters?: Array<{ __typename?: 'Product_Parameters', id?: string | null, name?: string | null, values?: Array<{ __typename?: 'Product_Parameters_Values', id?: string | null, key?: string | null, name?: string | null, default?: boolean | null }> | null }> | null, relatedProducts?: Array<{ __typename?: 'Product', id: string, name?: string | null, serverURL?: string | null }> | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null, sizes?: { __typename?: 'Media_Sizes', thumbnail?: { __typename?: 'Media_Sizes_Thumbnail', url?: string | null } | null, square?: { __typename?: 'Media_Sizes_Square', url?: string | null } | null, medium?: { __typename?: 'Media_Sizes_Medium', url?: string | null } | null, large?: { __typename?: 'Media_Sizes_Large', url?: string | null } | null, xlarge?: { __typename?: 'Media_Sizes_Xlarge', url?: string | null } | null } | null } | null, company?: { __typename?: 'Company', id: string, serverURL?: string | null, name?: string | null, description?: string | null, cryptoAddresses?: { __typename?: 'Company_CryptoAddresses', chain?: Company_CryptoAddresses_Chain | null, address?: string | null } | null, identity?: { __typename?: 'Identity', id: string, serverURL?: string | null, name: string, description?: string | null } | null } | null }> } | null };
 
 export type SearchProductsByCompanyQueryVariables = Exact<{
   companyId: Scalars['JSON']['input'];
@@ -78579,7 +82008,7 @@ export type SearchProductsByCompanyQuery = { __typename?: 'Query', Searches?: { 
           | { __typename?: 'Identity' }
           | { __typename?: 'Job' }
           | { __typename?: 'Post' }
-          | { __typename: 'Product', id: string, isSubscribed?: boolean | null, serverURL?: string | null, name?: string | null, description?: string | null, likeCount?: number | null, url?: string | null, orderable?: boolean | null, cryptoAddresses?: { __typename?: 'Product_CryptoAddresses', chain?: Product_CryptoAddresses_Chain | null, address?: string | null } | null, properties?: Array<{ __typename?: 'Product_Properties', id?: string | null, key?: string | null, value?: string | null }> | null, parameters?: Array<{ __typename?: 'Product_Parameters', id?: string | null, name?: string | null, values?: Array<{ __typename?: 'Product_Parameters_Values', id?: string | null, key?: string | null, name?: string | null, default?: boolean | null }> | null }> | null, relatedProducts?: Array<{ __typename?: 'Product', id: string, name?: string | null, serverURL?: string | null }> | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null, sizes?: { __typename?: 'Media_Sizes', thumbnail?: { __typename?: 'Media_Sizes_Thumbnail', url?: string | null } | null, square?: { __typename?: 'Media_Sizes_Square', url?: string | null } | null, medium?: { __typename?: 'Media_Sizes_Medium', url?: string | null } | null, large?: { __typename?: 'Media_Sizes_Large', url?: string | null } | null, xlarge?: { __typename?: 'Media_Sizes_Xlarge', url?: string | null } | null } | null } | null, company?: { __typename?: 'Company', id: string, serverURL?: string | null, name?: string | null, description?: string | null, cryptoAddresses?: { __typename?: 'Company_CryptoAddresses', chain?: Company_CryptoAddresses_Chain | null, address?: string | null } | null, identity?: { __typename?: 'Identity', id: string, serverURL?: string | null, name: string, description?: string | null } | null } | null }
+          | { __typename: 'Product', id: string, isSubscribed?: boolean | null, serverURL?: string | null, name?: string | null, listingType?: Product_ListingType | null, location?: string | null, locationPoint?: Array<number> | null, startsAt?: any | null, endsAt?: any | null, rentPeriod?: Product_RentPeriod | null, recurrence?: Product_Recurrence | null, repeatDays?: Array<Product_RepeatDays> | null, repeatUntil?: any | null, timeZone?: string | null, expiresAt?: any | null, nextStartsAt?: any | null, nextEndsAt?: any | null, upcomingAvailability?: any | null, isExpired?: boolean | null, description?: string | null, likeCount?: number | null, url?: string | null, orderable?: boolean | null, cryptoAddresses?: { __typename?: 'Product_CryptoAddresses', chain?: Product_CryptoAddresses_Chain | null, address?: string | null } | null, properties?: Array<{ __typename?: 'Product_Properties', id?: string | null, key?: string | null, value?: string | null }> | null, parameters?: Array<{ __typename?: 'Product_Parameters', id?: string | null, name?: string | null, values?: Array<{ __typename?: 'Product_Parameters_Values', id?: string | null, key?: string | null, name?: string | null, default?: boolean | null }> | null }> | null, relatedProducts?: Array<{ __typename?: 'Product', id: string, name?: string | null, serverURL?: string | null }> | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null, sizes?: { __typename?: 'Media_Sizes', thumbnail?: { __typename?: 'Media_Sizes_Thumbnail', url?: string | null } | null, square?: { __typename?: 'Media_Sizes_Square', url?: string | null } | null, medium?: { __typename?: 'Media_Sizes_Medium', url?: string | null } | null, large?: { __typename?: 'Media_Sizes_Large', url?: string | null } | null, xlarge?: { __typename?: 'Media_Sizes_Xlarge', url?: string | null } | null } | null } | null, company?: { __typename?: 'Company', id: string, serverURL?: string | null, name?: string | null, description?: string | null, cryptoAddresses?: { __typename?: 'Company_CryptoAddresses', chain?: Company_CryptoAddresses_Chain | null, address?: string | null } | null, identity?: { __typename?: 'Identity', id: string, serverURL?: string | null, name: string, description?: string | null } | null } | null }
           | { __typename?: 'Startup' }
          | null } | null }> } | null };
 
@@ -78592,7 +82021,7 @@ export type ListProductsByCreatorQueryVariables = Exact<{
 }>;
 
 
-export type ListProductsByCreatorQuery = { __typename?: 'Query', Products?: { __typename?: 'Products', totalDocs: number, docs: Array<{ __typename?: 'Product', id: string, isSubscribed?: boolean | null, serverURL?: string | null, name?: string | null, likeCount?: number | null, orderable?: boolean | null, url?: string | null, _status?: Product__Status | null, cryptoAddresses?: { __typename?: 'Product_CryptoAddresses', chain?: Product_CryptoAddresses_Chain | null, address?: string | null } | null, properties?: Array<{ __typename?: 'Product_Properties', id?: string | null, key?: string | null, value?: string | null }> | null, parameters?: Array<{ __typename?: 'Product_Parameters', id?: string | null, name?: string | null, values?: Array<{ __typename?: 'Product_Parameters_Values', id?: string | null, key?: string | null, name?: string | null, default?: boolean | null }> | null }> | null, relatedProducts?: Array<{ __typename?: 'Product', id: string, name?: string | null, serverURL?: string | null }> | null }> } | null };
+export type ListProductsByCreatorQuery = { __typename?: 'Query', Products?: { __typename?: 'Products', totalDocs: number, docs: Array<{ __typename?: 'Product', id: string, isSubscribed?: boolean | null, serverURL?: string | null, name?: string | null, listingType?: Product_ListingType | null, location?: string | null, locationPoint?: Array<number> | null, startsAt?: any | null, endsAt?: any | null, rentPeriod?: Product_RentPeriod | null, recurrence?: Product_Recurrence | null, repeatDays?: Array<Product_RepeatDays> | null, repeatUntil?: any | null, timeZone?: string | null, expiresAt?: any | null, nextStartsAt?: any | null, nextEndsAt?: any | null, upcomingAvailability?: any | null, isExpired?: boolean | null, likeCount?: number | null, orderable?: boolean | null, url?: string | null, _status?: Product__Status | null, cryptoAddresses?: { __typename?: 'Product_CryptoAddresses', chain?: Product_CryptoAddresses_Chain | null, address?: string | null } | null, properties?: Array<{ __typename?: 'Product_Properties', id?: string | null, key?: string | null, value?: string | null }> | null, parameters?: Array<{ __typename?: 'Product_Parameters', id?: string | null, name?: string | null, values?: Array<{ __typename?: 'Product_Parameters_Values', id?: string | null, key?: string | null, name?: string | null, default?: boolean | null }> | null }> | null, relatedProducts?: Array<{ __typename?: 'Product', id: string, name?: string | null, serverURL?: string | null }> | null }> } | null };
 
 export type ProductByIdQueryVariables = Exact<{
   id: Scalars['String']['input'];
@@ -78600,7 +82029,7 @@ export type ProductByIdQueryVariables = Exact<{
 }>;
 
 
-export type ProductByIdQuery = { __typename?: 'Query', Product?: { __typename?: 'Product', id: string, isSubscribed?: boolean | null, inventory?: number | null, likeCount?: number | null, enableVariants?: boolean | null, priceInUSDEnabled?: boolean | null, priceInUSD?: number | null, priceInETH?: string | null, priceInSOL?: string | null, priceInTRX?: string | null, serverURL?: string | null, name?: string | null, companyIdentityId?: string | null, _status?: Product__Status | null, description?: string | null, url?: string | null, orderable?: boolean | null, updatedAt?: any | null, createdAt?: any | null, deletedAt?: any | null, variantTypes?: Array<{ __typename?: 'VariantType', id: string, label: string, name: string }> | null, variants?: { __typename?: 'Product_Variants', hasNextPage: boolean, totalDocs?: number | null, docs: Array<{ __typename?: 'Variant', id: string, title?: string | null, inventory?: number | null, priceInUSDEnabled?: boolean | null, priceInUSD?: number | null, options: Array<{ __typename?: 'VariantOption', id: string, label: string, value: string }> }> } | null, parameters?: Array<{ __typename?: 'Product_Parameters', id?: string | null, name?: string | null, values?: Array<{ __typename?: 'Product_Parameters_Values', id?: string | null, key?: string | null, name?: string | null, default?: boolean | null }> | null }> | null, relatedProducts?: Array<{ __typename?: 'Product', id: string, name?: string | null, serverURL?: string | null, isSubscribed?: boolean | null, description?: string | null, likeCount?: number | null, hasLiked?: boolean | null, inventory?: number | null, orderable?: boolean | null, url?: string | null, priceInUSDEnabled?: boolean | null, priceInUSD?: number | null, priceInETH?: string | null, priceInSOL?: string | null, priceInTRX?: string | null, cryptoAddresses?: { __typename?: 'Product_CryptoAddresses', chain?: Product_CryptoAddresses_Chain | null, address?: string | null } | null, parameters?: Array<{ __typename?: 'Product_Parameters', id?: string | null, name?: string | null, values?: Array<{ __typename?: 'Product_Parameters_Values', id?: string | null, key?: string | null, name?: string | null, default?: boolean | null }> | null }> | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null, sizes?: { __typename?: 'Media_Sizes', thumbnail?: { __typename?: 'Media_Sizes_Thumbnail', url?: string | null } | null, square?: { __typename?: 'Media_Sizes_Square', url?: string | null } | null, medium?: { __typename?: 'Media_Sizes_Medium', url?: string | null } | null, large?: { __typename?: 'Media_Sizes_Large', url?: string | null } | null, xlarge?: { __typename?: 'Media_Sizes_Xlarge', url?: string | null } | null } | null } | null, company?: { __typename?: 'Company', id: string, serverURL?: string | null, name?: string | null, description?: string | null, cryptoAddresses?: { __typename?: 'Company_CryptoAddresses', chain?: Company_CryptoAddresses_Chain | null, address?: string | null } | null, identity?: { __typename?: 'Identity', id: string, serverURL?: string | null, name: string, description?: string | null } | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null, sizes?: { __typename?: 'Media_Sizes', thumbnail?: { __typename?: 'Media_Sizes_Thumbnail', url?: string | null } | null, square?: { __typename?: 'Media_Sizes_Square', url?: string | null } | null, medium?: { __typename?: 'Media_Sizes_Medium', url?: string | null } | null, large?: { __typename?: 'Media_Sizes_Large', url?: string | null } | null, xlarge?: { __typename?: 'Media_Sizes_Xlarge', url?: string | null } | null } | null } | null } | null }> | null, cryptoAddresses?: { __typename?: 'Product_CryptoAddresses', chain?: Product_CryptoAddresses_Chain | null, address?: string | null } | null, properties?: Array<{ __typename?: 'Product_Properties', id?: string | null, key?: string | null, value?: string | null }> | null, company?: { __typename?: 'Company', id: string, serverURL?: string | null, name?: string | null, description?: string | null, cryptoAddresses?: { __typename?: 'Company_CryptoAddresses', chain?: Company_CryptoAddresses_Chain | null, address?: string | null } | null, createdBy?: { __typename?: 'User', id: string } | null, identity?: { __typename?: 'Identity', id: string, serverURL?: string | null, name: string, description?: string | null } | null, image?: { __typename?: 'Media', id: string, url?: string | null, filename?: string | null, mimeType?: string | null, width?: number | null, height?: number | null, sizes?: { __typename?: 'Media_Sizes', thumbnail?: { __typename?: 'Media_Sizes_Thumbnail', url?: string | null } | null, square?: { __typename?: 'Media_Sizes_Square', url?: string | null } | null, medium?: { __typename?: 'Media_Sizes_Medium', url?: string | null } | null, large?: { __typename?: 'Media_Sizes_Large', url?: string | null } | null, xlarge?: { __typename?: 'Media_Sizes_Xlarge', url?: string | null } | null } | null } | null } | null, image?: { __typename?: 'Media', id: string, url?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null, sizes?: { __typename?: 'Media_Sizes', thumbnail?: { __typename?: 'Media_Sizes_Thumbnail', url?: string | null } | null, square?: { __typename?: 'Media_Sizes_Square', url?: string | null } | null, medium?: { __typename?: 'Media_Sizes_Medium', url?: string | null } | null, large?: { __typename?: 'Media_Sizes_Large', url?: string | null } | null, xlarge?: { __typename?: 'Media_Sizes_Xlarge', url?: string | null } | null } | null } | null, gallery?: Array<{ __typename?: 'Media', id: string, url?: string | null, thumbnailURL?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null, sizes?: { __typename?: 'Media_Sizes', thumbnail?: { __typename?: 'Media_Sizes_Thumbnail', url?: string | null } | null, square?: { __typename?: 'Media_Sizes_Square', url?: string | null } | null, medium?: { __typename?: 'Media_Sizes_Medium', url?: string | null } | null, large?: { __typename?: 'Media_Sizes_Large', url?: string | null } | null, xlarge?: { __typename?: 'Media_Sizes_Xlarge', url?: string | null } | null } | null }> | null } | null };
+export type ProductByIdQuery = { __typename?: 'Query', Product?: { __typename?: 'Product', id: string, isSubscribed?: boolean | null, listingType?: Product_ListingType | null, location?: string | null, locationPoint?: Array<number> | null, startsAt?: any | null, endsAt?: any | null, rentPeriod?: Product_RentPeriod | null, recurrence?: Product_Recurrence | null, repeatDays?: Array<Product_RepeatDays> | null, repeatUntil?: any | null, timeZone?: string | null, expiresAt?: any | null, nextStartsAt?: any | null, nextEndsAt?: any | null, upcomingAvailability?: any | null, isExpired?: boolean | null, inventory?: number | null, likeCount?: number | null, enableVariants?: boolean | null, priceInUSDEnabled?: boolean | null, priceInUSD?: number | null, priceInETH?: string | null, priceInSOL?: string | null, priceInTRX?: string | null, serverURL?: string | null, name?: string | null, companyIdentityId?: string | null, _status?: Product__Status | null, description?: string | null, url?: string | null, orderable?: boolean | null, updatedAt?: any | null, createdAt?: any | null, deletedAt?: any | null, availability?: Array<{ __typename?: 'Product_Availability', from?: any | null, until?: any | null }> | null, calendarImports?: Array<{ __typename?: 'Product_CalendarImports', id?: string | null, label?: string | null, url?: string | null, lastSyncedAt?: any | null, lastError?: string | null }> | null, variantTypes?: Array<{ __typename?: 'VariantType', id: string, label: string, name: string }> | null, variants?: { __typename?: 'Product_Variants', hasNextPage: boolean, totalDocs?: number | null, docs: Array<{ __typename?: 'Variant', id: string, title?: string | null, inventory?: number | null, priceInUSDEnabled?: boolean | null, priceInUSD?: number | null, options: Array<{ __typename?: 'VariantOption', id: string, label: string, value: string }> }> } | null, parameters?: Array<{ __typename?: 'Product_Parameters', id?: string | null, name?: string | null, values?: Array<{ __typename?: 'Product_Parameters_Values', id?: string | null, key?: string | null, name?: string | null, default?: boolean | null }> | null }> | null, relatedProducts?: Array<{ __typename?: 'Product', id: string, name?: string | null, serverURL?: string | null, isSubscribed?: boolean | null, description?: string | null, likeCount?: number | null, hasLiked?: boolean | null, inventory?: number | null, orderable?: boolean | null, url?: string | null, priceInUSDEnabled?: boolean | null, priceInUSD?: number | null, priceInETH?: string | null, priceInSOL?: string | null, priceInTRX?: string | null, cryptoAddresses?: { __typename?: 'Product_CryptoAddresses', chain?: Product_CryptoAddresses_Chain | null, address?: string | null } | null, parameters?: Array<{ __typename?: 'Product_Parameters', id?: string | null, name?: string | null, values?: Array<{ __typename?: 'Product_Parameters_Values', id?: string | null, key?: string | null, name?: string | null, default?: boolean | null }> | null }> | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null, sizes?: { __typename?: 'Media_Sizes', thumbnail?: { __typename?: 'Media_Sizes_Thumbnail', url?: string | null } | null, square?: { __typename?: 'Media_Sizes_Square', url?: string | null } | null, medium?: { __typename?: 'Media_Sizes_Medium', url?: string | null } | null, large?: { __typename?: 'Media_Sizes_Large', url?: string | null } | null, xlarge?: { __typename?: 'Media_Sizes_Xlarge', url?: string | null } | null } | null } | null, company?: { __typename?: 'Company', id: string, serverURL?: string | null, name?: string | null, description?: string | null, cryptoAddresses?: { __typename?: 'Company_CryptoAddresses', chain?: Company_CryptoAddresses_Chain | null, address?: string | null } | null, identity?: { __typename?: 'Identity', id: string, serverURL?: string | null, name: string, description?: string | null } | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null, sizes?: { __typename?: 'Media_Sizes', thumbnail?: { __typename?: 'Media_Sizes_Thumbnail', url?: string | null } | null, square?: { __typename?: 'Media_Sizes_Square', url?: string | null } | null, medium?: { __typename?: 'Media_Sizes_Medium', url?: string | null } | null, large?: { __typename?: 'Media_Sizes_Large', url?: string | null } | null, xlarge?: { __typename?: 'Media_Sizes_Xlarge', url?: string | null } | null } | null } | null } | null }> | null, cryptoAddresses?: { __typename?: 'Product_CryptoAddresses', chain?: Product_CryptoAddresses_Chain | null, address?: string | null } | null, properties?: Array<{ __typename?: 'Product_Properties', id?: string | null, key?: string | null, value?: string | null }> | null, company?: { __typename?: 'Company', id: string, serverURL?: string | null, name?: string | null, description?: string | null, cryptoAddresses?: { __typename?: 'Company_CryptoAddresses', chain?: Company_CryptoAddresses_Chain | null, address?: string | null } | null, createdBy?: { __typename?: 'User', id: string } | null, identity?: { __typename?: 'Identity', id: string, serverURL?: string | null, name: string, description?: string | null } | null, image?: { __typename?: 'Media', id: string, url?: string | null, filename?: string | null, mimeType?: string | null, width?: number | null, height?: number | null, sizes?: { __typename?: 'Media_Sizes', thumbnail?: { __typename?: 'Media_Sizes_Thumbnail', url?: string | null } | null, square?: { __typename?: 'Media_Sizes_Square', url?: string | null } | null, medium?: { __typename?: 'Media_Sizes_Medium', url?: string | null } | null, large?: { __typename?: 'Media_Sizes_Large', url?: string | null } | null, xlarge?: { __typename?: 'Media_Sizes_Xlarge', url?: string | null } | null } | null } | null } | null, image?: { __typename?: 'Media', id: string, url?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null, sizes?: { __typename?: 'Media_Sizes', thumbnail?: { __typename?: 'Media_Sizes_Thumbnail', url?: string | null } | null, square?: { __typename?: 'Media_Sizes_Square', url?: string | null } | null, medium?: { __typename?: 'Media_Sizes_Medium', url?: string | null } | null, large?: { __typename?: 'Media_Sizes_Large', url?: string | null } | null, xlarge?: { __typename?: 'Media_Sizes_Xlarge', url?: string | null } | null } | null } | null, gallery?: Array<{ __typename?: 'Media', id: string, url?: string | null, thumbnailURL?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null, sizes?: { __typename?: 'Media_Sizes', thumbnail?: { __typename?: 'Media_Sizes_Thumbnail', url?: string | null } | null, square?: { __typename?: 'Media_Sizes_Square', url?: string | null } | null, medium?: { __typename?: 'Media_Sizes_Medium', url?: string | null } | null, large?: { __typename?: 'Media_Sizes_Large', url?: string | null } | null, xlarge?: { __typename?: 'Media_Sizes_Xlarge', url?: string | null } | null } | null }> | null } | null };
 
 export type CreateProductMutationVariables = Exact<{
   data: MutationProductInput;
@@ -78636,10 +82065,11 @@ export type ListProductsQueryVariables = Exact<{
   page?: InputMaybe<Scalars['Int']['input']>;
   limit?: InputMaybe<Scalars['Int']['input']>;
   sort?: InputMaybe<Scalars['String']['input']>;
+  where?: InputMaybe<Product_Where_And>;
 }>;
 
 
-export type ListProductsQuery = { __typename?: 'Query', Products?: { __typename?: 'Products', totalDocs: number, limit: number, totalPages: number, page: number, hasPrevPage: boolean, hasNextPage: boolean, prevPage?: number | null, nextPage?: number | null, docs: Array<{ __typename?: 'Product', id: string, isSubscribed?: boolean | null, serverURL?: string | null, name?: string | null, inventory?: number | null, description?: string | null, hasLiked?: boolean | null, likeCount?: number | null, url?: string | null, orderable?: boolean | null, priceInUSDEnabled?: boolean | null, priceInUSD?: number | null, priceInETH?: string | null, priceInSOL?: string | null, priceInTRX?: string | null, cryptoAddresses?: { __typename?: 'Product_CryptoAddresses', chain?: Product_CryptoAddresses_Chain | null, address?: string | null } | null, properties?: Array<{ __typename?: 'Product_Properties', id?: string | null, key?: string | null, value?: string | null }> | null, parameters?: Array<{ __typename?: 'Product_Parameters', id?: string | null, name?: string | null, values?: Array<{ __typename?: 'Product_Parameters_Values', id?: string | null, key?: string | null, name?: string | null, default?: boolean | null }> | null }> | null, relatedProducts?: Array<{ __typename?: 'Product', id: string, name?: string | null, serverURL?: string | null }> | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null, sizes?: { __typename?: 'Media_Sizes', thumbnail?: { __typename?: 'Media_Sizes_Thumbnail', url?: string | null } | null, square?: { __typename?: 'Media_Sizes_Square', url?: string | null } | null, medium?: { __typename?: 'Media_Sizes_Medium', url?: string | null } | null, large?: { __typename?: 'Media_Sizes_Large', url?: string | null } | null, xlarge?: { __typename?: 'Media_Sizes_Xlarge', url?: string | null } | null } | null } | null, company?: { __typename?: 'Company', id: string, serverURL?: string | null, name?: string | null, description?: string | null, cryptoAddresses?: { __typename?: 'Company_CryptoAddresses', chain?: Company_CryptoAddresses_Chain | null, address?: string | null } | null, identity?: { __typename?: 'Identity', id: string, serverURL?: string | null, name: string, description?: string | null } | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null, sizes?: { __typename?: 'Media_Sizes', thumbnail?: { __typename?: 'Media_Sizes_Thumbnail', url?: string | null } | null, square?: { __typename?: 'Media_Sizes_Square', url?: string | null } | null, medium?: { __typename?: 'Media_Sizes_Medium', url?: string | null } | null, large?: { __typename?: 'Media_Sizes_Large', url?: string | null } | null, xlarge?: { __typename?: 'Media_Sizes_Xlarge', url?: string | null } | null } | null } | null } | null }> } | null };
+export type ListProductsQuery = { __typename?: 'Query', Products?: { __typename?: 'Products', totalDocs: number, limit: number, totalPages: number, page: number, hasPrevPage: boolean, hasNextPage: boolean, prevPage?: number | null, nextPage?: number | null, docs: Array<{ __typename?: 'Product', id: string, isSubscribed?: boolean | null, serverURL?: string | null, name?: string | null, listingType?: Product_ListingType | null, location?: string | null, locationPoint?: Array<number> | null, startsAt?: any | null, endsAt?: any | null, rentPeriod?: Product_RentPeriod | null, recurrence?: Product_Recurrence | null, repeatDays?: Array<Product_RepeatDays> | null, repeatUntil?: any | null, timeZone?: string | null, expiresAt?: any | null, nextStartsAt?: any | null, nextEndsAt?: any | null, upcomingAvailability?: any | null, isExpired?: boolean | null, inventory?: number | null, description?: string | null, hasLiked?: boolean | null, likeCount?: number | null, url?: string | null, orderable?: boolean | null, priceInUSDEnabled?: boolean | null, priceInUSD?: number | null, priceInETH?: string | null, priceInSOL?: string | null, priceInTRX?: string | null, cryptoAddresses?: { __typename?: 'Product_CryptoAddresses', chain?: Product_CryptoAddresses_Chain | null, address?: string | null } | null, properties?: Array<{ __typename?: 'Product_Properties', id?: string | null, key?: string | null, value?: string | null }> | null, parameters?: Array<{ __typename?: 'Product_Parameters', id?: string | null, name?: string | null, values?: Array<{ __typename?: 'Product_Parameters_Values', id?: string | null, key?: string | null, name?: string | null, default?: boolean | null }> | null }> | null, relatedProducts?: Array<{ __typename?: 'Product', id: string, name?: string | null, serverURL?: string | null }> | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null, sizes?: { __typename?: 'Media_Sizes', thumbnail?: { __typename?: 'Media_Sizes_Thumbnail', url?: string | null } | null, square?: { __typename?: 'Media_Sizes_Square', url?: string | null } | null, medium?: { __typename?: 'Media_Sizes_Medium', url?: string | null } | null, large?: { __typename?: 'Media_Sizes_Large', url?: string | null } | null, xlarge?: { __typename?: 'Media_Sizes_Xlarge', url?: string | null } | null } | null } | null, company?: { __typename?: 'Company', id: string, serverURL?: string | null, name?: string | null, description?: string | null, cryptoAddresses?: { __typename?: 'Company_CryptoAddresses', chain?: Company_CryptoAddresses_Chain | null, address?: string | null } | null, identity?: { __typename?: 'Identity', id: string, serverURL?: string | null, name: string, description?: string | null } | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null, sizes?: { __typename?: 'Media_Sizes', thumbnail?: { __typename?: 'Media_Sizes_Thumbnail', url?: string | null } | null, square?: { __typename?: 'Media_Sizes_Square', url?: string | null } | null, medium?: { __typename?: 'Media_Sizes_Medium', url?: string | null } | null, large?: { __typename?: 'Media_Sizes_Large', url?: string | null } | null, xlarge?: { __typename?: 'Media_Sizes_Xlarge', url?: string | null } | null } | null } | null } | null }> } | null };
 
 export type SearchProductsQueryVariables = Exact<{
   searchTerm: Scalars['String']['input'];
@@ -78654,7 +82084,7 @@ export type SearchProductsQuery = { __typename?: 'Query', Searches?: { __typenam
           | { __typename?: 'Identity' }
           | { __typename?: 'Job' }
           | { __typename?: 'Post' }
-          | { __typename: 'Product', id: string, isSubscribed?: boolean | null, serverURL?: string | null, name?: string | null, description?: string | null, likeCount?: number | null, url?: string | null, orderable?: boolean | null, cryptoAddresses?: { __typename?: 'Product_CryptoAddresses', chain?: Product_CryptoAddresses_Chain | null, address?: string | null } | null, properties?: Array<{ __typename?: 'Product_Properties', id?: string | null, key?: string | null, value?: string | null }> | null, parameters?: Array<{ __typename?: 'Product_Parameters', id?: string | null, name?: string | null, values?: Array<{ __typename?: 'Product_Parameters_Values', id?: string | null, key?: string | null, name?: string | null, default?: boolean | null }> | null }> | null, relatedProducts?: Array<{ __typename?: 'Product', id: string, name?: string | null, serverURL?: string | null }> | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null, sizes?: { __typename?: 'Media_Sizes', thumbnail?: { __typename?: 'Media_Sizes_Thumbnail', url?: string | null } | null, square?: { __typename?: 'Media_Sizes_Square', url?: string | null } | null, medium?: { __typename?: 'Media_Sizes_Medium', url?: string | null } | null, large?: { __typename?: 'Media_Sizes_Large', url?: string | null } | null, xlarge?: { __typename?: 'Media_Sizes_Xlarge', url?: string | null } | null } | null } | null, company?: { __typename?: 'Company', id: string, serverURL?: string | null, name?: string | null, description?: string | null, cryptoAddresses?: { __typename?: 'Company_CryptoAddresses', chain?: Company_CryptoAddresses_Chain | null, address?: string | null } | null, identity?: { __typename?: 'Identity', id: string, serverURL?: string | null, name: string, description?: string | null } | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null, sizes?: { __typename?: 'Media_Sizes', thumbnail?: { __typename?: 'Media_Sizes_Thumbnail', url?: string | null } | null, square?: { __typename?: 'Media_Sizes_Square', url?: string | null } | null, medium?: { __typename?: 'Media_Sizes_Medium', url?: string | null } | null, large?: { __typename?: 'Media_Sizes_Large', url?: string | null } | null, xlarge?: { __typename?: 'Media_Sizes_Xlarge', url?: string | null } | null } | null } | null } | null }
+          | { __typename: 'Product', id: string, isSubscribed?: boolean | null, serverURL?: string | null, name?: string | null, listingType?: Product_ListingType | null, location?: string | null, locationPoint?: Array<number> | null, startsAt?: any | null, endsAt?: any | null, rentPeriod?: Product_RentPeriod | null, recurrence?: Product_Recurrence | null, repeatDays?: Array<Product_RepeatDays> | null, repeatUntil?: any | null, timeZone?: string | null, expiresAt?: any | null, nextStartsAt?: any | null, nextEndsAt?: any | null, upcomingAvailability?: any | null, isExpired?: boolean | null, description?: string | null, likeCount?: number | null, url?: string | null, orderable?: boolean | null, cryptoAddresses?: { __typename?: 'Product_CryptoAddresses', chain?: Product_CryptoAddresses_Chain | null, address?: string | null } | null, properties?: Array<{ __typename?: 'Product_Properties', id?: string | null, key?: string | null, value?: string | null }> | null, parameters?: Array<{ __typename?: 'Product_Parameters', id?: string | null, name?: string | null, values?: Array<{ __typename?: 'Product_Parameters_Values', id?: string | null, key?: string | null, name?: string | null, default?: boolean | null }> | null }> | null, relatedProducts?: Array<{ __typename?: 'Product', id: string, name?: string | null, serverURL?: string | null }> | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null, sizes?: { __typename?: 'Media_Sizes', thumbnail?: { __typename?: 'Media_Sizes_Thumbnail', url?: string | null } | null, square?: { __typename?: 'Media_Sizes_Square', url?: string | null } | null, medium?: { __typename?: 'Media_Sizes_Medium', url?: string | null } | null, large?: { __typename?: 'Media_Sizes_Large', url?: string | null } | null, xlarge?: { __typename?: 'Media_Sizes_Xlarge', url?: string | null } | null } | null } | null, company?: { __typename?: 'Company', id: string, serverURL?: string | null, name?: string | null, description?: string | null, cryptoAddresses?: { __typename?: 'Company_CryptoAddresses', chain?: Company_CryptoAddresses_Chain | null, address?: string | null } | null, identity?: { __typename?: 'Identity', id: string, serverURL?: string | null, name: string, description?: string | null } | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null, sizes?: { __typename?: 'Media_Sizes', thumbnail?: { __typename?: 'Media_Sizes_Thumbnail', url?: string | null } | null, square?: { __typename?: 'Media_Sizes_Square', url?: string | null } | null, medium?: { __typename?: 'Media_Sizes_Medium', url?: string | null } | null, large?: { __typename?: 'Media_Sizes_Large', url?: string | null } | null, xlarge?: { __typename?: 'Media_Sizes_Xlarge', url?: string | null } | null } | null } | null } | null }
           | { __typename?: 'Startup' }
          | null } | null }> } | null };
 
@@ -78916,7 +82346,7 @@ export type TribeProductsQueryVariables = Exact<{
 }>;
 
 
-export type TribeProductsQuery = { __typename?: 'Query', TribeProducts: { __typename?: 'TribeRankedProductsPage', hasNextPage: boolean, limit: number, page: number, totalDocs: number, docs: Array<{ __typename?: 'TribeRankedProducts', distance: number, score: number, doc: { __typename?: 'Product', id: string, isSubscribed?: boolean | null, serverURL?: string | null, name?: string | null, inventory?: number | null, description?: string | null, hasLiked?: boolean | null, likeCount?: number | null, url?: string | null, orderable?: boolean | null, priceInUSDEnabled?: boolean | null, priceInUSD?: number | null, priceInETH?: string | null, priceInSOL?: string | null, priceInTRX?: string | null, cryptoAddresses?: { __typename?: 'Product_CryptoAddresses', chain?: Product_CryptoAddresses_Chain | null, address?: string | null } | null, properties?: Array<{ __typename?: 'Product_Properties', id?: string | null, key?: string | null, value?: string | null }> | null, parameters?: Array<{ __typename?: 'Product_Parameters', id?: string | null, name?: string | null, values?: Array<{ __typename?: 'Product_Parameters_Values', id?: string | null, key?: string | null, name?: string | null, default?: boolean | null }> | null }> | null, relatedProducts?: Array<{ __typename?: 'Product', id: string, name?: string | null, serverURL?: string | null }> | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null, sizes?: { __typename?: 'Media_Sizes', thumbnail?: { __typename?: 'Media_Sizes_Thumbnail', url?: string | null } | null, square?: { __typename?: 'Media_Sizes_Square', url?: string | null } | null, medium?: { __typename?: 'Media_Sizes_Medium', url?: string | null } | null, large?: { __typename?: 'Media_Sizes_Large', url?: string | null } | null, xlarge?: { __typename?: 'Media_Sizes_Xlarge', url?: string | null } | null } | null } | null, company?: { __typename?: 'Company', id: string, serverURL?: string | null, name?: string | null, description?: string | null, cryptoAddresses?: { __typename?: 'Company_CryptoAddresses', chain?: Company_CryptoAddresses_Chain | null, address?: string | null } | null, identity?: { __typename?: 'Identity', id: string, serverURL?: string | null, name: string, description?: string | null } | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null, sizes?: { __typename?: 'Media_Sizes', thumbnail?: { __typename?: 'Media_Sizes_Thumbnail', url?: string | null } | null, square?: { __typename?: 'Media_Sizes_Square', url?: string | null } | null, medium?: { __typename?: 'Media_Sizes_Medium', url?: string | null } | null, large?: { __typename?: 'Media_Sizes_Large', url?: string | null } | null, xlarge?: { __typename?: 'Media_Sizes_Xlarge', url?: string | null } | null } | null } | null } | null } }> } };
+export type TribeProductsQuery = { __typename?: 'Query', TribeProducts: { __typename?: 'TribeRankedProductsPage', hasNextPage: boolean, limit: number, page: number, totalDocs: number, docs: Array<{ __typename?: 'TribeRankedProducts', distance: number, score: number, doc: { __typename?: 'Product', id: string, isSubscribed?: boolean | null, serverURL?: string | null, name?: string | null, listingType?: Product_ListingType | null, location?: string | null, locationPoint?: Array<number> | null, startsAt?: any | null, endsAt?: any | null, rentPeriod?: Product_RentPeriod | null, recurrence?: Product_Recurrence | null, repeatDays?: Array<Product_RepeatDays> | null, repeatUntil?: any | null, timeZone?: string | null, expiresAt?: any | null, nextStartsAt?: any | null, nextEndsAt?: any | null, upcomingAvailability?: any | null, isExpired?: boolean | null, inventory?: number | null, description?: string | null, hasLiked?: boolean | null, likeCount?: number | null, url?: string | null, orderable?: boolean | null, priceInUSDEnabled?: boolean | null, priceInUSD?: number | null, priceInETH?: string | null, priceInSOL?: string | null, priceInTRX?: string | null, cryptoAddresses?: { __typename?: 'Product_CryptoAddresses', chain?: Product_CryptoAddresses_Chain | null, address?: string | null } | null, properties?: Array<{ __typename?: 'Product_Properties', id?: string | null, key?: string | null, value?: string | null }> | null, parameters?: Array<{ __typename?: 'Product_Parameters', id?: string | null, name?: string | null, values?: Array<{ __typename?: 'Product_Parameters_Values', id?: string | null, key?: string | null, name?: string | null, default?: boolean | null }> | null }> | null, relatedProducts?: Array<{ __typename?: 'Product', id: string, name?: string | null, serverURL?: string | null }> | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null, sizes?: { __typename?: 'Media_Sizes', thumbnail?: { __typename?: 'Media_Sizes_Thumbnail', url?: string | null } | null, square?: { __typename?: 'Media_Sizes_Square', url?: string | null } | null, medium?: { __typename?: 'Media_Sizes_Medium', url?: string | null } | null, large?: { __typename?: 'Media_Sizes_Large', url?: string | null } | null, xlarge?: { __typename?: 'Media_Sizes_Xlarge', url?: string | null } | null } | null } | null, company?: { __typename?: 'Company', id: string, serverURL?: string | null, name?: string | null, description?: string | null, cryptoAddresses?: { __typename?: 'Company_CryptoAddresses', chain?: Company_CryptoAddresses_Chain | null, address?: string | null } | null, identity?: { __typename?: 'Identity', id: string, serverURL?: string | null, name: string, description?: string | null } | null, image?: { __typename?: 'Media', id: string, url?: string | null, alt?: string | null, filename?: string | null, width?: number | null, height?: number | null, mimeType?: string | null, sizes?: { __typename?: 'Media_Sizes', thumbnail?: { __typename?: 'Media_Sizes_Thumbnail', url?: string | null } | null, square?: { __typename?: 'Media_Sizes_Square', url?: string | null } | null, medium?: { __typename?: 'Media_Sizes_Medium', url?: string | null } | null, large?: { __typename?: 'Media_Sizes_Large', url?: string | null } | null, xlarge?: { __typename?: 'Media_Sizes_Xlarge', url?: string | null } | null } | null } | null } | null } }> } };
 
 export type TribeStartupsQueryVariables = Exact<{
   tribes: Array<TribeDistanceInput> | TribeDistanceInput;
@@ -82509,10 +85939,10 @@ useListJobsByIdentityQuery.getKey = (variables: ListJobsByIdentityQueryVariables
 useListJobsByIdentityQuery.fetcher = (variables: ListJobsByIdentityQueryVariables, options?: RequestInit['headers']) => gqlFetcher<ListJobsByIdentityQuery, ListJobsByIdentityQueryVariables>(ListJobsByIdentityDocument, variables, options);
 
 export const ListProductsByIdentityDocument = `
-    query ListProductsByIdentity($identityIds: [String!]!, $limit: Int = 50, $page: Int = 1, $sort: String = "-contentRankScore") {
+    query ListProductsByIdentity($identityIds: [String!]!, $limit: Int = 50, $page: Int = 1, $sort: String = "-contentRankScore", $where: Product_where_and = {}) {
   Products(
     draft: false
-    where: {AND: [{companyIdentityId: {in: $identityIds}}, {_status: {equals: published}}]}
+    where: {AND: [{companyIdentityId: {in: $identityIds}}, {_status: {equals: published}}, $where]}
     limit: $limit
     page: $page
     sort: $sort
@@ -82522,6 +85952,21 @@ export const ListProductsByIdentityDocument = `
       isSubscribed
       serverURL
       name
+      listingType
+      location
+      locationPoint
+      startsAt
+      endsAt
+      rentPeriod
+      recurrence
+      repeatDays
+      repeatUntil
+      timeZone
+      expiresAt
+      nextStartsAt
+      nextEndsAt
+      upcomingAvailability
+      isExpired
       description
       inventory
       hasLiked
@@ -84835,10 +88280,10 @@ export const useUpdatePostMutation = <
 useUpdatePostMutation.fetcher = (variables: UpdatePostMutationVariables, options?: RequestInit['headers']) => gqlFetcher<UpdatePostMutation, UpdatePostMutationVariables>(UpdatePostDocument, variables, options);
 
 export const ListProductsByCompanyDocument = `
-    query ListProductsByCompany($companyId: JSON!, $page: Int = 1, $limit: Int = 20, $sort: String = "-contentRankScore") {
+    query ListProductsByCompany($companyId: JSON!, $page: Int = 1, $limit: Int = 20, $sort: String = "-contentRankScore", $where: Product_where_and = {}) {
   Products(
     draft: false
-    where: {AND: [{company: {equals: $companyId}}, {_status: {equals: published}}]}
+    where: {AND: [{company: {equals: $companyId}}, {_status: {equals: published}}, $where]}
     page: $page
     limit: $limit
     sort: $sort
@@ -84848,6 +88293,21 @@ export const ListProductsByCompanyDocument = `
       isSubscribed
       serverURL
       name
+      listingType
+      location
+      locationPoint
+      startsAt
+      endsAt
+      rentPeriod
+      recurrence
+      repeatDays
+      repeatUntil
+      timeZone
+      expiresAt
+      nextStartsAt
+      nextEndsAt
+      upcomingAvailability
+      isExpired
       inventory
       description
       likeCount
@@ -84964,6 +88424,21 @@ export const SearchProductsByCompanyDocument = `
             isSubscribed
             serverURL
             name
+            listingType
+            location
+            locationPoint
+            startsAt
+            endsAt
+            rentPeriod
+            recurrence
+            repeatDays
+            repeatUntil
+            timeZone
+            expiresAt
+            nextStartsAt
+            nextEndsAt
+            upcomingAvailability
+            isExpired
             description
             likeCount
             cryptoAddresses {
@@ -85069,6 +88544,21 @@ export const ListProductsByCreatorDocument = `
       isSubscribed
       serverURL
       name
+      listingType
+      location
+      locationPoint
+      startsAt
+      endsAt
+      rentPeriod
+      recurrence
+      repeatDays
+      repeatUntil
+      timeZone
+      expiresAt
+      nextStartsAt
+      nextEndsAt
+      upcomingAvailability
+      isExpired
       likeCount
       cryptoAddresses {
         chain
@@ -85129,6 +88619,32 @@ export const ProductByIdDocument = `
   Product(id: $id, draft: $draft) {
     id
     isSubscribed
+    listingType
+    location
+    locationPoint
+    startsAt
+    endsAt
+    rentPeriod
+    recurrence
+    repeatDays
+    repeatUntil
+    timeZone
+    expiresAt
+    nextStartsAt
+    nextEndsAt
+    upcomingAvailability
+    availability {
+      from
+      until
+    }
+    calendarImports {
+      id
+      label
+      url
+      lastSyncedAt
+      lastError
+    }
+    isExpired
     inventory
     likeCount
     enableVariants
@@ -85466,10 +88982,10 @@ export const useLikeProductMutation = <
 useLikeProductMutation.fetcher = (variables: LikeProductMutationVariables, options?: RequestInit['headers']) => gqlFetcher<LikeProductMutation, LikeProductMutationVariables>(LikeProductDocument, variables, options);
 
 export const ListProductsDocument = `
-    query ListProducts($page: Int = 1, $limit: Int = 20, $sort: String = "-contentRankScore") {
+    query ListProducts($page: Int = 1, $limit: Int = 20, $sort: String = "-contentRankScore", $where: Product_where_and = {}) {
   Products(
     draft: false
-    where: {_status: {equals: published}}
+    where: {AND: [{_status: {equals: published}}, $where]}
     page: $page
     limit: $limit
     sort: $sort
@@ -85479,6 +88995,21 @@ export const ListProductsDocument = `
       isSubscribed
       serverURL
       name
+      listingType
+      location
+      locationPoint
+      startsAt
+      endsAt
+      rentPeriod
+      recurrence
+      repeatDays
+      repeatUntil
+      timeZone
+      expiresAt
+      nextStartsAt
+      nextEndsAt
+      upcomingAvailability
+      isExpired
       inventory
       description
       hasLiked
@@ -85606,6 +89137,21 @@ export const SearchProductsDocument = `
             isSubscribed
             serverURL
             name
+            listingType
+            location
+            locationPoint
+            startsAt
+            endsAt
+            rentPeriod
+            recurrence
+            repeatDays
+            repeatUntil
+            timeZone
+            expiresAt
+            nextStartsAt
+            nextEndsAt
+            upcomingAvailability
+            isExpired
             description
             likeCount
             cryptoAddresses {
@@ -87522,6 +91068,21 @@ export const TribeProductsDocument = `
         isSubscribed
         serverURL
         name
+        listingType
+        location
+        locationPoint
+        startsAt
+        endsAt
+        rentPeriod
+        recurrence
+        repeatDays
+        repeatUntil
+        timeZone
+        expiresAt
+        nextStartsAt
+        nextEndsAt
+        upcomingAvailability
+        isExpired
         inventory
         description
         hasLiked

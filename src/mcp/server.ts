@@ -17,6 +17,17 @@ const entitySchema = z.enum(MCP_ENTITIES);
 const requiredBackendSchema = z.object({ serverUrl: z.url() });
 const backendSchema = z.object({ serverUrl: z.url().optional() });
 const jsonObjectSchema = z.record(z.string(), z.unknown());
+const calendarDaySchema = z.string().regex(/^\d{4}-\d{2}-\d{2}$/, "Use YYYY-MM-DD.");
+const listingFilterShape = {
+    includeExpired: z.boolean().optional(),
+    near: z.object({
+        longitude: z.number().min(-180).max(180),
+        latitude: z.number().min(-90).max(90),
+        radiusKm: z.number().positive().max(1000),
+    }).optional(),
+    dateRange: z.object({ from: calendarDaySchema.optional(), to: calendarDaySchema.optional() }).optional(),
+    stay: z.object({ checkIn: calendarDaySchema, checkOut: calendarDaySchema }).optional(),
+};
 const DISCOVERY_INSTRUCTIONS = "Nswap is a syndicated marketplace gateway. It does not own all marketplace data: each backend is an independent server with its own users, entities, permissions, carts, orders, and GraphQL schema. The gateway can fan out read-only list, search, and get operations across reachable backends, while create, update, delete, cart, payment, and fulfillment operations must target the backend that owns the data. There are two server sets: the active session cache, which add_syndicated_server and remove_syndicated_server mutate, and each backend's listed syndicated servers, which are discovered read-only and must never be changed by those tools. Call discover_syndicated_servers when you need the complete reachable directory; call list_syndicated_servers to inspect only the active session cache. Before using a backend's operations, call describe_backend and then describe_entity_schema for the relevant entity. There is no single selected server: choose a returned serverUrl based on ownership, capability, or the user's request, and never invent URLs, entities, fields, filters, or mutation shapes.";
 
 const callBackend = (
@@ -341,7 +352,7 @@ export const createNswapMcpServer = (
 
     server.registerTool("list_entities", {
         annotations: { readOnlyHint: true },
-        description: "List companies, products/services, jobs, ventures, identities, posts, comments, orders, carts, users, media, syndications, reports, information requests, notification subscriptions, and subscribers from a selected syndicated backend.",
+        description: "List companies, products/services, jobs, ventures, identities, posts, comments, orders, carts, users, media, syndications, reports, information requests, notification subscriptions, and subscribers from a selected syndicated backend. Products include rents and events (listingType rent or event); expired ones are left out unless includeExpired is true. Rents are listed only: book them on the external site their url links to. Product filters: near { longitude, latitude, radiusKm }; dateRange { from, to } (YYYY-MM-DD, UTC, both included) for anything on during those days; stay { checkIn, checkOut } (YYYY-MM-DD) for rents free every night in between.",
         inputSchema: {
             ...backendSchema.shape,
             entity: entitySchema,
@@ -349,10 +360,21 @@ export const createNswapMcpServer = (
             limit: z.number().int().positive().max(100).default(20),
             search: z.string().max(200).optional(),
             where: z.record(z.string(), z.unknown()).optional(),
+            ...listingFilterShape,
         },
     }, async (args) => {
         if (args.serverUrl) return textResult(await call("list_entities", args));
-        return textResult(await callAll("list_entities", { entity: args.entity, page: args.page, limit: args.limit, search: args.search, where: args.where }));
+        return textResult(await callAll("list_entities", {
+            entity: args.entity,
+            page: args.page,
+            limit: args.limit,
+            search: args.search,
+            where: args.where,
+            includeExpired: args.includeExpired,
+            near: args.near,
+            dateRange: args.dateRange,
+            stay: args.stay,
+        }));
     });
 
     server.registerTool("search_entities", {

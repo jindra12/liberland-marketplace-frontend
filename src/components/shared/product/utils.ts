@@ -88,5 +88,9 @@ export const hasCryptoWallet = (entity?: CryptoWalletOwner | null): boolean => {
 };
 
 export const isProductPurchasable = (product?: PurchasableProduct | null): boolean => {
-    return Boolean(product?.orderable) && (hasCryptoWallet(product) || hasCryptoWallet(product?.company));
+    return (
+        Boolean(product?.orderable) &&
+        !product?.isExpired &&
+        (hasCryptoWallet(product) || hasCryptoWallet(product?.company))
+    );
 };

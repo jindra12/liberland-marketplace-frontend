@@ -1,7 +1,7 @@
-query ListProductsByCompany($companyId: JSON!, $page: Int = 1, $limit: Int = 20, $sort: String = "-contentRankScore") {
+query ListProductsByCompany($companyId: JSON!, $page: Int = 1, $limit: Int = 20, $sort: String = "-contentRankScore", $where: Product_where_and = {}) {
     Products(
         draft: false
-        where: { AND: [{ company: { equals: $companyId } }, { _status: { equals: published } }] }
+        where: { AND: [{ company: { equals: $companyId } }, { _status: { equals: published } }, $where] }
         page: $page
         limit: $limit
         sort: $sort
@@ -11,6 +11,21 @@ query ListProductsByCompany($companyId: JSON!, $page: Int = 1, $limit: Int = 20,
             isSubscribed
             serverURL
             name
+            listingType
+            location
+            locationPoint
+            startsAt
+            endsAt
+            rentPeriod
+            recurrence
+            repeatDays
+            repeatUntil
+            timeZone
+            expiresAt
+            nextStartsAt
+            nextEndsAt
+            upcomingAvailability
+            isExpired
             inventory
             description
             likeCount

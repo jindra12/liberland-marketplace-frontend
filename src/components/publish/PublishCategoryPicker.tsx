@@ -35,8 +35,8 @@ export const PublishCategoryPicker: React.FunctionComponent<PublishCategoryPicke
                 <Space size={16}>
                     <ShopOutlined className="Publish__categoryIcon" />
                     <Flex vertical gap={4}>
-                        <Typography.Text strong className="Publish__categoryTitle">Product</Typography.Text>
-                        <Typography.Text type="secondary">List a product or service</Typography.Text>
+                        <Typography.Text strong className="Publish__categoryTitle">Product, rent or event</Typography.Text>
+                        <Typography.Text type="secondary">List a product, service, rent or event</Typography.Text>
                     </Flex>
                 </Space>
             </Button>

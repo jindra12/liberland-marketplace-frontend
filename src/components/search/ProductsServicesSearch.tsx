@@ -8,6 +8,7 @@ import { Post_RelatedPosts_RelationTo, Product } from "../../generated/graphql";
 import { useAccumulatedDocs } from "../../hooks/useAccumulatedDocs";
 import { routes } from "../../routes";
 import { useListProductsQuery, useSearchProductsQuery } from "../hooks";
+import { activeListingWhere, currentMinute } from "../listings/utils";
 import { EntityDescription } from "../shared/EntityDescription";
 import { getImage } from "../shared/image/utils";
 import type { RelatedTargetSelection } from "../shared/post/types";
@@ -30,6 +31,7 @@ export const ProductsServicesSearch: React.FunctionComponent<ProductsServicesSea
     const defaultProducts = useListProductsQuery({
         limit: 5,
         page: 1,
+        where: activeListingWhere(currentMinute()),
     });
     const searchedProducts = useSearchProductsQuery(
         {

@@ -1,10 +1,25 @@
-query ListProducts($page: Int = 1, $limit: Int = 20, $sort: String = "-contentRankScore") {
-    Products(draft: false, where: { _status: { equals: published } }, page: $page, limit: $limit, sort: $sort) {
+query ListProducts($page: Int = 1, $limit: Int = 20, $sort: String = "-contentRankScore", $where: Product_where_and = {}) {
+    Products(draft: false, where: { AND: [{ _status: { equals: published } }, $where] }, page: $page, limit: $limit, sort: $sort) {
         docs {
             id
             isSubscribed
             serverURL
             name
+            listingType
+            location
+            locationPoint
+            startsAt
+            endsAt
+            rentPeriod
+            recurrence
+            repeatDays
+            repeatUntil
+            timeZone
+            expiresAt
+            nextStartsAt
+            nextEndsAt
+            upcomingAvailability
+            isExpired
             inventory
             description
             hasLiked

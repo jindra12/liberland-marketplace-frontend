@@ -29,6 +29,8 @@ const routeTitles: Array<{ path: string; title: string }> = [
     { path: routes.posts.route, title: "Posts" },
     { path: routes.tribes.route, title: "Tribes" },
     { path: routes.productsServices.route, title: "Products / Services" },
+    { path: routes.rents.route, title: "Rents" },
+    { path: routes.events.route, title: "Events" },
     { path: routes.syndication.route, title: "Syndication" },
     { path: routes.syndicate.route, title: "Syndicate" },
     { path: routes.profile.route, title: "Profile" },

@@ -5,6 +5,7 @@ import { Divider, Typography } from "antd";
 import type { ListProductsByCompanyQuery, ProductByIdQuery } from "../../generated/graphql";
 import { ProductServiceCard } from "../cards/ProductServiceCard";
 import { useListProductsByCompanyQuery } from "../hooks";
+import { activeListingWhere, currentMinute } from "../listings/utils";
 
 import { combineUniqueById } from "./utils";
 
@@ -24,6 +25,7 @@ export const ProductRelatedProductsSection: React.FunctionComponent<ProductRelat
             page: 1,
             limit: 10,
             sort: "-contentRankScore",
+            where: activeListingWhere(currentMinute()),
         },
         {
             enabled: Boolean(props.product.company?.id) && relatedProducts.length < 5,

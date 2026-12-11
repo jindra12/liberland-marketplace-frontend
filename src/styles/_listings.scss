@@ -1,0 +1,62 @@
+.Listings__intro {
+    max-width: 640px;
+}
+
+.Listing__search {
+    .Listing__searchText {
+        max-width: 640px;
+    }
+}
+
+.Listing__placeInput {
+    flex: 1 1 260px;
+    min-width: 220px;
+    margin: 0;
+
+    .geoapify-autocomplete-input {
+        height: 32px;
+        line-height: 30px;
+    }
+}
+
+.Listing__searchRadius {
+    width: 150px;
+}
+
+.Listing__searchDates {
+    min-width: 240px;
+}
+
+.Listing__summary {
+    margin-top: 4px;
+}
+
+.Listing__summaryLine {
+    font-size: 13px;
+}
+
+.Listing__typeTag {
+    margin-inline-end: 0;
+}
+
+.Listing__availabilityWindow,
+.Listing__calendarUrl {
+    flex: 1;
+    margin-bottom: 0;
+}
+
+.Listing__calendarLabel {
+    width: 140px;
+    margin-bottom: 0;
+}
+
+.Listing__addRow {
+    align-self: flex-start;
+}
+
+@include md-min {
+    .Listing__searchRadius,
+    .Listing__searchDates {
+        width: 100%;
+    }
+}

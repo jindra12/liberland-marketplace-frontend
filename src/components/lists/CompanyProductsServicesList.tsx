@@ -2,6 +2,7 @@ import * as React from "react";
 
 import { useListPage } from "../../hooks/useListPage";
 import { useListProductsByCompanyQuery } from "../hooks";
+import { activeListingWhere, currentMinute } from "../listings/utils";
 
 import { ProductServiceListInternal } from "./ProductServiceListInternal";
 
@@ -17,6 +18,7 @@ export const CompanyProductsServicesList: React.FunctionComponent<CompanyProduct
         page,
         limit: 20,
         url: props.serverUrl,
+        where: activeListingWhere(currentMinute()),
     });
 
     return <ProductServiceListInternal source="query" page={page} query={query} setPage={setPage} />;

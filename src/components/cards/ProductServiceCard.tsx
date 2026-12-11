@@ -4,6 +4,8 @@ import { ListProductsQuery, Product } from "../../generated/graphql";
 import { routes } from "../../routes";
 import { CartItemCount } from "../cart/CartItemCount";
 import { useDislikeProductMutation, useLikeProductMutation } from "../hooks";
+import { ListingSummary } from "../listings/ListingSummary";
+import { formatRentPeriod } from "../listings/utils";
 import { EntityDescription } from "../shared/EntityDescription";
 import { getImage } from "../shared/image/utils";
 import { formatUsdFromCents } from "../shared/product/utils";
@@ -50,9 +52,11 @@ export const ProductServiceCard: React.FunctionComponent<ProductServiceCardProps
                             <>
                                 <EntityCardMeta
                                     price={product.priceInUSDEnabled ? formatUsdFromCents(product.priceInUSD) : null}
+                                    priceSuffix={formatRentPeriod(product)}
                                     identity={product.company?.identity}
                                     serverURL={product.serverURL}
                                 />
+                                <ListingSummary listing={product} />
                                 <CartItemCount productId={product.id} serverURL={product.serverURL!} />
                             </>
                         }

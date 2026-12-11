@@ -8,6 +8,7 @@ import { decodeServerUrlSegment } from "../../routes";
 import { DetailPageTracker } from "../analytics/DetailPageTracker";
 import { AuthGuard } from "../AuthGuard";
 import { useProductByIdQuery } from "../hooks";
+import { toListingFormValues } from "../listings/utils";
 import { Loader } from "../Loader";
 import { OwnerGuard } from "../OwnerGuard";
 import { ProductForm } from "../publish/ProductForm";
@@ -41,6 +42,7 @@ const EditProduct: React.FunctionComponent = () => {
                                         inventory: product?.inventory,
                                         orderable: product?.orderable,
                                         company: product?.company?.id,
+                                        ...(product ? toListingFormValues(product) : {}),
                                         parameters: product?.parameters,
                                         cryptoAddresses: product?.cryptoAddresses
                                             ? {

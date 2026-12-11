@@ -80,6 +80,8 @@ module.exports = {
                 "src/components/NotFound.tsx",
                 "src/components/Order.tsx",
                 "src/components/ProductsServices.tsx",
+                "src/components/Rents.tsx",
+                "src/components/Events.tsx",
                 "src/components/Profile.tsx",
                 "src/components/Publish.tsx",
                 "src/components/Splash.tsx",

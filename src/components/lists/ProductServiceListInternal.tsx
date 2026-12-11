@@ -21,6 +21,8 @@ import { EntityCover } from "../cards/EntityCover";
 import { AddToCartButtonGuard } from "../cart/AddToCartButtonGuard";
 import { CartItemCount } from "../cart/CartItemCount";
 import { useDislikeProductMutation, useLikeProductMutation } from "../hooks";
+import { ListingSummary } from "../listings/ListingSummary";
+import { formatRentPeriod } from "../listings/utils";
 import { getSourceQualifiedEntityKey } from "../query/utils";
 import { ListShareDetailButtons } from "../share/ListShareDetailButtons";
 import { EntityDescription } from "../shared/EntityDescription";
@@ -123,9 +125,11 @@ export const ProductServiceListInternal: React.FunctionComponent<ProductServiceL
                     <>
                         <EntityCardMeta
                             price={product.priceInUSDEnabled ? formatUsdFromCents(product.priceInUSD) : null}
+                            priceSuffix={formatRentPeriod(product)}
                             identity={product.company?.identity}
                             serverURL={product.serverURL}
                         />
+                        <ListingSummary listing={product} />
                         <CartItemCount productId={product.id} serverURL={product.serverURL!} />
                     </>
                 ),

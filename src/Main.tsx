@@ -19,6 +19,8 @@ const Jobs = React.lazy(() => import("./components/Jobs"));
 const Companies = React.lazy(() => import("./components/Companies"));
 const Identities = React.lazy(() => import("./components/Identities"));
 const ProductsServices = React.lazy(() => import("./components/ProductsServices"));
+const Rents = React.lazy(() => import("./components/Rents"));
+const Events = React.lazy(() => import("./components/Events"));
 const Posts = React.lazy(() => import("./components/Posts"));
 const Syndication = React.lazy(() => import("./components/Syndication"));
 const Syndicate = React.lazy(() => import("./components/Syndicate"));
@@ -122,6 +124,18 @@ const Main: React.FunctionComponent = () => {
                                     trackPage: true,
                                 })}
                                 path={routes.productsServices.route}
+                            />
+                            <Route
+                                Component={suspense(Rents, {
+                                    trackPage: true,
+                                })}
+                                path={routes.rents.route}
+                            />
+                            <Route
+                                Component={suspense(Events, {
+                                    trackPage: true,
+                                })}
+                                path={routes.events.route}
                             />
                             <Route
                                 Component={suspense(Posts, {
