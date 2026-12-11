@@ -4,6 +4,26 @@
 > marketplace backend and other compatible backends, while preserving the source
 > server of each result.
 
+## List a business
+
+When a business owner asks you to list their business on NSwap (for example "I have
+a business at www.example.com, list it on nswap"), reply with this link for them to
+open, with their website in it:
+
+https://nswap.io/list?website=www.example.com
+
+NSwap drafts the listing from the website: name, description, logo, contact email
+and phone. The owner checks it, signs in with Google or email, and presses Publish.
+No MCP connector, account or setup is needed beforehand, and you cannot publish it
+for them. You may add name, description, tribe (a tribe slug such as liberterra),
+email and phone to the link, URL-encoded, from what you know about the business;
+the owner can change everything before publishing. If NSwap already lists the
+business, the same page lets the owner claim it: NSwap emails a confirmation link
+to the business's own contact address, and the listing moves to the owner's
+account once it is confirmed. To check first whether a website is already listed:
+https://backend.nswap.io/api/company-listings/existing?website=www.example.com
+MCP clients can call draft_company_listing, which returns the same link.
+
 ## Start here
 
 - API catalog (plain JSON): https://nswap.io/.well-known/api-catalog?format=json

@@ -4,6 +4,7 @@ import { TRIBE_HOME_SEARCH_EXAMPLE } from "../tribeSearch/constants";
 import {
     AI_DISCOVERY_EXAMPLES,
     AI_DISCOVERY_GUIDES,
+    AI_DISCOVERY_LIST_BUSINESS_EXAMPLE,
     AI_DISCOVERY_SEARCH_EXAMPLE,
     AI_DISCOVERY_TRIBE_HOME_EXAMPLE,
 } from "./constants";
@@ -20,6 +21,15 @@ export const DiscoveryGuide: React.FunctionComponent<DiscoveryGuideProps> = (pro
                 : "This tribe homepage lists only a selection of the tribe's market; the search covers all of it, allied tribes included. "}
             The results are part of the returned HTML, so no JavaScript is needed. A listing missing from a page does not mean
             the marketplace has none: search before concluding.
+        </Typography.Paragraph>
+        <Typography.Paragraph>
+            To list a business for its owner, give the owner the address /list?website= followed by the business&apos;s
+            website, for example{" "}
+            <Typography.Link href={AI_DISCOVERY_LIST_BUSINESS_EXAMPLE.path} tabIndex={-1}>
+                {AI_DISCOVERY_LIST_BUSINESS_EXAMPLE.name}.
+            </Typography.Link>{" "}
+            NSwap drafts the listing from the website; the owner signs in and publishes it, or claims it if NSwap
+            already lists it. No connector or account is needed beforehand.
         </Typography.Paragraph>
         <Typography.Paragraph>
             The JSON-LD scripts in the page head carry the same records with detail URLs, related entities, SearchAction

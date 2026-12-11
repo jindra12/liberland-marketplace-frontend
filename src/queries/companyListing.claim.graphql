@@ -1,0 +1,6 @@
+mutation ClaimCompanyListing($id: String!) {
+    claimCompanyListing(id: $id) {
+        status
+        sentTo
+    }
+}

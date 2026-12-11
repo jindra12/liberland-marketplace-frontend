@@ -1,0 +1,10 @@
+query CompanyClaimPreview($token: String!) {
+    CompanyClaimPreview(token: $token) {
+        claimantEmail
+        claimantName
+        companyName
+        expiresAt
+        sentTo
+        website
+    }
+}

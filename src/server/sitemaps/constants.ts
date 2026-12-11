@@ -1,4 +1,4 @@
-export const SITEMAP_SECTIONS = ["/", "/jobs", "/companies", "/products-services", "/posts", "/tribes", "/ventures", "/syndication"];
+export const SITEMAP_SECTIONS = ["/", "/jobs", "/companies", "/products-services", "/posts", "/tribes", "/ventures", "/syndication", "/list"];
 export const SITEMAP_COLLECTION_PATHS = {
     identities: "/tribes", companies: "/companies", products: "/products-services", jobs: "/jobs",
     startups: "/ventures", posts: "/posts", comments: "/comments", syndications: "/syndication",

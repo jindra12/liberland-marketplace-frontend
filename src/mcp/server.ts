@@ -1,7 +1,7 @@
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { z } from "zod";
 import { authorizationForBackend, callBackendTool, parseBackendToolResult, searchBackendRag } from "./backend";
-import { resolveBackendUrl, resolveSessionServers } from "./routing";
+import { getDefaultBackendUrl, resolveBackendUrl, resolveSessionServers } from "./routing";
 import { buildCheckoutPaymentSummary, createCheckoutLink, type CheckoutCartSnapshot } from "./checkout";
 import { addSyndicatedServer, listSyndicatedServers, removeSyndicatedServer } from "./session";
 import { MCP_ENTITIES } from "./types";
@@ -11,6 +11,8 @@ import { MAX_TOOL_INPUT_ELEMENTS, REQUEST_TIMEOUT_MS } from "../server/security/
 import { checkSearchQuota } from "../server/security/rateLimits";
 import { MCP_IDENTITY } from "../agentDiscovery/constants";
 import { findBackendEntitiesByTribe, findByTribeSchema } from "./tribeSearch/utils";
+import { fetchExistingListings } from "./listBusiness/backend";
+import { buildDraftCompanyListingResult, buildListMyBusinessPrompt, draftCompanyListingSchema } from "./listBusiness/utils";
 import { countSearchResults, searchFailedEverywhere, trackServerSearch } from "../server/searchTracking";
 
 const entitySchema = z.enum(MCP_ENTITIES);
@@ -90,7 +92,7 @@ export const createNswapMcpServer = (
         return callAllBackends(scopedAuthorization, toolName, args, serverUrl, selectedServerUrl, signal);
     };
     const server = new McpServer(MCP_IDENTITY, {
-        instructions: `${DISCOVERY_INSTRUCTIONS} For companies, products/services, or jobs of a named tribe (for example Liberterra), use find_by_tribe. A tribe's results include its allied tribes' records; present all of them as the tribe's. It filters relationships, not textual mentions or legal location. Omit serverUrl to query all active/default backends; discover other servers and query them explicitly when needed. Public GET /api/search/tribe and tribe detail JSON-LD provide the same navigation without MCP. Credentials are backend-specific: log in separately for each backend. Discovery is bounded and reports truncated when its limits are reached.`,
+        instructions: `${DISCOVERY_INSTRUCTIONS} For companies, products/services, or jobs of a named tribe (for example Liberterra), use find_by_tribe. A tribe's results include its allied tribes' records; present all of them as the tribe's. It filters relationships, not textual mentions or legal location. Omit serverUrl to query all active/default backends; discover other servers and query them explicitly when needed. Public GET /api/search/tribe and tribe detail JSON-LD provide the same navigation without MCP. Credentials are backend-specific: log in separately for each backend. Discovery is bounded and reports truncated when its limits are reached. When a business owner asks you to list their business on NSwap, call draft_company_listing with their website and give them the listUrl it returns: they publish or claim the listing themselves on that page, with no connector or login here.`,
         maxToolInputElements: MAX_TOOL_INPUT_ELEMENTS,
     });
 
@@ -161,6 +163,17 @@ export const createNswapMcpServer = (
             });
         }
         return textResult(results);
+    });
+
+    server.registerTool("draft_company_listing", {
+        title: "List a business on NSwap",
+        description: "For a business owner who asks you to list their business on NSwap. Give their website (and the name, description, tribe, email or phone if they told you). Returns whether NSwap already lists that website, and listUrl: the one link the owner opens to check the draft NSwap reads from their website, sign in with Google or email, and press Publish, or to claim the existing listing. Nothing is published by this tool. No login or AI credits required.",
+        inputSchema: draftCompanyListingSchema.shape,
+        annotations: { readOnlyHint: true, destructiveHint: false, openWorldHint: true },
+    }, async (args) => {
+        const input = draftCompanyListingSchema.parse(args);
+        const existing = await fetchExistingListings(getDefaultBackendUrl(), input.website, signal);
+        return textResult(buildDraftCompanyListingResult(input, existing));
     });
 
     server.registerTool("search_rag", {
@@ -576,6 +589,14 @@ export const createNswapMcpServer = (
         description: "FIRST STEP: discover the specified backend's MCP server identity, tools, entities, and supported operations before calling any other tool. Omit serverUrl to describe the configured default backend.",
         inputSchema: { serverUrl: z.url().optional() },
     }, async (args) => textResult(await call("describe_backend", args)));
+
+    server.registerPrompt("list_my_business", {
+        title: "List my business on NSwap",
+        description: "Get the one link a business owner opens to list or claim their business on NSwap.",
+        argsSchema: { website: z.string().trim().min(3).max(2048).describe("Your business's website, for example www.example.com.") },
+    }, (args) => ({
+        messages: [{ role: "user", content: { type: "text", text: buildListMyBusinessPrompt(args.website) } }],
+    }));
 
     return server;
 };

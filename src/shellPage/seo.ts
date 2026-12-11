@@ -535,6 +535,11 @@ export const SEO_BY_ROUTE: Record<string, SeoConfig> = {
             "Detail page for one syndicated marketplace URL.",
         ),
     },
+    "/list/confirm": {
+        title: "Confirm who manages a listing | NSwap",
+        description: "Confirm a request to manage your business's NSwap listing.",
+        noIndex: true,
+    },
     "/publish": {
         title: "Publish | NSwap",
         description: "Create marketplace content on a selected backend endpoint.",

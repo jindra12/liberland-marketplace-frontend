@@ -51,6 +51,8 @@ const Order = React.lazy(() => import("./components/Order"));
 const HostedCheckout = React.lazy(() => import("./components/HostedCheckout/HostedCheckout"));
 const Unsubscribe = React.lazy(() => import("./components/Unsubscribe/Unsubscribe"));
 const SearchDemand = React.lazy(() => import("./components/SearchDemand/SearchDemand"));
+const ListBusiness = React.lazy(() => import("./components/listBusiness/ListBusiness"));
+const ListBusinessConfirm = React.lazy(() => import("./components/listBusiness/ListBusinessConfirm"));
 const NotFound = React.lazy(() => import("./components/NotFound"));
 
 type SuspenseRouteOptions = {
@@ -312,6 +314,18 @@ const Main: React.FunctionComponent = () => {
                                     trackPage: true,
                                 })}
                                 path={routes.searchDemand.route}
+                            />
+                            <Route
+                                Component={suspense(ListBusiness, {
+                                    trackPage: true,
+                                })}
+                                path={routes.listBusiness.route}
+                            />
+                            <Route
+                                Component={suspense(ListBusinessConfirm, {
+                                    trackPage: true,
+                                })}
+                                path={routes.listBusiness.confirm.route}
                             />
                             <Route
                                 Component={suspense(AuthCallback, {

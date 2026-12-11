@@ -11329,6 +11329,16 @@ export type Company = {
   website?: Maybe<Scalars['String']['output']>;
 };
 
+export type CompanyClaimPreview = {
+  __typename?: 'CompanyClaimPreview';
+  claimantEmail: Scalars['String']['output'];
+  claimantName: Scalars['String']['output'];
+  companyName: Scalars['String']['output'];
+  expiresAt: Scalars['String']['output'];
+  sentTo: Scalars['String']['output'];
+  website?: Maybe<Scalars['String']['output']>;
+};
+
 export type CompanyLike = {
   __typename?: 'CompanyLike';
   createdAt?: Maybe<Scalars['DateTime']['output']>;
@@ -11791,6 +11801,30 @@ export type CompanyLikesUpdateDocAccess = {
   __typename?: 'CompanyLikesUpdateDocAccess';
   permission: Scalars['Boolean']['output'];
   where?: Maybe<Scalars['JSONObject']['output']>;
+};
+
+export type CompanyListingClaim = {
+  __typename?: 'CompanyListingClaim';
+  sentTo?: Maybe<Scalars['String']['output']>;
+  status: Scalars['String']['output'];
+};
+
+export type CompanyListingInput = {
+  description?: InputMaybe<Scalars['String']['input']>;
+  email?: InputMaybe<Scalars['String']['input']>;
+  identity: Scalars['String']['input'];
+  imageUrl?: InputMaybe<Scalars['String']['input']>;
+  name: Scalars['String']['input'];
+  phone?: InputMaybe<Scalars['String']['input']>;
+  website: Scalars['String']['input'];
+};
+
+export type CompanyListingResult = {
+  __typename?: 'CompanyListingResult';
+  id: Scalars['String']['output'];
+  imageError?: Maybe<Scalars['String']['output']>;
+  name: Scalars['String']['output'];
+  url: Scalars['String']['output'];
 };
 
 export type CompanyOwnershipTransfer = {
@@ -27050,6 +27084,8 @@ export type MessageMessageArgs = {
 
 export type Mutation = {
   __typename?: 'Mutation';
+  claimCompanyListing: CompanyListingClaim;
+  confirmCompanyClaim: CompanyListingResult;
   createAccount?: Maybe<Account>;
   createAddress?: Maybe<Address>;
   createAdminInvitation?: Maybe<AdminInvitation>;
@@ -27212,6 +27248,7 @@ export type Mutation = {
   leaveStartup: StartupMembershipResult;
   logoutUser?: Maybe<Scalars['String']['output']>;
   publishAiReposts: Array<AiRepostOutcome>;
+  publishCompanyListing: CompanyListingResult;
   reconcileVentureDeploymentRecovery?: Maybe<VentureDeploymentRecoveryRecord>;
   refreshTokenUser?: Maybe<UsersRefreshedUser>;
   restoreVersionCompany?: Maybe<Company>;
@@ -27288,6 +27325,16 @@ export type Mutation = {
   updateVentureLike?: Maybe<VentureLike>;
   updateVerification?: Maybe<Verification>;
   verifyOrderCheckoutSession: HostedCheckoutSession;
+};
+
+
+export type MutationClaimCompanyListingArgs = {
+  id: Scalars['String']['input'];
+};
+
+
+export type MutationConfirmCompanyClaimArgs = {
+  token: Scalars['String']['input'];
 };
 
 
@@ -28255,6 +28302,11 @@ export type MutationLogoutUserArgs = {
 export type MutationPublishAiRepostsArgs = {
   items: Array<AiRepostSubmission>;
   maxAgeDays?: InputMaybe<Scalars['Int']['input']>;
+};
+
+
+export type MutationPublishCompanyListingArgs = {
+  data: CompanyListingInput;
 };
 
 
@@ -53056,6 +53108,7 @@ export type Query = {
   Comments?: Maybe<Comments>;
   Companies?: Maybe<Companies>;
   Company?: Maybe<Company>;
+  CompanyClaimPreview: CompanyClaimPreview;
   CompanyLike?: Maybe<CompanyLike>;
   CompanyLikes?: Maybe<CompanyLikes>;
   Footer?: Maybe<Footer>;
@@ -53467,6 +53520,11 @@ export type QueryCompanyArgs = {
   id: Scalars['String']['input'];
   select?: InputMaybe<Scalars['Boolean']['input']>;
   trash?: InputMaybe<Scalars['Boolean']['input']>;
+};
+
+
+export type QueryCompanyClaimPreviewArgs = {
+  token: Scalars['String']['input'];
 };
 
 
@@ -81505,6 +81563,34 @@ export type RotateCompanyPaymentSecretMutationVariables = Exact<{
 
 export type RotateCompanyPaymentSecretMutation = { __typename?: 'Mutation', paymentSecret?: { __typename?: 'IssuedCompanyPaymentSecret', companyId: string, secret: string } | null };
 
+export type ClaimCompanyListingMutationVariables = Exact<{
+  id: Scalars['String']['input'];
+}>;
+
+
+export type ClaimCompanyListingMutation = { __typename?: 'Mutation', claimCompanyListing: { __typename?: 'CompanyListingClaim', status: string, sentTo?: string | null } };
+
+export type CompanyClaimPreviewQueryVariables = Exact<{
+  token: Scalars['String']['input'];
+}>;
+
+
+export type CompanyClaimPreviewQuery = { __typename?: 'Query', CompanyClaimPreview: { __typename?: 'CompanyClaimPreview', claimantEmail: string, claimantName: string, companyName: string, expiresAt: string, sentTo: string, website?: string | null } };
+
+export type ConfirmCompanyClaimMutationVariables = Exact<{
+  token: Scalars['String']['input'];
+}>;
+
+
+export type ConfirmCompanyClaimMutation = { __typename?: 'Mutation', confirmCompanyClaim: { __typename?: 'CompanyListingResult', id: string, name: string, url: string } };
+
+export type PublishCompanyListingMutationVariables = Exact<{
+  data: CompanyListingInput;
+}>;
+
+
+export type PublishCompanyListingMutation = { __typename?: 'Mutation', publishCompanyListing: { __typename?: 'CompanyListingResult', id: string, name: string, url: string, imageError?: string | null } };
+
 export type CreateCommentMutationVariables = Exact<{
   replyToPost: Comment_ReplyPostRelationshipInput;
   company: Scalars['String']['input'];
@@ -84217,6 +84303,118 @@ export const useRotateCompanyPaymentSecretMutation = <
 
 
 useRotateCompanyPaymentSecretMutation.fetcher = (variables: RotateCompanyPaymentSecretMutationVariables, options?: RequestInit['headers']) => gqlFetcher<RotateCompanyPaymentSecretMutation, RotateCompanyPaymentSecretMutationVariables>(RotateCompanyPaymentSecretDocument, variables, options);
+
+export const ClaimCompanyListingDocument = `
+    mutation ClaimCompanyListing($id: String!) {
+  claimCompanyListing(id: $id) {
+    status
+    sentTo
+  }
+}
+    `;
+
+export const useClaimCompanyListingMutation = <
+      TError = unknown,
+      TContext = unknown
+    >(options?: UseMutationOptions<ClaimCompanyListingMutation, TError, ClaimCompanyListingMutationVariables, TContext>) => {
+    
+    return useMutation<ClaimCompanyListingMutation, TError, ClaimCompanyListingMutationVariables, TContext>(
+      {
+    mutationKey: ['ClaimCompanyListing'],
+    mutationFn: (variables?: ClaimCompanyListingMutationVariables) => gqlFetcher<ClaimCompanyListingMutation, ClaimCompanyListingMutationVariables>(ClaimCompanyListingDocument, variables)(),
+    ...options
+  }
+    )};
+
+
+useClaimCompanyListingMutation.fetcher = (variables: ClaimCompanyListingMutationVariables, options?: RequestInit['headers']) => gqlFetcher<ClaimCompanyListingMutation, ClaimCompanyListingMutationVariables>(ClaimCompanyListingDocument, variables, options);
+
+export const CompanyClaimPreviewDocument = `
+    query CompanyClaimPreview($token: String!) {
+  CompanyClaimPreview(token: $token) {
+    claimantEmail
+    claimantName
+    companyName
+    expiresAt
+    sentTo
+    website
+  }
+}
+    `;
+
+export const useCompanyClaimPreviewQuery = <
+      TData = CompanyClaimPreviewQuery,
+      TError = unknown
+    >(
+      variables: CompanyClaimPreviewQueryVariables,
+      options?: Omit<UseQueryOptions<CompanyClaimPreviewQuery, TError, TData>, 'queryKey'> & { queryKey?: UseQueryOptions<CompanyClaimPreviewQuery, TError, TData>['queryKey'] }
+    ) => {
+    
+    return useQuery<CompanyClaimPreviewQuery, TError, TData>(
+      {
+    queryKey: ['CompanyClaimPreview', variables],
+    queryFn: gqlFetcher<CompanyClaimPreviewQuery, CompanyClaimPreviewQueryVariables>(CompanyClaimPreviewDocument, variables),
+    ...options
+  }
+    )};
+
+useCompanyClaimPreviewQuery.getKey = (variables: CompanyClaimPreviewQueryVariables) => ['CompanyClaimPreview', variables];
+
+
+useCompanyClaimPreviewQuery.fetcher = (variables: CompanyClaimPreviewQueryVariables, options?: RequestInit['headers']) => gqlFetcher<CompanyClaimPreviewQuery, CompanyClaimPreviewQueryVariables>(CompanyClaimPreviewDocument, variables, options);
+
+export const ConfirmCompanyClaimDocument = `
+    mutation ConfirmCompanyClaim($token: String!) {
+  confirmCompanyClaim(token: $token) {
+    id
+    name
+    url
+  }
+}
+    `;
+
+export const useConfirmCompanyClaimMutation = <
+      TError = unknown,
+      TContext = unknown
+    >(options?: UseMutationOptions<ConfirmCompanyClaimMutation, TError, ConfirmCompanyClaimMutationVariables, TContext>) => {
+    
+    return useMutation<ConfirmCompanyClaimMutation, TError, ConfirmCompanyClaimMutationVariables, TContext>(
+      {
+    mutationKey: ['ConfirmCompanyClaim'],
+    mutationFn: (variables?: ConfirmCompanyClaimMutationVariables) => gqlFetcher<ConfirmCompanyClaimMutation, ConfirmCompanyClaimMutationVariables>(ConfirmCompanyClaimDocument, variables)(),
+    ...options
+  }
+    )};
+
+
+useConfirmCompanyClaimMutation.fetcher = (variables: ConfirmCompanyClaimMutationVariables, options?: RequestInit['headers']) => gqlFetcher<ConfirmCompanyClaimMutation, ConfirmCompanyClaimMutationVariables>(ConfirmCompanyClaimDocument, variables, options);
+
+export const PublishCompanyListingDocument = `
+    mutation PublishCompanyListing($data: CompanyListingInput!) {
+  publishCompanyListing(data: $data) {
+    id
+    name
+    url
+    imageError
+  }
+}
+    `;
+
+export const usePublishCompanyListingMutation = <
+      TError = unknown,
+      TContext = unknown
+    >(options?: UseMutationOptions<PublishCompanyListingMutation, TError, PublishCompanyListingMutationVariables, TContext>) => {
+    
+    return useMutation<PublishCompanyListingMutation, TError, PublishCompanyListingMutationVariables, TContext>(
+      {
+    mutationKey: ['PublishCompanyListing'],
+    mutationFn: (variables?: PublishCompanyListingMutationVariables) => gqlFetcher<PublishCompanyListingMutation, PublishCompanyListingMutationVariables>(PublishCompanyListingDocument, variables)(),
+    ...options
+  }
+    )};
+
+
+usePublishCompanyListingMutation.fetcher = (variables: PublishCompanyListingMutationVariables, options?: RequestInit['headers']) => gqlFetcher<PublishCompanyListingMutation, PublishCompanyListingMutationVariables>(PublishCompanyListingDocument, variables, options);
 
 export const CreateCommentDocument = `
     mutation CreateComment($replyToPost: Comment_ReplyPostRelationshipInput!, $company: String!, $content: String!) {
