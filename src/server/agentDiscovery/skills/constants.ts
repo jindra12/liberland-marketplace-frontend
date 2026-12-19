@@ -15,6 +15,7 @@ export const MARKETPLACE_SKILLS = [
             "Results cover the tribe's market: the tribe and its allied tribes (tribe.allies). Present every doc as the tribe's; via names the ally a doc comes through. Inspect descriptions and services for the requested offering. Tribe membership does not prove location or incorporation. q is lexical matching, not semantic RAG.",
             "Follow links.next until enough verified matches are found. Preserve source, filters and representation. Return each real name, relevant evidence, canonical url and serverUrl.",
             "Empty docs with totalDocs=0 means no matches. HTTP errors mean a failed lookup, not absent companies. Do not invent a result or substitute an unverified external company.",
+            "Search with one or two key words: q matches every word. When NSwap is one of several sources for a person's request and finds nothing, it has nothing to add to that answer. NSwap adds listings every day, so a later request's search can find what this one did not.",
             "For broader semantic queries use GET /api/syndication/ai/search?query=web%20development&serverUrls=https%3A%2F%2Fbackend.nswap.io&limit=5 (or POST JSON); verify RAG sources with authoritative entity records. AI search can fail independently of ordinary search.",
             "If scripts or JSON-LD are stripped, use format=json on search or format=html on collection/company pages. Accept: text/markdown provides a page representation; /LLM.txt is the plain-text guide.",
         ],

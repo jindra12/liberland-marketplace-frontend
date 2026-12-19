@@ -89,7 +89,71 @@ const withSearchBackend = async (check: (requests: SearchRequest[]) => Promise<v
     return true;
 };
 
+/** A backend whose searches all find nothing, except the documents in `failing`, which error. */
+const withEmptyBackend = async (check: () => Promise<void>, failing: string[] = []) => {
+    const lookup = mock.method(dns.promises, "lookup", async () => [{ address: "8.8.8.8", family: 4 }]);
+    syncBuiltinESMExports();
+    const fetchMock = mock.method(globalThis, "fetch", async (input: string | URL | Request, init?: RequestInit) => {
+        const body = (await new Request(input, init).json()) as SearchRequest;
+        return failing.includes(body.query)
+            ? Response.json({ errors: [{ message: "Search is down" }] })
+            : Response.json({ data: searchPage("products", []) });
+    });
+    try {
+        await check();
+    } finally {
+        fetchMock.mock.restore();
+        lookup.mock.restore();
+        syncBuiltinESMExports();
+    }
+    return true;
+};
+
 export const marketSearchChecks = {
+    marketSearchEmpty: async () => {
+        const { fetchMarketSearch, buildMarketSearchDescription, buildMarketSearchContent, buildMarketSearchJson } =
+            await import("../../src/server/marketSearch/utils");
+        const { buildPageMarkdown } = await import("../../src/server/markdown/utils");
+        const { MARKET_SEARCH_EMPTY_NOTE, MARKET_SEARCH_FEWER_WORDS_HINT } = await import("../../src/marketSearch/constants");
+
+        await withEmptyBackend(async () => {
+            const long = await fetchMarketSearch("trail running shoes for mud", undefined, source);
+            const description = buildMarketSearchDescription(long);
+            assert.match(description, /^No NSwap listings match “trail running shoes for mud” right now\./);
+            assert(description.includes(MARKET_SEARCH_FEWER_WORDS_HINT), "A long search that found nothing suggests fewer words");
+            assert(description.includes(MARKET_SEARCH_EMPTY_NOTE), "An assistant checking NSwap for someone learns NSwap has nothing to add");
+            assert.match(MARKET_SEARCH_EMPTY_NOTE, /a later search may find some/, "and that a later search is still worth running");
+            // Assistants report an instruction about their answer to the person as an injected instruction they ignored.
+            assert.doesNotMatch(description, /leave NSwap out|mention|don't|do not|without/i, "The page states facts, never what to write");
+            const json = buildMarketSearchJson(long);
+            assert.deepEqual(json.totals, { inScope: 0, otherTribes: 0 });
+            assert.equal(json.note, description, "The JSON carries the same note");
+            const markdown = buildPageMarkdown({ canonicalPath: "/?q=trail", content: buildMarketSearchContent(long) });
+            assert(markdown.includes("it has nothing to add to this answer"), "The page itself says so");
+
+            const short = buildMarketSearchDescription(await fetchMarketSearch("kayak", undefined, source));
+            assert(!short.includes(MARKET_SEARCH_FEWER_WORDS_HINT), "One or two words need no hint to shorten them");
+            assert(short.includes(MARKET_SEARCH_EMPTY_NOTE));
+        });
+
+        await withEmptyBackend(async () => {
+            const partial = await fetchMarketSearch("kayak", undefined, source);
+            const description = buildMarketSearchDescription(partial);
+            assert(!description.includes(MARKET_SEARCH_EMPTY_NOTE), "A failed category is not an empty search");
+            assert.match(description, /Searching Jobs failed; that is not an empty result/);
+            assert.equal("note" in buildMarketSearchJson(partial), false);
+        }, [SearchJobsDocument]);
+
+        for (const guide of ["public/llms.txt", "public/LLM.md"]) {
+            const text = readFileSync(guide, "utf8").replace(/\s+/g, " ");
+            assert.match(text, /### When NSwap has nothing/, `${guide} explains an empty search`);
+            assert.match(text, /search with one or two key words/);
+            assert.match(text, /When it has nothing, it has nothing to add to the answer/);
+            assert.match(text, /one empty search says nothing about the next request/);
+        }
+        return true;
+    },
+
     marketSearchScoped: async () =>
         withSearchBackend(async (requests) => {
             const { fetchMarketSearch, buildMarketSearchContent, buildMarketSearchJson, buildMarketSearchJsonLd } =

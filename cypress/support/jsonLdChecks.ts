@@ -188,6 +188,11 @@ export const jsonLdChecks = {
             assert.equal(homepage.content?.items[0].url, homepageProduct?.url);
             assert.match(buildPageMarkdown(homepage), /Coffee/);
             assert.match(buildPageMarkdown(homepage), /review and submit/);
+            assert.match(
+                buildPageMarkdown(homepage),
+                /small featured selection\. To find something specific, search every listing: https:\/\/[^ ]+\/\?q= followed by one or two key words/,
+                "A reader given only the homepage learns its listings are a sample and how to search the rest",
+            );
             const React = await import("react");
             const { renderToStaticMarkup } = await import("react-dom/server");
             const { PublicContent } = await import("../../src/aiDiscovery/PublicContent");

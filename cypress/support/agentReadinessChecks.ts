@@ -142,7 +142,7 @@ export const agentReadinessChecks = {
                 assert.equal(result.res.statusCode, 200);
                 assert.equal(result.res.getHeader("Content-Type"), `${request.type}; charset=utf-8`);
                 assert.equal(result.res.getHeader("Vary"), "Accept");
-                assert.equal(JSON.parse(result.res._getData()).entries.length, 5);
+                assert.equal(JSON.parse(result.res._getData()).entries.length, 6, "Search, MCP, A2A and three skills");
             }));
             const head = createMocks<NextApiRequest, NextApiResponse>({
                 method: "HEAD",
