@@ -11,6 +11,10 @@ describe("search across every category", () => {
         cy.task("marketSearchPages").should("equal", true);
     });
 
+    it("tells an assistant checking NSwap for someone that an empty search has nothing to add, in facts only", () => {
+        cy.task("marketSearchEmpty").should("equal", true);
+    });
+
     it("answers the JSON search linked from llms.txt and refuses bad input", () => {
         cy.task("marketSearchApi").should("equal", true);
     });

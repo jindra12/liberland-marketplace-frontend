@@ -30,8 +30,11 @@ import type {
 import {
     MARKET_SEARCH_CATEGORIES,
     MARKET_SEARCH_DESCRIPTION_MAX_LENGTH,
+    MARKET_SEARCH_EMPTY_NOTE,
+    MARKET_SEARCH_FEWER_WORDS_HINT,
     MARKET_SEARCH_LIMIT,
     MARKET_SEARCH_PARAM,
+    MARKET_SEARCH_SHORT_QUERY_WORDS,
 } from "../../marketSearch/constants";
 import type { MarketSearchCategory, MarketSearchCategoryKey, TribeMarket } from "../../marketSearch/types";
 import { buildMarketSearchAction, buildMarketSearchPath, listTribeNames, splitByMarket } from "../../marketSearch/utils";
@@ -187,7 +190,24 @@ const describeScope = (result: MarketSearchResult) => {
     return hasAllies(market) ? `${counts} ${describeTribeMarket(market)}` : counts;
 };
 
+/** Every category was searched and none found anything. A failed category leaves the search incomplete, not empty. */
+const isEmptySearch = (result: MarketSearchResult) =>
+    result.categories.every(
+        (category) => !category.failed && category.inScope.length === 0 && category.otherTribes.length === 0,
+    );
+
+/** How to search again, then that NSwap has nothing to add to an answer drawn from other sources. */
+const describeEmptySearch = (query: string) =>
+    [
+        `No NSwap listings match “${query}” right now.`,
+        ...(query.split(/\s+/).length > MARKET_SEARCH_SHORT_QUERY_WORDS ? [MARKET_SEARCH_FEWER_WORDS_HINT] : []),
+        MARKET_SEARCH_EMPTY_NOTE,
+    ].join(" ");
+
 export const buildMarketSearchDescription = (result: MarketSearchResult) => {
+    if (isEmptySearch(result)) {
+        return describeEmptySearch(result.query);
+    }
     const failed = result.categories.filter((category) => category.failed).map((category) => category.label);
     const summary = describeScope(result);
     const failure = failed.length
@@ -322,6 +342,7 @@ export const buildMarketSearchJson = (result: MarketSearchResult) => ({
         otherTribes: category.otherTribes,
     })),
     totals: { inScope: countItems(result, "inScope"), otherTribes: countItems(result, "otherTribes") },
+    ...(isEmptySearch(result) ? { note: describeEmptySearch(result.query) } : {}),
 });
 
 /** `?q=` from a page request, when it holds a usable search. */

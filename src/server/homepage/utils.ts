@@ -1,9 +1,15 @@
 import { fetchHomepageProducts } from "../../collectionMetadata";
 import { SEO_BY_ROUTE } from "../../shellPage/seo";
-import { buildSiteUrl } from "../../siteUrl";
+import { buildSiteUrl, SITE_URL } from "../../siteUrl";
 import type { MarketSearchResult } from "../marketSearch/types";
 import { fetchMarketSearch, withMarketSearchResults } from "../marketSearch/utils";
 import type { CollectionPageProps } from "../types";
+
+/**
+ * Readers given only the homepage judge the marketplace by its few featured listings ("it only sells yachts")
+ * and stop there, so the visible text says they are a sample and how to search the rest.
+ */
+const HOMEPAGE_SEARCH_HINT = `The listings below are a small featured selection. To find something specific, search every listing: ${SITE_URL}/?q= followed by one or two key words, for example ${SITE_URL}/?q=coffee.`;
 
 /** `/?q=…`: the results are in the server HTML, JSON-LD and markdown, not only in the interactive page. */
 const fetchHomepageSearchMetadata = async (
@@ -60,7 +66,7 @@ export const fetchHomepageMetadata = async (
             ],
             content: {
                 title: seo.title,
-                description: `${seo.description} Browse products and services, compare seller offers, and add orderable items to your cart. At checkout, review and submit your orders and approve payments yourself in the app. Each syndicated backend has independent accounts, carts and orders.`,
+                description: `${seo.description} ${HOMEPAGE_SEARCH_HINT} Browse products and services, compare seller offers, and add orderable items to your cart. At checkout, review and submit your orders and approve payments yourself in the app. Each syndicated backend has independent accounts, carts and orders.`,
                 items: products.map((product) => ({
                     name: product.name,
                     url: product.url,
