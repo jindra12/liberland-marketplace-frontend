@@ -203,15 +203,6 @@ const ventures = {
     },
 };
 
-const listBusiness = {
-    route: "/list",
-    getLink: () => "/list",
-    confirm: {
-        route: "/list/confirm",
-        getLink: () => "/list/confirm",
-    },
-};
-
 const searchDemand = {
     route: "/search-demand",
     getLink: () => "/search-demand",
@@ -254,7 +245,6 @@ export const routes = {
     ventures,
     unsubscribe,
     searchDemand,
-    listBusiness,
     authCallback,
     comments,
 } as const;
