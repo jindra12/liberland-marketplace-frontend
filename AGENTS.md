@@ -3,7 +3,7 @@
 ## Repository Overview
 
 Liberland Marketplace Frontend is a React 18 app that connects users to syndicated free
-marketplaces. It is built with Create React App, react-app-rewired, TypeScript, Ant Design,
+marketplaces. It is built with Next.js (`src/pages/`), React Router, TypeScript, Ant Design,
 GraphQL, and Tailwind-adjacent SCSS styling. The project is frontend-only and the package
 manager is `yarn`.
 
@@ -41,8 +41,7 @@ manager is `yarn`.
 - `yarn codegen` regenerates GraphQL hooks and types from `.graphql` files.
 - Reuse generated GraphQL documents, types, and hooks for existing operations instead of inventing duplicate request shapes or hand-written equivalents.
 - Prefer GraphQL for internal marketplace data calls. Keep public read-only agent HTTP endpoints (including GET search, RAG, listings and discovery), OAuth, uploads, MCP, blockchain RPC and webhooks on their required transports; public GET adapters should reuse existing MCP/GraphQL implementations internally.
-- `yarn codegen` requires the sibling backend dev server in `../liberland-marketplace` to be running on port `3001`; start it first and shut it down after codegen finishes.
-- When Codex is told to run codegen, that includes starting the sibling backend repo at `../liberland-marketplace` on port `3001` first and shutting it down after codegen finishes.
+- `yarn codegen` requires the sibling backend dev server in `../liberland-marketplace` to be running on port `3004`, the schema URL in `codegen.ts`; start it first and shut it down after codegen finishes.
 - Never hand-edit `src/generated/graphql.ts`; always regenerate it with `yarn codegen` when GraphQL documents or schema change. If codegen fails, stop and report the problem instead of patching the generated file.
 - `yarn lint` and `yarn lint:fix` run ESLint.
 
@@ -53,9 +52,9 @@ manager is `yarn`.
 - Components generally follow a three-layer pattern per entity: wrapper, list, and detail.
 - Search components live in `src/components/search/` and use shared autosuggest helpers.
 - Card components live in `src/components/cards/` and are reused across home, detail, and search surfaces.
-- React Router v7 defines lazy-loaded entity routes in `App.tsx`.
+- Next.js pages live in `src/pages/`; React Router v7 defines the lazy-loaded entity routes in `src/Main.tsx`.
 - Ant Design controls most UI, with SCSS modules in `src/styles/` for custom styling.
-- Node polyfills in `config-overrides.js` support the wallet libraries.
+- `config-overrides.js` applies only to `yarn test` (react-app-rewired); the Next.js build uses `next.config.js`.
 
 ## Key Files
 
@@ -65,7 +64,7 @@ manager is `yarn`.
 - `src/components/Loader.tsx` — loading and error wrapper.
 - `src/components/cards/` — shared card components.
 - `codegen.ts` — GraphQL code generation config.
-- `config-overrides.js` — webpack polyfills.
+- `next.config.js` — Next.js build config, rewrites and webpack rules.
 
 ## Conventions
 
