@@ -5,16 +5,22 @@ import type { MarketSearchCategoryKey, MarketSearchDoc, TribeMarket } from "../.
 import { buildTribeMarket, findMarketTribe, listTribeNames } from "../../marketSearch/utils";
 import { routes } from "../../routes";
 import { SITE_URL } from "../../siteUrl";
-import { fetchServerQuery } from "../utils";
+import { fetchServerQuery, memoizeShortLived } from "../utils";
+
+const TRIBE_NETWORK_CACHE_TTL_MS = 60_000;
+
+// A tribe page reads the network twice (related listings, then the homepage feed); alliances change rarely.
+const fetchTribeNetwork = memoizeShortLived(
+    TRIBE_NETWORK_CACHE_TTL_MS,
+    (tribeId: string, serverUrl: string) => `${serverUrl}\n${tribeId}`,
+    (tribeId: string, serverUrl: string) =>
+        fetchServerQuery<TribeNetworkQuery, TribeNetworkQueryVariables>(TribeNetworkDocument, { tribeId }, serverUrl),
+);
 
 /** The tribe and its allies, read from the tribe's own backend. A backend without tribe networks gives a market of one. */
 export const fetchTribeMarket = async (tribe: ActiveTribe): Promise<TribeMarket> => {
     try {
-        const data = await fetchServerQuery<TribeNetworkQuery, TribeNetworkQueryVariables>(
-            TribeNetworkDocument,
-            { tribeId: tribe.id },
-            tribe.serverURL,
-        );
+        const data = await fetchTribeNetwork(tribe.id, tribe.serverURL);
         return buildTribeMarket(tribe, data.TribeNetwork);
     } catch (error) {
         console.error(`Tribe network unavailable for ${tribe.id}`, error);

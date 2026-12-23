@@ -3,6 +3,7 @@ import { mount } from "cypress/react";
 import type { Tool } from "@modelcontextprotocol/sdk/types.js";
 import { registerMarketplaceTools } from "../../src/agentDiscovery/webmcp/utils";
 import { WebMcpRegistration } from "../../src/agentDiscovery/WebMcpRegistration";
+import { loadWithRetry } from "../../src/agentDiscovery/utils";
 import { AntProvider } from "../../src/components/AntProvider";
 import { BACKEND_URL } from "../../src/gqlFetcher";
 import { createWebMcpRegistry, interceptWebMcpGateway, storeWebMcpAccount } from "../support/webMcp/utils";
@@ -157,5 +158,45 @@ describe("shared remote MCP and browser WebMCP tools", () => {
                 }
             });
         });
+    });
+});
+
+describe("WebMCP tool code download", () => {
+    const failingTimes = (failures: number) => {
+        const calls = { count: 0 };
+        const load = () => {
+            calls.count++;
+            return calls.count <= failures ? Promise.reject(new Error("ChunkLoadError")) : Promise.resolve("tools");
+        };
+        return { calls, load };
+    };
+
+    it("retries a failed download until it arrives", () => {
+        const { calls, load } = failingTimes(3);
+        cy.wrap(loadWithRetry(load, new AbortController().signal, 4, 5)).should("equal", "tools");
+        cy.wrap(calls).its("count").should("equal", 4);
+    });
+
+    it("gives up with the download error after the last attempt", () => {
+        const { calls, load } = failingTimes(4);
+        cy.wrap(
+            loadWithRetry(load, new AbortController().signal, 4, 5).then(
+                () => "loaded",
+                (error: Error) => error.message,
+            ),
+        ).should("equal", "ChunkLoadError");
+        cy.wrap(calls).its("count").should("equal", 4);
+    });
+
+    it("stops retrying once the page no longer needs the tools", () => {
+        const { calls, load } = failingTimes(4);
+        const controller = new AbortController();
+        const result = loadWithRetry(load, controller.signal, 4, 1000).then(
+            () => "loaded",
+            () => "stopped",
+        );
+        controller.abort();
+        cy.wrap(result).should("equal", "stopped");
+        cy.wrap(calls).its("count").should("equal", 1);
     });
 });

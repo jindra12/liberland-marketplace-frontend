@@ -6,7 +6,7 @@ import type {
     ListIdentitiesQueryVariables,
 } from "../../generated/graphql";
 import { fetchListCompaniesByIdentity, fetchListJobsByIdentity, fetchListProductsByIdentity } from "../queries";
-import { fetchServerQuery } from "../utils";
+import { fetchServerQuery, memoizeShortLived } from "../utils";
 import { normalizePublicBackendUrl } from "../security/utils";
 import { buildTribeListingMetadata, selectTribe } from "../../tribeSearch/utils";
 import type { TribeListing, TribeReference, TribeSearchInput } from "../../tribeSearch/types";
@@ -37,6 +37,17 @@ const fetchTribes = async (
     return [...result.Identities.docs, ...(await fetchTribes(serverUrl, page + 1))];
 };
 
+type ListedTribe = Awaited<ReturnType<typeof fetchTribes>>[number];
+
+const TRIBE_LIST_CACHE_TTL_MS = 60_000;
+
+// Every tribe page and tribe search reads the whole tribe list (up to five pages) before its own queries start.
+const fetchCachedTribes = memoizeShortLived(TRIBE_LIST_CACHE_TTL_MS, (serverUrl: string) => serverUrl, (serverUrl: string) => fetchTribes(serverUrl));
+
+/** The tribe matching `predicate`. A cached list without it is re-read once, so a tribe created a moment ago is found. */
+const findListedTribe = async (serverUrl: string, predicate: (tribe: ListedTribe) => boolean) =>
+    (await fetchCachedTribes(serverUrl)).find(predicate) ?? (await fetchTribes(serverUrl)).find(predicate);
+
 export const fetchListedTribe = async (
     variables: IdentityByIdQueryVariables,
     serverUrl = process.env.REACT_APP_BACKEND_URL,
@@ -44,8 +55,7 @@ export const fetchListedTribe = async (
     if (!serverUrl) {
         throw new Error("REACT_APP_BACKEND_URL is required.");
     }
-    const tribes = await fetchTribes(normalizePublicBackendUrl(serverUrl));
-    return { Identity: tribes.find((tribe) => tribe.id === variables.id) };
+    return { Identity: await findListedTribe(normalizePublicBackendUrl(serverUrl), (tribe) => tribe.id === variables.id) };
 };
 
 /** Readable tribe homepages (/tribes/:slug) name a tribe on the default backend by its slug. */
@@ -56,9 +66,8 @@ export const fetchListedTribeBySlug = async (
     if (!serverUrl) {
         throw new Error("REACT_APP_BACKEND_URL is required.");
     }
-    const tribes = await fetchTribes(normalizePublicBackendUrl(serverUrl));
     const slug = variables.slug.toLowerCase();
-    return { Identity: tribes.find((tribe) => tribe.slug === slug) };
+    return { Identity: await findListedTribe(normalizePublicBackendUrl(serverUrl), (tribe) => tribe.slug === slug) };
 };
 
 /** A tribe named by slug, ID or exact name, the ways public search lets a reader name one. */
