@@ -2,11 +2,16 @@ import * as React from "react";
 
 import { Flex, Result, Tag } from "antd";
 
+import { lazyWalletComponent } from "../crypto/WalletHost/lazyWalletComponent";
+
 import { findPaymentWalletForChain, type ChainPaymentAmount } from "./payment/utils";
 import { RememberWalletCheckbox } from "./RememberWalletCheckbox";
-import { OrderPaymentMethods } from "./Thirdweb/OrderPaymentMethods";
 import type { PaymentProfileUser, SubmittedOrder } from "./types";
 import { useOrderPaymentChainController } from "./useOrderPaymentChainController";
+
+const OrderPaymentMethods = lazyWalletComponent(
+    async () => (await import("./Thirdweb/OrderPaymentMethods")).OrderPaymentMethods,
+);
 
 type OrderPaymentChainActionProps = {
     canPay: boolean;

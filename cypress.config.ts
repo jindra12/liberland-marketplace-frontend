@@ -63,6 +63,13 @@ const walletStubWebpackConfig = {
             "@tronweb3/tronwallet-adapter-react-ui$": path.resolve(
                 "cypress/support/walletStub/tronwallet-adapter-react-ui.tsx",
             ),
+            // The real adapter packages need the full @solana/web3.js, which the stub above replaces.
+            [`${path.resolve("src/components/crypto/solanaWallets")}$`]: path.resolve(
+                "cypress/support/walletStub/solanaWallets.ts",
+            ),
+            [`${path.resolve("src/components/crypto/tronWallets")}$`]: path.resolve(
+                "cypress/support/walletStub/tronWallets.ts",
+            ),
         },
     },
 };

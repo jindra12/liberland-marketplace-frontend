@@ -10,3 +10,5 @@ export const useWalletModal = () => {
     };
 };
 
+export const WalletModalContext = React.createContext<ReturnType<typeof useWalletModal> | null>(null);
+

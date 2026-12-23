@@ -25,8 +25,20 @@ type UseConnectModalResult = {
     isConnecting: boolean;
 };
 
-export const ThirdwebProvider: React.FunctionComponent<React.PropsWithChildren> = (props) => {
+type ConnectionManagerStub = {
+    id: "connection-manager-stub";
+};
+
+const connectionManagerStub: ConnectionManagerStub = { id: "connection-manager-stub" };
+
+export const ThirdwebProvider: React.FunctionComponent<
+    React.PropsWithChildren<{ connectionManager?: ConnectionManagerStub }>
+> = (props) => {
     return <>{props.children}</>;
+};
+
+export const useConnectionManager = (): ConnectionManagerStub => {
+    return connectionManagerStub;
 };
 
 export const CheckoutWidget: React.FunctionComponent<CheckoutWidgetProps> = (props) => (

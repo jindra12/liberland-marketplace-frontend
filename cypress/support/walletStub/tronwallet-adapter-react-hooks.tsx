@@ -31,6 +31,8 @@ export const useWallet = () => {
     };
 };
 
+export const WalletContext = React.createContext<ReturnType<typeof useWallet> | null>(null);
+
 export const connectTronWallet = () => {
     connectTronWalletStub();
 };

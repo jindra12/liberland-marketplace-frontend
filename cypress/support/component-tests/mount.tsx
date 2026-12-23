@@ -10,6 +10,7 @@ import { AntProvider } from "../../../src/components/AntProvider";
 import { AppAnalyticsProvider } from "../../../src/components/analytics/AppAnalyticsProvider";
 import { CartMutationProvider } from "../../../src/components/cart/CartMutationContext";
 import { createAuthManager } from "../../../src/components/auth/utils";
+import { WalletHostProvider } from "../../../src/components/crypto/WalletHost/WalletHostProvider";
 import { MAIN_SERVER_URL } from "./constants";
 import { TestEndpointContextProvider } from "./testEndpointContext";
 
@@ -117,18 +118,20 @@ export const mountWithProviders = (ui: React.ReactNode, options: MountWithProvid
     });
 
     mount(
-        <AntProvider>
-            <QueryClientProvider client={queryClient}>
-                <AppAnalyticsProvider>
-                    <TestEndpointContextProvider>
-                        <CartMutationProvider>
-                            <AuthContext.Provider value={options.auth || buildDefaultAuthContext()}>
-                                <BrowserRouter>{ui}</BrowserRouter>
-                            </AuthContext.Provider>
-                        </CartMutationProvider>
-                    </TestEndpointContextProvider>
-                </AppAnalyticsProvider>
-            </QueryClientProvider>
-        </AntProvider>,
+        <WalletHostProvider>
+            <AntProvider>
+                <QueryClientProvider client={queryClient}>
+                    <AppAnalyticsProvider>
+                        <TestEndpointContextProvider>
+                            <CartMutationProvider>
+                                <AuthContext.Provider value={options.auth || buildDefaultAuthContext()}>
+                                    <BrowserRouter>{ui}</BrowserRouter>
+                                </AuthContext.Provider>
+                            </CartMutationProvider>
+                        </TestEndpointContextProvider>
+                    </AppAnalyticsProvider>
+                </QueryClientProvider>
+            </AntProvider>
+        </WalletHostProvider>,
     );
 };

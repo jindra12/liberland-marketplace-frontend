@@ -6,6 +6,15 @@ export const WalletModalProvider: React.FunctionComponent<React.PropsWithChildre
     return <>{props.children}</>;
 };
 
+export const useWalletModal = () => {
+    return {
+        setVisible: (_value: boolean) => undefined,
+        visible: false,
+    };
+};
+
+export const WalletModalContext = React.createContext<ReturnType<typeof useWalletModal> | null>(null);
+
 export const WalletActionButton: React.FunctionComponent<
     React.ButtonHTMLAttributes<HTMLButtonElement> & { icon?: React.ReactNode }
 > = (props) => {
