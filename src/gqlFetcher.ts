@@ -1,5 +1,6 @@
 import axios, { AxiosHeaders } from "axios";
 import { appAnalytics } from "./components/analytics/analytics";
+import { isAnalyticsOperation } from "./components/analytics/utils";
 import { readStoredAuthUser } from "./components/auth/utils";
 import { CART_SECRET_HEADER } from "./components/cart/constants";
 import { getCartRequestSecret } from "./components/cart/utils";
@@ -81,7 +82,7 @@ export const gqlFetcher =
                 throw new Error(res.data.errors[0].message);
             }
 
-            if (operationName !== "TrackAnalyticsEvent") {
+            if (!isAnalyticsOperation(operationName)) {
                 appAnalytics.track(
                     `graphql.${operationType}`,
                     {
@@ -100,7 +101,7 @@ export const gqlFetcher =
 
             return res.data.data as TData;
         } catch (error) {
-            if (operationName !== "TrackAnalyticsEvent") {
+            if (!isAnalyticsOperation(operationName)) {
                 appAnalytics.track(
                     `graphql.${operationType}`,
                     {

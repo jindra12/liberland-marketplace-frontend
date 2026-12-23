@@ -53,6 +53,41 @@ export const fetchServerQuery = async <TData, TVariables extends object | undefi
     return payload.data;
 };
 
+const SHORT_LIVED_CACHE_MAX_ENTRIES = 500;
+
+/**
+ * Memoizes a public, read-only lookup for `ttlMs` and shares one in-flight request between concurrent callers.
+ * A rejected lookup is dropped at once, so the next caller retries. Only for data every visitor may see.
+ */
+export const memoizeShortLived = <TArgs extends unknown[], TResult>(
+    ttlMs: number,
+    getKey: (...args: TArgs) => string,
+    load: (...args: TArgs) => Promise<TResult>,
+) => {
+    const entries = new Map<string, { expiresAt: number; value: Promise<TResult> }>();
+    return (...args: TArgs): Promise<TResult> => {
+        const key = getKey(...args);
+        const now = Date.now();
+        const cached = entries.get(key);
+        if (cached && cached.expiresAt > now) {
+            return cached.value;
+        }
+        entries.delete(key);
+        if (entries.size >= SHORT_LIVED_CACHE_MAX_ENTRIES) {
+            // Maps keep insertion order, so the first key is the oldest entry.
+            entries.delete(entries.keys().next().value!);
+        }
+        const value = load(...args);
+        entries.set(key, { expiresAt: now + ttlMs, value });
+        value.catch(() => {
+            if (entries.get(key)?.value === value) {
+                entries.delete(key);
+            }
+        });
+        return value;
+    };
+};
+
 export const createServerQueryFetcher = <TData, TVariables extends object | undefined>(query: string) => {
     return (variables: TVariables, serverUrl?: string, headers?: HeadersInit): Promise<TData> => {
         return fetchServerQuery<TData, TVariables>(query, variables, serverUrl, headers);

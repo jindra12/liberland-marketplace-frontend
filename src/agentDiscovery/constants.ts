@@ -21,3 +21,8 @@ export const ROBOTS_DISALLOW_PATHS = [
     "/ventures/edit/",
     "/404",
 ];
+
+/** A failed download of the WebMCP tool code is tried this many times in all before the page gives up. */
+export const WEBMCP_LOAD_ATTEMPTS = 4;
+/** Wait before the first retry; it doubles for each later one (0.5 s, 1 s, 2 s). */
+export const WEBMCP_LOAD_RETRY_BASE_MS = 500;
