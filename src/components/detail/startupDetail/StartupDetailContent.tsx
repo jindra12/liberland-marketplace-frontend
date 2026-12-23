@@ -6,15 +6,19 @@ import { Divider, Flex, Grid, Tag, Typography } from "antd";
 import { Comment_ReplyPostRelationshipInputRelationTo, Startup } from "../../../generated/graphql";
 import { routes } from "../../../routes";
 import { EntityCommentsSection } from "../../comments/EntityCommentsSection";
+import { lazyWalletComponent } from "../../crypto/WalletHost/lazyWalletComponent";
 import { Markdown } from "../../Markdown";
 import { ventureContractSections } from "../../VentureContracts/constants";
-import { VentureContracts } from "../../VentureContracts/VentureContracts";
 import { CommonDetail } from "../CommonDetail";
 
 import { StartupDetailHeader } from "./StartupDetailHeader";
 import { StartupDetailResourcesSection } from "./StartupDetailResourcesSection";
 import type { StartupDetailContentProps } from "./types";
 import { getStartupDetailImage, getStartupShareText } from "./utils";
+
+const VentureContracts = lazyWalletComponent(
+    async () => (await import("../../VentureContracts/VentureContracts")).VentureContracts,
+);
 
 export const StartupDetailContent: React.FunctionComponent<StartupDetailContentProps> = (props) => {
     const { md } = Grid.useBreakpoint();

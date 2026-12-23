@@ -7,6 +7,7 @@ import { AuthContext, type AuthContextProps } from "react-oidc-context";
 import { User } from "oidc-client-ts";
 
 import { AntProvider } from "../../../src/components/AntProvider";
+import { WalletHostProvider } from "../../../src/components/crypto/WalletHost/WalletHostProvider";
 import { EndpointContextProvider } from "../../../src/components/EndpointContext";
 import { createAuthManager } from "../../../src/components/auth/utils";
 import { MAIN_SERVER_URL } from "./constants";
@@ -115,14 +116,16 @@ export const mountWithProviders = (ui: React.ReactNode, options: MountWithProvid
     });
 
     mount(
-        <AntProvider>
-            <QueryClientProvider client={queryClient}>
-                <EndpointContextProvider>
-                    <AuthContext.Provider value={options.auth || buildDefaultAuthContext()}>
-                        <BrowserRouter>{ui}</BrowserRouter>
-                    </AuthContext.Provider>
-                </EndpointContextProvider>
-            </QueryClientProvider>
-        </AntProvider>,
+        <WalletHostProvider>
+            <AntProvider>
+                <QueryClientProvider client={queryClient}>
+                    <EndpointContextProvider>
+                        <AuthContext.Provider value={options.auth || buildDefaultAuthContext()}>
+                            <BrowserRouter>{ui}</BrowserRouter>
+                        </AuthContext.Provider>
+                    </EndpointContextProvider>
+                </QueryClientProvider>
+            </AntProvider>
+        </WalletHostProvider>,
     );
 };

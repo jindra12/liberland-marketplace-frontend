@@ -1,5 +1,6 @@
 import * as React from "react";
 
+import { Connection } from "./solana-web3";
 import {
     connectSolanaWalletStub,
     disconnectSolanaWalletStub,
@@ -25,6 +26,14 @@ const toPublicKeyStub = (value: string): PublicKeyStub => {
         toBase58: () => value,
     };
 };
+
+const connectionStub = new Connection();
+
+export const useConnection = () => {
+    return { connection: connectionStub };
+};
+
+export const ConnectionContext = React.createContext<ReturnType<typeof useConnection> | null>(null);
 
 export const ConnectionProvider: React.FunctionComponent<React.PropsWithChildren<{ endpoint: string }>> = (props) => {
     return <>{props.children}</>;
@@ -71,3 +80,5 @@ export const useWallet = () => {
         wallet,
     };
 };
+
+export const WalletContext = React.createContext<ReturnType<typeof useWallet> | null>(null);

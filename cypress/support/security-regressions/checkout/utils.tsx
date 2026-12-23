@@ -7,6 +7,7 @@ import Order from "../../../../src/components/Order";
 import { AntProvider } from "../../../../src/components/AntProvider";
 import { CartMutationProvider } from "../../../../src/components/cart/CartMutationContext";
 import { CART_SECRETS_INDEX_KEY } from "../../../../src/components/cart/cartSecrets";
+import { WalletHostProvider } from "../../../../src/components/crypto/WalletHost/WalletHostProvider";
 import { SAVED_SHIPPING_ADDRESS_STORAGE_KEY } from "../../../../src/components/order/constants";
 import { EndpointContext, type EndpointContextType } from "../../../../src/components/EndpointContext";
 import type { CartBySecretQuery } from "../../../../src/generated/graphql";
@@ -144,19 +145,21 @@ export const mountCheckoutSecurityFixture = (failure: "later-order" | "cart-dele
     });
     const mountOrder = (cache: QueryClient) =>
         mount(
-            <AntProvider>
-                <QueryClientProvider client={cache}>
-                    <EndpointContext.Provider value={endpoint}>
-                        <AuthContext.Provider value={buildTestAuthContext()}>
-                            <CartMutationProvider>
-                                <MemoryRouter initialEntries={["/order"]}>
-                                    <Order />
-                                </MemoryRouter>
-                            </CartMutationProvider>
-                        </AuthContext.Provider>
-                    </EndpointContext.Provider>
-                </QueryClientProvider>
-            </AntProvider>,
+            <WalletHostProvider>
+                <AntProvider>
+                    <QueryClientProvider client={cache}>
+                        <EndpointContext.Provider value={endpoint}>
+                            <AuthContext.Provider value={buildTestAuthContext()}>
+                                <CartMutationProvider>
+                                    <MemoryRouter initialEntries={["/order"]}>
+                                        <Order />
+                                    </MemoryRouter>
+                                </CartMutationProvider>
+                            </AuthContext.Provider>
+                        </EndpointContext.Provider>
+                    </QueryClientProvider>
+                </AntProvider>
+            </WalletHostProvider>,
         );
     mountOrder(client);
     return {

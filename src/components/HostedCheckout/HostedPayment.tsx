@@ -2,9 +2,12 @@ import * as React from "react";
 
 import { Alert, Flex, Typography } from "antd";
 
+import { lazyWalletComponent } from "../crypto/WalletHost/lazyWalletComponent";
+
 import { HostedPaymentComplete } from "./HostedPaymentComplete";
-import { HostedPaymentWidget } from "./HostedPaymentWidget";
 import type { HostedSession } from "./types";
+
+const HostedPaymentWidget = lazyWalletComponent(async () => (await import("./HostedPaymentWidget")).HostedPaymentWidget);
 
 interface HostedPaymentProps {
     session: HostedSession;

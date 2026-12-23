@@ -6,6 +6,7 @@ import DeleteOutlined from "@ant-design/icons/DeleteOutlined";
 import { Button, Form, Input, Select, Space } from "antd";
 import type { FormInstance, FormListFieldData } from "antd";
 
+import { lazyWalletComponent } from "../../crypto/WalletHost/lazyWalletComponent";
 import { TEXT_INPUT_MAX_LENGTH, buildMaxLengthRule } from "../../form/constants";
 import { PROFILE_WALLET_CHAIN_OPTIONS } from "../constants";
 import type {
@@ -15,8 +16,11 @@ import type {
     ProfileWalletSelectionTarget,
 } from "../types";
 
-import { ProfileWalletSelector } from "./ProfileWalletSelector";
 import { buildProfileWalletDuplicateValidator } from "./utils";
+
+const ProfileWalletSelector = lazyWalletComponent(
+    async () => (await import("./ProfileWalletSelector")).ProfileWalletSelector,
+);
 
 type ProfileWalletRowProps = {
     canMoveDown: boolean;
@@ -76,16 +80,18 @@ export const ProfileWalletRow: React.FunctionComponent<ProfileWalletRowProps> = 
                                         <Input placeholder="Select a wallet" readOnly />
                                     </Form.Item>
 
-                                    <ProfileWalletSelector
-                                        chain={wallet?.chain}
-                                        disabled={props.disabled}
-                                        isSelecting={isSelecting}
-                                        label="Select wallet"
-                                        onSelectionStart={() => props.onSelectionStart(props.field.name)}
-                                        onWalletSelected={(selection) =>
-                                            props.onWalletSelected(props.field.name, selection)
-                                        }
-                                    />
+                                    {wallet?.chain && (
+                                        <ProfileWalletSelector
+                                            chain={wallet.chain}
+                                            disabled={props.disabled}
+                                            isSelecting={isSelecting}
+                                            label="Select wallet"
+                                            onSelectionStart={() => props.onSelectionStart(props.field.name)}
+                                            onWalletSelected={(selection) =>
+                                                props.onWalletSelected(props.field.name, selection)
+                                            }
+                                        />
+                                    )}
                                 </Space.Compact>
                             </Form.Item>
 
@@ -109,16 +115,18 @@ export const ProfileWalletRow: React.FunctionComponent<ProfileWalletRowProps> = 
                                         <Input placeholder="Enter wallet address" />
                                     </Form.Item>
 
-                                    <ProfileWalletSelector
-                                        chain={wallet?.chain}
-                                        disabled={props.disabled}
-                                        isSelecting={isSelecting}
-                                        label="Select account"
-                                        onSelectionStart={() => props.onSelectionStart(props.field.name)}
-                                        onWalletSelected={(selection) =>
-                                            props.onWalletSelected(props.field.name, selection)
-                                        }
-                                    />
+                                    {wallet?.chain && (
+                                        <ProfileWalletSelector
+                                            chain={wallet.chain}
+                                            disabled={props.disabled}
+                                            isSelecting={isSelecting}
+                                            label="Select account"
+                                            onSelectionStart={() => props.onSelectionStart(props.field.name)}
+                                            onWalletSelected={(selection) =>
+                                                props.onWalletSelected(props.field.name, selection)
+                                            }
+                                        />
+                                    )}
                                 </Space.Compact>
                             </Form.Item>
 
