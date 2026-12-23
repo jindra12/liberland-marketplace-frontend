@@ -1,15 +1,15 @@
 import { appAnalytics } from "../../src/components/analytics/analytics";
 import { MarketSearchResults } from "../../src/components/splash/MarketSearchResults";
-import {
-    SearchIdentitiesDocument,
-    SearchProductsDocument,
-    TrackAnalyticsEventDocument,
-} from "../../src/generated/graphql";
+import { ANALYTICS_OPERATION_PREFIX } from "../../src/components/analytics/constants";
+import { SearchIdentitiesDocument, SearchProductsDocument } from "../../src/generated/graphql";
 import type { TrackAnalyticsEventMutationVariables } from "../../src/generated/graphql";
 import { mountWithProviders } from "../support/component-tests/mount";
 
-type GraphQLBody = { query: string; variables: TrackAnalyticsEventMutationVariables };
+// Events are batched: each one is a `trackAnalyticsEvent` alias with its own `$eN` input variable.
+type GraphQLBody = { query: string; variables: Record<string, TrackAnalyticsEventMutationVariables["input"]> };
 type SearchEventRequest = { request: { body: GraphQLBody } };
+
+const getSearchEvents = (body: GraphQLBody) => Object.values(body.variables).filter((input) => input.type === "search");
 
 const searchPage = (docs: object[]) => ({
     Searches: {
@@ -49,19 +49,13 @@ const tribeResult = (id: string, name: string) => ({
 const stubSearchBackend = (tribes: object[], failProducts = false) => {
     cy.intercept("POST", "**/api/graphql", (request) => {
         const body = request.body as GraphQLBody;
-        if (body.query === TrackAnalyticsEventDocument) {
-            if (body.variables.input.type === "search") {
+        if (body.query.includes(`mutation ${ANALYTICS_OPERATION_PREFIX}`)) {
+            if (getSearchEvents(body).length) {
                 request.alias = "searchEvent";
             }
+            const analytics = { distinctId: "visitor", sessionId: "session" };
             request.reply({
-                body: {
-                    data: {
-                        trackAnalyticsEvent: {
-                            success: true,
-                            analytics: { distinctId: "visitor", sessionId: "session", eventId: null },
-                        },
-                    },
-                },
+                body: { data: Object.fromEntries(Object.keys(body.variables).map((alias) => [alias, { analytics }])) },
             });
             return;
         }
@@ -82,12 +76,9 @@ describe("search demand tracking", () => {
         mountWithProviders(<MarketSearchResults />, { route: "/?q=Coffee%20Beans" });
         cy.contains("Coffee Guild").should("be.visible");
         cy.wait<GraphQLBody>("@searchEvent").then((event) => {
-            expect(event.request.body.variables.input.metadata).to.deep.equal({
-                query: "Coffee Beans",
-                source: "web",
-                tool: "market_search",
-                resultCount: 2,
-            });
+            expect(getSearchEvents(event.request.body).map((input) => input.metadata)).to.deep.equal([
+                { query: "Coffee Beans", source: "web", tool: "market_search", resultCount: 2 },
+            ]);
         });
         cy.contains("Bean League").should("be.visible");
         cy.get<SearchEventRequest[]>("@searchEvent.all").should("have.length", 1);
@@ -99,7 +90,8 @@ describe("search demand tracking", () => {
         mountWithProviders(<MarketSearchResults />, { route: "/?q=submarine%20rental" });
         cy.contains("Nothing matches “submarine rental”.").should("be.visible");
         cy.wait<GraphQLBody>("@searchEvent").then((event) => {
-            expect(event.request.body.variables.input.metadata).to.include({ query: "submarine rental", resultCount: 0 });
+            const [search] = getSearchEvents(event.request.body);
+            expect(search.metadata).to.include({ query: "submarine rental", resultCount: 0 });
         });
     });
 
