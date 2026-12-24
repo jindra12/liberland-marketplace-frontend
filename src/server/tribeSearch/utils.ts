@@ -156,17 +156,16 @@ const fetchMatchingListing = async (
         fetchAllTribeListings(input, tribeIds, serverUrl),
         input.entity === "companies" ? fetchAllTribeListings({ ...input, entity: "products" }, tribeIds, serverUrl) : [],
     ]);
+    const productsByCompany = Map.groupBy(products, (product) => product.company?.id);
     const matches = items
         .map((item) => ({
             ...item,
-            services: products
-                .filter((product) => product.company?.id === item.id)
-                .map((product) => ({
-                    id: product.id,
-                    name: product.name || "Product or service",
-                    description: product.description || "",
-                    url: buildDetailUrl("/products-services", product.id, product.serverURL || serverUrl),
-                })),
+            services: (productsByCompany.get(item.id) ?? []).map((product) => ({
+                id: product.id,
+                name: product.name || "Product or service",
+                description: product.description || "",
+                url: buildDetailUrl("/products-services", product.id, product.serverURL || serverUrl),
+            })),
         }))
         .filter((item) => matchesServiceQuery(item, input.q!));
     const offset = (input.page - 1) * input.limit;
