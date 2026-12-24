@@ -305,6 +305,28 @@ export const publicDiscoveryChecks = {
         );
         return true;
     },
+    publicDiscoveryExcerpts: async () => {
+        const { buildExcerpt } = await import("../../src/detailMetadata/shared");
+        const { getPostExcerpt } = await import("../../src/components/shared/post/utils");
+        const post = [
+            "# Harbour news",
+            "",
+            "The **new pier** opens on [Monday](https://harbour.example/pier), says the _harbour master_.",
+            "",
+            "- Ferries leave `hourly`",
+            "    - also at night",
+            "",
+            "> Bring a <b>ticket</b>.",
+        ].join("\n");
+        const text = "Harbour news The new pier opens on Monday, says the harbour master. Ferries leave hourly also at night Bring a ticket.";
+        assert.equal(buildExcerpt(post, 180), text);
+        assert.equal(buildExcerpt(`${post}\n\n${"More news. ".repeat(4_000)}`, 60), text.slice(0, 60));
+        assert.equal(getPostExcerpt({ content: post } as Parameters<typeof getPostExcerpt>[0]), text);
+        const started = performance.now();
+        ["<", "[", "# ", "\n", "*a "].forEach((part) => buildExcerpt(`# News${" ".repeat(3_000)}${part.repeat(30_000)}`, 180));
+        assert(performance.now() - started < 10_000, "An excerpt takes the same short time however long the text is");
+        return true;
+    },
     publicDiscoveryServiceEvidence: async () => {
         const { matchesServiceQuery } = await import("../../src/server/tribeSearch/results/utils");
         assert(

@@ -31,6 +31,10 @@ describe("HTTP-only marketplace discovery", () => {
         cy.task("publicDiscoveryLinkSchemes").should("equal", true);
     });
 
+    it("builds the same excerpts from short and very long texts", () => {
+        cy.task("publicDiscoveryExcerpts").should("equal", true);
+    });
+
     it("removes the fallback after hydration so the normal SPA is not duplicated", () => {
         mount(
             <AntProvider>

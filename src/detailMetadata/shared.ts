@@ -1,4 +1,4 @@
-import { stripMarkdownToText } from "../utils/markdown/utils";
+import { stripMarkdownStart } from "../utils/markdown/utils";
 import { SITE_URL } from "../siteUrl";
 import type { PublicPageContent } from "../aiDiscovery/types";
 
@@ -10,7 +10,7 @@ export const normalizeWhitespace = (value: string): string => {
 };
 
 export const buildExcerpt = (value: string, maxLength: number): string => {
-    return normalizeWhitespace(stripMarkdownToText(value).replace(/<[^>]+>/g, " ")).slice(0, maxLength);
+    return normalizeWhitespace(stripMarkdownStart(value).replace(/<[^<>]+>/g, " ")).slice(0, maxLength);
 };
 
 export const buildActionSentence = (actions: string[]): string => {
