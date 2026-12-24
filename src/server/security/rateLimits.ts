@@ -5,14 +5,19 @@ import { RateLimiterMemory } from "rate-limiter-flexible";
 import { Mutex } from "async-mutex";
 import ipaddr from "ipaddr.js";
 import {
+    CLIENT_PAGES_PER_MINUTE,
     CLIENT_RAG_SEARCHES_PER_HOUR,
     CLIENT_REQUESTS_PER_MINUTE,
+    GLOBAL_PAGES_PER_MINUTE,
     GLOBAL_RAG_SEARCHES_PER_HOUR,
     GLOBAL_REQUESTS_PER_MINUTE,
+    LIGHT_USE_PAGES_PER_MINUTE,
     LIGHT_USE_RAG_SEARCHES_PER_HOUR,
     LIGHT_USE_REQUESTS_PER_MINUTE,
+    NETWORK_PAGES_PER_MINUTE,
     NETWORK_RAG_SEARCHES_PER_HOUR,
     NETWORK_REQUESTS_PER_MINUTE,
+    RESERVED_PAGES_PER_MINUTE,
     RESERVED_RAG_SEARCHES_PER_HOUR,
     RESERVED_REQUESTS_PER_MINUTE,
 } from "./constants";
@@ -39,6 +44,14 @@ const searchLimits: UsageLimits = {
     shared: new RateLimiterMemory({ points: GLOBAL_RAG_SEARCHES_PER_HOUR, duration: 3600 }),
     lightUse: LIGHT_USE_RAG_SEARCHES_PER_HOUR,
     reserved: RESERVED_RAG_SEARCHES_PER_HOUR,
+};
+
+const pageLimits: UsageLimits = {
+    client: new RateLimiterMemory({ points: CLIENT_PAGES_PER_MINUTE, duration: 60 }),
+    network: new RateLimiterMemory({ points: NETWORK_PAGES_PER_MINUTE, duration: 60 }),
+    shared: new RateLimiterMemory({ points: GLOBAL_PAGES_PER_MINUTE, duration: 60 }),
+    lightUse: LIGHT_USE_PAGES_PER_MINUTE,
+    reserved: RESERVED_PAGES_PER_MINUTE,
 };
 
 const NETWORK_SEPARATOR = ":";
@@ -97,6 +110,10 @@ export const getClientRateLimitKey = (request: ClientAddressRequest): string => 
 
 export const checkRequestLimit = async (clientKey: string): Promise<number> => {
     return consumeBudgets(requestLimits, clientKey, 1);
+};
+
+export const checkPageLimit = async (clientKey: string): Promise<number> => {
+    return consumeBudgets(pageLimits, clientKey, 1);
 };
 
 /** Every searched backend counts for the client; the shared limit protects the default backend's AI costs only. */

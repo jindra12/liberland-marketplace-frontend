@@ -39,3 +39,11 @@ export const RESERVED_REQUESTS_PER_MINUTE = 240;
 export const RESERVED_RAG_SEARCHES_PER_HOUR = 80;
 export const LIGHT_USE_REQUESTS_PER_MINUTE = 20;
 export const LIGHT_USE_RAG_SEARCHES_PER_HOUR = 5;
+/** Detail pages, tribe pages and page searches read a backend for every view; they have limits of their own. */
+export const CLIENT_PAGES_PER_MINUTE = 300;
+export const NETWORK_PAGES_PER_MINUTE = 1200;
+export const GLOBAL_PAGES_PER_MINUTE = 3000;
+export const RESERVED_PAGES_PER_MINUTE = 600;
+export const LIGHT_USE_PAGES_PER_MINUTE = 60;
+export const MAX_ACTIVE_PAGES = 64;
+export const MAX_ACTIVE_PAGES_PER_CLIENT = 16;

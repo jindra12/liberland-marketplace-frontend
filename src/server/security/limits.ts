@@ -1,5 +1,10 @@
 import { E_ALREADY_LOCKED, Semaphore, tryAcquire } from "async-mutex";
-import { MAX_ACTIVE_REQUESTS, MAX_ACTIVE_REQUESTS_PER_CLIENT } from "./constants";
+import {
+    MAX_ACTIVE_PAGES,
+    MAX_ACTIVE_PAGES_PER_CLIENT,
+    MAX_ACTIVE_REQUESTS,
+    MAX_ACTIVE_REQUESTS_PER_CLIENT,
+} from "./constants";
 import { getNetworkKey } from "./rateLimits";
 
 /** Counts what each key holds; `enter` answers with a function that gives its place back once. */
@@ -52,4 +57,5 @@ const createSlotPool = (capacity: number, clientCapacity: number) => {
 };
 
 export const acquireRequestSlot = createSlotPool(MAX_ACTIVE_REQUESTS, MAX_ACTIVE_REQUESTS_PER_CLIENT);
+export const acquirePageSlot = createSlotPool(MAX_ACTIVE_PAGES, MAX_ACTIVE_PAGES_PER_CLIENT);
 export const acquireNotificationSlot = createSlotPool(MAX_ACTIVE_REQUESTS, MAX_ACTIVE_REQUESTS_PER_CLIENT);

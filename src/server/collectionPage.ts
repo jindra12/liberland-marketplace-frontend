@@ -6,11 +6,11 @@ import type { CollectionPageProps, CollectionRoute } from "./types";
 import { tribeSearchSchema } from "../tribeSearch/utils";
 import { TRIBE_ENTITIES, TRIBE_COLLECTIONS } from "../tribeSearch/constants";
 import { fetchTribeSearchMetadata } from "./tribeSearch/utils";
-import { jsonLdPageResponse } from "./jsonLd/utils";
+import { jsonLdPageResponse, withPageLimits } from "./jsonLd/utils";
 import { tribeSearchFailure } from "./tribeSearch/results/utils";
 
 export const createCollectionPageProps = (route: CollectionRoute): GetServerSideProps<CollectionPageProps> => {
-    return async (context) => {
+    const getProps: GetServerSideProps<CollectionPageProps> = async (context) => {
         const page = parsePageNumber(context.query.page) ?? 1;
         const canonicalPath = buildCanonicalPath(context.resolvedUrl || route, page);
         if (context.query.tribe || context.query.tribeId) {
@@ -73,4 +73,7 @@ export const createCollectionPageProps = (route: CollectionRoute): GetServerSide
             );
         }
     };
+    // A tribe filter searches the tribe's whole market for every view.
+    const getTribeProps = withPageLimits(getProps);
+    return (context) => (context.query.tribe || context.query.tribeId ? getTribeProps(context) : getProps(context));
 };

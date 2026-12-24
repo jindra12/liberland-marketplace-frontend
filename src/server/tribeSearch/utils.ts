@@ -51,9 +51,17 @@ const fetchCachedTribes = memoizeShortLived(
     (serverUrl: string) => fetchTribes(serverUrl),
 );
 
-/** The tribe matching `predicate`. A cached list without it is re-read once, so a tribe created a moment ago is found. */
+const RECENT_TRIBE_LIST_CACHE_TTL_MS = 5_000;
+
+const fetchRecentTribes = memoizeShortLived(
+    RECENT_TRIBE_LIST_CACHE_TTL_MS,
+    (serverUrl: string) => serverUrl,
+    (serverUrl: string) => fetchTribes(serverUrl),
+);
+
+/** The tribe matching `predicate`. A cached list without it gives way to a recent one, so a new tribe is found within seconds. */
 const findListedTribe = async (serverUrl: string, predicate: (tribe: ListedTribe) => boolean) =>
-    (await fetchCachedTribes(serverUrl)).find(predicate) ?? (await fetchTribes(serverUrl)).find(predicate);
+    (await fetchCachedTribes(serverUrl)).find(predicate) ?? (await fetchRecentTribes(serverUrl)).find(predicate);
 
 export const fetchListedTribe = async (
     variables: IdentityByIdQueryVariables,
