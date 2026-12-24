@@ -256,6 +256,63 @@ export const publicDiscoveryChecks = {
             assert.match(String(legacy.res.getHeader("Content-Type")), /application\/ld\+json/);
             assert.equal(JSON.parse(legacy.res._getData())["@type"], "CollectionPage");
         }),
+    publicDiscoverySourceNotice: async () => {
+        const { renderToStaticMarkup } = await import("react-dom/server");
+        const React = await import("react");
+        const { PublicContent } = await import("../../src/aiDiscovery/PublicContent");
+        const { withContentSource } = await import("../../src/aiDiscovery/utils");
+        const { BACKEND_URL } = await import("../../src/backendUrl");
+        const { buildCompanyPageMetadata } = await import("../../src/detailMetadata/companies");
+        const { createCollectionPageProps } = await import("../../src/server/collectionPage");
+        const { createDetailPageProps } = await import("../../src/server/detailPage");
+        const { encodeServerUrlSegment } = await import("../../src/routes");
+        const getCompanyProps = createDetailPageProps({
+            fetcher: async () => ({ Company: fixture.company }),
+            buildVariables: (params) => ({ id: params.id }),
+            selectEntity: (data) => data.Company,
+            buildMetadata: (company, canonicalPath) => buildCompanyPageMetadata(company, canonicalPath),
+            buildCanonicalPath: (params, encodedServerUrl) => `/companies/${params.id}/${encodedServerUrl}`,
+        });
+        const open = async (
+            getProps: typeof getCompanyProps | ReturnType<typeof createCollectionPageProps>,
+            serverUrl: string,
+            query: Record<string, string>,
+        ) => {
+            const { req, res } = createMocks<NextApiRequest, NextApiResponse>({ method: "GET" });
+            const params = { id: fixture.company.id, serverUrl: encodeServerUrlSegment(serverUrl) };
+            const answer = await getProps({ params, query, req, res, resolvedUrl: "/companies" });
+            assert("props" in answer);
+            const props = await answer.props;
+            return query.format === "markdown"
+                ? String(res._getData())
+                : renderToStaticMarkup(React.createElement(PublicContent, { content: props.content!, readableOnly: true }));
+        };
+        const otherServer = "https://other-market.example";
+        const notice = `Published on ${new URL(otherServer).host}, a separate server with its own operator`;
+        const pages = await Promise.all(
+            ["html", "markdown"].map((format) => open(getCompanyProps, otherServer, { format })),
+        );
+        pages.forEach((page) => {
+            assert(page.includes(notice), "A page about another backend's record says where it comes from");
+            assert(page.includes(fixture.company.name), "The record stays fully readable");
+        });
+        const own = { content: { title: "Company", description: "", items: [], links: [] } };
+        assert.equal(withContentSource(own, BACKEND_URL), own, "The default backend's pages stay as they are");
+        await withBackend(
+            async () => {
+                const query = { tribeId: fixture.tribe.id, serverUrl: otherServer, format: "markdown" };
+                const listing = await open(createCollectionPageProps("/companies"), otherServer, query);
+                assert(listing.includes(notice) && listing.includes(fixture.company.name));
+            },
+            async (input, init) => {
+                const request = new Request(input, init);
+                assert.equal(request.url, `${otherServer}/api/graphql`);
+                const { method, headers } = request;
+                return respondBackend(`${source}/api/graphql`, { method, headers, body: await request.text() });
+            },
+        );
+        return true;
+    },
     publicDiscoveryLinkSchemes: async () => {
         const { renderToStaticMarkup } = await import("react-dom/server");
         const React = await import("react");

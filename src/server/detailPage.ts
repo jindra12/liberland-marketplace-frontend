@@ -1,5 +1,6 @@
 import type { GetServerSideProps } from "next";
 import { BACKEND_URL } from "../backendUrl";
+import { withContentSource } from "../aiDiscovery/utils";
 import type { DetailPageMetadata } from "../detailMetadata/shared";
 import { decodeServerUrlSegment } from "../routes";
 import { normalizePublicBackendUrl } from "./security/utils";
@@ -44,8 +45,11 @@ export const createDetailPageProps = <TData, TVariables extends object | undefin
                 config.buildCanonicalPath(params, encodeServerUrlSegment(serverUrl)),
                 extraData,
             );
+            const page = config.enrichMetadata
+                ? await config.enrichMetadata(metadata, entity, context.query, serverUrl, context.req)
+                : metadata;
             return jsonLdPageResponse(
-                config.enrichMetadata ? await config.enrichMetadata(metadata, entity, context.query, serverUrl, context.req) : metadata,
+                withContentSource(page, serverUrl),
                 context.query,
                 context.res,
                 context.req.headers.accept,

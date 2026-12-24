@@ -27,6 +27,10 @@ describe("HTTP-only marketplace discovery", () => {
         cy.task("publicDiscoveryServiceEvidence").should("equal", true);
     });
 
+    it("names the server that published a page's records when it is not the default backend", () => {
+        cy.task("publicDiscoverySourceNotice").should("equal", true);
+    });
+
     it("links only web addresses and lists only services built from published products", () => {
         cy.task("publicDiscoveryLinkSchemes").should("equal", true);
     });

@@ -1,4 +1,6 @@
 import type { GetServerSideProps } from "next";
+import { withContentSource } from "../aiDiscovery/utils";
+import { BACKEND_URL } from "../backendUrl";
 import { fetchCollectionPageMetadata } from "../collectionMetadata";
 import { SEO_BY_ROUTE } from "../shellPage/seo";
 import { buildCanonicalPath, parsePageNumber } from "../shellPage/utils";
@@ -20,7 +22,13 @@ export const createCollectionPageProps = (route: CollectionRoute): GetServerSide
                 return { notFound: true };
             }
             try {
-                return jsonLdPageResponse(await fetchTribeSearchMetadata(input.data), context.query, context.res, context.req.headers.accept);
+                const metadata = await fetchTribeSearchMetadata(input.data);
+                return jsonLdPageResponse(
+                    withContentSource(metadata, input.data.serverUrl ?? BACKEND_URL),
+                    context.query,
+                    context.res,
+                    context.req.headers.accept,
+                );
             } catch (error) {
                 console.error("Filtered tribe metadata failed", error);
                 // Never replace a failed filtered lookup with unrelated unfiltered listings.

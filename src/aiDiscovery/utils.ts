@@ -1,9 +1,23 @@
 import { SITE_URL } from "../siteUrl";
 import { z } from "zod";
+import { isDefaultBackendUrl } from "../backendUrl";
 import { MARKET_SEARCH_PARAM } from "../marketSearch/constants";
 import { TRIBE_HOME_PATHNAME } from "./constants";
+import type { PublicPageContent } from "./types";
 
 export const isWebsiteUrl = (value: string): boolean => z.httpUrl().safeParse(value).success;
+
+/** Has a page about another backend's records say where they come from. */
+export const withContentSource = <TPage extends { content?: PublicPageContent }>(
+    page: TPage,
+    serverUrl: string,
+): TPage =>
+    page.content && !isDefaultBackendUrl(serverUrl)
+        ? { ...page, content: { ...page.content, sourceHost: new URL(serverUrl).host } }
+        : page;
+
+export const describeContentSource = (sourceHost: string): string =>
+    `Published on ${sourceHost}, a separate server with its own operator. NSwap shows its records as they are; make sure you trust it before you pay or share personal data.`;
 
 export const readablePageUrl = (href: string, readableOnly?: boolean): string => {
     if (!readableOnly) {
