@@ -279,6 +279,37 @@ export const marketSearchChecks = {
             },
             [otherTribe],
         ),
+    marketSearchTribeLookup: async () => {
+        const { findMarketTribe } = await import("../../src/marketSearch/utils");
+        const reads = { ids: 0 };
+        const allies = Array.from({ length: 100 }, (_, index) => ({
+            get id() {
+                reads.ids += 1;
+                return `ally-${index}`;
+            },
+            name: `Ally ${index}`,
+            serverURL: `${source}/`,
+        }));
+        const market = { tribe: liberland, allies };
+        const find = (doc: Parameters<typeof findMarketTribe>[1]) => findMarketTribe("products", doc, market)?.name;
+        const identity = (id: string) => ({ id });
+        assert.equal(find({ id: "p", serverURL: source, identity: identity("ally-7") }), "Ally 7", "A trailing slash is the same backend");
+        assert.equal(find({ id: "p", company: { serverURL: source, identity: identity("ally-9") } }), "Ally 9");
+        assert.equal(
+            find({ id: "p", serverURL: source, identity: identity("ally-7"), allowedIdentities: [identity("ally-3"), liberland] }),
+            liberland.name,
+            "The tribe itself comes first, then the allies in their order",
+        );
+        assert.equal(find({ id: "p", serverURL: source, identity: identity("ally-7"), allowedIdentities: [identity("ally-3")] }), "Ally 3");
+        assert.equal(find({ id: "p", serverURL: defaultBackend, identity: identity("ally-7") }), undefined);
+        assert.equal(find({ id: "p", identity: identity("ally-7") }), undefined, "A listing without a backend belongs to no tribe");
+        assert.equal(findMarketTribe("tribes", { id: "ally-5", serverURL: source }, market)?.name, "Ally 5");
+        reads.ids = 0;
+        Array.from({ length: 200 }, (_, index) => find({ id: "p", serverURL: source, identity: identity(`ally-${index}`) }));
+        assert(reads.ids <= allies.length, `Listings look their tribe up; the allies were read ${reads.ids} times`);
+        return true;
+    },
+
     marketSearchPages: async () =>
         withSearchBackend(async () => {
             const React = await import("react");

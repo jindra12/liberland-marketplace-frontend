@@ -7,6 +7,10 @@ describe("search across every category", () => {
         cy.task("marketSearchAllies").should("equal", true);
     });
 
+    it("finds the tribe of each listing by its backend and ID, the tribe itself first", () => {
+        cy.task("marketSearchTribeLookup").should("equal", true);
+    });
+
     it("server-renders homepage and tribe homepage results into HTML, JSON-LD and markdown", () => {
         cy.task("marketSearchPages").should("equal", true);
     });
