@@ -6,7 +6,7 @@ import { marketSearchRequestSchema } from "../../../server/marketSearch/schema";
 import { buildMarketSearchJson, fetchMarketSearch } from "../../../server/marketSearch/utils";
 import { acquireRequestSlot } from "../../../server/security/limits";
 import { checkRequestLimit, getClientRateLimitKey } from "../../../server/security/rateLimits";
-import { isPublicBackendUrl } from "../../../server/security/utils";
+import { createRequestDeadline, isPublicBackendUrl } from "../../../server/security/utils";
 import { tribeSearchFailure } from "../../../server/tribeSearch/results/utils";
 import { findSearchTribe } from "../../../server/tribeSearch/utils";
 import { countMarketSearchResults, trackServerSearch } from "../../../server/searchTracking";
@@ -46,12 +46,14 @@ const handler = async (request: NextApiRequest, response: NextApiResponse) => {
     }
     try {
         const serverUrl = parsed.data.serverUrl || BACKEND_URL;
-        const tribe = parsed.data.tribe ? await findSearchTribe(parsed.data.tribe, serverUrl) : undefined;
+        const signal = createRequestDeadline();
+        const tribe = parsed.data.tribe ? await findSearchTribe(parsed.data.tribe, serverUrl, signal) : undefined;
         const result = await fetchMarketSearch(
             parsed.data.q,
             tribe ? { id: tribe.id, name: tribe.name, serverURL: tribe.serverURL || serverUrl, slug: tribe.slug } : undefined,
             serverUrl,
             parsed.data.strict,
+            signal,
         );
         if (result.categories.some((category) => !category.failed)) {
             await trackServerSearch({

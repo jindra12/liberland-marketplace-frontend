@@ -4,6 +4,9 @@ import { mock } from "node:test";
 import { syncBuiltinESMExports } from "node:module";
 import { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import { InMemoryTransport } from "@modelcontextprotocol/sdk/inMemory.js";
+import { ServerCallContext } from "@a2a-js/sdk/server";
+import { createMocks } from "node-mocks-http";
+import type { NextApiRequest, NextApiResponse } from "next";
 import { TRIBE_ENTITIES } from "../../src/tribeSearch/constants";
 import { ListCompaniesByIdentityDocument, ListJobsByIdentityDocument, ListProductsByIdentityDocument, ListIdentitiesDocument, TribeNetworkDocument } from "../../src/generated/graphql";
 import type { TribeListing, TribeSearchInput } from "../../src/tribeSearch/types";
@@ -164,6 +167,49 @@ export const tribeSearchChecks = {
             assert.equal(Post.description.length, 50_000, "The longest text the marketplace accepts arrives whole");
         } finally {
             fetchMock.mock.restore();
+        }
+    }),
+    tribeSearchDeadline: async () => withPublicDns(async () => {
+        const { default: searchTribe } = await import("../../src/pages/api/search/tribe");
+        const { default: searchMarket } = await import("../../src/pages/api/search");
+        const { createSearchAgentTransport } = await import("../../src/server/a2a/utils");
+        const { REQUEST_TIMEOUT_MS } = await import("../../src/server/security/constants");
+        const state = { requests: 0, deadline: new AbortController() };
+        const timeout = AbortSignal.timeout.bind(AbortSignal);
+        const deadlines = mock.method(AbortSignal, "timeout", (ms: number) => ms === REQUEST_TIMEOUT_MS ? state.deadline.signal : timeout(ms));
+        // Every tribe page announces another one, and the deadline passes during the second.
+        const fetchMock = mock.method(globalThis, "fetch", async () => {
+            state.requests += 1;
+            if (state.requests === 2) {
+                state.deadline.abort(new DOMException("The deadline has passed.", "TimeoutError"));
+            }
+            return Response.json({ data: { Identities: { docs: [], hasNextPage: true } } });
+        });
+        const run = async (search: () => Promise<number>) => {
+            state.requests = 0;
+            state.deadline = new AbortController();
+            assert.equal(await search(), 2, "No backend read starts after the request's deadline");
+        };
+        const get = (handler: typeof searchTribe, query: NextApiRequest["query"]) => async () => {
+            const { req, res } = createMocks<NextApiRequest, NextApiResponse>({ method: "GET", query });
+            await handler(req, res);
+            assert.equal(res.statusCode, 502);
+            assert.equal((res._getJSONData() as { code: string }).code, "BACKEND_SEARCH_FAILED");
+            return state.requests;
+        };
+        try {
+            await run(get(searchTribe, { entity: "companies", tribe: "Liberland", serverUrl: source }));
+            await run(get(searchMarket, { q: "coffee", tribe: "Liberland", serverUrl: source }));
+            await run(async () => {
+                await createSearchAgentTransport("deadline-check").handle(JSON.stringify({
+                    jsonrpc: "2.0", id: 1, method: "SendMessage",
+                    params: { message: { messageId: "m", role: "ROLE_USER", parts: [{ data: { entity: "companies", tribe: "Liberland", serverUrl: source } }] } },
+                }), new ServerCallContext({ requestedVersion: "1.0" }));
+                return state.requests;
+            });
+        } finally {
+            fetchMock.mock.restore();
+            deadlines.mock.restore();
         }
     }),
     tribeSearchOwners: async () => {

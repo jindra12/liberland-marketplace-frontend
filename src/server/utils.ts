@@ -133,7 +133,12 @@ export const memoizeShortLived = <TArgs extends unknown[], TResult>(
 };
 
 export const createServerQueryFetcher = <TData, TVariables extends object | undefined>(query: string) => {
-    return (variables: TVariables, serverUrl?: string, headers?: HeadersInit): Promise<TData> => {
-        return fetchServerQuery<TData, TVariables>(query, variables, serverUrl, headers);
+    return (
+        variables: TVariables,
+        serverUrl?: string,
+        headers?: HeadersInit,
+        signal?: AbortSignal,
+    ): Promise<TData> => {
+        return fetchServerQuery<TData, TVariables>(query, variables, serverUrl, headers, signal);
     };
 };

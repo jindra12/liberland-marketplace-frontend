@@ -50,6 +50,10 @@ describe("public tribe discovery", () => {
         cy.task("tribeSearchReplyLimits").should("equal", true);
     });
 
+    it("ends a search at one deadline, however many backend pages it reads", () => {
+        cy.task("tribeSearchDeadline").should("equal", true);
+    });
+
     it("names the tribe each record comes through", () => {
         cy.task("tribeSearchOwners").should("equal", true);
     });
