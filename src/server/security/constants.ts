@@ -10,6 +10,8 @@ export const MAX_TOOL_INPUT_ELEMENTS = 2000;
 export const BACKEND_TIMEOUT_MS = 15000;
 export const REQUEST_TIMEOUT_MS = 30000;
 export const MAX_ACTIVE_REQUESTS = 16;
+/** One client, or one wider IPv6 network, may hold at most half of the active requests. */
+export const MAX_ACTIVE_REQUESTS_PER_CLIENT = 8;
 export const MAX_BACKEND_URL_LENGTH = 2048;
 export const SESSION_TTL_MS = 24 * 60 * 60 * 1000;
 export const MAX_SESSIONS = 256;

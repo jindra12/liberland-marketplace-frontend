@@ -54,7 +54,7 @@ const handler = async (request: NextApiRequest, response: NextApiResponse): Prom
         return;
     }
 
-    const release = await (request.method === "GET" ? acquireNotificationSlot() : acquireRequestSlot());
+    const release = await (request.method === "GET" ? acquireNotificationSlot(clientKey) : acquireRequestSlot(clientKey));
     if (!release) {
         response.setHeader("Retry-After", "5");
         response.status(429).json({ error: "Too many active MCP requests. Please retry shortly." });

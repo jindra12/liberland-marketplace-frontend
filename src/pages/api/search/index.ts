@@ -39,7 +39,7 @@ const handler = async (request: NextApiRequest, response: NextApiResponse) => {
         response.status(429).json({ code: "RATE_LIMITED", error: "Request limit reached." });
         return;
     }
-    const release = await acquireRequestSlot();
+    const release = await acquireRequestSlot(clientKey);
     if (!release) {
         response.status(503).json({ code: "SEARCH_CAPACITY", error: "Search capacity reached. Retry shortly." });
         return;

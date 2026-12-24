@@ -81,6 +81,10 @@ describe("security boundaries", () => {
         cy.task("securitySessions").should("equal", true);
     });
 
+    it("leaves active requests for others when one client is busy", () => {
+        cy.task("securityClientConcurrency").should("equal", true);
+    });
+
     it("caps active requests and safely releases capacity", () => {
         cy.task("securityConcurrency").should("equal", true);
     });

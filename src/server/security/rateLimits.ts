@@ -43,15 +43,18 @@ const searchLimits: UsageLimits = {
 
 const NETWORK_SEPARATOR = ":";
 
+/** The /48 network an IPv6 client's key starts with; an IPv4 client's own key. */
+export const getNetworkKey = (clientKey: string): string => clientKey.split(NETWORK_SEPARATOR)[0];
+
 const budgetLock = new Mutex();
 
 const consumeBudgets = (limits: UsageLimits, clientKey: string, points: number, sharedPoints = points) =>
     budgetLock.runExclusive(async () => {
-        const [networkKey, ...rest] = clientKey.split(NETWORK_SEPARATOR);
+        const networkKey = getNetworkKey(clientKey);
         const used = (await limits.client.get(clientKey))?.consumedPoints ?? 0;
         const budgets = [
             { limiter: limits.client, key: clientKey, points, reserved: 0 },
-            ...(rest.length ? [{ limiter: limits.network, key: networkKey, points, reserved: 0 }] : []),
+            ...(networkKey !== clientKey ? [{ limiter: limits.network, key: networkKey, points, reserved: 0 }] : []),
             {
                 limiter: limits.shared,
                 key: "gateway",

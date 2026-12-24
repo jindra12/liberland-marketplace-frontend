@@ -119,6 +119,7 @@ without replacing existing DNS records.
 - MCP and public RAG requests are limited to 120 requests per client per minute and 1,200 requests per process per minute.
 - An IPv6 client is its /64 network, and all clients of one /48 network share 600 requests per minute and 200 AI searches per hour.
 - The last 240 requests per minute and 80 AI searches per hour of the per-process limits are kept for clients that have used at most 20 requests or 5 searches so far, so a few busy clients cannot use up everyone's share.
+- One client, or one IPv6 /48 network, may have eight requests running at once per process. The next one is refused with `Retry-After` and works again as soon as one finishes.
 - RAG is limited to 40 backend searches per client per hour and 400 per process per hour. A query sent to eight backends consumes eight of the client's searches, including failed attempts; only searches on the default backend count towards the 400.
 - Public RAG supports `GET /api/syndication/ai/search?query=coffee&serverUrls=https%3A%2F%2Fbackend.nswap.io&limit=5` and POST JSON (`query`, `serverUrls`, optional `limit`). Repeat the GET `serverUrls` parameter for multiple backends. Both use backend GraphQL internally, preserve public HTTP compatibility, and share quotas. Results are not cached; inspect each backend's `error` even on HTTP 200.
 - HTTP rate-limit responses use status `429` and a `Retry-After` header. MCP RAG tool errors include the retry delay.

@@ -65,7 +65,7 @@ const handler = async (
         response.status(429).json({ error: "Search request limit reached. Please retry later." });
         return;
     }
-    const release = await acquireRequestSlot();
+    const release = await acquireRequestSlot(clientKey);
     if (!release) {
         response.setHeader("Retry-After", "5");
         response.status(429).json({ error: "Too many active search requests. Please retry shortly." });

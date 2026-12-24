@@ -34,7 +34,7 @@ const handler = async (request: NextApiRequest, response: NextApiResponse) => {
         response.status(400).json({ error: parsed.error.message });
         return;
     }
-    const release = await acquireRequestSlot();
+    const release = await acquireRequestSlot(clientKey);
     if (!release) {
         response.setHeader("Retry-After", "5");
         response.status(503).json({ error: "Marketplace read capacity reached. Retry shortly." });

@@ -8,10 +8,12 @@ import { authorizationForBackend } from "../../src/mcp/backend";
 import { discoverBackends } from "../../src/mcp/discovery";
 import { addSyndicatedServer, listSyndicatedServers, removeSyndicatedServer } from "../../src/mcp/session";
 import { acquireRequestSlot } from "../../src/server/security/limits";
+import { getClientRateLimitKey } from "../../src/server/security/rateLimits";
 import { normalizePublicBackendUrl, publicBackendFetch } from "../../src/server/security/utils";
 import {
     DISCOVERY_CONCURRENCY,
     MAX_ACTIVE_REQUESTS,
+    MAX_ACTIVE_REQUESTS_PER_CLIENT,
     MAX_DISCOVERY_DEPTH,
     MAX_DISCOVERY_SERVERS,
     MAX_RESPONSE_BYTES,
@@ -302,19 +304,42 @@ export const securityChecks = {
         return true;
     },
     securityConcurrency: async () => {
-        const releases = await Promise.all(Array.from({ length: MAX_ACTIVE_REQUESTS }, () => acquireRequestSlot()));
+        const releases = await Promise.all(
+            Array.from({ length: MAX_ACTIVE_REQUESTS }, (_, index) => acquireRequestSlot(`client-${index % 2}`)),
+        );
         try {
             assert(releases.every(Boolean));
-            assert.equal(await acquireRequestSlot(), null);
+            assert.equal(await acquireRequestSlot("client-2"), null);
         } finally {
             releases.forEach((release) => {
                 release?.();
                 release?.();
             });
         }
-        const release = await acquireRequestSlot();
+        const release = await acquireRequestSlot("client-2");
         assert(release);
         release();
+        return true;
+    },
+    securityClientConcurrency: async () => {
+        const address = (remoteAddress: string) => getClientRateLimitKey({ headers: {}, socket: { remoteAddress } });
+        const acquireMany = (clientKey: string) =>
+            Promise.all(Array.from({ length: MAX_ACTIVE_REQUESTS }, () => acquireRequestSlot(clientKey)));
+        const busy = await acquireMany(address("192.0.2.20"));
+        const other = await acquireRequestSlot(address("192.0.2.21"));
+        try {
+            assert.equal(busy.filter(Boolean).length, MAX_ACTIVE_REQUESTS_PER_CLIENT);
+            assert(other, "Another client still finds a free place");
+            busy.find(Boolean)?.();
+            const next = await acquireRequestSlot(address("192.0.2.20"));
+            assert(next, "A finished request frees the client's place");
+            next();
+        } finally {
+            [...busy, other].forEach((release) => release?.());
+        }
+        const network = await Promise.all(["2001:db8:9:1::1", "2001:db8:9:2::1"].map((ip) => acquireMany(address(ip))));
+        assert.equal(network.flat().filter(Boolean).length, MAX_ACTIVE_REQUESTS_PER_CLIENT, "One IPv6 network counts once");
+        network.flat().forEach((release) => release?.());
         return true;
     },
 };
