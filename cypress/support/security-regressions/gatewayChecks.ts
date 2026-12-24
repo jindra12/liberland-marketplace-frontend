@@ -193,7 +193,7 @@ export const gatewayRegressionChecks = {
             await withBackend(
                 async () =>
                     assert.rejects(
-                        addSyndicatedServer(authorization, "https://market.example", "https://market.example"),
+                        addSyndicatedServer(authorization, "https://market.example", "https://market.example", "session-fixture"),
                         /auth|token|session/i,
                     ),
                 async () => Response.json({ error: "invalid_token" }, { status: 401 }),

@@ -264,22 +264,30 @@ export const securityChecks = {
                 await Promise.all(
                     Array.from({ length: MAX_SESSIONS }, async (_, index) => {
                         assert.deepEqual(
-                            await addSyndicatedServer(`Bearer test-${index}`, "https://public.example", issuer),
+                            await addSyndicatedServer(
+                                `Bearer test-${index}`,
+                                "https://public.example",
+                                issuer,
+                                `client-${index % 200}`,
+                            ),
                             ["https://public.example"],
                         );
                     }),
                 );
-                await assert.rejects(
-                    addSyndicatedServer("Bearer one-too-many", "https://public.example", issuer),
-                    /cache is full/,
-                );
+                // Clients 0 to 55 have two sessions each. The first of them that has not been used lately gives one up.
+                assert.equal(listSyndicatedServers("Bearer test-0").length, 1);
+                await addSyndicatedServer("Bearer one-more", "https://public.example", issuer, "client-200");
+                assert.deepEqual(listSyndicatedServers("Bearer test-1"), []);
+                assert.equal(listSyndicatedServers("Bearer one-more").length, 1);
+                assert.equal(listSyndicatedServers("Bearer test-0").length, 1);
+                assert.equal(listSyndicatedServers("Bearer test-100").length, 1, "A client with one session keeps it");
                 await Promise.all(
                     Array.from({ length: MAX_SERVERS_PER_SESSION - 1 }, (_, index) =>
-                        addSyndicatedServer("Bearer test-0", `https://extra-${index}.example`, issuer),
+                        addSyndicatedServer("Bearer test-0", `https://extra-${index}.example`, issuer, "client-0"),
                     ),
                 );
                 await assert.rejects(
-                    addSyndicatedServer("Bearer test-0", "https://overflow.example", issuer),
+                    addSyndicatedServer("Bearer test-0", "https://overflow.example", issuer, "client-0"),
                     /at most/,
                 );
                 assert.equal(
@@ -289,10 +297,11 @@ export const securityChecks = {
                 let future = Date.now() + SESSION_TTL_MS + 1;
                 const clock = mock.method(Date, "now", () => future);
                 try {
-                    assert.deepEqual(listSyndicatedServers("Bearer test-1"), []);
-                    assert.deepEqual(await addSyndicatedServer("Bearer fresh", "https://public.example", issuer), [
-                        "https://public.example",
-                    ]);
+                    assert.deepEqual(listSyndicatedServers("Bearer test-2"), []);
+                    assert.deepEqual(
+                        await addSyndicatedServer("Bearer fresh", "https://public.example", issuer, "client-0"),
+                        ["https://public.example"],
+                    );
                 } finally {
                     future += SESSION_TTL_MS + 1;
                     listSyndicatedServers("Bearer fresh");

@@ -100,7 +100,8 @@ export const createNswapMcpServer = (
         inputSchema: { ...requiredBackendSchema.shape },
     }, async (args) => {
         if (!authorization) throw new Error("Authentication is required.");
-        return textResult({ servers: await addSyndicatedServer(authorization, args.serverUrl, resolveBackendUrl(selectedServerUrl)) });
+        const issuer = resolveBackendUrl(selectedServerUrl);
+        return textResult({ servers: await addSyndicatedServer(authorization, args.serverUrl, issuer, clientKey) });
     });
 
     server.registerTool("list_syndicated_servers", {

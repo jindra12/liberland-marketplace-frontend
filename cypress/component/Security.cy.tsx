@@ -77,7 +77,7 @@ describe("security boundaries", () => {
         cy.task("securityDiscovery").should("equal", true);
     });
 
-    it("bounds session storage, does not allocate on reads, and prunes expired sessions", () => {
+    it("bounds session storage, replaces the least used session, and prunes expired sessions", () => {
         cy.task("securitySessions").should("equal", true);
     });
 

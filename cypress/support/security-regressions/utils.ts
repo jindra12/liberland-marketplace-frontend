@@ -6,7 +6,9 @@ import { addSyndicatedServer } from "../../../src/mcp/session";
 export const registerFixtureSyndications = async (authorization: string, servers: string[], issuer: string) => {
     await withBackend(
         async () => {
-            await Promise.all(servers.map((serverUrl) => addSyndicatedServer(authorization, serverUrl, issuer)));
+            await Promise.all(
+                servers.map((serverUrl) => addSyndicatedServer(authorization, serverUrl, issuer, "session-fixture")),
+            );
         },
         async () => Response.json({ sub: "fixture-user" }),
     );
