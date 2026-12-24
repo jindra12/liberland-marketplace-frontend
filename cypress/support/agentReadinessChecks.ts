@@ -185,6 +185,25 @@ export const agentReadinessChecks = {
             await handler(privateSource.req, privateSource.res);
             assert.equal(privateSource.res.statusCode, 400);
         }),
+    agentReadinessAuthCommand: async () =>
+        withDiscoveryConfig(async () => {
+            const { buildProtectedResourceMetadata } = await import("../../src/mcp/auth");
+            const { findDiscoveryDocument } = await import("../../src/server/agentDiscovery/utils");
+            const readCommandUrl = (serverUrl?: string) =>
+                findDiscoveryDocument("auth.txt", serverUrl)!.body.match(/^npx @openai\/codex mcp add nswap --url '(.*)'$/m)?.[1];
+            const backend = "https://another.example/market-(1)/seller's~*!";
+            const url = readCommandUrl(backend);
+            assert(url);
+            assert.match(url, /^[A-Za-z0-9:/?&=%._-]+$/, "The quoted address holds only plain URL characters");
+            assert.equal(new URL(url).searchParams.get("serverUrl"), backend);
+            assert.equal(url, buildProtectedResourceMetadata(backend).resource, "Clients log in to the same resource");
+            const usual = "https://backend.nswap.io/market_1.a-b";
+            assert.equal(
+                new URL(readCommandUrl(usual)!).search,
+                `?auth=required&serverUrl=${encodeURIComponent(usual)}`,
+                "Usual backend addresses keep their resource identifier",
+            );
+        }),
     agentReadinessAuth: async () =>
         withDiscoveryConfig(async () => {
             const { sendMcpAuthorizationChallenge, buildProtectedResourceMetadata } =

@@ -12,6 +12,9 @@ describe("agent readiness discovery and protocols", () => {
     it("preserves backend-qualified OAuth resource identities and challenge discovery", () => {
         cy.task("agentReadinessAuth").should("equal", true);
     });
+    it("writes login commands that hold only plain URL characters", () => {
+        cy.task("agentReadinessAuthCommand").should("equal", true);
+    });
     it("negotiates real Markdown, preserves filters and prevents cross-representation caching", () => {
         cy.task("agentReadinessMarkdown").should("equal", true);
     });

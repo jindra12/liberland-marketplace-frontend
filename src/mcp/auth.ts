@@ -36,8 +36,15 @@ export const sendMcpAuthorizationChallenge = (response: NextApiResponse, serverU
     response.status(401).json({ error: "Authentication required.", resource_metadata: metadataUrl.toString() });
 };
 
+/** Encodes the characters that encodeURIComponent keeps but a shell or a sentence may read as its own. */
+const encodeQueryValue = (value: string): string =>
+    encodeURIComponent(value).replace(
+        /[!'()*~]/g,
+        (character) => `%${character.charCodeAt(0).toString(16).toUpperCase()}`,
+    );
+
 export const buildProtectedResourceMetadata = (serverUrl: string) => ({
-    resource: `${buildSiteUrl("/api/mcp")}?auth=required&serverUrl=${encodeURIComponent(serverUrl)}`,
+    resource: `${buildSiteUrl("/api/mcp")}?auth=required&serverUrl=${encodeQueryValue(serverUrl)}`,
     authorization_servers: [serverUrl],
     scopes_supported: OAUTH_SCOPES,
     bearer_methods_supported: ["header"],
