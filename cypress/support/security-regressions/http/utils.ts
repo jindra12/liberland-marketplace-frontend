@@ -3,6 +3,7 @@ import { createServer, type RequestListener } from "node:http";
 import { once } from "node:events";
 import { setImmediate } from "node:timers/promises";
 import { apiResolver } from "next/dist/server/api-utils/node/api-resolver";
+import type { NextApiHandler } from "next";
 import { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import { StreamableHTTPClientTransport } from "@modelcontextprotocol/sdk/client/streamableHttp.js";
 import type { OAuthClientProvider } from "@modelcontextprotocol/sdk/client/auth.js";
@@ -27,6 +28,26 @@ export const withHttpFixture = async (handler: RequestListener, check: (url: str
         await new Promise<void>((resolve, reject) => server.close((error) => (error ? reject(error) : resolve())));
     }
 };
+
+/** Serves a Pages API route over real HTTP, the way Next.js calls it. */
+const createApiListener =
+    (api: { default: NextApiHandler; config: { api: { bodyParser: boolean } } }): RequestListener =>
+    async (request, response) => {
+        const url = new URL(request.url!, "http://localhost");
+        await apiResolver(
+            request,
+            response,
+            Object.fromEntries(url.searchParams),
+            api,
+            {
+                previewModeId: "fixture",
+                previewModeEncryptionKey: "a".repeat(64),
+                previewModeSigningKey: "b".repeat(64),
+                dev: true,
+            },
+            false,
+        );
+    };
 
 const respondMcp = async (request: Request) => {
     const server = new McpServer({ name: "isolated-backend", version: "1.0.0" });
@@ -221,7 +242,7 @@ export const gatewayTransportChecks = {
         return true;
     },
     gatewayHttpRefreshesExpiredCredentials: async (emulateChallenge = false) => {
-        const { default: handler, config } = await import("../../../../src/pages/api/mcp");
+        const gateway = createApiListener(await import("../../../../src/pages/api/mcp"));
         const nativeFetch = globalThis.fetch;
         const issuer = "https://http-auth-backend.example";
         const state: { tokens: OAuthTokens; refreshes: number } = {
@@ -234,20 +255,7 @@ export const gatewayTransportChecks = {
                     response.writeHead(401, { "WWW-Authenticate": 'Bearer error="invalid_token"' }).end();
                     return;
                 }
-                const url = new URL(request.url!, "http://localhost");
-                await apiResolver(
-                    request,
-                    response,
-                    Object.fromEntries(url.searchParams),
-                    { default: handler, config },
-                    {
-                        previewModeId: "fixture",
-                        previewModeEncryptionKey: "a".repeat(64),
-                        previewModeSigningKey: "b".repeat(64),
-                        dev: true,
-                    },
-                    false,
-                );
+                await gateway(request, response);
             },
             async (origin) => {
                 const url = new URL(`/api/mcp?auth=required&serverUrl=${encodeURIComponent(issuer)}`, origin);
@@ -327,6 +335,63 @@ export const gatewayTransportChecks = {
                         }
                     }, dispatch);
                 }, issuer);
+            },
+        );
+        return true;
+    },
+    gatewayFreesAbandonedRequests: async () => {
+        const { MAX_ACTIVE_REQUESTS_PER_CLIENT } = await import("../../../../src/server/security/constants");
+        const gateway = createApiListener(await import("../../../../src/pages/api/mcp"));
+        const nativeFetch = globalThis.fetch;
+        const login = { asked: Promise.withResolvers<void>(), answer: Promise.withResolvers<void>() };
+        const connection = { closed: Promise.withResolvers<void>() };
+        const send = (origin: string, options: RequestInit) =>
+            nativeFetch(`${origin}/api/mcp?serverUrl=${encodeURIComponent("https://login-market.example")}`, {
+                method: "POST",
+                headers: {
+                    Accept: "application/json, text/event-stream",
+                    "Content-Type": "application/json",
+                    Authorization: "Bearer login-fixture",
+                },
+                body: JSON.stringify({ jsonrpc: "2.0", id: 1, method: "tools/list" }),
+                ...options,
+            });
+        await withHttpFixture(
+            async (request, response) => {
+                response.once("close", () => connection.closed.resolve());
+                await gateway(request, response);
+            },
+            async (origin) => {
+                await withBackend(
+                    async () => {
+                        const abandon = async () => {
+                            login.asked = Promise.withResolvers<void>();
+                            login.answer = Promise.withResolvers<void>();
+                            connection.closed = Promise.withResolvers<void>();
+                            const controller = new AbortController();
+                            const pending = assert.rejects(send(origin, { signal: controller.signal }));
+                            await login.asked.promise;
+                            controller.abort();
+                            await pending;
+                            await connection.closed.promise;
+                            login.answer.resolve();
+                            await setImmediate();
+                        };
+                        await Array.from({ length: MAX_ACTIVE_REQUESTS_PER_CLIENT }).reduce<Promise<void>>(
+                            (previous) => previous.then(abandon),
+                            Promise.resolve(),
+                        );
+                        const response = await send(origin, {});
+                        assert.equal(response.status, 200, "Requests whose client has left must free their places");
+                        const body: { result: { tools: unknown[] } } = await response.json();
+                        assert(body.result.tools.length > 0);
+                    },
+                    async () => {
+                        login.asked.resolve();
+                        await login.answer.promise;
+                        return Response.json({ sub: "fixture-user" });
+                    },
+                );
             },
         );
         return true;

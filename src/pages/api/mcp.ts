@@ -60,6 +60,8 @@ const handler = async (request: NextApiRequest, response: NextApiResponse): Prom
         response.status(429).json({ error: "Too many active MCP requests. Please retry shortly." });
         return;
     }
+    // Every answer ends in "close", and so does a client that leaves, even during the login check below.
+    response.once("close", release);
     if (authorization) {
         try {
             if (!backendUrl || !(await verifyBackendAuthorization(authorization, backendUrl))) {
@@ -73,6 +75,10 @@ const handler = async (request: NextApiRequest, response: NextApiResponse): Prom
             response.status(502).json({ error: "The authentication backend is temporarily unavailable." });
             return;
         }
+    }
+    if (response.closed) {
+        release();
+        return;
     }
     const controller = new AbortController();
     const signal = AbortSignal.any([controller.signal, AbortSignal.timeout(REQUEST_TIMEOUT_MS)]);
@@ -93,7 +99,6 @@ const handler = async (request: NextApiRequest, response: NextApiResponse): Prom
     signal.addEventListener("abort", onTimeout, { once: true });
 
     response.once("close", async () => {
-        release();
         signal.removeEventListener("abort", onTimeout);
         controller.abort();
         try {

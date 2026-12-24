@@ -14,6 +14,9 @@ describe("Gateway transport and write authorization", { retries: 0 }, () => {
     it("successfully refreshes the same SDK client when HTTP actually challenges its expired token", () => {
         cy.task("gatewayHttpRefreshesExpiredCredentials", true).should("equal", true);
     });
+    it("frees the place of a request whose client left during the login check", () => {
+        cy.task("gatewayFreesAbandonedRequests").should("equal", true);
+    });
     it("rejects anonymous and cross-source writes while allowing the authenticated owning source", () => {
         cy.task("gatewayWritesRemainSourceAuthorized").should("equal", true);
     });
