@@ -1,3 +1,4 @@
+import { withResponseSource } from "../components/query/provenanceUtils";
 import { MAX_BACKEND_LIST_LENGTH, MAX_BACKEND_NAME_LENGTH, MAX_BACKEND_TEXT_LENGTH } from "./security/constants";
 import { normalizePublicBackendUrl, publicBackendFetch } from "./security/utils";
 import { BackendNotFoundError } from "./types";
@@ -44,9 +45,10 @@ export const fetchServerQuery = async <TData, TVariables extends object | undefi
         throw new Error("REACT_APP_BACKEND_URL is required for server-side GraphQL requests.");
     }
 
+    const source = normalizePublicBackendUrl(serverUrl);
     const headers = new Headers(requestHeaders);
     headers.set("Content-Type", "application/json");
-    const response = await publicBackendFetch(`${normalizePublicBackendUrl(serverUrl)}/api/graphql`, {
+    const response = await publicBackendFetch(`${source}/api/graphql`, {
         method: "POST",
         headers,
         body: JSON.stringify({ query, variables }),
@@ -67,7 +69,7 @@ export const fetchServerQuery = async <TData, TVariables extends object | undefi
     if (!payload.data) {
         throw new Error("Missing GraphQL data");
     }
-    return payload.data;
+    return withResponseSource(payload.data, source);
 };
 
 const SHORT_LIVED_CACHE_MAX_ENTRIES = 100;

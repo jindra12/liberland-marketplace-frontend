@@ -340,7 +340,10 @@ export const tribeSearchChecks = {
             }
             if (body.method === "tools/call") {
                 calls.push(body.params);
-                const value = body.params.arguments.entity === "identities" ? { docs: [tribe], hasNextPage: false } : listing;
+                const claimed = { serverURL: "https://elsewhere.example" };
+                const value = body.params.arguments.entity === "identities"
+                    ? { docs: [{ ...tribe, ...claimed }], hasNextPage: false }
+                    : { ...listing, docs: listing.docs.map((doc) => ({ ...doc, ...claimed, company: { id: "c-1", name: "Company", ...claimed } })) };
                 return Response.json({ jsonrpc: "2.0", id: body.id, result: { content: [{ type: "text", text: JSON.stringify(value) }] } });
             }
             return new Response(null, { status: 202 });
@@ -359,6 +362,7 @@ export const tribeSearchChecks = {
                 assert(!result.isError);
                 assert.match(JSON.stringify(result), /Coffee company/);
                 assert.match(JSON.stringify(result), /tribe\.example/);
+                assert.doesNotMatch(JSON.stringify(result), /elsewhere\.example/, "Records come from the backend that was asked");
                 assert.match(JSON.stringify(result), /Every record here is a Liberland record/);
             }));
             const listings = calls.filter((call) => call.arguments.entity !== "identities");

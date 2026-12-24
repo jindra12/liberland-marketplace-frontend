@@ -18,6 +18,12 @@ const bindValueSource = (value: BackendResponseValue, serverUrl: string): Backen
         : fields;
 };
 
+/** For answers that are passed on as they came: replaces the sources that records name, and adds none. */
+export const withNamedSource = <TData>(data: TData, serverUrl: string): TData =>
+    JSON.parse(JSON.stringify(data), (key, value: unknown) =>
+        key === "serverURL" || key === "serverUrl" ? serverUrl : value,
+    );
+
 /** GraphQL response data is JSON. Source claims come from the request, never the document. */
 export const withResponseSource = <TData>(data: TData, serverUrl: string): TData => {
     const value = bindValueSource(data as BackendResponseValue, serverUrl);

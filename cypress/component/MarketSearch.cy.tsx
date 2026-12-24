@@ -15,6 +15,10 @@ describe("search across every category", () => {
         cy.task("marketSearchSplit").should("equal", true);
     });
 
+    it("names the backend that was asked as the source of every result", () => {
+        cy.task("marketSearchSources").should("equal", true);
+    });
+
     it("server-renders homepage and tribe homepage results into HTML, JSON-LD and markdown", () => {
         cy.task("marketSearchPages").should("equal", true);
     });

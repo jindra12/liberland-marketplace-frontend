@@ -44,9 +44,8 @@ export const securityChecks = {
             },
         );
         try {
-            assert.deepEqual(await fetchCompanyById({ id: "company-id" }, "https://company.example"), {
-                Company: null,
-            });
+            const answer = await fetchCompanyById({ id: "company-id" }, "https://company.example");
+            assert.equal(answer.Company, null);
             await assert.rejects(
                 fetchCompanyById({ id: "company-id" }, "https://127.0.0.1"),
                 /public network addresses/,

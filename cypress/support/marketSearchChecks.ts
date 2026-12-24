@@ -7,6 +7,7 @@ import { createMocks } from "node-mocks-http";
 import type { GetServerSidePropsContext, NextApiRequest, NextApiResponse } from "next";
 import {
     ListIdentitiesDocument,
+    ListProductsByIdentityDocument,
     SearchCompaniesDocument,
     SearchIdentitiesDocument,
     SearchJobsDocument,
@@ -337,6 +338,69 @@ export const marketSearchChecks = {
         return true;
     },
 
+    marketSearchSources: async () => {
+        const asked = "https://asked-market.example";
+        const lookup = mock.method(dns.promises, "lookup", async () => [{ address: "8.8.8.8", family: 4 }]);
+        syncBuiltinESMExports();
+        // Every record of the asked backend names the default backend as its source.
+        const responses: Record<string, object> = {
+            ...searchResponses(defaultBackend),
+            [TribeNetworkDocument]: networkResponse(defaultBackend, []),
+            [ListProductsByIdentityDocument]: {
+                Products: {
+                    docs: [{ id: "p-own", name: "Sponsian lending", serverURL: defaultBackend, companyIdentityId: liberland.id }],
+                    totalDocs: 1,
+                    hasNextPage: false,
+                },
+            },
+        };
+        const fetchMock = mock.method(globalThis, "fetch", async (input: string | URL | Request, init?: RequestInit) => {
+            const request = new Request(input, init);
+            assert.equal(new URL(request.url).origin, asked, "A record's own source is never asked");
+            const data = responses[((await request.json()) as SearchRequest).query];
+            return data ? Response.json({ data }) : Response.json({ errors: [{ message: "Not part of this check" }] });
+        });
+        try {
+            const { default: searchMarket } = await import("../../src/pages/api/search");
+            const { default: searchTribe } = await import("../../src/pages/api/search/tribe");
+            const { getTribeHomeByIdProps } = await import("../../src/server/tribeHomePage");
+            const { getTribeDetailByIdProps } = await import("../../src/server/tribeDetailPage");
+            const { encodeServerUrlSegment } = await import("../../src/routes");
+            const segment = encodeServerUrlSegment(asked);
+            const assertAskedSource = (answer: unknown) => {
+                const text = JSON.stringify(answer);
+                assert(text.includes("Sponsian lending") && text.includes(segment));
+                assert(!text.includes(defaultBackend) && !text.includes(encodeServerUrlSegment(defaultBackend)));
+                assert.doesNotMatch(text, /\/tribes\/liberland["?/]/, "Readable tribe addresses belong to the default backend");
+            };
+            const get = async (handler: typeof searchTribe, query: NextApiRequest["query"]) => {
+                const { req, res } = createMocks<NextApiRequest, NextApiResponse>({ method: "GET", query });
+                await handler(req, res);
+                assert.equal(res.statusCode, 200);
+                assertAskedSource(res._getJSONData());
+            };
+            await get(searchMarket, { q: "sponsian", tribe: "liberland", serverUrl: asked });
+            await get(searchTribe, { entity: "products", tribe: "Liberland", serverUrl: asked, format: "json" });
+            await get(searchTribe, { entity: "products", tribe: "Liberland", serverUrl: asked });
+            const open = async (getProps: typeof getTribeHomeByIdProps, query: Record<string, string>) => {
+                const { req, res } = createMocks<NextApiRequest, NextApiResponse>({ method: "GET" });
+                const params = { id: liberland.id, serverUrl: segment };
+                const page = await getProps({ params, query, req, res, resolvedUrl: `/tribes/${liberland.id}/${segment}` });
+                assert("props" in page);
+                return page.props;
+            };
+            const home = await open(getTribeHomeByIdProps, { q: "sponsian" });
+            assertAskedSource(home);
+            assert.equal(home.canonicalPath, `/tribes/liberland-id/${segment}/home?q=sponsian`);
+            const profile = await open(getTribeDetailByIdProps, {});
+            assert.equal(profile.canonicalPath, `/tribes/liberland-id/${segment}`);
+        } finally {
+            fetchMock.mock.restore();
+            lookup.mock.restore();
+            syncBuiltinESMExports();
+        }
+        return true;
+    },
     marketSearchPages: async () =>
         withSearchBackend(async () => {
             const React = await import("react");

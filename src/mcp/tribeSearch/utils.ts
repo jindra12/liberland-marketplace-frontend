@@ -1,6 +1,7 @@
 import { z } from "zod";
 
 import { callBackendTool, parseBackendToolResult } from "../backend";
+import { withNamedSource } from "../../components/query/provenanceUtils";
 import { fetchTribeMarket } from "../../server/marketSearch/market";
 import { buildTribeListingMetadata, selectTribe, tribeAffiliationSchema } from "../../tribeSearch/utils";
 import type { TribeListing, TribeReference, TribeSearchInput } from "../../tribeSearch/types";
@@ -19,7 +20,7 @@ export const findBackendEntitiesByTribe = async (
     signal: AbortSignal,
 ) => {
     tribeAffiliationSchema.parse(input);
-    const tribe = await resolveBackendTribe(input, serverUrl, signal);
+    const tribe = withNamedSource(await resolveBackendTribe(input, serverUrl, signal), serverUrl);
     // A tribe's records include its allies' unless the caller asks for the tribe's own only.
     const allies = input.strict
         ? []
@@ -39,7 +40,7 @@ export const findBackendEntitiesByTribe = async (
             ...(input.entity === "companies" ? [{ isPrivate: { equals: false } }] : []),
         ] },
     }, signal));
-    const result = { ...reply, docs: reply.docs.slice(0, input.limit) };
+    const result = withNamedSource({ ...reply, docs: reply.docs.slice(0, input.limit) }, serverUrl);
     const metadata = buildTribeListingMetadata(input, tribe, serverUrl, result, allies);
     return {
         tribe,
