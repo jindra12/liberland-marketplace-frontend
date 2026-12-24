@@ -169,6 +169,30 @@ export const tribeSearchChecks = {
             fetchMock.mock.restore();
         }
     }),
+    tribeSearchScanSize: async () => withPublicDns(async () => {
+        const { fetchTribeSearchResult } = await import("../../src/server/tribeSearch/utils");
+        const state = { pages: 0, description: "" };
+        const fetchMock = mock.method(globalThis, "fetch", async (input: string | URL | Request, init?: RequestInit) => {
+            const body = await new Request(input, init).json() as { query: string; variables: { page: number } };
+            if (body.query !== ListJobsByIdentityDocument) {
+                return Response.json({ data: { Identities: { docs: [tribe], hasNextPage: false }, ...network } });
+            }
+            state.pages += 1;
+            const docs = Array.from({ length: 100 }, (_, index) => ({ id: `job-${body.variables.page}-${index}`, title: "Barista", description: state.description }));
+            return Response.json({ data: { Jobs: { docs, totalDocs: 1000, hasNextPage: body.variables.page < 10 } } });
+        });
+        const input: TribeSearchInput = { entity: "jobs", tribe: "Liberland", serverUrl: source, q: "barista", page: 1, limit: 20 };
+        try {
+            state.description = "x".repeat(2_000);
+            assert.equal((await fetchTribeSearchResult(input)).listing.totalDocs, 1000, "Every listing is searched");
+            state.pages = 0;
+            state.description = "x".repeat(18_000);
+            await assert.rejects(fetchTribeSearchResult(input), /Browse the paginated collection instead/);
+            assert.equal(state.pages, 6, "A scan ends once it has read enough text");
+        } finally {
+            fetchMock.mock.restore();
+        }
+    }),
     tribeSearchDeadline: async () => withPublicDns(async () => {
         const { default: searchTribe } = await import("../../src/pages/api/search/tribe");
         const { default: searchMarket } = await import("../../src/pages/api/search");

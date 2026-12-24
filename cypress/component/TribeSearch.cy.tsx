@@ -50,6 +50,10 @@ describe("public tribe discovery", () => {
         cy.task("tribeSearchReplyLimits").should("equal", true);
     });
 
+    it("ends a full text search that has read too much text", () => {
+        cy.task("tribeSearchScanSize").should("equal", true);
+    });
+
     it("ends a search at one deadline, however many backend pages it reads", () => {
         cy.task("tribeSearchDeadline").should("equal", true);
     });

@@ -147,25 +147,31 @@ export const fetchTribeListing = async (
     }
 };
 
+/** Characters of listings that one text search reads; two thousand listings of the usual length are far below it. */
+const MAX_SCANNED_CHARACTERS = 10_000_000;
+
 const fetchAllTribeListings = async (
     input: TribeSearchInput,
     tribeIds: string[],
     serverUrl: string,
     signal: AbortSignal,
     page = 1,
+    scannedCharacters = 0,
 ): Promise<TribeListing["docs"]> => {
     const listing = await fetchTribeListing({ ...input, page, limit: 100 }, tribeIds, serverUrl, signal);
     if (!listing.hasNextPage) {
         return listing.docs;
     }
-    if (page >= 20) {
+    const characters = scannedCharacters + JSON.stringify(listing.docs).length;
+    if (page >= 20 || characters > MAX_SCANNED_CHARACTERS) {
         throw new TribeSearchError(
             503,
             "SEARCH_TOO_LARGE",
             "Too many affiliated records for a complete text scan. Browse the paginated collection instead.",
         );
     }
-    return [...listing.docs, ...(await fetchAllTribeListings(input, tribeIds, serverUrl, signal, page + 1))];
+    const following = await fetchAllTribeListings(input, tribeIds, serverUrl, signal, page + 1, characters);
+    return [...listing.docs, ...following];
 };
 
 const fetchMatchingListing = async (
