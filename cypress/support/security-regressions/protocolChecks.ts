@@ -69,6 +69,37 @@ export const protocolRegressionChecks = {
         }
         return true;
     },
+    gatewayCheckoutSummary: async () => {
+        const { buildCheckoutPaymentSummary } = await import("../../../src/mcp/checkout");
+        const reads = { chains: 0 };
+        const wallet = (chain: string | null, address: string) => ({
+            get chain() {
+                reads.chains += 1;
+                return chain;
+            },
+            address,
+        });
+        const cart = (serverUrl: string, wallets: Array<ReturnType<typeof wallet>>) => ({
+            serverUrl,
+            secret: "fixture-cart",
+            cart: { items: [{ quantity: 2, product: { id: "product", name: "Coffee", priceInUSD: 500, cryptoAddresses: wallets } }] },
+        });
+        const summary = buildCheckoutPaymentSummary([
+            cart("https://first.example", [wallet("solana", "S1"), wallet("ethereum", "E1"), wallet(null, "unknown")]),
+            cart("https://second.example", [wallet("ethereum", "E2")]),
+        ]);
+        assert.equal(summary.backendCount, 2);
+        assert.equal(summary.items[0].paymentWallets.length, 3);
+        assert.deepEqual(
+            summary.chainRequirements.map(({ chain, paymentWallets }) => [chain, paymentWallets.map(({ address }) => address)]),
+            [["solana", ["S1"]], ["ethereum", ["E1", "E2"]]],
+        );
+        const wallets = Array.from({ length: 1_000 }, (_, index) => wallet(`chain-${index}`, `address-${index}`));
+        reads.chains = 0;
+        assert.equal(buildCheckoutPaymentSummary([cart("https://first.example", wallets)]).chainRequirements.length, 1_000);
+        assert(reads.chains <= wallets.length * 3, `Each wallet is read a fixed number of times; ${wallets.length} were read ${reads.chains} times`);
+        return true;
+    },
     gatewayDescribeSelectedBackend: async () => {
         await withDiscoveryConfig(async () => {
             const destinations: string[] = [];
