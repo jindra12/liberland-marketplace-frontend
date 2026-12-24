@@ -117,6 +117,7 @@ without replacing existing DNS records.
 ### Gateway Security Limits
 
 - MCP and public RAG requests are limited to 120 requests per client per minute and 1,200 requests per process per minute.
+- One MCP request may carry a batch of up to 20 messages; each message counts as a request.
 - An IPv6 client is its /64 network, and all clients of one /48 network share 600 requests per minute and 200 AI searches per hour.
 - The last 240 requests per minute and 80 AI searches per hour of the per-process limits are kept for clients that have used at most 20 requests or 5 searches so far, so a few busy clients cannot use up everyone's share.
 - One client, or one IPv6 /48 network, may have eight requests running at once per process. The next one is refused with `Retry-After` and works again as soon as one finishes.

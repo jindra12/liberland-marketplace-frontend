@@ -7,6 +7,10 @@ export const MAX_BACKEND_LIST_LENGTH = 1000;
 export const MAX_BACKEND_NAME_LENGTH = 500;
 export const MAX_BACKEND_TEXT_LENGTH = 100_000;
 export const MAX_TOOL_INPUT_ELEMENTS = 2000;
+/** Messages in one MCP batch; each counts as a request. */
+export const MAX_BATCH_MESSAGES = 20;
+/** Characters of backend answers that one MCP request may collect, over all its tool calls and backends. */
+export const MAX_COLLECTED_CHARACTERS = 16_000_000;
 export const BACKEND_TIMEOUT_MS = 15000;
 export const REQUEST_TIMEOUT_MS = 30000;
 export const REQUEST_BODY_TIMEOUT_MS = 10000;

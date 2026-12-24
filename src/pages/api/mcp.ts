@@ -6,7 +6,7 @@ import {
     sendMcpAuthorizationChallenge,
 } from "../../mcp/auth";
 import { verifyBackendAuthorization } from "../../mcp/authorization";
-import { readMcpBody, sendMcpRequestError } from "../../mcp/requestBody/utils";
+import { countExtraMessages, readMcpBody, sendMcpRequestError } from "../../mcp/requestBody/utils";
 import { createNswapMcpServer } from "../../mcp/server";
 import { McpRequestError } from "../../mcp/types";
 import { REQUEST_TIMEOUT_MS } from "../../server/security/constants";
@@ -59,6 +59,12 @@ const handler = async (request: NextApiRequest, response: NextApiResponse): Prom
     let body: unknown;
     try {
         body = await readMcpBody(request);
+        const extraMessages = countExtraMessages(body);
+        const batchRetryAfter = extraMessages ? await checkRequestLimit(clientKey, extraMessages) : 0;
+        if (batchRetryAfter) {
+            response.setHeader("Retry-After", String(batchRetryAfter));
+            throw new McpRequestError(429, -32000, "MCP request limit reached: each message of a batch counts as a request.");
+        }
     } catch (error) {
         if (!(error instanceof McpRequestError)) {
             console.error("MCP request body could not be read", error);

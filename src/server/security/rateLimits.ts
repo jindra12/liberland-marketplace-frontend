@@ -108,8 +108,8 @@ export const getClientRateLimitKey = (request: ClientAddressRequest): string => 
         : hashNetwork(parsed?.toString() || "unidentified-client");
 };
 
-export const checkRequestLimit = async (clientKey: string): Promise<number> => {
-    return consumeBudgets(requestLimits, clientKey, 1);
+export const checkRequestLimit = async (clientKey: string, requests = 1): Promise<number> => {
+    return consumeBudgets(requestLimits, clientKey, requests);
 };
 
 export const checkPageLimit = async (clientKey: string): Promise<number> => {

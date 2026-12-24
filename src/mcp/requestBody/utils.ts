@@ -1,5 +1,5 @@
 import type { NextApiRequest, NextApiResponse } from "next";
-import { MAX_REQUEST_BYTES, REQUEST_BODY_TIMEOUT_MS } from "../../server/security/constants";
+import { MAX_BATCH_MESSAGES, MAX_REQUEST_BYTES, REQUEST_BODY_TIMEOUT_MS } from "../../server/security/constants";
 import { McpRequestError } from "../types";
 
 const readBytes = (request: NextApiRequest): Promise<Buffer> =>
@@ -33,6 +33,19 @@ const readBytes = (request: NextApiRequest): Promise<Buffer> =>
             resolve(Buffer.concat(chunks));
         });
     });
+
+/** How many messages a body has beyond the one that its HTTP request already counts for. */
+export const countExtraMessages = (body: unknown): number => {
+    const messages = Array.isArray(body) ? body.length : 1;
+    if (messages > MAX_BATCH_MESSAGES) {
+        throw new McpRequestError(
+            400,
+            -32600,
+            `A batch may have at most ${MAX_BATCH_MESSAGES} messages. Send the others in further requests.`,
+        );
+    }
+    return Math.max(0, messages - 1);
+};
 
 /** Reads the JSON-RPC body of a request. It arrives before the request takes a place, so a slow upload holds none. */
 export const readMcpBody = async (request: NextApiRequest): Promise<unknown> => {

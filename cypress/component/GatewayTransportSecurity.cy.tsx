@@ -20,6 +20,12 @@ describe("Gateway transport and write authorization", { retries: 0 }, () => {
     it("reads a request's body before the request takes a place", () => {
         cy.task("gatewayReadsBodiesBeforeTakingPlaces").should("equal", true);
     });
+    it("answers small batches and counts each of their messages", () => {
+        cy.task("gatewayCountsBatchedMessages").should("equal", true);
+    });
+    it("limits how much backend text one request collects", () => {
+        cy.task("gatewayLimitsCollectedAnswers").should("equal", true);
+    });
     it("rejects anonymous and cross-source writes while allowing the authenticated owning source", () => {
         cy.task("gatewayWritesRemainSourceAuthorized").should("equal", true);
     });

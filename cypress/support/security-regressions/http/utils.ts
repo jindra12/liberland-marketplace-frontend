@@ -10,10 +10,15 @@ import type { OAuthClientProvider } from "@modelcontextprotocol/sdk/client/auth.
 import type { OAuthTokens } from "@modelcontextprotocol/sdk/shared/auth.js";
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { WebStandardStreamableHTTPServerTransport } from "@modelcontextprotocol/sdk/server/webStandardStreamableHttp.js";
+import { RateLimiterMemory } from "rate-limiter-flexible";
+import { mock } from "node:test";
 import { z } from "zod";
 import { withBackend } from "../../publicDiscoveryChecks";
 import { withDiscoveryConfig } from "../../agentReadinessChecks";
+import { checkRequestLimit, getClientRateLimitKey } from "../../../../src/server/security/rateLimits";
 import { registerFixtureSyndications, withGatewayClient } from "../utils";
+
+const { get } = RateLimiterMemory.prototype;
 
 export const withHttpFixture = async (handler: RequestListener, check: (url: string) => Promise<void>) => {
     const server = createServer(handler);
@@ -49,7 +54,7 @@ const createApiListener =
         );
     };
 
-const respondMcp = async (request: Request) => {
+const createIsolatedBackend = () => {
     const server = new McpServer({ name: "isolated-backend", version: "1.0.0" });
     server.registerTool("list_shipping_addresses", { inputSchema: {} }, async () => ({
         content: [{ type: "text", text: JSON.stringify({ addresses: [] }) }],
@@ -64,6 +69,10 @@ const respondMcp = async (request: Request) => {
     server.registerTool("list_entities", { inputSchema: { entity: z.string() } }, async () => ({
         content: [{ type: "text", text: JSON.stringify({ docs: [] }) }],
     }));
+    return server;
+};
+
+const respondMcp = async (request: Request, server = createIsolatedBackend()) => {
     const transport = new WebStandardStreamableHTTPServerTransport({
         sessionIdGenerator: undefined,
         enableJsonResponse: true,
@@ -434,6 +443,84 @@ export const gatewayTransportChecks = {
                     } finally {
                         uploads.forEach((upload) => upload.destroy());
                     }
+                },
+            );
+        });
+        return true;
+    },
+    gatewayCountsBatchedMessages: async () => {
+        const { CLIENT_REQUESTS_PER_MINUTE, MAX_BATCH_MESSAGES } =
+            await import("../../../../src/server/security/constants");
+        const buckets = new Set<RateLimiterMemory>();
+        const capture = mock.method(RateLimiterMemory.prototype, "get", function (this: RateLimiterMemory, key: string) {
+            buckets.add(this);
+            return get.call(this, key);
+        });
+        const headers = { Accept: "application/json, text/event-stream", "Content-Type": "application/json" };
+        const createBatch = (length: number) =>
+            Array.from({ length }, (_, id) => ({ jsonrpc: "2.0", id, method: "tools/list" }));
+        const clientKey = getClientRateLimitKey({ headers: {}, socket: { remoteAddress: "127.0.0.1" } });
+        try {
+            await withDiscoveryConfig(async () => {
+                await withHttpFixture(createApiListener(await import("../../../../src/pages/api/mcp")), async (origin) => {
+                    const send = async (length: number) => {
+                        const body = JSON.stringify(createBatch(length));
+                        const response = await fetch(`${origin}/api/mcp`, { method: "POST", headers, body });
+                        return { response, answer: await response.json() };
+                    };
+                    const readUse = async () => {
+                        const records = await Promise.all(Array.from(buckets, (bucket) => get.call(bucket, clientKey)));
+                        return Math.max(...records.map((record) => record?.consumedPoints ?? 0));
+                    };
+                    await checkRequestLimit(clientKey);
+                    const before = await readUse();
+                    const full = await send(MAX_BATCH_MESSAGES);
+                    assert.equal(full.response.status, 200);
+                    assert.equal(full.answer.length, MAX_BATCH_MESSAGES, "Every message of a batch is answered");
+                    assert.equal((await readUse()) - before, MAX_BATCH_MESSAGES, "Every message counts as a request");
+                    const oversized = await send(MAX_BATCH_MESSAGES + 1);
+                    assert.equal(oversized.response.status, 400);
+                    assert.equal(oversized.answer.error.code, -32600);
+                    await checkRequestLimit(clientKey, CLIENT_REQUESTS_PER_MINUTE - (await readUse()) - 2);
+                    const limited = await send(5);
+                    assert.equal(limited.response.status, 429);
+                    assert(Number(limited.response.headers.get("Retry-After")) > 0);
+                    assert.match(limited.answer.error.message, /each message of a batch counts/);
+                });
+            });
+        } finally {
+            capture.mock.restore();
+            await Promise.all(Array.from(buckets, (bucket) => bucket.delete(clientKey)));
+        }
+        return true;
+    },
+    gatewayLimitsCollectedAnswers: async () => {
+        const { MAX_COLLECTED_CHARACTERS } = await import("../../../../src/server/security/constants");
+        const size = 1_500_000;
+        const allowed = Math.floor(MAX_COLLECTED_CHARACTERS / size);
+        const state = { answers: 0 };
+        await withDiscoveryConfig(async () => {
+            await withBackend(
+                () =>
+                    withGatewayClient(async (client) => {
+                        const results = await Promise.all(
+                            Array.from({ length: allowed + 10 }, () =>
+                                client.callTool({ name: "get_entity", arguments: { entity: "companies", id: "1" } }),
+                            ),
+                        );
+                        const text = results.map((result) => JSON.stringify(result.content));
+                        assert(text.filter((value) => value.length > size).length <= allowed);
+                        assert(text.some((value) => value.includes("too large together. Ask for fewer records")));
+                        assert(state.answers < allowed + 10, "Backends are not asked for what no longer fits");
+                    }),
+                async (input, init) => {
+                    const request = new Request(input, init);
+                    const server = new McpServer({ name: "large-backend", version: "1.0.0" });
+                    server.registerTool("get_entity", { inputSchema: { entity: z.string(), id: z.string() } }, async () => {
+                        state.answers += 1;
+                        return { content: [{ type: "text", text: "x".repeat(size) }] };
+                    });
+                    return respondMcp(request, server);
                 },
             );
         });
