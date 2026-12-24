@@ -17,6 +17,9 @@ describe("Gateway transport and write authorization", { retries: 0 }, () => {
     it("frees the place of a request whose client left during the login check", () => {
         cy.task("gatewayFreesAbandonedRequests").should("equal", true);
     });
+    it("reads a request's body before the request takes a place", () => {
+        cy.task("gatewayReadsBodiesBeforeTakingPlaces").should("equal", true);
+    });
     it("rejects anonymous and cross-source writes while allowing the authenticated owning source", () => {
         cy.task("gatewayWritesRemainSourceAuthorized").should("equal", true);
     });

@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { createServer, type RequestListener } from "node:http";
+import { createServer, request as httpRequest, type RequestListener } from "node:http";
 import { once } from "node:events";
 import { setImmediate } from "node:timers/promises";
 import { apiResolver } from "next/dist/server/api-utils/node/api-resolver";
@@ -394,6 +394,49 @@ export const gatewayTransportChecks = {
                 );
             },
         );
+        return true;
+    },
+    gatewayReadsBodiesBeforeTakingPlaces: async () => {
+        const { MAX_ACTIVE_REQUESTS_PER_CLIENT, MAX_REQUEST_BYTES } =
+            await import("../../../../src/server/security/constants");
+        const headers = { Accept: "application/json, text/event-stream", "Content-Type": "application/json" };
+        const list = JSON.stringify({ jsonrpc: "2.0", id: 1, method: "tools/list" });
+        await withDiscoveryConfig(async () => {
+            await withHttpFixture(
+                createApiListener(await import("../../../../src/pages/api/mcp")),
+                async (origin) => {
+                    const uploads = Array.from({ length: MAX_ACTIVE_REQUESTS_PER_CLIENT + 1 }, () => {
+                        const upload = httpRequest(`${origin}/api/mcp`, { method: "POST", headers });
+                        upload.on("error", () => undefined);
+                        upload.write(list.slice(0, 10));
+                        return upload;
+                    });
+                    try {
+                        const send = (body: string) => fetch(`${origin}/api/mcp`, { method: "POST", headers, body });
+                        const readError = async (body: string) => {
+                            const response = await send(body);
+                            const answer: { jsonrpc: string; error: { code: number } } = await response.json();
+                            assert.equal(answer.jsonrpc, "2.0");
+                            return [response.status, answer.error.code];
+                        };
+                        await Promise.all(uploads.map((upload) => once(upload, "socket")));
+                        const answer = await send(list);
+                        assert.equal(answer.status, 200, "Unfinished uploads must not take the client's places");
+                        assert.deepEqual(await readError("{"), [400, -32700]);
+                        assert.deepEqual(await readError(" ".repeat(MAX_REQUEST_BYTES + 1)), [413, -32000]);
+                        const late = Promise.withResolvers<number | undefined>();
+                        uploads[0].once("response", (response) => {
+                            late.resolve(response.statusCode);
+                            response.resume();
+                        });
+                        uploads[0].end(list.slice(10));
+                        assert.equal(await late.promise, 200, "A slow upload is answered once it arrives");
+                    } finally {
+                        uploads.forEach((upload) => upload.destroy());
+                    }
+                },
+            );
+        });
         return true;
     },
     gatewayWritesRemainSourceAuthorized: async () => {

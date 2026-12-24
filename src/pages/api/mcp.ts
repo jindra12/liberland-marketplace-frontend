@@ -6,8 +6,10 @@ import {
     sendMcpAuthorizationChallenge,
 } from "../../mcp/auth";
 import { verifyBackendAuthorization } from "../../mcp/authorization";
+import { readMcpBody, sendMcpRequestError } from "../../mcp/requestBody/utils";
 import { createNswapMcpServer } from "../../mcp/server";
-import { MAX_REQUEST_BYTES, REQUEST_TIMEOUT_MS } from "../../server/security/constants";
+import { McpRequestError } from "../../mcp/types";
+import { REQUEST_TIMEOUT_MS } from "../../server/security/constants";
 import { acquireNotificationSlot, acquireRequestSlot } from "../../server/security/limits";
 import { checkRequestLimit, getClientRateLimitKey } from "../../server/security/rateLimits";
 
@@ -54,6 +56,20 @@ const handler = async (request: NextApiRequest, response: NextApiResponse): Prom
         return;
     }
 
+    let body: unknown;
+    try {
+        body = await readMcpBody(request);
+    } catch (error) {
+        if (!(error instanceof McpRequestError)) {
+            console.error("MCP request body could not be read", error);
+        }
+        sendMcpRequestError(
+            response,
+            error instanceof McpRequestError ? error : new McpRequestError(400, -32000, "The request body is unreadable."),
+        );
+        return;
+    }
+
     const release = await (request.method === "GET" ? acquireNotificationSlot(clientKey) : acquireRequestSlot(clientKey));
     if (!release) {
         response.setHeader("Retry-After", "5");
@@ -86,7 +102,6 @@ const handler = async (request: NextApiRequest, response: NextApiResponse): Prom
     const transport = new StreamableHTTPServerTransport({
         sessionIdGenerator: undefined,
         enableJsonResponse: true,
-        maxRequestBodySize: MAX_REQUEST_BYTES,
     });
     const server = createNswapMcpServer(authorization, selectedServerUrl, clientKey, signal);
 
@@ -109,7 +124,7 @@ const handler = async (request: NextApiRequest, response: NextApiResponse): Prom
     });
     try {
         await server.connect(transport);
-        await transport.handleRequest(request, response, request.body);
+        await transport.handleRequest(request, response, body);
     } catch (error) {
         release();
         console.error(error);
