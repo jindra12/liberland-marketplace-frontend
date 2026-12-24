@@ -166,6 +166,33 @@ export const tribeSearchChecks = {
             fetchMock.mock.restore();
         }
     }),
+    tribeSearchOwners: async () => {
+        const { createOwnerLookup, buildTribeListingMetadata } = await import("../../src/tribeSearch/utils");
+        const { buildTribeJsonResponse } = await import("../../src/server/tribeSearch/results/utils");
+        const reads = { ids: 0 };
+        const allies = Array.from({ length: 100 }, (_, index) => ({
+            get id() {
+                reads.ids += 1;
+                return `ally-${index}`;
+            },
+            name: `Ally ${index}`,
+        }));
+        const owner = createOwnerLookup("products", tribe, allies);
+        assert.equal(owner({ id: "p", companyIdentityId: "ally-4" }).name, "Ally 4");
+        assert.equal(owner({ id: "p", company: { id: "c", name: "Company", identity: { id: "ally-5", name: "" } } }).name, "Ally 5");
+        assert.equal(owner({ id: "p", identity: { id: "ally-5", name: "" } }), tribe, "A product's tribe is its company's");
+        assert.equal(owner({ id: "p", companyIdentityId: "elsewhere" }), tribe);
+        const docs = Array.from({ length: 100 }, (_, index) => ({ id: `c-${index}`, name: "Company", identity: { id: `ally-${index}`, name: "" } }));
+        const input: TribeSearchInput = { entity: "companies", page: 1, limit: 100 };
+        const result = { input, tribe, allies, serverUrl: source, listing: { docs, totalDocs: 100, hasNextPage: false } };
+        reads.ids = 0;
+        const json = buildTribeJsonResponse(result);
+        const metadata = buildTribeListingMetadata(input, tribe, source, result.listing, allies);
+        assert.equal(json.docs[42].via?.name, "Ally 42");
+        assert.equal(metadata.content.items[42].market?.via.name, "Ally 42");
+        assert(reads.ids < 2_000, `Records look their tribe up; the allies were read ${reads.ids} times`);
+        return true;
+    },
     tribeSearchDiscovery: async () => {
         const { buildIdentityPageMetadata } = await import("../../src/detailMetadata/identity");
         const { SEO_BY_ROUTE } = await import("../../src/shellPage/seo");

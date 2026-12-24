@@ -50,6 +50,10 @@ describe("public tribe discovery", () => {
         cy.task("tribeSearchReplyLimits").should("equal", true);
     });
 
+    it("names the tribe each record comes through", () => {
+        cy.task("tribeSearchOwners").should("equal", true);
+    });
+
     it("advertises public GET search and complete collections through home, listing, and tribe metadata", () => {
         cy.task("tribeSearchDiscovery").should("equal", true);
     });
