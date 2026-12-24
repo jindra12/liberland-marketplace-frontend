@@ -6,6 +6,13 @@ loadEnvConfig(process.cwd());
 const nextConfig = {
     transpilePackages: ["@liberland/marketplace-contracts"],
     env: Object.fromEntries(Object.entries(process.env).filter(([key]) => key.startsWith("REACT_APP_"))),
+    async headers() {
+        // Pages load no plugins and set no <base>; wallets, maps and embeds stay free to load what they need.
+        return [{
+            source: "/((?!api/|_next/|\\.well-known/|sitemaps/).*)",
+            headers: [{ key: "Content-Security-Policy", value: "object-src 'none'; base-uri 'self'" }],
+        }];
+    },
     async rewrites() {
         return [{ source: "/LLM.txt", destination: "/api/guide" }, {
             source: "/.well-known/oauth-protected-resource/api/mcp",
