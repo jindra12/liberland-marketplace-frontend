@@ -11,6 +11,10 @@ describe("security boundaries", () => {
         cy.task("securityRateLimits").should("equal", true);
     });
 
+    it("counts IPv6 clients by their own and by their wider network", () => {
+        cy.task("securityNetworkLimits").should("equal", true);
+    });
+
     it("ignores spoofed forwarding headers outside the trusted hosting platform", () => {
         cy.task("securityClientAddress").should("equal", true);
     });

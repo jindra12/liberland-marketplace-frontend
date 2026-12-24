@@ -10,6 +10,8 @@ import {
     GLOBAL_REQUESTS_PER_MINUTE,
     GLOBAL_RAG_SEARCHES_PER_HOUR,
     CLIENT_RAG_SEARCHES_PER_HOUR,
+    LIGHT_USE_RAG_SEARCHES_PER_HOUR,
+    RESERVED_RAG_SEARCHES_PER_HOUR,
 } from "../../../src/server/security/constants";
 import { RateLimiterMemory } from "rate-limiter-flexible";
 import { publicBackendFetch } from "../../../src/server/security/utils";
@@ -96,8 +98,9 @@ export const gatewayRegressionChecks = {
             },
         );
         try {
+            const unreserved = GLOBAL_RAG_SEARCHES_PER_HOUR - RESERVED_RAG_SEARCHES_PER_HOUR;
             const results = await Promise.all(
-                Array.from({ length: GLOBAL_RAG_SEARCHES_PER_HOUR / CLIENT_RAG_SEARCHES_PER_HOUR }, (_, index) =>
+                Array.from({ length: unreserved / CLIENT_RAG_SEARCHES_PER_HOUR }, (_, index) =>
                     checkSearchQuota(`quota-fixture-${index}`, CLIENT_RAG_SEARCHES_PER_HOUR),
                 ),
             );
@@ -110,9 +113,16 @@ export const gatewayRegressionChecks = {
             assert(shared);
             assert.equal(
                 shared.record!.consumedPoints,
-                GLOBAL_RAG_SEARCHES_PER_HOUR,
+                unreserved,
                 "Rejected work must not increase global usage.",
             );
+            assert.equal(
+                await checkSearchQuota("quota-light-client", LIGHT_USE_RAG_SEARCHES_PER_HOUR),
+                0,
+                "The reserved part still serves clients that have searched little.",
+            );
+            assert((await checkSearchQuota("quota-light-client", 1)) > 0, "Beyond light use a client waits like the others.");
+            await shared.bucket.reward("gateway", LIGHT_USE_RAG_SEARCHES_PER_HOUR);
             await shared.bucket.reward("gateway", CLIENT_RAG_SEARCHES_PER_HOUR);
             assert.equal(
                 await checkSearchQuota("quota-rejected-client", CLIENT_RAG_SEARCHES_PER_HOUR),

@@ -8,25 +8,55 @@ import {
     CLIENT_REQUESTS_PER_MINUTE,
     GLOBAL_RAG_SEARCHES_PER_HOUR,
     GLOBAL_REQUESTS_PER_MINUTE,
+    LIGHT_USE_RAG_SEARCHES_PER_HOUR,
+    LIGHT_USE_REQUESTS_PER_MINUTE,
+    NETWORK_RAG_SEARCHES_PER_HOUR,
+    NETWORK_REQUESTS_PER_MINUTE,
+    RESERVED_RAG_SEARCHES_PER_HOUR,
+    RESERVED_REQUESTS_PER_MINUTE,
 } from "./constants";
 
-const globalRequests = new RateLimiterMemory({ points: GLOBAL_REQUESTS_PER_MINUTE, duration: 60 });
-const clientRequests = new RateLimiterMemory({ points: CLIENT_REQUESTS_PER_MINUTE, duration: 60 });
-const clientSearches = new RateLimiterMemory({ points: CLIENT_RAG_SEARCHES_PER_HOUR, duration: 3600 });
-const globalSearches = new RateLimiterMemory({ points: GLOBAL_RAG_SEARCHES_PER_HOUR, duration: 3600 });
+type UsageLimits = {
+    client: RateLimiterMemory;
+    network: RateLimiterMemory;
+    shared: RateLimiterMemory;
+    /** Clients within this use may also spend the reserved part of the shared limit. */
+    lightUse: number;
+    reserved: number;
+};
+
+const requestLimits: UsageLimits = {
+    client: new RateLimiterMemory({ points: CLIENT_REQUESTS_PER_MINUTE, duration: 60 }),
+    network: new RateLimiterMemory({ points: NETWORK_REQUESTS_PER_MINUTE, duration: 60 }),
+    shared: new RateLimiterMemory({ points: GLOBAL_REQUESTS_PER_MINUTE, duration: 60 }),
+    lightUse: LIGHT_USE_REQUESTS_PER_MINUTE,
+    reserved: RESERVED_REQUESTS_PER_MINUTE,
+};
+const searchLimits: UsageLimits = {
+    client: new RateLimiterMemory({ points: CLIENT_RAG_SEARCHES_PER_HOUR, duration: 3600 }),
+    network: new RateLimiterMemory({ points: NETWORK_RAG_SEARCHES_PER_HOUR, duration: 3600 }),
+    shared: new RateLimiterMemory({ points: GLOBAL_RAG_SEARCHES_PER_HOUR, duration: 3600 }),
+    lightUse: LIGHT_USE_RAG_SEARCHES_PER_HOUR,
+    reserved: RESERVED_RAG_SEARCHES_PER_HOUR,
+};
+
+const NETWORK_SEPARATOR = ":";
 
 const budgetLock = new Mutex();
 
-const consumeBudgets = (client: RateLimiterMemory, shared: RateLimiterMemory, clientKey: string, points: number) =>
+const consumeBudgets = (limits: UsageLimits, clientKey: string, points: number) =>
     budgetLock.runExclusive(async () => {
+        const [networkKey, ...rest] = clientKey.split(NETWORK_SEPARATOR);
+        const used = (await limits.client.get(clientKey))?.consumedPoints ?? 0;
         const budgets = [
-            { limiter: client, key: clientKey },
-            { limiter: shared, key: "gateway" },
+            { limiter: limits.client, key: clientKey, reserved: 0 },
+            ...(rest.length ? [{ limiter: limits.network, key: networkKey, reserved: 0 }] : []),
+            { limiter: limits.shared, key: "gateway", reserved: used + points > limits.lightUse ? limits.reserved : 0 },
         ];
         const waits = await Promise.all(
-            budgets.map(async ({ limiter, key }) => {
+            budgets.map(async ({ limiter, key, reserved }) => {
                 const record = await limiter.get(key);
-                return record && record.msBeforeNext > 0 && record.remainingPoints < points
+                return record && record.msBeforeNext > 0 && record.remainingPoints < points + reserved
                     ? Math.max(1, Math.ceil(record.msBeforeNext / 1000))
                     : 0;
             }),
@@ -35,27 +65,31 @@ const consumeBudgets = (client: RateLimiterMemory, shared: RateLimiterMemory, cl
         if (retryAfter) {
             return retryAfter;
         }
-        // Check both buckets before charging either; concurrent admissions use the same lock.
+        // Check every bucket before charging any; concurrent admissions use the same lock.
         await Promise.all(budgets.map(({ limiter, key }) => limiter.consume(key, points)));
         return 0;
     });
 
+const hashNetwork = (network: string) => createHash("sha256").update(network).digest("hex");
+
+const hashIpv6Network = (address: ipaddr.IPv6, prefix: number) =>
+    hashNetwork(ipaddr.IPv6.networkAddressFromCIDR(`${address.toString()}/${prefix}`).toString());
+
+/** One key per IPv4 address or IPv6 /64; an IPv6 key starts with the key of the /48 network around it. */
 export const getClientRateLimitKey = (request: ClientAddressRequest): string => {
     // Forwarded headers are trusted only when Vercel controls the ingress.
     const vercelAddress = process.env.VERCEL === "1" ? request.headers["x-vercel-forwarded-for"] : undefined;
     const address = typeof vercelAddress === "string" ? vercelAddress : request.socket.remoteAddress;
     const parsed = address && ipaddr.isValid(address) ? ipaddr.process(address) : undefined;
-    const network =
-        parsed instanceof ipaddr.IPv6
-            ? ipaddr.IPv6.networkAddressFromCIDR(`${parsed.toString()}/64`).toString()
-            : parsed?.toString() || "unidentified-client";
-    return createHash("sha256").update(network).digest("hex");
+    return parsed instanceof ipaddr.IPv6
+        ? [hashIpv6Network(parsed, 48), hashIpv6Network(parsed, 64)].join(NETWORK_SEPARATOR)
+        : hashNetwork(parsed?.toString() || "unidentified-client");
 };
 
 export const checkRequestLimit = async (clientKey: string): Promise<number> => {
-    return consumeBudgets(clientRequests, globalRequests, clientKey, 1);
+    return consumeBudgets(requestLimits, clientKey, 1);
 };
 
 export const checkSearchQuota = async (clientKey: string, backendCount: number): Promise<number> => {
-    return consumeBudgets(clientSearches, globalSearches, clientKey, backendCount);
+    return consumeBudgets(searchLimits, clientKey, backendCount);
 };

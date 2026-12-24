@@ -1,7 +1,11 @@
 import assert from "node:assert/strict";
 import { randomUUID } from "node:crypto";
 import { checkRequestLimit, checkSearchQuota, getClientRateLimitKey } from "../../src/server/security/rateLimits";
-import { CLIENT_RAG_SEARCHES_PER_HOUR, CLIENT_REQUESTS_PER_MINUTE } from "../../src/server/security/constants";
+import {
+    CLIENT_RAG_SEARCHES_PER_HOUR,
+    CLIENT_REQUESTS_PER_MINUTE,
+    NETWORK_RAG_SEARCHES_PER_HOUR,
+} from "../../src/server/security/constants";
 
 export const securityRateChecks = {
     securityRateLimits: async () => {
@@ -16,6 +20,18 @@ export const securityRateChecks = {
         assert.equal(await checkSearchQuota(searchClient, 1), 0);
         assert(await checkSearchQuota(searchClient, 1) > 0);
         assert.equal(await checkSearchQuota(randomUUID(), 1), 0);
+        return true;
+    },
+    securityNetworkLimits: async () => {
+        const address = (remoteAddress: string) => getClientRateLimitKey({ headers: {}, socket: { remoteAddress } });
+        assert.equal(address("2001:db8:7:1::1"), address("2001:db8:7:1:ffff::2"), "One /64 is one client");
+        assert.notEqual(address("2001:db8:7:1::1"), address("2001:db8:7:2::1"));
+        const clients = Array.from({ length: 6 }, (_, index) => address(`2001:db8:7:${index}::1`));
+        const spend = (client: string) => checkSearchQuota(client, CLIENT_RAG_SEARCHES_PER_HOUR);
+        const waits = await Promise.all(clients.map(spend));
+        assert.equal(waits.filter((wait) => wait === 0).length, NETWORK_RAG_SEARCHES_PER_HOUR / CLIENT_RAG_SEARCHES_PER_HOUR);
+        assert.equal(await checkSearchQuota(address("2001:db8:8:1::1"), 1), 0, "The next network has its own limit");
+        assert.equal(await checkSearchQuota(address("192.0.2.77"), 1), 0);
         return true;
     },
     securityClientAddress: () => {

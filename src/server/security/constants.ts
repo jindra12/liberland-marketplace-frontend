@@ -29,3 +29,11 @@ export const GLOBAL_REQUESTS_PER_MINUTE = 1200;
 export const CLIENT_REQUESTS_PER_MINUTE = 120;
 export const CLIENT_RAG_SEARCHES_PER_HOUR = 40;
 export const GLOBAL_RAG_SEARCHES_PER_HOUR = 400;
+/** IPv6 clients of one /48 network share these, next to each client's own limit. */
+export const NETWORK_REQUESTS_PER_MINUTE = 600;
+export const NETWORK_RAG_SEARCHES_PER_HOUR = 200;
+/** The last part of each global limit is kept for clients that have used little so far. */
+export const RESERVED_REQUESTS_PER_MINUTE = 240;
+export const RESERVED_RAG_SEARCHES_PER_HOUR = 80;
+export const LIGHT_USE_REQUESTS_PER_MINUTE = 20;
+export const LIGHT_USE_RAG_SEARCHES_PER_HOUR = 5;
