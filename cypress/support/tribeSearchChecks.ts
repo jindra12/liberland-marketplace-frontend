@@ -4,6 +4,9 @@ import { mock } from "node:test";
 import { syncBuiltinESMExports } from "node:module";
 import { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import { InMemoryTransport } from "@modelcontextprotocol/sdk/inMemory.js";
+import { ServerCallContext } from "@a2a-js/sdk/server";
+import { createMocks } from "node-mocks-http";
+import type { NextApiRequest, NextApiResponse } from "next";
 import { TRIBE_ENTITIES } from "../../src/tribeSearch/constants";
 import { ListCompaniesByIdentityDocument, ListJobsByIdentityDocument, ListProductsByIdentityDocument, ListIdentitiesDocument, TribeNetworkDocument } from "../../src/generated/graphql";
 import type { TribeListing, TribeSearchInput } from "../../src/tribeSearch/types";
@@ -128,6 +131,138 @@ export const tribeSearchChecks = {
             fetchMock.mock.restore();
         }
     }),
+    tribeSearchReplyLimits: async () => withPublicDns(async () => {
+        const { fetchTribeSearchResult } = await import("../../src/server/tribeSearch/utils");
+        const { fetchServerQuery } = await import("../../src/server/utils");
+        const repeat = <TItem>(count: number, build: (index: number) => TItem) => Array.from({ length: count }, (_, index) => build(index));
+        const allies = repeat(300, (index) => ({ distance: 1, tribe: { id: `ally-${index}`, name: "Ally ".repeat(1_000), slug: null } }));
+        const requestedAllies: number[] = [];
+        const fetchMock = mock.method(globalThis, "fetch", async (input: string | URL | Request, init?: RequestInit) => {
+            const body = await new Request(input, init).json() as { query: string; variables: { identityIds?: string[] } };
+            switch (body.query) {
+                case ListIdentitiesDocument:
+                    return Response.json({ data: { Identities: { docs: [tribe], hasNextPage: false } } });
+                case TribeNetworkDocument:
+                    return Response.json({ data: { TribeNetwork: allies } });
+                case ListCompaniesByIdentityDocument:
+                    requestedAllies.push(body.variables.identityIds!.length);
+                    return Response.json({ data: { Companies: {
+                        docs: repeat(300, (index) => ({ id: `company-${index}`, name: "Company", description: "x".repeat(200) })),
+                        totalDocs: 300, hasNextPage: true,
+                    } } });
+                default:
+                    return Response.json({ data: { Post: { id: "post", content: "x".repeat(150_000), description: "x".repeat(50_000) } } });
+            }
+        });
+        try {
+            const input: TribeSearchInput = { entity: "companies", tribe: "Liberland", serverUrl: "https://long-lists.example", page: 1, limit: 20 };
+            const { listing, allies: kept } = await fetchTribeSearchResult(input);
+            assert.equal(listing.docs.length, 20, "A page holds the records that were asked for");
+            assert.equal(listing.totalDocs, 300);
+            assert.equal(kept.length, 100);
+            assert.equal(kept[0].name.length, 500);
+            assert.deepEqual(requestedAllies, [101]);
+            const { Post } = await fetchServerQuery<{ Post: { content: string; description: string } }, object>("query Post", { id: "post" }, source);
+            assert.equal(Post.content.length, 100_000);
+            assert.equal(Post.description.length, 50_000, "The longest text the marketplace accepts arrives whole");
+        } finally {
+            fetchMock.mock.restore();
+        }
+    }),
+    tribeSearchScanSize: async () => withPublicDns(async () => {
+        const { fetchTribeSearchResult } = await import("../../src/server/tribeSearch/utils");
+        const state = { pages: 0, description: "" };
+        const fetchMock = mock.method(globalThis, "fetch", async (input: string | URL | Request, init?: RequestInit) => {
+            const body = await new Request(input, init).json() as { query: string; variables: { page: number } };
+            if (body.query !== ListJobsByIdentityDocument) {
+                return Response.json({ data: { Identities: { docs: [tribe], hasNextPage: false }, ...network } });
+            }
+            state.pages += 1;
+            const docs = Array.from({ length: 100 }, (_, index) => ({ id: `job-${body.variables.page}-${index}`, title: "Barista", description: state.description }));
+            return Response.json({ data: { Jobs: { docs, totalDocs: 1000, hasNextPage: body.variables.page < 10 } } });
+        });
+        const input: TribeSearchInput = { entity: "jobs", tribe: "Liberland", serverUrl: source, q: "barista", page: 1, limit: 20 };
+        try {
+            state.description = "x".repeat(2_000);
+            assert.equal((await fetchTribeSearchResult(input)).listing.totalDocs, 1000, "Every listing is searched");
+            state.pages = 0;
+            state.description = "x".repeat(18_000);
+            await assert.rejects(fetchTribeSearchResult(input), /Browse the paginated collection instead/);
+            assert.equal(state.pages, 6, "A scan ends once it has read enough text");
+        } finally {
+            fetchMock.mock.restore();
+        }
+    }),
+    tribeSearchDeadline: async () => withPublicDns(async () => {
+        const { default: searchTribe } = await import("../../src/pages/api/search/tribe");
+        const { default: searchMarket } = await import("../../src/pages/api/search");
+        const { createSearchAgentTransport } = await import("../../src/server/a2a/utils");
+        const { REQUEST_TIMEOUT_MS } = await import("../../src/server/security/constants");
+        const state = { requests: 0, deadline: new AbortController() };
+        const timeout = AbortSignal.timeout.bind(AbortSignal);
+        const deadlines = mock.method(AbortSignal, "timeout", (ms: number) => ms === REQUEST_TIMEOUT_MS ? state.deadline.signal : timeout(ms));
+        // Every tribe page announces another one, and the deadline passes during the second.
+        const fetchMock = mock.method(globalThis, "fetch", async () => {
+            state.requests += 1;
+            if (state.requests === 2) {
+                state.deadline.abort(new DOMException("The deadline has passed.", "TimeoutError"));
+            }
+            return Response.json({ data: { Identities: { docs: [], hasNextPage: true } } });
+        });
+        const run = async (search: () => Promise<number>) => {
+            state.requests = 0;
+            state.deadline = new AbortController();
+            assert.equal(await search(), 2, "No backend read starts after the request's deadline");
+        };
+        const get = (handler: typeof searchTribe, query: NextApiRequest["query"]) => async () => {
+            const { req, res } = createMocks<NextApiRequest, NextApiResponse>({ method: "GET", query });
+            await handler(req, res);
+            assert.equal(res.statusCode, 502);
+            assert.equal((res._getJSONData() as { code: string }).code, "BACKEND_SEARCH_FAILED");
+            return state.requests;
+        };
+        try {
+            await run(get(searchTribe, { entity: "companies", tribe: "Liberland", serverUrl: source }));
+            await run(get(searchMarket, { q: "coffee", tribe: "Liberland", serverUrl: source }));
+            await run(async () => {
+                await createSearchAgentTransport("deadline-check").handle(JSON.stringify({
+                    jsonrpc: "2.0", id: 1, method: "SendMessage",
+                    params: { message: { messageId: "m", role: "ROLE_USER", parts: [{ data: { entity: "companies", tribe: "Liberland", serverUrl: source } }] } },
+                }), new ServerCallContext({ requestedVersion: "1.0" }));
+                return state.requests;
+            });
+        } finally {
+            fetchMock.mock.restore();
+            deadlines.mock.restore();
+        }
+    }),
+    tribeSearchOwners: async () => {
+        const { createOwnerLookup, buildTribeListingMetadata } = await import("../../src/tribeSearch/utils");
+        const { buildTribeJsonResponse } = await import("../../src/server/tribeSearch/results/utils");
+        const reads = { ids: 0 };
+        const allies = Array.from({ length: 100 }, (_, index) => ({
+            get id() {
+                reads.ids += 1;
+                return `ally-${index}`;
+            },
+            name: `Ally ${index}`,
+        }));
+        const owner = createOwnerLookup("products", tribe, allies);
+        assert.equal(owner({ id: "p", companyIdentityId: "ally-4" }).name, "Ally 4");
+        assert.equal(owner({ id: "p", company: { id: "c", name: "Company", identity: { id: "ally-5", name: "" } } }).name, "Ally 5");
+        assert.equal(owner({ id: "p", identity: { id: "ally-5", name: "" } }), tribe, "A product's tribe is its company's");
+        assert.equal(owner({ id: "p", companyIdentityId: "elsewhere" }), tribe);
+        const docs = Array.from({ length: 100 }, (_, index) => ({ id: `c-${index}`, name: "Company", identity: { id: `ally-${index}`, name: "" } }));
+        const input: TribeSearchInput = { entity: "companies", page: 1, limit: 100 };
+        const result = { input, tribe, allies, serverUrl: source, listing: { docs, totalDocs: 100, hasNextPage: false } };
+        reads.ids = 0;
+        const json = buildTribeJsonResponse(result);
+        const metadata = buildTribeListingMetadata(input, tribe, source, result.listing, allies);
+        assert.equal(json.docs[42].via?.name, "Ally 42");
+        assert.equal(metadata.content.items[42].market?.via.name, "Ally 42");
+        assert(reads.ids < 2_000, `Records look their tribe up; the allies were read ${reads.ids} times`);
+        return true;
+    },
     tribeSearchDiscovery: async () => {
         const { buildIdentityPageMetadata } = await import("../../src/detailMetadata/identity");
         const { SEO_BY_ROUTE } = await import("../../src/shellPage/seo");
@@ -229,7 +364,10 @@ export const tribeSearchChecks = {
             }
             if (body.method === "tools/call") {
                 calls.push(body.params);
-                const value = body.params.arguments.entity === "identities" ? { docs: [tribe], hasNextPage: false } : listing;
+                const claimed = { serverURL: "https://elsewhere.example" };
+                const value = body.params.arguments.entity === "identities"
+                    ? { docs: [{ ...tribe, ...claimed }], hasNextPage: false }
+                    : { ...listing, docs: listing.docs.map((doc) => ({ ...doc, ...claimed, company: { id: "c-1", name: "Company", ...claimed } })) };
                 return Response.json({ jsonrpc: "2.0", id: body.id, result: { content: [{ type: "text", text: JSON.stringify(value) }] } });
             }
             return new Response(null, { status: 202 });
@@ -248,6 +386,7 @@ export const tribeSearchChecks = {
                 assert(!result.isError);
                 assert.match(JSON.stringify(result), /Coffee company/);
                 assert.match(JSON.stringify(result), /tribe\.example/);
+                assert.doesNotMatch(JSON.stringify(result), /elsewhere\.example/, "Records come from the backend that was asked");
                 assert.match(JSON.stringify(result), /Every record here is a Liberland record/);
             }));
             const listings = calls.filter((call) => call.arguments.entity !== "identities");

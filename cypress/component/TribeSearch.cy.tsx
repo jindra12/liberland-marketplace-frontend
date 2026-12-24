@@ -46,6 +46,22 @@ describe("public tribe discovery", () => {
         cy.task("tribeSearchSafety").should("equal", true);
     });
 
+    it("keeps a backend's answer within the page that was asked for", () => {
+        cy.task("tribeSearchReplyLimits").should("equal", true);
+    });
+
+    it("ends a full text search that has read too much text", () => {
+        cy.task("tribeSearchScanSize").should("equal", true);
+    });
+
+    it("ends a search at one deadline, however many backend pages it reads", () => {
+        cy.task("tribeSearchDeadline").should("equal", true);
+    });
+
+    it("names the tribe each record comes through", () => {
+        cy.task("tribeSearchOwners").should("equal", true);
+    });
+
     it("advertises public GET search and complete collections through home, listing, and tribe metadata", () => {
         cy.task("tribeSearchDiscovery").should("equal", true);
     });

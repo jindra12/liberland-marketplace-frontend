@@ -1,6 +1,7 @@
 import { z } from "zod";
 
 import { callBackendTool, parseBackendToolResult } from "../backend";
+import { withNamedSource } from "../../components/query/provenanceUtils";
 import { fetchTribeMarket } from "../../server/marketSearch/market";
 import { buildTribeListingMetadata, selectTribe, tribeAffiliationSchema } from "../../tribeSearch/utils";
 import type { TribeListing, TribeReference, TribeSearchInput } from "../../tribeSearch/types";
@@ -19,7 +20,7 @@ export const findBackendEntitiesByTribe = async (
     signal: AbortSignal,
 ) => {
     tribeAffiliationSchema.parse(input);
-    const tribe = await resolveBackendTribe(input, serverUrl, signal);
+    const tribe = withNamedSource(await resolveBackendTribe(input, serverUrl, signal), serverUrl);
     // A tribe's records include its allies' unless the caller asks for the tribe's own only.
     const allies = input.strict
         ? []
@@ -30,7 +31,7 @@ export const findBackendEntitiesByTribe = async (
     const affiliation = input.entity === "companies" ? "identity" : "companyIdentityId";
     // This discovery tool always reads anonymously, so backend access rules restrict it
     // to published records even when the gateway caller can also read private drafts.
-    const result = parseBackendToolResult<TribeListing>(await callBackendTool(serverUrl, undefined, "list_entities", {
+    const reply = parseBackendToolResult<TribeListing>(await callBackendTool(serverUrl, undefined, "list_entities", {
         entity: input.entity,
         page: input.page,
         limit: input.limit,
@@ -39,6 +40,7 @@ export const findBackendEntitiesByTribe = async (
             ...(input.entity === "companies" ? [{ isPrivate: { equals: false } }] : []),
         ] },
     }, signal));
+    const result = withNamedSource({ ...reply, docs: reply.docs.slice(0, input.limit) }, serverUrl);
     const metadata = buildTribeListingMetadata(input, tribe, serverUrl, result, allies);
     return {
         tribe,

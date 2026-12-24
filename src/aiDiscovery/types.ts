@@ -16,6 +16,8 @@ export type PublicPageContent = {
     /** Grouped listings shown after `items`, e.g. search results per category. */
     sections?: Array<{ title: string; items: PublicPageItem[] }>;
     links: Array<{ name: string; url: string }>;
+    /** The host that published the content, when it is not the default backend. */
+    sourceHost?: string;
 };
 
 export type DiscoveryGuideProps = {

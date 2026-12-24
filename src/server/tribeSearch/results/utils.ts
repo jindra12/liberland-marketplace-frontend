@@ -3,6 +3,7 @@ import { SITE_URL } from "../../../siteUrl";
 import { TRIBE_COLLECTIONS } from "../../../tribeSearch/constants";
 import type { TribeListingItem, TribeReference, TribeSearchResult } from "../../../tribeSearch/types";
 import { TribeSearchError } from "../../../tribeSearch/types";
+import { createOwnerLookup } from "../../../tribeSearch/utils";
 
 export const matchesServiceQuery = (item: TribeListingItem, query: string): boolean => {
     const words =
@@ -20,15 +21,9 @@ export const matchesServiceQuery = (item: TribeListingItem, query: string): bool
     );
 };
 
-/** The searched tribe a record belongs to: companies name it directly, products and jobs through their company. */
-const findOwner = (result: TribeSearchResult, item: TribeListingItem): TribeReference => {
-    const id =
-        result.input.entity === "companies" ? item.identity?.id : item.companyIdentityId || item.company?.identity?.id;
-    return [result.tribe, ...result.allies].find((tribe) => tribe.id === id) ?? result.tribe;
-};
-
 export const buildTribeJsonResponse = (result: TribeSearchResult) => {
     const tribeIds = [result.tribe.id, ...result.allies.map((ally) => ally.id)];
+    const findOwner = createOwnerLookup(result.input.entity, result.tribe, result.allies);
     const toTribeLink = (tribe: TribeReference) => ({
         ...tribe,
         url: buildDetailUrl("/tribes", tribe.id, result.serverUrl),
@@ -62,7 +57,7 @@ export const buildTribeJsonResponse = (result: TribeSearchResult) => {
         },
         query: result.input.q || "",
         docs: result.listing.docs.map((item) => {
-            const owner = findOwner(result, item);
+            const owner = findOwner(item);
             return {
                 id: item.id,
                 name: item.name || item.title,

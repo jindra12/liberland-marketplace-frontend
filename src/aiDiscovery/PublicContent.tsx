@@ -1,9 +1,9 @@
 import React from "react";
-import { Typography, List, Space } from "antd";
+import { Alert, Typography, List, Space } from "antd";
 import { useIsClient } from "usehooks-ts";
 import { PublicContentItem } from "./PublicContentItem";
 import type { PublicPageContent } from "./types";
-import { readablePageUrl } from "./utils";
+import { describeContentSource, readablePageUrl } from "./utils";
 
 type PublicContentProps = {
     content: PublicPageContent;
@@ -20,6 +20,7 @@ export const PublicContent: React.FunctionComponent<PublicContentProps> = (props
     return (
         <Typography className="public-marketplace-content" aria-label="Marketplace listings">
             <Typography.Title level={1}>{props.content.title}</Typography.Title>
+            {props.content.sourceHost && <Alert showIcon message={describeContentSource(props.content.sourceHost)} />}
             <Typography.Paragraph>{props.content.description}</Typography.Paragraph>
             {(!props.content.sections?.length || props.content.items.length > 0) && (
                 <List

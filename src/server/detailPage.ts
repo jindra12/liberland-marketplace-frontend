@@ -1,18 +1,19 @@
 import type { GetServerSideProps } from "next";
 import { BACKEND_URL } from "../backendUrl";
+import { withContentSource } from "../aiDiscovery/utils";
 import type { DetailPageMetadata } from "../detailMetadata/shared";
 import { decodeServerUrlSegment } from "../routes";
 import { normalizePublicBackendUrl } from "./security/utils";
 import { BackendNotFoundError } from "./types";
 import type { DetailPageConfig, DetailRouteParams } from "./types";
 import { encodeServerUrlSegment } from "../routes";
-import { jsonLdPageResponse } from "./jsonLd/utils";
+import { jsonLdPageResponse, withPageLimits } from "./jsonLd/utils";
 import { fetchOptionalDetailData } from "./utils";
 
 export const createDetailPageProps = <TData, TVariables extends object | undefined, TEntity, TExtra = undefined>(
     config: DetailPageConfig<TData, TVariables, TEntity, TExtra>,
 ): GetServerSideProps<DetailPageMetadata, DetailRouteParams> => {
-    return async (context) => {
+    return withPageLimits(async (context) => {
         const id = context.params?.id;
         const encodedServerUrl = context.params?.serverUrl;
         if (typeof id !== "string" || typeof encodedServerUrl !== "string") {
@@ -44,8 +45,11 @@ export const createDetailPageProps = <TData, TVariables extends object | undefin
                 config.buildCanonicalPath(params, encodeServerUrlSegment(serverUrl)),
                 extraData,
             );
+            const page = config.enrichMetadata
+                ? await config.enrichMetadata(metadata, entity, context.query, serverUrl, context.req)
+                : metadata;
             return jsonLdPageResponse(
-                config.enrichMetadata ? await config.enrichMetadata(metadata, entity, context.query, serverUrl, context.req) : metadata,
+                withContentSource(page, serverUrl),
                 context.query,
                 context.res,
                 context.req.headers.accept,
@@ -71,7 +75,7 @@ export const createDetailPageProps = <TData, TVariables extends object | undefin
                 context.req.headers.accept,
             );
         }
-    };
+    });
 };
 
 /** Readable routes such as /tribes/:slug carry no backend segment: they always name the default backend. */

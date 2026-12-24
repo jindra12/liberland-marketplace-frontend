@@ -6,8 +6,10 @@ import {
     sendMcpAuthorizationChallenge,
 } from "../../mcp/auth";
 import { verifyBackendAuthorization } from "../../mcp/authorization";
+import { countExtraMessages, readMcpBody, sendMcpRequestError } from "../../mcp/requestBody/utils";
 import { createNswapMcpServer } from "../../mcp/server";
-import { MAX_REQUEST_BYTES, REQUEST_TIMEOUT_MS } from "../../server/security/constants";
+import { McpRequestError } from "../../mcp/types";
+import { REQUEST_TIMEOUT_MS } from "../../server/security/constants";
 import { acquireNotificationSlot, acquireRequestSlot } from "../../server/security/limits";
 import { checkRequestLimit, getClientRateLimitKey } from "../../server/security/rateLimits";
 
@@ -54,12 +56,34 @@ const handler = async (request: NextApiRequest, response: NextApiResponse): Prom
         return;
     }
 
-    const release = await (request.method === "GET" ? acquireNotificationSlot() : acquireRequestSlot());
+    let body: unknown;
+    try {
+        body = await readMcpBody(request);
+        const extraMessages = countExtraMessages(body);
+        const batchRetryAfter = extraMessages ? await checkRequestLimit(clientKey, extraMessages) : 0;
+        if (batchRetryAfter) {
+            response.setHeader("Retry-After", String(batchRetryAfter));
+            throw new McpRequestError(429, -32000, "MCP request limit reached: each message of a batch counts as a request.");
+        }
+    } catch (error) {
+        if (!(error instanceof McpRequestError)) {
+            console.error("MCP request body could not be read", error);
+        }
+        sendMcpRequestError(
+            response,
+            error instanceof McpRequestError ? error : new McpRequestError(400, -32000, "The request body is unreadable."),
+        );
+        return;
+    }
+
+    const release = await (request.method === "GET" ? acquireNotificationSlot(clientKey) : acquireRequestSlot(clientKey));
     if (!release) {
         response.setHeader("Retry-After", "5");
         response.status(429).json({ error: "Too many active MCP requests. Please retry shortly." });
         return;
     }
+    // Every answer ends in "close", and so does a client that leaves, even during the login check below.
+    response.once("close", release);
     if (authorization) {
         try {
             if (!backendUrl || !(await verifyBackendAuthorization(authorization, backendUrl))) {
@@ -74,13 +98,16 @@ const handler = async (request: NextApiRequest, response: NextApiResponse): Prom
             return;
         }
     }
+    if (response.closed) {
+        release();
+        return;
+    }
     const controller = new AbortController();
     const signal = AbortSignal.any([controller.signal, AbortSignal.timeout(REQUEST_TIMEOUT_MS)]);
     const selectedServerUrl = backendUrl;
     const transport = new StreamableHTTPServerTransport({
         sessionIdGenerator: undefined,
         enableJsonResponse: true,
-        maxRequestBodySize: MAX_REQUEST_BYTES,
     });
     const server = createNswapMcpServer(authorization, selectedServerUrl, clientKey, signal);
 
@@ -93,7 +120,6 @@ const handler = async (request: NextApiRequest, response: NextApiResponse): Prom
     signal.addEventListener("abort", onTimeout, { once: true });
 
     response.once("close", async () => {
-        release();
         signal.removeEventListener("abort", onTimeout);
         controller.abort();
         try {
@@ -104,7 +130,7 @@ const handler = async (request: NextApiRequest, response: NextApiResponse): Prom
     });
     try {
         await server.connect(transport);
-        await transport.handleRequest(request, response, request.body);
+        await transport.handleRequest(request, response, body);
     } catch (error) {
         release();
         console.error(error);

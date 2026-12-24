@@ -30,10 +30,16 @@ export const tribeSearchSchema = tribeAffiliationSchema.safeExtend({
         .transform((value) => value === true || value === "true"),
 });
 
-/** The record's own tribe among the searched tribes: companies name it directly, products and jobs via their company. */
-const findItemTribe = (entity: TribeEntity, item: TribeListingItem, tribes: TribeReference[]) => {
-    const id = entity === "companies" ? item.identity?.id : item.companyIdentityId || item.company?.identity?.id;
-    return tribes.find((tribe) => tribe.id === id);
+/**
+ * Finds the searched tribe a record belongs to: companies name it directly, products and jobs through their company.
+ * A record that names none of them counts as the tribe's own.
+ */
+export const createOwnerLookup = (entity: TribeEntity, tribe: TribeReference, allies: TribeReference[]) => {
+    const alliesById = new Map(allies.map((ally) => [ally.id, ally]));
+    return (item: TribeListingItem): TribeReference => {
+        const id = entity === "companies" ? item.identity?.id : item.companyIdentityId || item.company?.identity?.id;
+        return !id || id === tribe.id ? tribe : (alliesById.get(id) ?? tribe);
+    };
 };
 
 /** "Liberland", "Liberland and Prospera", "Liberland, Prospera and Zuzalu". */
@@ -129,8 +135,7 @@ export const buildTribeListingMetadata = (
     );
     const title = `${tribe.name}: ${collection.label} - Page ${input.page}`;
     const description = describeTribeListing(collection.label, tribe, allies, listing.totalDocs, serverUrl);
-    const tribes = [tribe, ...allies];
-    const itemTribe = (item: TribeListingItem) => findItemTribe(input.entity, item, tribes) ?? tribe;
+    const itemTribe = createOwnerLookup(input.entity, tribe, allies);
     const extraLinks = buildPaginationLinks(canonicalPath, input.page, listing.hasNextPage);
     const jsonLd = [
         {

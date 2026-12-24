@@ -1,4 +1,4 @@
-import { stripMarkdownToText } from "../../../utils/markdown/utils";
+import { stripMarkdownStart } from "../../../utils/markdown/utils";
 import { Post_RelatedPosts_RelationTo, Post_RelatedPostsRelationshipInputRelationTo } from "../../../generated/graphql";
 
 import type { MediaSize, MediaUrls } from "../../../types";
@@ -89,7 +89,7 @@ export const getPostOwnImageUrl = (post?: PostDoc | null): string => {
 
 /** Plain-text teaser for news lists: the SEO description when set, otherwise the body without markdown. */
 export const getPostExcerpt = (post?: PostDoc | null): string => {
-    return stripMarkdownToText(post?.meta?.description || post?.content || "")
+    return stripMarkdownStart(post?.meta?.description || post?.content || "")
         .replace(/\s+/g, " ")
         .trim();
 };

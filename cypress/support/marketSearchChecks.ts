@@ -7,6 +7,7 @@ import { createMocks } from "node-mocks-http";
 import type { GetServerSidePropsContext, NextApiRequest, NextApiResponse } from "next";
 import {
     ListIdentitiesDocument,
+    ListProductsByIdentityDocument,
     SearchCompaniesDocument,
     SearchIdentitiesDocument,
     SearchJobsDocument,
@@ -279,6 +280,127 @@ export const marketSearchChecks = {
             },
             [otherTribe],
         ),
+    marketSearchTribeLookup: async () => {
+        const { findMarketTribe } = await import("../../src/marketSearch/utils");
+        const reads = { ids: 0 };
+        const allies = Array.from({ length: 100 }, (_, index) => ({
+            get id() {
+                reads.ids += 1;
+                return `ally-${index}`;
+            },
+            name: `Ally ${index}`,
+            serverURL: `${source}/`,
+        }));
+        const market = { tribe: liberland, allies };
+        const find = (doc: Parameters<typeof findMarketTribe>[1]) => findMarketTribe("products", doc, market)?.name;
+        const identity = (id: string) => ({ id });
+        assert.equal(find({ id: "p", serverURL: source, identity: identity("ally-7") }), "Ally 7", "A trailing slash is the same backend");
+        assert.equal(find({ id: "p", company: { serverURL: source, identity: identity("ally-9") } }), "Ally 9");
+        assert.equal(
+            find({ id: "p", serverURL: source, identity: identity("ally-7"), allowedIdentities: [identity("ally-3"), liberland] }),
+            liberland.name,
+            "The tribe itself comes first, then the allies in their order",
+        );
+        assert.equal(find({ id: "p", serverURL: source, identity: identity("ally-7"), allowedIdentities: [identity("ally-3")] }), "Ally 3");
+        assert.equal(find({ id: "p", serverURL: defaultBackend, identity: identity("ally-7") }), undefined);
+        assert.equal(find({ id: "p", identity: identity("ally-7") }), undefined, "A listing without a backend belongs to no tribe");
+        assert.equal(findMarketTribe("tribes", { id: "ally-5", serverURL: source }, market)?.name, "Ally 5");
+        reads.ids = 0;
+        Array.from({ length: 200 }, (_, index) => find({ id: "p", serverURL: source, identity: identity(`ally-${index}`) }));
+        assert(reads.ids <= allies.length, `Listings look their tribe up; the allies were read ${reads.ids} times`);
+        return true;
+    },
+
+    marketSearchSplit: async () => {
+        const { splitByMarket } = await import("../../src/marketSearch/utils");
+        const reads = { ids: 0 };
+        const entry = (id: string, serverURL: string, identity: string) => ({
+            get id() {
+                reads.ids += 1;
+                return id;
+            },
+            serverURL,
+            identity: { id: identity },
+        });
+        const docs = [
+            entry("first", `${source}/`, liberland.id),
+            entry("second", source, "elsewhere"),
+            entry("first", source, "elsewhere"),
+            entry("first", defaultBackend, "elsewhere"),
+            ...Array.from({ length: 1_000 }, (_, index) => entry(`more-${index}`, source, "elsewhere")),
+        ];
+        const split = splitByMarket("products", docs, { tribe: liberland, allies: [] });
+        assert(reads.ids <= docs.length * 3, `Each entry is read a fixed number of times; ${docs.length} were read ${reads.ids} times`);
+        assert.deepEqual(split.own, [docs[0]], "A record listed twice keeps its first entry");
+        assert.equal(split.others.length, 1_002);
+        assert.deepEqual(split.others.slice(0, 2), [docs[1], docs[3]], "The same ID on another backend is another record");
+        assert.equal(splitByMarket("products", docs, undefined).own.length, 1_003);
+        return true;
+    },
+
+    marketSearchSources: async () => {
+        const asked = "https://asked-market.example";
+        const lookup = mock.method(dns.promises, "lookup", async () => [{ address: "8.8.8.8", family: 4 }]);
+        syncBuiltinESMExports();
+        // Every record of the asked backend names the default backend as its source.
+        const responses: Record<string, object> = {
+            ...searchResponses(defaultBackend),
+            [TribeNetworkDocument]: networkResponse(defaultBackend, []),
+            [ListProductsByIdentityDocument]: {
+                Products: {
+                    docs: [{ id: "p-own", name: "Sponsian lending", serverURL: defaultBackend, companyIdentityId: liberland.id }],
+                    totalDocs: 1,
+                    hasNextPage: false,
+                },
+            },
+        };
+        const fetchMock = mock.method(globalThis, "fetch", async (input: string | URL | Request, init?: RequestInit) => {
+            const request = new Request(input, init);
+            assert.equal(new URL(request.url).origin, asked, "A record's own source is never asked");
+            const data = responses[((await request.json()) as SearchRequest).query];
+            return data ? Response.json({ data }) : Response.json({ errors: [{ message: "Not part of this check" }] });
+        });
+        try {
+            const { default: searchMarket } = await import("../../src/pages/api/search");
+            const { default: searchTribe } = await import("../../src/pages/api/search/tribe");
+            const { getTribeHomeByIdProps } = await import("../../src/server/tribeHomePage");
+            const { getTribeDetailByIdProps } = await import("../../src/server/tribeDetailPage");
+            const { encodeServerUrlSegment } = await import("../../src/routes");
+            const segment = encodeServerUrlSegment(asked);
+            const assertAskedSource = (answer: unknown) => {
+                const text = JSON.stringify(answer);
+                assert(text.includes("Sponsian lending") && text.includes(segment));
+                assert(!text.includes(defaultBackend) && !text.includes(encodeServerUrlSegment(defaultBackend)));
+                assert.doesNotMatch(text, /\/tribes\/liberland["?/]/, "Readable tribe addresses belong to the default backend");
+            };
+            const get = async (handler: typeof searchTribe, query: NextApiRequest["query"]) => {
+                const { req, res } = createMocks<NextApiRequest, NextApiResponse>({ method: "GET", query });
+                await handler(req, res);
+                assert.equal(res.statusCode, 200);
+                assertAskedSource(res._getJSONData());
+            };
+            await get(searchMarket, { q: "sponsian", tribe: "liberland", serverUrl: asked });
+            await get(searchTribe, { entity: "products", tribe: "Liberland", serverUrl: asked, format: "json" });
+            await get(searchTribe, { entity: "products", tribe: "Liberland", serverUrl: asked });
+            const open = async (getProps: typeof getTribeHomeByIdProps, query: Record<string, string>) => {
+                const { req, res } = createMocks<NextApiRequest, NextApiResponse>({ method: "GET" });
+                const params = { id: liberland.id, serverUrl: segment };
+                const page = await getProps({ params, query, req, res, resolvedUrl: `/tribes/${liberland.id}/${segment}` });
+                assert("props" in page);
+                return page.props;
+            };
+            const home = await open(getTribeHomeByIdProps, { q: "sponsian" });
+            assertAskedSource(home);
+            assert.equal(home.canonicalPath, `/tribes/liberland-id/${segment}/home?q=sponsian`);
+            const profile = await open(getTribeDetailByIdProps, {});
+            assert.equal(profile.canonicalPath, `/tribes/liberland-id/${segment}`);
+        } finally {
+            fetchMock.mock.restore();
+            lookup.mock.restore();
+            syncBuiltinESMExports();
+        }
+        return true;
+    },
     marketSearchPages: async () =>
         withSearchBackend(async () => {
             const React = await import("react");

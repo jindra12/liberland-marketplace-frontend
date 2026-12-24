@@ -29,7 +29,7 @@ export const gatewayRoutingChecks = {
             );
             try {
                 await Promise.all(responses.map(async (entry) => handler(entry.req, entry.res)));
-                const release = await acquireRequestSlot();
+                const release = await acquireRequestSlot("json-client");
                 release?.();
                 assert(release, "Idle notification streams must not exhaust all shared JSON request capacity.");
             } finally {

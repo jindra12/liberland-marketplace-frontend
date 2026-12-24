@@ -17,6 +17,13 @@ export const MCP_ENTITIES = [
     "subscribers",
 ] as const;
 
+/** Why a request cannot be handled: its HTTP status, JSON-RPC error code and message. */
+export class McpRequestError extends Error {
+    constructor(public status: number, public code: number, message: string) {
+        super(message);
+    }
+}
+
 export type BackendAuthorization = {
     value: string;
     serverUrl: string;

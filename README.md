@@ -45,8 +45,10 @@ Public interfaces are advertised through `/.well-known/api-catalog` (or add
 `/auth.txt` explains per-backend OAuth. Existing authenticated MCP resource URLs
 are unchanged; challenges also expose path-specific resource metadata at
 `/.well-known/oauth-protected-resource/api/mcp?serverUrl=...`.
-Frontend OAuth/OpenID discovery redirects to the selected backend's canonical
-issuer rather than impersonating a frontend authorization server.
+Frontend OAuth/OpenID discovery redirects to the canonical issuer of the default
+backend, or of a selected backend in its published syndication list, rather than
+impersonating a frontend authorization server. For any other backend it answers
+`404` with the issuer's `metadataUrl` in JSON.
 
 Public Next pages accept `Accept: text/markdown` or `?format=markdown`, preserving
 HTML, JSON-LD and plain JSON alternatives. Markdown is generated from the same
@@ -117,7 +119,13 @@ without replacing existing DNS records.
 ### Gateway Security Limits
 
 - MCP and public RAG requests are limited to 120 requests per client per minute and 1,200 requests per process per minute.
-- RAG is limited to 40 backend searches per client per hour and 400 per process per hour. A query sent to eight backends consumes eight searches, including failed attempts.
+- One MCP request may carry a batch of up to 20 messages; each message counts as a request.
+- An IPv6 client is its /64 network, and all clients of one /48 network share 600 requests per minute and 200 AI searches per hour.
+- The last 240 requests per minute and 80 AI searches per hour of the per-process limits are kept for clients that have used at most 20 requests or 5 searches so far, so a few busy clients cannot use up everyone's share.
+- One client, or one IPv6 /48 network, may have eight requests running at once per process. The next one is refused with `Retry-After` and works again as soon as one finishes.
+- Detail pages, tribe pages, tribe-filtered collections and `/?q=` searches have limits of their own: 300 pages per client per minute (1,200 per IPv6 /48 network, 3,000 per process) and 16 at once per client (64 per process). A refused page answers `429` or `503` with `Retry-After` and says so in its text; the app still opens for people.
+- Solana payments reach their RPC provider through `POST /api/solana-rpc`, so the provider's key stays on the server. The route passes on the four calls that payments use, 120 per client per minute. It reads `SOLANA_RPC_URL`, or the older `REACT_APP_HELIUS`. The server code also keeps the value that `next build` saw, for deployments that have `.env` only while they build; a value set at runtime wins.
+- RAG is limited to 40 backend searches per client per hour and 400 per process per hour. A query sent to eight backends consumes eight of the client's searches, including failed attempts; only searches on the default backend count towards the 400.
 - Public RAG supports `GET /api/syndication/ai/search?query=coffee&serverUrls=https%3A%2F%2Fbackend.nswap.io&limit=5` and POST JSON (`query`, `serverUrls`, optional `limit`). Repeat the GET `serverUrls` parameter for multiple backends. Both use backend GraphQL internally, preserve public HTTP compatibility, and share quotas. Results are not cached; inspect each backend's `error` even on HTTP 200.
 - HTTP rate-limit responses use status `429` and a `Retry-After` header. MCP RAG tool errors include the retry delay.
 

@@ -27,6 +27,18 @@ describe("HTTP-only marketplace discovery", () => {
         cy.task("publicDiscoveryServiceEvidence").should("equal", true);
     });
 
+    it("names the server that published a page's records when it is not the default backend", () => {
+        cy.task("publicDiscoverySourceNotice").should("equal", true);
+    });
+
+    it("links only web addresses and lists only services built from published products", () => {
+        cy.task("publicDiscoveryLinkSchemes").should("equal", true);
+    });
+
+    it("builds the same excerpts from short and very long texts", () => {
+        cy.task("publicDiscoveryExcerpts").should("equal", true);
+    });
+
     it("removes the fallback after hydration so the normal SPA is not duplicated", () => {
         mount(
             <AntProvider>

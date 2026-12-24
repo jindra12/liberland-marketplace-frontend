@@ -3,7 +3,7 @@ import { z } from "zod";
 import { normalizePublicBackendUrl } from "../../../../server/security/utils";
 import { queryBackendRag } from "../../../../server/ragUtils";
 import { acquireRequestSlot } from "../../../../server/security/limits";
-import { checkRequestLimit, checkSearchQuota, getClientRateLimitKey } from "../../../../server/security/rateLimits";
+import { checkBackendSearchQuota, checkRequestLimit, getClientRateLimitKey } from "../../../../server/security/rateLimits";
 
 type ProxyRequest = {
     query: string;
@@ -65,7 +65,7 @@ const handler = async (
         response.status(429).json({ error: "Search request limit reached. Please retry later." });
         return;
     }
-    const release = await acquireRequestSlot();
+    const release = await acquireRequestSlot(clientKey);
     if (!release) {
         response.setHeader("Retry-After", "5");
         response.status(429).json({ error: "Too many active search requests. Please retry shortly." });
@@ -82,7 +82,7 @@ const handler = async (
                 : request.body,
         );
         const body = { ...input, serverUrls: Array.from(new Set(input.serverUrls.map(normalizePublicBackendUrl))) };
-        const quotaRetryAfter = await checkSearchQuota(clientKey, body.serverUrls.length);
+        const quotaRetryAfter = await checkBackendSearchQuota(clientKey, body.serverUrls);
         if (quotaRetryAfter) {
             response.setHeader("Retry-After", String(quotaRetryAfter));
             response.status(429).json({ error: "AI search quota reached. Please retry later." });

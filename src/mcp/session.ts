@@ -1,9 +1,11 @@
 import { createHash } from "crypto";
 import { normalizeBackendUrl } from "./backend";
 import { MAX_SESSIONS, MAX_SERVERS_PER_SESSION, SESSION_TTL_MS } from "../server/security/constants";
+import { getNetworkKey } from "../server/security/rateLimits";
 import { verifyBackendAuthorization } from "./authorization";
 
-type Session = { servers: string[]; expiresAt: number };
+type Session = { servers: string[]; expiresAt: number; network: string };
+/** Least recently used first. */
 const sessions = new Map<string, Session>();
 
 const pruneExpiredSessions = (): void => {
@@ -16,17 +18,38 @@ const pruneExpiredSessions = (): void => {
 
 const getSessionKey = (authorization: string): string => createHash("sha256").update(authorization).digest("hex");
 
-const getOrCreateSession = (authorization: string): Session => {
+/** The current session of a login, which becomes the most recently used one. */
+const touchSession = (authorization: string): Session | undefined => {
     pruneExpiredSessions();
     const key = getSessionKey(authorization);
-    const existing = sessions.get(key);
-    if (existing && existing.expiresAt > Date.now()) {
+    const session = sessions.get(key);
+    if (session) {
+        sessions.delete(key);
+        sessions.set(key, session);
+    }
+    return session;
+};
+
+/** In a full cache, the client with the most sessions gives up its least recently used one. */
+const makeRoomForSession = (): void => {
+    if (sessions.size < MAX_SESSIONS) {
+        return;
+    }
+    const keysByNetwork = Map.groupBy(sessions.keys(), (key) => sessions.get(key)?.network);
+    const [leastUsed] = Array.from(keysByNetwork.values()).reduce((most, keys) =>
+        keys.length > most.length ? keys : most,
+    );
+    sessions.delete(leastUsed);
+};
+
+const getOrCreateSession = (authorization: string, clientKey: string): Session => {
+    const existing = touchSession(authorization);
+    if (existing) {
         return existing;
     }
-    if (sessions.size >= MAX_SESSIONS) {
-        throw new Error("The session cache is full. Please retry later.");
-    }
-    const session = { servers: [], expiresAt: Date.now() + SESSION_TTL_MS };
+    makeRoomForSession();
+    const key = getSessionKey(authorization);
+    const session = { servers: [], expiresAt: Date.now() + SESSION_TTL_MS, network: getNetworkKey(clientKey) };
     sessions.set(key, session);
     return session;
 };
@@ -35,12 +58,13 @@ export const addSyndicatedServer = async (
     authorization: string,
     serverUrl: string,
     authServerUrl: string,
+    clientKey: string,
 ): Promise<string[]> => {
     if (!(await verifyBackendAuthorization(authorization, authServerUrl))) {
         throw new Error("A valid authenticated session is required.");
     }
     const normalized = normalizeBackendUrl(serverUrl);
-    const session = getOrCreateSession(authorization);
+    const session = getOrCreateSession(authorization, clientKey);
     if (!session.servers.includes(normalized) && session.servers.length >= MAX_SERVERS_PER_SESSION) {
         throw new Error(`A session can contain at most ${MAX_SERVERS_PER_SESSION} backends.`);
     }
@@ -51,8 +75,7 @@ export const addSyndicatedServer = async (
 };
 
 export const removeSyndicatedServer = (authorization: string, serverUrl: string): string[] => {
-    pruneExpiredSessions();
-    const session = sessions.get(getSessionKey(authorization));
+    const session = touchSession(authorization);
     if (!session) {
         return [];
     }
@@ -62,6 +85,5 @@ export const removeSyndicatedServer = (authorization: string, serverUrl: string)
 };
 
 export const listSyndicatedServers = (authorization?: string): string[] => {
-    pruneExpiredSessions();
-    return authorization ? (sessions.get(getSessionKey(authorization))?.servers ?? []) : [];
+    return authorization ? (touchSession(authorization)?.servers ?? []) : [];
 };

@@ -38,9 +38,10 @@ export const buildCheckoutPaymentSummary = (carts: CheckoutCartSnapshot[]) => {
         },
         paymentWallets: item.product?.cryptoAddresses ?? [],
     })));
-    const chainRequirements = Array.from(new Set(items.flatMap((item) => item.paymentWallets.map((wallet) => wallet.chain).filter(Boolean)))).map((chain) => ({
+    const wallets = items.flatMap((item) => item.paymentWallets).filter((wallet) => wallet.chain);
+    const chainRequirements = [...Map.groupBy(wallets, (wallet) => wallet.chain)].map(([chain, paymentWallets]) => ({
         chain,
-        paymentWallets: items.flatMap((item) => item.paymentWallets.filter((wallet) => wallet.chain === chain)),
+        paymentWallets,
     }));
 
     return { backendCount: carts.length, items, chainRequirements };

@@ -168,15 +168,34 @@ export const agentReadinessChecks = {
             });
             await handler(missing.req, missing.res);
             assert.equal(missing.res.statusCode, 404);
-            const issuer = createMocks<NextApiRequest, NextApiResponse>({
-                method: "GET",
-                query: { path: ["oauth-authorization-server"], serverUrl: "https://another.example" },
-            });
-            await handler(issuer.req, issuer.res);
-            assert.equal(issuer.res.statusCode, 302);
-            assert.equal(
-                issuer.res._getRedirectUrl(),
-                "https://another.example/.well-known/oauth-authorization-server",
+            const openIssuer = async (serverUrl?: string) => {
+                const issuer = createMocks<NextApiRequest, NextApiResponse>({
+                    method: "GET",
+                    query: { path: ["oauth-authorization-server"], ...(serverUrl && { serverUrl }) },
+                });
+                await handler(issuer.req, issuer.res);
+                return issuer.res;
+            };
+            const metadataPath = "/.well-known/oauth-authorization-server";
+            const own = await openIssuer();
+            assert.equal(own.statusCode, 302, "The default backend needs no list");
+            assert.equal(own._getRedirectUrl(), `${fixture.company.serverURL}${metadataPath}`);
+            await withBackend(
+                async () => {
+                    const listed = await openIssuer("https://another.example");
+                    assert.equal(listed.statusCode, 302);
+                    assert.equal(listed._getRedirectUrl(), `https://another.example${metadataPath}`);
+                    const unlisted = await openIssuer("https://unlisted.example");
+                    assert.equal(unlisted.statusCode, 404);
+                    assert.equal(unlisted.getHeader("Location"), undefined);
+                    const answer: { code: string; metadataUrl: string } = unlisted._getJSONData();
+                    assert.equal(answer.code, "UNLISTED_BACKEND");
+                    assert.equal(answer.metadataUrl, `https://unlisted.example${metadataPath}`);
+                },
+                async (input) => {
+                    assert.equal(new URL(new Request(input).url).origin, fixture.company.serverURL);
+                    return Response.json({ data: { Syndications: { docs: [{ id: "s", url: "https://another.example/" }] } } });
+                },
             );
             const privateSource = createMocks<NextApiRequest, NextApiResponse>({
                 method: "GET",
@@ -184,6 +203,38 @@ export const agentReadinessChecks = {
             });
             await handler(privateSource.req, privateSource.res);
             assert.equal(privateSource.res.statusCode, 400);
+        }),
+    agentReadinessAuthBackends: async () =>
+        withDiscoveryConfig(async () => {
+            const { findDiscoveryDocument } = await import("../../src/server/agentDiscovery/utils");
+            const read = (serverUrl?: string) => findDiscoveryDocument("auth.txt", serverUrl)!.body;
+            const own = fixture.company.serverURL;
+            assert.equal(read(own), read(), "Naming the default backend changes nothing");
+            assert(read().includes(`\nDefault backend: ${own}\n`));
+            assert(!read().includes("Selected backend"));
+            const other = read("https://another.example");
+            assert(other.includes(`\nDefault backend: ${own}\nSelected backend: https://another.example\n`));
+            assert.match(other, /separate server with its own operator and accounts/);
+            assert(other.includes("serverUrl=https%3A%2F%2Fanother.example"), "Its login addresses are still given");
+        }),
+    agentReadinessAuthCommand: async () =>
+        withDiscoveryConfig(async () => {
+            const { buildProtectedResourceMetadata } = await import("../../src/mcp/auth");
+            const { findDiscoveryDocument } = await import("../../src/server/agentDiscovery/utils");
+            const readCommandUrl = (serverUrl?: string) =>
+                findDiscoveryDocument("auth.txt", serverUrl)!.body.match(/^npx @openai\/codex mcp add nswap --url '(.*)'$/m)?.[1];
+            const backend = "https://another.example/market-(1)/seller's~*!";
+            const url = readCommandUrl(backend);
+            assert(url);
+            assert.match(url, /^[A-Za-z0-9:/?&=%._-]+$/, "The quoted address holds only plain URL characters");
+            assert.equal(new URL(url).searchParams.get("serverUrl"), backend);
+            assert.equal(url, buildProtectedResourceMetadata(backend).resource, "Clients log in to the same resource");
+            const usual = "https://backend.nswap.io/market_1.a-b";
+            assert.equal(
+                new URL(readCommandUrl(usual)!).search,
+                `?auth=required&serverUrl=${encodeURIComponent(usual)}`,
+                "Usual backend addresses keep their resource identifier",
+            );
         }),
     agentReadinessAuth: async () =>
         withDiscoveryConfig(async () => {

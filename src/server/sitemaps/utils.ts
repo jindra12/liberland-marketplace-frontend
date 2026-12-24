@@ -109,8 +109,9 @@ export const fetchBackendSitemapShard = async (serverSegment: string, file: stri
 
 export const createSitemapProps = (render: (params: Record<string, string | string[] | undefined>) => Promise<string>): GetServerSideProps => {
     return async (context) => {
-        const retryAfter = await checkRequestLimit(getClientRateLimitKey(context.req));
-        const release = retryAfter ? null : await acquireRequestSlot();
+        const clientKey = getClientRateLimitKey(context.req);
+        const retryAfter = await checkRequestLimit(clientKey);
+        const release = retryAfter ? null : await acquireRequestSlot(clientKey);
         if (!release) {
             context.res.statusCode = retryAfter ? 429 : 503;
             context.res.setHeader("Cache-Control", "no-store");

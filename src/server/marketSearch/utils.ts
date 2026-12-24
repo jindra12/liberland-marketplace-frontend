@@ -40,7 +40,7 @@ import type { MarketSearchCategory, MarketSearchCategoryKey, TribeMarket } from 
 import { buildMarketSearchAction, buildMarketSearchPath, listTribeNames, splitByMarket } from "../../marketSearch/utils";
 import { routes } from "../../routes";
 import { SITE_URL } from "../../siteUrl";
-import { normalizePublicBackendUrl } from "../security/utils";
+import { createRequestDeadline, normalizePublicBackendUrl } from "../security/utils";
 import type { DetailPageMetadata } from "../../detailMetadata/shared";
 import { fetchServerQuery } from "../utils";
 
@@ -54,11 +54,13 @@ import type {
     MarketSearchTribe,
 } from "./types";
 
-const fetchSearch = <TData>(document: string, term: string, serverUrl: string) =>
+const fetchSearch = <TData>(document: string, term: string, serverUrl: string, signal: AbortSignal) =>
     fetchServerQuery<TData, SearchProductsQueryVariables>(
         document,
         { searchTerm: term, page: 1, limit: MARKET_SEARCH_LIMIT },
         serverUrl,
+        undefined,
+        signal,
     );
 
 /** The same six searches the homepage runs, one per category. */
@@ -66,20 +68,21 @@ const fetchCategoryDocs = async (
     key: MarketSearchCategoryKey,
     term: string,
     serverUrl: string,
+    signal: AbortSignal,
 ): Promise<MarketSearchSource[]> => {
     switch (key) {
         case "products":
-            return mapSearchProducts((await fetchSearch<SearchProductsQuery>(SearchProductsDocument, term, serverUrl)).Searches?.docs);
+            return mapSearchProducts((await fetchSearch<SearchProductsQuery>(SearchProductsDocument, term, serverUrl, signal)).Searches?.docs);
         case "companies":
-            return mapSearchCompanies((await fetchSearch<SearchCompaniesQuery>(SearchCompaniesDocument, term, serverUrl)).Searches?.docs);
+            return mapSearchCompanies((await fetchSearch<SearchCompaniesQuery>(SearchCompaniesDocument, term, serverUrl, signal)).Searches?.docs);
         case "jobs":
-            return mapSearchJobs((await fetchSearch<SearchJobsQuery>(SearchJobsDocument, term, serverUrl)).Searches?.docs);
+            return mapSearchJobs((await fetchSearch<SearchJobsQuery>(SearchJobsDocument, term, serverUrl, signal)).Searches?.docs);
         case "ventures":
-            return mapSearchStartups((await fetchSearch<SearchStartupsQuery>(SearchStartupsDocument, term, serverUrl)).Searches?.docs);
+            return mapSearchStartups((await fetchSearch<SearchStartupsQuery>(SearchStartupsDocument, term, serverUrl, signal)).Searches?.docs);
         case "posts":
-            return mapSearchPosts((await fetchSearch<SearchPostsQuery>(SearchPostsDocument, term, serverUrl)).Searches?.docs);
+            return mapSearchPosts((await fetchSearch<SearchPostsQuery>(SearchPostsDocument, term, serverUrl, signal)).Searches?.docs);
         case "tribes":
-            return mapSearchIdentities((await fetchSearch<SearchIdentitiesQuery>(SearchIdentitiesDocument, term, serverUrl)).Searches?.docs);
+            return mapSearchIdentities((await fetchSearch<SearchIdentitiesQuery>(SearchIdentitiesDocument, term, serverUrl, signal)).Searches?.docs);
     }
 };
 
@@ -116,9 +119,9 @@ const toItem = (
 const getResultMarket = (result: MarketSearchResult): TribeMarket | undefined =>
     result.tribe ? { tribe: result.tribe, allies: result.allies ?? [] } : undefined;
 
-const fetchCategory = async (category: MarketSearchCategory, term: string, serverUrl: string) => {
+const fetchCategory = async (category: MarketSearchCategory, term: string, serverUrl: string, signal: AbortSignal) => {
     try {
-        return { category, docs: await fetchCategoryDocs(category.key, term, serverUrl) };
+        return { category, docs: await fetchCategoryDocs(category.key, term, serverUrl, signal) };
     } catch (error) {
         console.error(`Market search failed for ${category.key}`, error);
         return { category, docs: null };
@@ -134,12 +137,13 @@ export const fetchMarketSearch = async (
     tribe?: MarketSearchTribe,
     serverUrl = BACKEND_URL,
     strict = false,
+    signal = createRequestDeadline(),
 ): Promise<MarketSearchResult> => {
     const source = normalizePublicBackendUrl(serverUrl);
     const scope = tribe ? { id: tribe.id, name: tribe.name, serverURL: tribe.serverURL, slug: tribe.slug } : undefined;
     const [market, fetched] = await Promise.all([
         scope && strict ? { tribe: scope, allies: [] } : scope ? fetchTribeMarket(scope) : undefined,
-        Promise.all(MARKET_SEARCH_CATEGORIES.map((category) => fetchCategory(category, query, source))),
+        Promise.all(MARKET_SEARCH_CATEGORIES.map((category) => fetchCategory(category, query, source, signal))),
     ]);
     const categories = fetched.map(({ category, docs }): MarketSearchCategoryResult => {
         const base = { key: category.key, label: category.label, schemaType: category.schemaType };

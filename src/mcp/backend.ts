@@ -1,13 +1,35 @@
 import { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import { StreamableHTTPClientTransport } from "@modelcontextprotocol/sdk/client/streamableHttp.js";
 import { normalizePublicBackendUrl, publicBackendFetch } from "../server/security/utils";
-import { BACKEND_TIMEOUT_MS } from "../server/security/constants";
+import { BACKEND_TIMEOUT_MS, MAX_COLLECTED_CHARACTERS } from "../server/security/constants";
 import type { BackendAuthorization } from "./types";
 import { Semaphore } from "async-mutex";
 import { DISCOVERY_CONCURRENCY } from "../server/security/constants";
 import { queryBackendRag } from "../server/ragUtils";
 
-const backendSlots = new Semaphore(DISCOVERY_CONCURRENCY);
+type BackendUse = { slots: Semaphore; collectedCharacters: number };
+
+const backendUses = new WeakMap<AbortSignal, BackendUse>();
+
+/**
+ * The backend calls of one request, known by its deadline, take turns and share one size limit; other requests
+ * never wait for them.
+ */
+const getBackendUse = (signal: AbortSignal): BackendUse => {
+    const existing = backendUses.get(signal);
+    if (existing) {
+        return existing;
+    }
+    const use = { slots: new Semaphore(DISCOVERY_CONCURRENCY), collectedCharacters: 0 };
+    backendUses.set(signal, use);
+    return use;
+};
+
+const requireCollectionSpace = (use: BackendUse): void => {
+    if (use.collectedCharacters > MAX_COLLECTED_CHARACTERS) {
+        throw new Error("The answers to this request are too large together. Ask for fewer records or backends at once.");
+    }
+};
 
 export const normalizeBackendUrl = (value: string): string => {
     return normalizePublicBackendUrl(value);
@@ -27,10 +49,12 @@ export const callBackendTool = async (
     authorization: BackendAuthorization | undefined,
     toolName: string,
     argumentsValue: Record<string, unknown>,
-    signal?: AbortSignal,
+    signal: AbortSignal,
 ): Promise<unknown> => {
-    return backendSlots.runExclusive(async () => {
-        signal?.throwIfAborted();
+    const use = getBackendUse(signal);
+    return use.slots.runExclusive(async () => {
+        signal.throwIfAborted();
+        requireCollectionSpace(use);
         const token = authorizationForBackend(authorization, serverUrl);
         const transport = new StreamableHTTPClientTransport(new URL(`${normalizeBackendUrl(serverUrl)}/api/mcp`), {
             requestInit: { headers: token ? { Authorization: token } : undefined, signal },
@@ -48,6 +72,9 @@ export const callBackendTool = async (
                 content: Array<{ type: string; text?: string }>;
                 structuredContent?: unknown;
             };
+
+            use.collectedCharacters += JSON.stringify(result).length;
+            requireCollectionSpace(use);
 
             if (result.isError) {
                 throw new Error(

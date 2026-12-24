@@ -13,6 +13,7 @@ import {
     BACKEND_URL_NORMALIZATION_OPTIONS,
     MAX_BACKEND_URL_LENGTH,
     MAX_RESPONSE_BYTES,
+    REQUEST_TIMEOUT_MS,
 } from "./constants";
 
 const backendUrlSchema = z
@@ -40,6 +41,9 @@ export const normalizePublicBackendUrl = (value: string): string => {
 };
 
 export const isPublicBackendUrl = (value: string): boolean => backendUrlSchema.safeParse(value).success;
+
+/** One deadline for all the backend reads of one request, however many pages or queries they take. */
+export const createRequestDeadline = (): AbortSignal => AbortSignal.timeout(REQUEST_TIMEOUT_MS);
 
 export const publicBackendFetch: typeof fetch = async (input, init) => {
     const request = new Request(input, init);

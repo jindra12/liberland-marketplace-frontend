@@ -65,4 +65,69 @@ export const detailPageChecks = {
         assert.equal(offline.status, 503, "An unreachable backend is still a temporary outage");
         return true;
     },
+    detailPageLimits: async () => {
+        const { createCollectionPageProps } = await import("../../src/server/collectionPage");
+        const { createDetailPageProps } = await import("../../src/server/detailPage");
+        const { createPublicShellPageProps } = await import("../../src/server/jsonLd/utils");
+        const { buildProductPageMetadata } = await import("../../src/detailMetadata/products");
+        const { encodeServerUrlSegment } = await import("../../src/routes");
+        const { checkPageLimit, getClientRateLimitKey } = await import("../../src/server/security/rateLimits");
+        const { CLIENT_PAGES_PER_MINUTE, MAX_ACTIVE_PAGES_PER_CLIENT } = await import("../../src/server/security/constants");
+        const gate = Promise.withResolvers<void>();
+        const getProductProps = createDetailPageProps({
+            fetcher: async () => {
+                await gate.promise;
+                return { Product: null };
+            },
+            buildVariables: (params) => ({ id: params.id }),
+            selectEntity: (data) => data.Product,
+            buildMetadata: buildProductPageMetadata,
+            buildCanonicalPath: (params, encodedServerUrl) => `/products-services/${params.id}/${encodedServerUrl}`,
+        });
+        const createContext = (address: string, query: Record<string, string>, path: string) => {
+            const { req, res } = createMocks<NextApiRequest, NextApiResponse>({ method: "GET" });
+            Object.assign(req, { socket: { remoteAddress: address } });
+            const params = { id: "p-1", serverUrl: encodeServerUrlSegment(source) };
+            return { params, query, req, res, resolvedUrl: `${path}?${new URLSearchParams(query).toString()}` };
+        };
+        const openProduct = (address: string, query: Record<string, string> = {}) => {
+            const context = createContext(address, query, "/products-services/p-1");
+            return { context, result: getProductProps(context) };
+        };
+        const open = Array.from({ length: MAX_ACTIVE_PAGES_PER_CLIENT }, () => openProduct("192.0.2.60"));
+        const busy = openProduct("192.0.2.60", { format: "markdown" });
+        const other = openProduct("192.0.2.61");
+        await busy.result;
+        assert.equal(busy.context.res.statusCode, 503);
+        assert.equal(busy.context.res.getHeader("Retry-After"), "5");
+        assert.equal(busy.context.res.getHeader("Cache-Control"), "private, no-store");
+        assert.match(busy.context.res._getData(), /Too many pages were requested at once\. Retry in 5 seconds/);
+        gate.resolve();
+        const answers = await Promise.all([...open, other].map((page) => page.result));
+        assert(answers.every((answer) => "notFound" in answer), "Admitted pages and other clients are answered as usual");
+        assert("notFound" in (await openProduct("192.0.2.60").result), "A finished page frees its place");
+
+        const spent = getClientRateLimitKey({ headers: {}, socket: { remoteAddress: "192.0.2.62" } });
+        await Array.from({ length: CLIENT_PAGES_PER_MINUTE }).reduce<Promise<unknown>>(
+            (previous) => previous.then(() => checkPageLimit(spent)),
+            Promise.resolve(),
+        );
+        const openRefused = async (
+            getProps: ReturnType<typeof createCollectionPageProps>,
+            query: Record<string, string>,
+            path: string,
+        ) => {
+            const context = createContext("192.0.2.62", query, path);
+            const answer = await getProps(context);
+            assert.equal(context.res.statusCode, 429);
+            assert(Number(context.res.getHeader("Retry-After")) > 0);
+            assert("props" in answer);
+            const props = await answer.props;
+            assert.equal(props.canonicalPath, path);
+            assert.match(props.content?.description ?? "", /Retry in \d+ seconds/);
+        };
+        await openRefused(createCollectionPageProps("/companies"), { tribe: "Liberland" }, "/companies");
+        await openRefused(createPublicShellPageProps("/"), { q: "coffee" }, "/");
+        return true;
+    },
 };

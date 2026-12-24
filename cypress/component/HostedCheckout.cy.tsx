@@ -71,6 +71,32 @@ describe("Guest hosted checkout", () => {
         cy.get('[data-cy="thirdweb-checkout"]').should("contain", "10.00");
     });
 
+    it("asks before it opens another server's payment, then names that server at every step", () => {
+        interceptGraphQLOperation("CreateHostedCheckoutSession", (request) => {
+            request.reply({ body: { data: { createHostedCheckoutSession: session } } });
+        }).as("otherSession");
+        interceptGraphQLOperation("HostedCheckoutSession", (request) => {
+            request.reply({ body: { data: { hostedCheckoutSession: session } } });
+        });
+        mountWithProviders(<HostedCheckout />, {
+            route: `/pay?serverUrl=${encodeURIComponent("https://other-market.example")}&companyId=merchant`,
+        });
+        cy.contains(".ant-modal", "Trust this server?").should("contain", "https://other-market.example");
+        cy.get("@recipient.all").should("have.length", 0);
+        cy.contains("button", "Continue to payment").should("not.exist");
+        cy.get('.ant-modal[class*="ant-zoom"]').should("not.exist");
+        cy.contains(".ant-modal button", "Yes").should("be.visible");
+        screenshotStep("other-server-payment-question");
+        cy.contains(".ant-modal button", "Yes").click();
+        cy.wait("@recipient");
+        cy.contains("Payment request from the server").should("contain", "other-market.example");
+        screenshotStep("other-server-payment-form");
+        cy.contains("button", "Continue to payment").click();
+        cy.wait("@otherSession");
+        cy.get('[data-cy="thirdweb-checkout"]').should("contain", "10.00");
+        cy.contains("Payment request from the server").should("contain", "other-market.example");
+    });
+
     [390, 1280].forEach((width) => {
         it(`sends the chosen one-time amount, including custom cents, at ${width}px`, () => {
             cy.viewport(width, 1000);

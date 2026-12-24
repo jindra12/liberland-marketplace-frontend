@@ -2,6 +2,9 @@ describe("Federated protocol resilience", { retries: 0 }, () => {
     it("challenges invalid bearer tokens on an authenticated MCP connection", () => {
         cy.task("gatewayChallengesInvalidBearer");
     });
+    it("summarizes the wallets a checkout can be paid to by chain", () => {
+        cy.task("gatewayCheckoutSummary").should("equal", true);
+    });
     it("describes the backend belonging to the authenticated MCP connection", () => {
         cy.task("gatewayDescribeSelectedBackend").should("equal", true);
     });

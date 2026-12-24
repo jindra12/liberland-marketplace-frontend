@@ -256,6 +256,134 @@ export const publicDiscoveryChecks = {
             assert.match(String(legacy.res.getHeader("Content-Type")), /application\/ld\+json/);
             assert.equal(JSON.parse(legacy.res._getData())["@type"], "CollectionPage");
         }),
+    publicDiscoverySourceNotice: async () => {
+        const { renderToStaticMarkup } = await import("react-dom/server");
+        const React = await import("react");
+        const { PublicContent } = await import("../../src/aiDiscovery/PublicContent");
+        const { withContentSource } = await import("../../src/aiDiscovery/utils");
+        const { BACKEND_URL } = await import("../../src/backendUrl");
+        const { buildCompanyPageMetadata } = await import("../../src/detailMetadata/companies");
+        const { createCollectionPageProps } = await import("../../src/server/collectionPage");
+        const { createDetailPageProps } = await import("../../src/server/detailPage");
+        const { encodeServerUrlSegment } = await import("../../src/routes");
+        const getCompanyProps = createDetailPageProps({
+            fetcher: async () => ({ Company: fixture.company }),
+            buildVariables: (params) => ({ id: params.id }),
+            selectEntity: (data) => data.Company,
+            buildMetadata: (company, canonicalPath) => buildCompanyPageMetadata(company, canonicalPath),
+            buildCanonicalPath: (params, encodedServerUrl) => `/companies/${params.id}/${encodedServerUrl}`,
+        });
+        const open = async (
+            getProps: typeof getCompanyProps | ReturnType<typeof createCollectionPageProps>,
+            serverUrl: string,
+            query: Record<string, string>,
+        ) => {
+            const { req, res } = createMocks<NextApiRequest, NextApiResponse>({ method: "GET" });
+            const params = { id: fixture.company.id, serverUrl: encodeServerUrlSegment(serverUrl) };
+            const answer = await getProps({ params, query, req, res, resolvedUrl: "/companies" });
+            assert("props" in answer);
+            const props = await answer.props;
+            return query.format === "markdown"
+                ? String(res._getData())
+                : renderToStaticMarkup(React.createElement(PublicContent, { content: props.content!, readableOnly: true }));
+        };
+        const otherServer = "https://other-market.example";
+        const notice = `Published on ${new URL(otherServer).host}, a separate server with its own operator`;
+        const pages = await Promise.all(
+            ["html", "markdown"].map((format) => open(getCompanyProps, otherServer, { format })),
+        );
+        pages.forEach((page) => {
+            assert(page.includes(notice), "A page about another backend's record says where it comes from");
+            assert(page.includes(fixture.company.name), "The record stays fully readable");
+        });
+        const own = { content: { title: "Company", description: "", items: [], links: [] } };
+        assert.equal(withContentSource(own, BACKEND_URL), own, "The default backend's pages stay as they are");
+        await withBackend(
+            async () => {
+                const query = { tribeId: fixture.tribe.id, serverUrl: otherServer, format: "markdown" };
+                const listing = await open(createCollectionPageProps("/companies"), otherServer, query);
+                assert(listing.includes(notice) && listing.includes(fixture.company.name));
+            },
+            async (input, init) => {
+                const request = new Request(input, init);
+                assert.equal(request.url, `${otherServer}/api/graphql`);
+                const { method, headers } = request;
+                return respondBackend(`${source}/api/graphql`, { method, headers, body: await request.text() });
+            },
+        );
+        return true;
+    },
+    publicDiscoveryLinkSchemes: async () => {
+        const { renderToStaticMarkup } = await import("react-dom/server");
+        const React = await import("react");
+        const { PublicContent } = await import("../../src/aiDiscovery/PublicContent");
+        const { buildPageMarkdown } = await import("../../src/server/markdown/utils");
+        const { fetchTribeSearchResult } = await import("../../src/server/tribeSearch/utils");
+        const service = { name: "Desktop client", description: "Opens an installed program", url: "custom-app:open" };
+        const content = {
+            title: "Liberland companies",
+            description: "",
+            items: [
+                {
+                    name: fixture.company.name,
+                    description: "",
+                    url: "/companies/company/source",
+                    services: [service, { ...service, name: "Web service", url: "https://service.example/page" }],
+                },
+            ],
+            links: [],
+        };
+        const html = renderToStaticMarkup(React.createElement(PublicContent, { content }));
+        const markdown = buildPageMarkdown({ canonicalPath: "/companies", content });
+        [html, markdown].forEach((page) => {
+            assert(page.includes("Desktop client"), "The service itself stays readable");
+            assert(!page.includes("custom-app:"), "Only web addresses become links");
+            assert(page.includes("https://service.example/page"));
+        });
+        const listed = { ...fixture.company, services: [{ id: "service", ...service }] };
+        await withBackend(
+            async () => {
+                const result = await fetchTribeSearchResult({
+                    entity: "companies",
+                    tribeId: fixture.tribe.id,
+                    serverUrl: source,
+                    page: 1,
+                    limit: 20,
+                });
+                assert.equal(result.listing.docs[0].name, fixture.company.name);
+                assert.deepEqual(result.listing.docs[0].services, [], "Services come only from published products");
+            },
+            async (input, init) => {
+                const body = (await new Request(input, init).json()) as RequestBody;
+                return body.query === ListCompaniesByIdentityDocument
+                    ? Response.json({ data: { Companies: { docs: [listed], totalDocs: 1, hasNextPage: false } } })
+                    : respondBackend(input, init);
+            },
+        );
+        return true;
+    },
+    publicDiscoveryExcerpts: async () => {
+        const { buildExcerpt } = await import("../../src/detailMetadata/shared");
+        const { getPostExcerpt } = await import("../../src/components/shared/post/utils");
+        const post = [
+            "# Harbour news",
+            "",
+            "The **new pier** opens on [Monday](https://harbour.example/pier), says the _harbour master_.",
+            "",
+            "- Ferries leave `hourly`",
+            "    - also at night",
+            "",
+            "> Bring a <b>ticket</b>.",
+        ].join("\n");
+        const text = "Harbour news The new pier opens on Monday, says the harbour master. Ferries leave hourly also at night Bring a ticket.";
+        assert.equal(buildExcerpt(post, 180), text);
+        assert.equal(buildExcerpt(`${post}\n\n${"More news. ".repeat(4_000)}`, 60), text.slice(0, 60));
+        assert.equal(getPostExcerpt({ content: post } as Parameters<typeof getPostExcerpt>[0]), text);
+        const started = performance.now();
+        ["<", "[", "# ", "\n", "*a "].forEach((part) => buildExcerpt(`# News${" ".repeat(3_000)}${part.repeat(30_000)}`, 180));
+        assert(performance.now() - started < 10_000, "An excerpt takes the same short time however long the text is");
+        return true;
+    },
     publicDiscoveryServiceEvidence: async () => {
         const { matchesServiceQuery } = await import("../../src/server/tribeSearch/results/utils");
         assert(

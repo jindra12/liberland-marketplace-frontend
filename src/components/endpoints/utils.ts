@@ -1,3 +1,4 @@
+import { trimTrailingSlashes } from "../../backendUrl";
 import { BACKEND_URL } from "../../gqlFetcher";
 import type { SyndicationDoc, URL as EndpointUrl } from "../../types";
 
@@ -10,7 +11,7 @@ export const normalizeSyndicationUrl = (value: string): string => {
 
     parsed.hash = "";
     parsed.search = "";
-    return parsed.toString().replace(/\/+$/, "");
+    return trimTrailingSlashes(parsed.toString());
 };
 
 export const tryNormalizeEndpointUrl = (value?: string | null): string | undefined => {

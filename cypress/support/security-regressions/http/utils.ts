@@ -1,18 +1,24 @@
 import assert from "node:assert/strict";
-import { createServer, type RequestListener } from "node:http";
+import { createServer, request as httpRequest, type RequestListener } from "node:http";
 import { once } from "node:events";
 import { setImmediate } from "node:timers/promises";
 import { apiResolver } from "next/dist/server/api-utils/node/api-resolver";
+import type { NextApiHandler } from "next";
 import { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import { StreamableHTTPClientTransport } from "@modelcontextprotocol/sdk/client/streamableHttp.js";
 import type { OAuthClientProvider } from "@modelcontextprotocol/sdk/client/auth.js";
 import type { OAuthTokens } from "@modelcontextprotocol/sdk/shared/auth.js";
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { WebStandardStreamableHTTPServerTransport } from "@modelcontextprotocol/sdk/server/webStandardStreamableHttp.js";
+import { RateLimiterMemory } from "rate-limiter-flexible";
+import { mock } from "node:test";
 import { z } from "zod";
 import { withBackend } from "../../publicDiscoveryChecks";
 import { withDiscoveryConfig } from "../../agentReadinessChecks";
+import { checkRequestLimit, getClientRateLimitKey } from "../../../../src/server/security/rateLimits";
 import { registerFixtureSyndications, withGatewayClient } from "../utils";
+
+const { get } = RateLimiterMemory.prototype;
 
 export const withHttpFixture = async (handler: RequestListener, check: (url: string) => Promise<void>) => {
     const server = createServer(handler);
@@ -28,7 +34,27 @@ export const withHttpFixture = async (handler: RequestListener, check: (url: str
     }
 };
 
-const respondMcp = async (request: Request) => {
+/** Serves a Pages API route over real HTTP, the way Next.js calls it. */
+const createApiListener =
+    (api: { default: NextApiHandler; config: { api: { bodyParser: boolean } } }): RequestListener =>
+    async (request, response) => {
+        const url = new URL(request.url!, "http://localhost");
+        await apiResolver(
+            request,
+            response,
+            Object.fromEntries(url.searchParams),
+            api,
+            {
+                previewModeId: "fixture",
+                previewModeEncryptionKey: "a".repeat(64),
+                previewModeSigningKey: "b".repeat(64),
+                dev: true,
+            },
+            false,
+        );
+    };
+
+const createIsolatedBackend = () => {
     const server = new McpServer({ name: "isolated-backend", version: "1.0.0" });
     server.registerTool("list_shipping_addresses", { inputSchema: {} }, async () => ({
         content: [{ type: "text", text: JSON.stringify({ addresses: [] }) }],
@@ -43,6 +69,10 @@ const respondMcp = async (request: Request) => {
     server.registerTool("list_entities", { inputSchema: { entity: z.string() } }, async () => ({
         content: [{ type: "text", text: JSON.stringify({ docs: [] }) }],
     }));
+    return server;
+};
+
+const respondMcp = async (request: Request, server = createIsolatedBackend()) => {
     const transport = new WebStandardStreamableHTTPServerTransport({
         sessionIdGenerator: undefined,
         enableJsonResponse: true,
@@ -114,6 +144,47 @@ export const gatewayTransportChecks = {
         }
         return true;
     },
+    gatewayRequestsRunIndependently: async () => {
+        const { DISCOVERY_CONCURRENCY } = await import("../../../../src/server/security/constants");
+        const gate = Promise.withResolvers<void>();
+        const started = Promise.withResolvers<void>();
+        const slow = { calls: 0 };
+        const list = (client: Client, serverUrl: string) =>
+            client.callTool({ name: "list_entities", arguments: { entity: "companies", serverUrl } });
+        await withDiscoveryConfig(async () => {
+            await withBackend(
+                () =>
+                    withGatewayClient(async (busy) => {
+                        const waiting = Array.from({ length: DISCOVERY_CONCURRENCY + 1 }, () =>
+                            list(busy, "https://slow-market.example"),
+                        );
+                        try {
+                            await started.promise;
+                            await withGatewayClient(async (client) => {
+                                const answer = await list(client, "https://quick-market.example");
+                                assert.notEqual(answer.isError, true, "One slow request must not hold up another");
+                            });
+                            assert.equal(slow.calls, DISCOVERY_CONCURRENCY, "One request still takes turns with itself");
+                        } finally {
+                            gate.resolve();
+                            await Promise.all(waiting);
+                        }
+                    }),
+                async (input, init) => {
+                    const request = new Request(input, init);
+                    if (new URL(request.url).hostname === "slow-market.example") {
+                        slow.calls += 1;
+                        if (slow.calls === DISCOVERY_CONCURRENCY) {
+                            started.resolve();
+                        }
+                        await gate.promise;
+                    }
+                    return respondMcp(request);
+                },
+            );
+        });
+        return true;
+    },
     gatewayStreamsHeadersWithoutBuffering: async () => {
         const { publicBackendFetch } = await import("../../../../src/server/security/utils");
         const headersArrived = Promise.withResolvers<void>();
@@ -180,7 +251,7 @@ export const gatewayTransportChecks = {
         return true;
     },
     gatewayHttpRefreshesExpiredCredentials: async (emulateChallenge = false) => {
-        const { default: handler, config } = await import("../../../../src/pages/api/mcp");
+        const gateway = createApiListener(await import("../../../../src/pages/api/mcp"));
         const nativeFetch = globalThis.fetch;
         const issuer = "https://http-auth-backend.example";
         const state: { tokens: OAuthTokens; refreshes: number } = {
@@ -193,20 +264,7 @@ export const gatewayTransportChecks = {
                     response.writeHead(401, { "WWW-Authenticate": 'Bearer error="invalid_token"' }).end();
                     return;
                 }
-                const url = new URL(request.url!, "http://localhost");
-                await apiResolver(
-                    request,
-                    response,
-                    Object.fromEntries(url.searchParams),
-                    { default: handler, config },
-                    {
-                        previewModeId: "fixture",
-                        previewModeEncryptionKey: "a".repeat(64),
-                        previewModeSigningKey: "b".repeat(64),
-                        dev: true,
-                    },
-                    false,
-                );
+                await gateway(request, response);
             },
             async (origin) => {
                 const url = new URL(`/api/mcp?auth=required&serverUrl=${encodeURIComponent(issuer)}`, origin);
@@ -288,6 +346,184 @@ export const gatewayTransportChecks = {
                 }, issuer);
             },
         );
+        return true;
+    },
+    gatewayFreesAbandonedRequests: async () => {
+        const { MAX_ACTIVE_REQUESTS_PER_CLIENT } = await import("../../../../src/server/security/constants");
+        const gateway = createApiListener(await import("../../../../src/pages/api/mcp"));
+        const nativeFetch = globalThis.fetch;
+        const login = { asked: Promise.withResolvers<void>(), answer: Promise.withResolvers<void>() };
+        const connection = { closed: Promise.withResolvers<void>() };
+        const send = (origin: string, options: RequestInit) =>
+            nativeFetch(`${origin}/api/mcp?serverUrl=${encodeURIComponent("https://login-market.example")}`, {
+                method: "POST",
+                headers: {
+                    Accept: "application/json, text/event-stream",
+                    "Content-Type": "application/json",
+                    Authorization: "Bearer login-fixture",
+                },
+                body: JSON.stringify({ jsonrpc: "2.0", id: 1, method: "tools/list" }),
+                ...options,
+            });
+        await withHttpFixture(
+            async (request, response) => {
+                response.once("close", () => connection.closed.resolve());
+                await gateway(request, response);
+            },
+            async (origin) => {
+                await withBackend(
+                    async () => {
+                        const abandon = async () => {
+                            login.asked = Promise.withResolvers<void>();
+                            login.answer = Promise.withResolvers<void>();
+                            connection.closed = Promise.withResolvers<void>();
+                            const controller = new AbortController();
+                            const pending = assert.rejects(send(origin, { signal: controller.signal }));
+                            await login.asked.promise;
+                            controller.abort();
+                            await pending;
+                            await connection.closed.promise;
+                            login.answer.resolve();
+                            await setImmediate();
+                        };
+                        await Array.from({ length: MAX_ACTIVE_REQUESTS_PER_CLIENT }).reduce<Promise<void>>(
+                            (previous) => previous.then(abandon),
+                            Promise.resolve(),
+                        );
+                        const response = await send(origin, {});
+                        assert.equal(response.status, 200, "Requests whose client has left must free their places");
+                        const body: { result: { tools: unknown[] } } = await response.json();
+                        assert(body.result.tools.length > 0);
+                    },
+                    async () => {
+                        login.asked.resolve();
+                        await login.answer.promise;
+                        return Response.json({ sub: "fixture-user" });
+                    },
+                );
+            },
+        );
+        return true;
+    },
+    gatewayReadsBodiesBeforeTakingPlaces: async () => {
+        const { MAX_ACTIVE_REQUESTS_PER_CLIENT, MAX_REQUEST_BYTES } =
+            await import("../../../../src/server/security/constants");
+        const headers = { Accept: "application/json, text/event-stream", "Content-Type": "application/json" };
+        const list = JSON.stringify({ jsonrpc: "2.0", id: 1, method: "tools/list" });
+        await withDiscoveryConfig(async () => {
+            await withHttpFixture(
+                createApiListener(await import("../../../../src/pages/api/mcp")),
+                async (origin) => {
+                    const uploads = Array.from({ length: MAX_ACTIVE_REQUESTS_PER_CLIENT + 1 }, () => {
+                        const upload = httpRequest(`${origin}/api/mcp`, { method: "POST", headers });
+                        upload.on("error", () => undefined);
+                        upload.write(list.slice(0, 10));
+                        return upload;
+                    });
+                    try {
+                        const send = (body: string) => fetch(`${origin}/api/mcp`, { method: "POST", headers, body });
+                        const readError = async (body: string) => {
+                            const response = await send(body);
+                            const answer: { jsonrpc: string; error: { code: number } } = await response.json();
+                            assert.equal(answer.jsonrpc, "2.0");
+                            return [response.status, answer.error.code];
+                        };
+                        await Promise.all(uploads.map((upload) => once(upload, "socket")));
+                        const answer = await send(list);
+                        assert.equal(answer.status, 200, "Unfinished uploads must not take the client's places");
+                        assert.deepEqual(await readError("{"), [400, -32700]);
+                        assert.deepEqual(await readError(" ".repeat(MAX_REQUEST_BYTES + 1)), [413, -32000]);
+                        const late = Promise.withResolvers<number | undefined>();
+                        uploads[0].once("response", (response) => {
+                            late.resolve(response.statusCode);
+                            response.resume();
+                        });
+                        uploads[0].end(list.slice(10));
+                        assert.equal(await late.promise, 200, "A slow upload is answered once it arrives");
+                    } finally {
+                        uploads.forEach((upload) => upload.destroy());
+                    }
+                },
+            );
+        });
+        return true;
+    },
+    gatewayCountsBatchedMessages: async () => {
+        const { CLIENT_REQUESTS_PER_MINUTE, MAX_BATCH_MESSAGES } =
+            await import("../../../../src/server/security/constants");
+        const buckets = new Set<RateLimiterMemory>();
+        const capture = mock.method(RateLimiterMemory.prototype, "get", function (this: RateLimiterMemory, key: string) {
+            buckets.add(this);
+            return get.call(this, key);
+        });
+        const headers = { Accept: "application/json, text/event-stream", "Content-Type": "application/json" };
+        const createBatch = (length: number) =>
+            Array.from({ length }, (_, id) => ({ jsonrpc: "2.0", id, method: "tools/list" }));
+        const clientKey = getClientRateLimitKey({ headers: {}, socket: { remoteAddress: "127.0.0.1" } });
+        try {
+            await withDiscoveryConfig(async () => {
+                await withHttpFixture(createApiListener(await import("../../../../src/pages/api/mcp")), async (origin) => {
+                    const send = async (length: number) => {
+                        const body = JSON.stringify(createBatch(length));
+                        const response = await fetch(`${origin}/api/mcp`, { method: "POST", headers, body });
+                        return { response, answer: await response.json() };
+                    };
+                    const readUse = async () => {
+                        const records = await Promise.all(Array.from(buckets, (bucket) => get.call(bucket, clientKey)));
+                        return Math.max(...records.map((record) => record?.consumedPoints ?? 0));
+                    };
+                    await checkRequestLimit(clientKey);
+                    const before = await readUse();
+                    const full = await send(MAX_BATCH_MESSAGES);
+                    assert.equal(full.response.status, 200);
+                    assert.equal(full.answer.length, MAX_BATCH_MESSAGES, "Every message of a batch is answered");
+                    assert.equal((await readUse()) - before, MAX_BATCH_MESSAGES, "Every message counts as a request");
+                    const oversized = await send(MAX_BATCH_MESSAGES + 1);
+                    assert.equal(oversized.response.status, 400);
+                    assert.equal(oversized.answer.error.code, -32600);
+                    await checkRequestLimit(clientKey, CLIENT_REQUESTS_PER_MINUTE - (await readUse()) - 2);
+                    const limited = await send(5);
+                    assert.equal(limited.response.status, 429);
+                    assert(Number(limited.response.headers.get("Retry-After")) > 0);
+                    assert.match(limited.answer.error.message, /each message of a batch counts/);
+                });
+            });
+        } finally {
+            capture.mock.restore();
+            await Promise.all(Array.from(buckets, (bucket) => bucket.delete(clientKey)));
+        }
+        return true;
+    },
+    gatewayLimitsCollectedAnswers: async () => {
+        const { MAX_COLLECTED_CHARACTERS } = await import("../../../../src/server/security/constants");
+        const size = 1_500_000;
+        const allowed = Math.floor(MAX_COLLECTED_CHARACTERS / size);
+        const state = { answers: 0 };
+        await withDiscoveryConfig(async () => {
+            await withBackend(
+                () =>
+                    withGatewayClient(async (client) => {
+                        const results = await Promise.all(
+                            Array.from({ length: allowed + 10 }, () =>
+                                client.callTool({ name: "get_entity", arguments: { entity: "companies", id: "1" } }),
+                            ),
+                        );
+                        const text = results.map((result) => JSON.stringify(result.content));
+                        assert(text.filter((value) => value.length > size).length <= allowed);
+                        assert(text.some((value) => value.includes("too large together. Ask for fewer records")));
+                        assert(state.answers < allowed + 10, "Backends are not asked for what no longer fits");
+                    }),
+                async (input, init) => {
+                    const request = new Request(input, init);
+                    const server = new McpServer({ name: "large-backend", version: "1.0.0" });
+                    server.registerTool("get_entity", { inputSchema: { entity: z.string(), id: z.string() } }, async () => {
+                        state.answers += 1;
+                        return { content: [{ type: "text", text: "x".repeat(size) }] };
+                    });
+                    return respondMcp(request, server);
+                },
+            );
+        });
         return true;
     },
     gatewayWritesRemainSourceAuthorized: async () => {

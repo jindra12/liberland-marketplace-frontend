@@ -4,7 +4,8 @@ import type { Link, Paragraph, RootContent } from "mdast";
 import type { PublicPageContent, PublicPageItem } from "../../aiDiscovery/types";
 import { SITE_URL } from "../../siteUrl";
 import { AGENT_DISCOVERY_LINKS } from "../../agentDiscovery/constants";
-import { isWebsiteUrl } from "../../aiDiscovery/utils";
+import { describeContentSource, isWebsiteUrl } from "../../aiDiscovery/utils";
+import { toWebHref } from "../../utils/links/utils";
 
 const paragraph = (text: string): Paragraph => ({ type: "paragraph", children: [{ type: "text", value: text }] });
 const link = (name: string, url: string): Link => ({ type: "link", url, children: [{ type: "text", value: name }] });
@@ -38,7 +39,10 @@ const listingMarkdown = (item: PublicPageItem, depth: 2 | 3 = 2): RootContent[] 
         ? [{ type: "paragraph" as const, children: [link("Official website", item.website)] }]
         : []),
     ...(item.services || []).flatMap((service): RootContent[] => [
-        { type: "paragraph", children: [link(service.name, service.url)] },
+        {
+            type: "paragraph",
+            children: [toWebHref(service.url) ? link(service.name, service.url) : { type: "text", value: service.name }],
+        },
         paragraph(service.description),
     ]),
 ];
@@ -62,6 +66,7 @@ export const buildPageMarkdown = (metadata: {
                 depth: 1,
                 children: [{ type: "text", value: content?.title || metadata.title || "Nswap" }],
             },
+            ...(content?.sourceHost ? [paragraph(describeContentSource(content.sourceHost))] : []),
             paragraph(content?.description || metadata.description || "Syndicated marketplace discovery."),
             { type: "paragraph", children: [link("Canonical page", canonicalUrl)] },
             ...(content?.items || []).flatMap((item) => listingMarkdown(item)),

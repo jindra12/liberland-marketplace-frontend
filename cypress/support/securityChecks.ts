@@ -3,15 +3,20 @@ import dns from "node:dns";
 import { mock } from "node:test";
 import { syncBuiltinESMExports } from "node:module";
 import { setImmediate } from "node:timers/promises";
+import { inspect } from "node:util";
+import { createMocks } from "node-mocks-http";
+import type { NextApiRequest, NextApiResponse } from "next";
 import { GuardedFetchErrorCode, isGuardedFetchError, isSafeIpAddress } from "guarded-fetch";
 import { authorizationForBackend } from "../../src/mcp/backend";
 import { discoverBackends } from "../../src/mcp/discovery";
 import { addSyndicatedServer, listSyndicatedServers, removeSyndicatedServer } from "../../src/mcp/session";
 import { acquireRequestSlot } from "../../src/server/security/limits";
+import { getClientRateLimitKey } from "../../src/server/security/rateLimits";
 import { normalizePublicBackendUrl, publicBackendFetch } from "../../src/server/security/utils";
 import {
     DISCOVERY_CONCURRENCY,
     MAX_ACTIVE_REQUESTS,
+    MAX_ACTIVE_REQUESTS_PER_CLIENT,
     MAX_DISCOVERY_DEPTH,
     MAX_DISCOVERY_SERVERS,
     MAX_RESPONSE_BYTES,
@@ -42,9 +47,8 @@ export const securityChecks = {
             },
         );
         try {
-            assert.deepEqual(await fetchCompanyById({ id: "company-id" }, "https://company.example"), {
-                Company: null,
-            });
+            const answer = await fetchCompanyById({ id: "company-id" }, "https://company.example");
+            assert.equal(answer.Company, null);
             await assert.rejects(
                 fetchCompanyById({ id: "company-id" }, "https://127.0.0.1"),
                 /public network addresses/,
@@ -62,6 +66,37 @@ export const securityChecks = {
             fetchMock.mock.restore();
             lookup.mock.restore();
             syncBuiltinESMExports();
+        }
+        return true;
+    },
+    securityShortLivedCache: async () => {
+        const { memoizeShortLived } = await import("../../src/server/utils");
+        const loads: string[] = [];
+        const now = { value: 1_800_000_000_000 };
+        const clock = mock.method(Date, "now", () => now.value);
+        const read = memoizeShortLived(60_000, (key: string, _size?: number) => key, async (key: string, size = 10) => {
+            loads.push(key);
+            return "x".repeat(size);
+        });
+        const countLoads = async (keys: string[]) => {
+            const before = loads.length;
+            await keys.reduce<Promise<unknown>>((previous, key) => previous.then(() => read(key)), Promise.resolve());
+            return loads.length - before;
+        };
+        try {
+            assert.equal(await countLoads(["a", "a", "a"]), 1, "A repeated lookup is answered from the cache");
+            now.value += 60_000;
+            assert.equal(await countLoads(["a"]), 1, "An expired result is loaded again");
+            assert.equal(await countLoads(Array.from({ length: 100 }, (_, index) => `small-${index}`)), 100);
+            assert.equal(await countLoads(["small-0", "small-99"]), 0, "The newest hundred results stay");
+            assert.equal(await countLoads(["a"]), 1, "Older results leave first");
+            await read("large-1", 12_000_000);
+            assert.equal(await countLoads(["large-1"]), 0);
+            await read("large-2", 12_000_000);
+            assert.equal(await countLoads(["large-2"]), 0);
+            assert.equal(await countLoads(["large-1"]), 1, "Large results together stay within the cache's size");
+        } finally {
+            clock.mock.restore();
         }
         return true;
     },
@@ -231,22 +266,30 @@ export const securityChecks = {
                 await Promise.all(
                     Array.from({ length: MAX_SESSIONS }, async (_, index) => {
                         assert.deepEqual(
-                            await addSyndicatedServer(`Bearer test-${index}`, "https://public.example", issuer),
+                            await addSyndicatedServer(
+                                `Bearer test-${index}`,
+                                "https://public.example",
+                                issuer,
+                                `client-${index % 200}`,
+                            ),
                             ["https://public.example"],
                         );
                     }),
                 );
-                await assert.rejects(
-                    addSyndicatedServer("Bearer one-too-many", "https://public.example", issuer),
-                    /cache is full/,
-                );
+                // Clients 0 to 55 have two sessions each. The first of them that has not been used lately gives one up.
+                assert.equal(listSyndicatedServers("Bearer test-0").length, 1);
+                await addSyndicatedServer("Bearer one-more", "https://public.example", issuer, "client-200");
+                assert.deepEqual(listSyndicatedServers("Bearer test-1"), []);
+                assert.equal(listSyndicatedServers("Bearer one-more").length, 1);
+                assert.equal(listSyndicatedServers("Bearer test-0").length, 1);
+                assert.equal(listSyndicatedServers("Bearer test-100").length, 1, "A client with one session keeps it");
                 await Promise.all(
                     Array.from({ length: MAX_SERVERS_PER_SESSION - 1 }, (_, index) =>
-                        addSyndicatedServer("Bearer test-0", `https://extra-${index}.example`, issuer),
+                        addSyndicatedServer("Bearer test-0", `https://extra-${index}.example`, issuer, "client-0"),
                     ),
                 );
                 await assert.rejects(
-                    addSyndicatedServer("Bearer test-0", "https://overflow.example", issuer),
+                    addSyndicatedServer("Bearer test-0", "https://overflow.example", issuer, "client-0"),
                     /at most/,
                 );
                 assert.equal(
@@ -256,10 +299,11 @@ export const securityChecks = {
                 let future = Date.now() + SESSION_TTL_MS + 1;
                 const clock = mock.method(Date, "now", () => future);
                 try {
-                    assert.deepEqual(listSyndicatedServers("Bearer test-1"), []);
-                    assert.deepEqual(await addSyndicatedServer("Bearer fresh", "https://public.example", issuer), [
-                        "https://public.example",
-                    ]);
+                    assert.deepEqual(listSyndicatedServers("Bearer test-2"), []);
+                    assert.deepEqual(
+                        await addSyndicatedServer("Bearer fresh", "https://public.example", issuer, "client-0"),
+                        ["https://public.example"],
+                    );
                 } finally {
                     future += SESSION_TTL_MS + 1;
                     listSyndicatedServers("Bearer fresh");
@@ -270,20 +314,97 @@ export const securityChecks = {
         );
         return true;
     },
+    securitySolanaRpc: async () => {
+        const { default: handler } = await import("../../src/pages/api/solana-rpc");
+        const rpcUrl = "https://rpc.example/?key=fixture";
+        const calls: Array<{ method: string }> = [];
+        const state = { offline: false };
+        const original = process.env.SOLANA_RPC_URL;
+        process.env.SOLANA_RPC_URL = rpcUrl;
+        const send = async (body: object, method: "POST" | "GET" = "POST") => {
+            const { req, res } = createMocks<NextApiRequest, NextApiResponse>({ method, body });
+            await handler(req, res);
+            assert(!String(res._getData()).includes("rpc.example"), "The provider's address stays on the server");
+            return res;
+        };
+        const status = { jsonrpc: "2.0", id: "1", method: "getSignatureStatuses", params: [["signature"]] };
+        try {
+            await withBackend(
+                async () => {
+                    const answer = await send(status);
+                    assert.equal(answer.statusCode, 200);
+                    assert.deepEqual(answer._getJSONData(), { jsonrpc: "2.0", id: "1", result: { value: [null] } });
+                    assert.deepEqual(calls, [status], "A payment's call is passed on as it is");
+                    assert.equal((await send({ ...status, method: "getProgramAccounts" })).statusCode, 400);
+                    assert.equal((await send([status, status])).statusCode, 400);
+                    assert.equal((await send(status, "GET")).statusCode, 405);
+                    assert.equal(calls.length, 1, "Other calls do not reach the provider");
+                    state.offline = true;
+                    const log = mock.method(console, "error", () => undefined);
+                    try {
+                        assert.equal((await send(status)).statusCode, 502);
+                        assert.equal(log.mock.callCount(), 1);
+                        assert(!inspect(log.mock.calls[0].arguments).includes("rpc.example"), "Nor does a log hold it");
+                    } finally {
+                        log.mock.restore();
+                    }
+                },
+                async (input, init) => {
+                    const request = new Request(input, init);
+                    assert.equal(request.url, rpcUrl);
+                    if (state.offline) {
+                        throw new Error("connection refused");
+                    }
+                    calls.push(await request.json());
+                    return Response.json({ jsonrpc: "2.0", id: "1", result: { value: [null] } });
+                },
+            );
+        } finally {
+            if (original === undefined) {
+                delete process.env.SOLANA_RPC_URL;
+            } else {
+                process.env.SOLANA_RPC_URL = original;
+            }
+        }
+        return true;
+    },
     securityConcurrency: async () => {
-        const releases = await Promise.all(Array.from({ length: MAX_ACTIVE_REQUESTS }, () => acquireRequestSlot()));
+        const releases = await Promise.all(
+            Array.from({ length: MAX_ACTIVE_REQUESTS }, (_, index) => acquireRequestSlot(`client-${index % 2}`)),
+        );
         try {
             assert(releases.every(Boolean));
-            assert.equal(await acquireRequestSlot(), null);
+            assert.equal(await acquireRequestSlot("client-2"), null);
         } finally {
             releases.forEach((release) => {
                 release?.();
                 release?.();
             });
         }
-        const release = await acquireRequestSlot();
+        const release = await acquireRequestSlot("client-2");
         assert(release);
         release();
+        return true;
+    },
+    securityClientConcurrency: async () => {
+        const address = (remoteAddress: string) => getClientRateLimitKey({ headers: {}, socket: { remoteAddress } });
+        const acquireMany = (clientKey: string) =>
+            Promise.all(Array.from({ length: MAX_ACTIVE_REQUESTS }, () => acquireRequestSlot(clientKey)));
+        const busy = await acquireMany(address("192.0.2.20"));
+        const other = await acquireRequestSlot(address("192.0.2.21"));
+        try {
+            assert.equal(busy.filter(Boolean).length, MAX_ACTIVE_REQUESTS_PER_CLIENT);
+            assert(other, "Another client still finds a free place");
+            busy.find(Boolean)?.();
+            const next = await acquireRequestSlot(address("192.0.2.20"));
+            assert(next, "A finished request frees the client's place");
+            next();
+        } finally {
+            [...busy, other].forEach((release) => release?.());
+        }
+        const network = await Promise.all(["2001:db8:9:1::1", "2001:db8:9:2::1"].map((ip) => acquireMany(address(ip))));
+        assert.equal(network.flat().filter(Boolean).length, MAX_ACTIVE_REQUESTS_PER_CLIENT, "One IPv6 network counts once");
+        network.flat().forEach((release) => release?.());
         return true;
     },
 };

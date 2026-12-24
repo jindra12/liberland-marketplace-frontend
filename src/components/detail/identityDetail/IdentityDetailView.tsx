@@ -7,6 +7,7 @@ import { Avatar, Button, Divider, Flex, Space, Typography } from "antd";
 
 import { Identity } from "../../../generated/graphql";
 import { getTribeSlugDetailPath, routes } from "../../../routes";
+import { toWebHref } from "../../../utils/links/utils";
 import { useIdentityByIdQuery } from "../../hooks";
 import { Loader } from "../../Loader";
 import { Markdown } from "../../Markdown";
@@ -87,16 +88,16 @@ export const IdentityDetailView: React.FunctionComponent<IdentityDetailViewProps
                                         >
                                             Tribe homepage
                                         </RouteButton>
-                                        {data.Identity?.website && (
+                                        {toWebHref(data.Identity?.website) && (
                                             <Button
                                                 size="large"
-                                                href={data.Identity.website}
+                                                href={toWebHref(data.Identity?.website)}
                                                 target="_blank"
                                                 rel="noreferrer"
                                                 icon={<GlobalOutlined />}
                                                 className="IdentityDetail__website"
                                             >
-                                                {data.Identity.website}
+                                                {data.Identity?.website}
                                             </Button>
                                         )}
                                     </Flex>
