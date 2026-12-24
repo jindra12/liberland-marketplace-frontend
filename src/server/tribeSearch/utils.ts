@@ -177,6 +177,12 @@ const fetchMatchingListing = async (
     };
 };
 
+/** A record's services are built from its published products; the listing query itself never asks for any. */
+const withoutServices = (listing: TribeListing): TribeListing => ({
+    ...listing,
+    docs: listing.docs.map((item) => ({ ...item, services: [] })),
+});
+
 export const fetchTribeSearchResult = async (input: TribeSearchInput) => {
     const configuredUrl = input.serverUrl || process.env.REACT_APP_BACKEND_URL;
     if (!configuredUrl) {
@@ -205,7 +211,7 @@ export const fetchTribeSearchResult = async (input: TribeSearchInput) => {
     const tribeIds = [tribe.id, ...allies.map((ally) => ally.id)];
     const listing = input.q
         ? await fetchMatchingListing(input, tribeIds, serverUrl)
-        : await fetchTribeListing(input, tribeIds, serverUrl);
+        : withoutServices(await fetchTribeListing(input, tribeIds, serverUrl));
     return { input, tribe, allies, serverUrl, listing };
 };
 

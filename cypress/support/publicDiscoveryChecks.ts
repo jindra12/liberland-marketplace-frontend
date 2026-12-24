@@ -256,6 +256,55 @@ export const publicDiscoveryChecks = {
             assert.match(String(legacy.res.getHeader("Content-Type")), /application\/ld\+json/);
             assert.equal(JSON.parse(legacy.res._getData())["@type"], "CollectionPage");
         }),
+    publicDiscoveryLinkSchemes: async () => {
+        const { renderToStaticMarkup } = await import("react-dom/server");
+        const React = await import("react");
+        const { PublicContent } = await import("../../src/aiDiscovery/PublicContent");
+        const { buildPageMarkdown } = await import("../../src/server/markdown/utils");
+        const { fetchTribeSearchResult } = await import("../../src/server/tribeSearch/utils");
+        const service = { name: "Desktop client", description: "Opens an installed program", url: "custom-app:open" };
+        const content = {
+            title: "Liberland companies",
+            description: "",
+            items: [
+                {
+                    name: fixture.company.name,
+                    description: "",
+                    url: "/companies/company/source",
+                    services: [service, { ...service, name: "Web service", url: "https://service.example/page" }],
+                },
+            ],
+            links: [],
+        };
+        const html = renderToStaticMarkup(React.createElement(PublicContent, { content }));
+        const markdown = buildPageMarkdown({ canonicalPath: "/companies", content });
+        [html, markdown].forEach((page) => {
+            assert(page.includes("Desktop client"), "The service itself stays readable");
+            assert(!page.includes("custom-app:"), "Only web addresses become links");
+            assert(page.includes("https://service.example/page"));
+        });
+        const listed = { ...fixture.company, services: [{ id: "service", ...service }] };
+        await withBackend(
+            async () => {
+                const result = await fetchTribeSearchResult({
+                    entity: "companies",
+                    tribeId: fixture.tribe.id,
+                    serverUrl: source,
+                    page: 1,
+                    limit: 20,
+                });
+                assert.equal(result.listing.docs[0].name, fixture.company.name);
+                assert.deepEqual(result.listing.docs[0].services, [], "Services come only from published products");
+            },
+            async (input, init) => {
+                const body = (await new Request(input, init).json()) as RequestBody;
+                return body.query === ListCompaniesByIdentityDocument
+                    ? Response.json({ data: { Companies: { docs: [listed], totalDocs: 1, hasNextPage: false } } })
+                    : respondBackend(input, init);
+            },
+        );
+        return true;
+    },
     publicDiscoveryServiceEvidence: async () => {
         const { matchesServiceQuery } = await import("../../src/server/tribeSearch/results/utils");
         assert(

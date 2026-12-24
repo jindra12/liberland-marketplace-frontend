@@ -1,5 +1,6 @@
 import React from "react";
 import { List, Space, Typography } from "antd";
+import { toWebHref } from "../utils/links/utils";
 import type { PublicPageItem } from "./types";
 import { isWebsiteUrl } from "./utils";
 
@@ -33,7 +34,7 @@ export const PublicContentItem: React.FunctionComponent<PublicContentItemProps> 
                 )}
                 {item.services?.map((service) => (
                     <Typography.Paragraph key={service.url}>
-                        <Typography.Link href={service.url}>{service.name}</Typography.Link>:{" "}
+                        <Typography.Link href={toWebHref(service.url)}>{service.name}</Typography.Link>:{" "}
                         {service.description}
                     </Typography.Paragraph>
                 ))}

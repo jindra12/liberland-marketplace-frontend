@@ -27,6 +27,10 @@ describe("HTTP-only marketplace discovery", () => {
         cy.task("publicDiscoveryServiceEvidence").should("equal", true);
     });
 
+    it("links only web addresses and lists only services built from published products", () => {
+        cy.task("publicDiscoveryLinkSchemes").should("equal", true);
+    });
+
     it("removes the fallback after hydration so the normal SPA is not duplicated", () => {
         mount(
             <AntProvider>
