@@ -11,6 +11,10 @@ describe("security boundaries", () => {
         cy.task("securityRateLimits").should("equal", true);
     });
 
+    it("spends the shared AI search limit only on the default backend", () => {
+        cy.task("securitySharedSearches").should("equal", true);
+    });
+
     it("counts IPv6 clients by their own and by their wider network", () => {
         cy.task("securityNetworkLimits").should("equal", true);
     });

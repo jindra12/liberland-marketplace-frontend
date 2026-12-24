@@ -1,4 +1,5 @@
 import { createHash } from "node:crypto";
+import { isDefaultBackendUrl } from "../../backendUrl";
 import type { ClientAddressRequest } from "../types";
 import { RateLimiterMemory } from "rate-limiter-flexible";
 import { Mutex } from "async-mutex";
@@ -44,19 +45,24 @@ const NETWORK_SEPARATOR = ":";
 
 const budgetLock = new Mutex();
 
-const consumeBudgets = (limits: UsageLimits, clientKey: string, points: number) =>
+const consumeBudgets = (limits: UsageLimits, clientKey: string, points: number, sharedPoints = points) =>
     budgetLock.runExclusive(async () => {
         const [networkKey, ...rest] = clientKey.split(NETWORK_SEPARATOR);
         const used = (await limits.client.get(clientKey))?.consumedPoints ?? 0;
         const budgets = [
-            { limiter: limits.client, key: clientKey, reserved: 0 },
-            ...(rest.length ? [{ limiter: limits.network, key: networkKey, reserved: 0 }] : []),
-            { limiter: limits.shared, key: "gateway", reserved: used + points > limits.lightUse ? limits.reserved : 0 },
-        ];
+            { limiter: limits.client, key: clientKey, points, reserved: 0 },
+            ...(rest.length ? [{ limiter: limits.network, key: networkKey, points, reserved: 0 }] : []),
+            {
+                limiter: limits.shared,
+                key: "gateway",
+                points: sharedPoints,
+                reserved: used + points > limits.lightUse ? limits.reserved : 0,
+            },
+        ].filter((budget) => budget.points > 0);
         const waits = await Promise.all(
-            budgets.map(async ({ limiter, key, reserved }) => {
+            budgets.map(async ({ limiter, key, points: needed, reserved }) => {
                 const record = await limiter.get(key);
-                return record && record.msBeforeNext > 0 && record.remainingPoints < points + reserved
+                return record && record.msBeforeNext > 0 && record.remainingPoints < needed + reserved
                     ? Math.max(1, Math.ceil(record.msBeforeNext / 1000))
                     : 0;
             }),
@@ -66,7 +72,7 @@ const consumeBudgets = (limits: UsageLimits, clientKey: string, points: number) 
             return retryAfter;
         }
         // Check every bucket before charging any; concurrent admissions use the same lock.
-        await Promise.all(budgets.map(({ limiter, key }) => limiter.consume(key, points)));
+        await Promise.all(budgets.map(({ limiter, key, points: needed }) => limiter.consume(key, needed)));
         return 0;
     });
 
@@ -90,6 +96,15 @@ export const checkRequestLimit = async (clientKey: string): Promise<number> => {
     return consumeBudgets(requestLimits, clientKey, 1);
 };
 
-export const checkSearchQuota = async (clientKey: string, backendCount: number): Promise<number> => {
-    return consumeBudgets(searchLimits, clientKey, backendCount);
+/** Every searched backend counts for the client; the shared limit protects the default backend's AI costs only. */
+export const checkSearchQuota = async (
+    clientKey: string,
+    backendCount: number,
+    defaultBackendCount = backendCount,
+): Promise<number> => {
+    return consumeBudgets(searchLimits, clientKey, backendCount, defaultBackendCount);
+};
+
+export const checkBackendSearchQuota = async (clientKey: string, serverUrls: string[]): Promise<number> => {
+    return checkSearchQuota(clientKey, serverUrls.length, serverUrls.filter(isDefaultBackendUrl).length);
 };

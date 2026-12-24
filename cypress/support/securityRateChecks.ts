@@ -1,9 +1,16 @@
 import assert from "node:assert/strict";
 import { randomUUID } from "node:crypto";
-import { checkRequestLimit, checkSearchQuota, getClientRateLimitKey } from "../../src/server/security/rateLimits";
+import { BACKEND_URL } from "../../src/backendUrl";
+import {
+    checkBackendSearchQuota,
+    checkRequestLimit,
+    checkSearchQuota,
+    getClientRateLimitKey,
+} from "../../src/server/security/rateLimits";
 import {
     CLIENT_RAG_SEARCHES_PER_HOUR,
     CLIENT_REQUESTS_PER_MINUTE,
+    GLOBAL_RAG_SEARCHES_PER_HOUR,
     NETWORK_RAG_SEARCHES_PER_HOUR,
 } from "../../src/server/security/constants";
 
@@ -32,6 +39,18 @@ export const securityRateChecks = {
         assert.equal(waits.filter((wait) => wait === 0).length, NETWORK_RAG_SEARCHES_PER_HOUR / CLIENT_RAG_SEARCHES_PER_HOUR);
         assert.equal(await checkSearchQuota(address("2001:db8:8:1::1"), 1), 0, "The next network has its own limit");
         assert.equal(await checkSearchQuota(address("192.0.2.77"), 1), 0);
+        return true;
+    },
+    securitySharedSearches: async () => {
+        const others = Array.from({ length: CLIENT_RAG_SEARCHES_PER_HOUR }, (_, index) => `https://market-${index}.example`);
+        const clients = Array.from({ length: GLOBAL_RAG_SEARCHES_PER_HOUR / CLIENT_RAG_SEARCHES_PER_HOUR + 1 }, () => randomUUID());
+        const waits = await Promise.all(clients.map((client) => checkBackendSearchQuota(client, others)));
+        assert(waits.every((wait) => wait === 0), "Searches on other backends leave the default backend's limit alone");
+        assert(await checkBackendSearchQuota(clients[0], [others[0]]) > 0, "They still count for the client");
+        const own = randomUUID();
+        assert.equal(await checkBackendSearchQuota(own, [BACKEND_URL, others[0]]), 0);
+        assert.equal(await checkSearchQuota(own, CLIENT_RAG_SEARCHES_PER_HOUR - 2), 0, "Both backends counted for the client");
+        assert(await checkSearchQuota(own, 1) > 0);
         return true;
     },
     securityClientAddress: () => {

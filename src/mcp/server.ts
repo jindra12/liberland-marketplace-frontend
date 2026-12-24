@@ -8,7 +8,7 @@ import { MCP_ENTITIES } from "./types";
 import type { BackendAuthorization } from "./types";
 import { discoverBackends } from "./discovery";
 import { MAX_TOOL_INPUT_ELEMENTS, REQUEST_TIMEOUT_MS } from "../server/security/constants";
-import { checkSearchQuota } from "../server/security/rateLimits";
+import { checkBackendSearchQuota } from "../server/security/rateLimits";
 import { MCP_IDENTITY } from "../agentDiscovery/constants";
 import { findBackendEntitiesByTribe, findByTribeSchema } from "./tribeSearch/utils";
 import { countSearchResults, searchFailedEverywhere, trackServerSearch } from "../server/searchTracking";
@@ -169,7 +169,7 @@ export const createNswapMcpServer = (
         inputSchema: { serverUrl: z.url().optional(), query: z.string().min(1).max(600), limit: z.number().int().positive().max(20).optional() },
     }, async (args) => {
         const servers = resolveSessionServers(authorization, args.serverUrl, selectedServerUrl);
-        const retryAfter = await checkSearchQuota(clientKey, servers.length);
+        const retryAfter = await checkBackendSearchQuota(clientKey, servers);
         if (retryAfter) {
             throw new Error(`AI search quota reached. Retry in ${retryAfter} seconds.`);
         }
