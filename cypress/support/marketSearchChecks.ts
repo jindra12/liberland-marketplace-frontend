@@ -310,6 +310,33 @@ export const marketSearchChecks = {
         return true;
     },
 
+    marketSearchSplit: async () => {
+        const { splitByMarket } = await import("../../src/marketSearch/utils");
+        const reads = { ids: 0 };
+        const entry = (id: string, serverURL: string, identity: string) => ({
+            get id() {
+                reads.ids += 1;
+                return id;
+            },
+            serverURL,
+            identity: { id: identity },
+        });
+        const docs = [
+            entry("first", `${source}/`, liberland.id),
+            entry("second", source, "elsewhere"),
+            entry("first", source, "elsewhere"),
+            entry("first", defaultBackend, "elsewhere"),
+            ...Array.from({ length: 1_000 }, (_, index) => entry(`more-${index}`, source, "elsewhere")),
+        ];
+        const split = splitByMarket("products", docs, { tribe: liberland, allies: [] });
+        assert(reads.ids <= docs.length * 3, `Each entry is read a fixed number of times; ${docs.length} were read ${reads.ids} times`);
+        assert.deepEqual(split.own, [docs[0]], "A record listed twice keeps its first entry");
+        assert.equal(split.others.length, 1_002);
+        assert.deepEqual(split.others.slice(0, 2), [docs[1], docs[3]], "The same ID on another backend is another record");
+        assert.equal(splitByMarket("products", docs, undefined).own.length, 1_003);
+        return true;
+    },
+
     marketSearchPages: async () =>
         withSearchBackend(async () => {
             const React = await import("react");

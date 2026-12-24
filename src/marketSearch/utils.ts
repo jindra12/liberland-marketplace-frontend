@@ -1,6 +1,6 @@
 import type { ActiveTribe } from "../components/tribeContext/types";
 import { trimTrailingSlashes } from "../backendUrl";
-import { isSameServer, isSameTribe } from "../components/tribeContext/utils";
+import { isSameTribe } from "../components/tribeContext/utils";
 import { SITE_URL } from "../siteUrl";
 
 import { MARKET_MAX_ALLIES, MARKET_SEARCH_PARAM, MARKET_SEARCH_TERM_PLACEHOLDER } from "./constants";
@@ -88,11 +88,17 @@ export const listTribeNames = (tribes: Array<Pick<ActiveTribe, "name">>) =>
         : tribes.map((tribe) => tribe.name).join("");
 
 /** The search index can hold several entries for one record; each record is listed once. */
-const uniqueRecords = <TDoc extends MarketSearchDoc>(docs: TDoc[]) =>
-    docs.filter(
-        (doc, index) =>
-            docs.findIndex((other) => other.id === doc.id && isSameServer(other.serverURL, doc.serverURL)) === index,
-    );
+const uniqueRecords = <TDoc extends MarketSearchDoc>(docs: TDoc[]) => {
+    const seen = new Set<string>();
+    return docs.filter((doc) => {
+        const key = getRecordKey(doc.id, doc.serverURL);
+        if (seen.has(key)) {
+            return false;
+        }
+        seen.add(key);
+        return true;
+    });
+};
 
 /** Without a tribe every result is in scope; within one, its allies' results are its own. Each part keeps the backends' ranking. */
 export const splitByMarket = <TDoc extends MarketSearchDoc>(
@@ -101,12 +107,14 @@ export const splitByMarket = <TDoc extends MarketSearchDoc>(
     market: TribeMarket | undefined,
 ): MarketSearchSplit<TDoc> => {
     const records = uniqueRecords(docs);
-    return market
-        ? {
-              own: records.filter((doc) => findMarketTribe(category, doc, market)),
-              others: records.filter((doc) => !findMarketTribe(category, doc, market)),
-          }
-        : { own: records, others: [] };
+    if (!market) {
+        return { own: records, others: [] };
+    }
+    const scoped = records.map((doc) => ({ doc, isOwn: Boolean(findMarketTribe(category, doc, market)) }));
+    return {
+        own: scoped.filter((record) => record.isOwn).map((record) => record.doc),
+        others: scoped.filter((record) => !record.isOwn).map((record) => record.doc),
+    };
 };
 
 /** Spaces around the words would only narrow the backends' "contains" match. */

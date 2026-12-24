@@ -11,6 +11,10 @@ describe("search across every category", () => {
         cy.task("marketSearchTribeLookup").should("equal", true);
     });
 
+    it("lists each record once and sorts long results into the market and the rest", () => {
+        cy.task("marketSearchSplit").should("equal", true);
+    });
+
     it("server-renders homepage and tribe homepage results into HTML, JSON-LD and markdown", () => {
         cy.task("marketSearchPages").should("equal", true);
     });
