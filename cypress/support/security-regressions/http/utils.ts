@@ -114,6 +114,47 @@ export const gatewayTransportChecks = {
         }
         return true;
     },
+    gatewayRequestsRunIndependently: async () => {
+        const { DISCOVERY_CONCURRENCY } = await import("../../../../src/server/security/constants");
+        const gate = Promise.withResolvers<void>();
+        const started = Promise.withResolvers<void>();
+        const slow = { calls: 0 };
+        const list = (client: Client, serverUrl: string) =>
+            client.callTool({ name: "list_entities", arguments: { entity: "companies", serverUrl } });
+        await withDiscoveryConfig(async () => {
+            await withBackend(
+                () =>
+                    withGatewayClient(async (busy) => {
+                        const waiting = Array.from({ length: DISCOVERY_CONCURRENCY + 1 }, () =>
+                            list(busy, "https://slow-market.example"),
+                        );
+                        try {
+                            await started.promise;
+                            await withGatewayClient(async (client) => {
+                                const answer = await list(client, "https://quick-market.example");
+                                assert.notEqual(answer.isError, true, "One slow request must not hold up another");
+                            });
+                            assert.equal(slow.calls, DISCOVERY_CONCURRENCY, "One request still takes turns with itself");
+                        } finally {
+                            gate.resolve();
+                            await Promise.all(waiting);
+                        }
+                    }),
+                async (input, init) => {
+                    const request = new Request(input, init);
+                    if (new URL(request.url).hostname === "slow-market.example") {
+                        slow.calls += 1;
+                        if (slow.calls === DISCOVERY_CONCURRENCY) {
+                            started.resolve();
+                        }
+                        await gate.promise;
+                    }
+                    return respondMcp(request);
+                },
+            );
+        });
+        return true;
+    },
     gatewayStreamsHeadersWithoutBuffering: async () => {
         const { publicBackendFetch } = await import("../../../../src/server/security/utils");
         const headersArrived = Promise.withResolvers<void>();

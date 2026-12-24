@@ -7,7 +7,18 @@ import { Semaphore } from "async-mutex";
 import { DISCOVERY_CONCURRENCY } from "../server/security/constants";
 import { queryBackendRag } from "../server/ragUtils";
 
-const backendSlots = new Semaphore(DISCOVERY_CONCURRENCY);
+const requestSlots = new WeakMap<AbortSignal, Semaphore>();
+
+/** The backend calls of one request, known by its deadline, take turns; other requests never wait for them. */
+const getBackendSlots = (signal: AbortSignal): Semaphore => {
+    const existing = requestSlots.get(signal);
+    if (existing) {
+        return existing;
+    }
+    const slots = new Semaphore(DISCOVERY_CONCURRENCY);
+    requestSlots.set(signal, slots);
+    return slots;
+};
 
 export const normalizeBackendUrl = (value: string): string => {
     return normalizePublicBackendUrl(value);
@@ -27,10 +38,10 @@ export const callBackendTool = async (
     authorization: BackendAuthorization | undefined,
     toolName: string,
     argumentsValue: Record<string, unknown>,
-    signal?: AbortSignal,
+    signal: AbortSignal,
 ): Promise<unknown> => {
-    return backendSlots.runExclusive(async () => {
-        signal?.throwIfAborted();
+    return getBackendSlots(signal).runExclusive(async () => {
+        signal.throwIfAborted();
         const token = authorizationForBackend(authorization, serverUrl);
         const transport = new StreamableHTTPClientTransport(new URL(`${normalizeBackendUrl(serverUrl)}/api/mcp`), {
             requestInit: { headers: token ? { Authorization: token } : undefined, signal },

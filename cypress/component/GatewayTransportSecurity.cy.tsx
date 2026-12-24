@@ -2,6 +2,9 @@ describe("Gateway transport and write authorization", { retries: 0 }, () => {
     it("bounds concurrent backend traffic from one federated tool call", () => {
         cy.task("gatewayBoundsConcurrentFanout").should("equal", true);
     });
+    it("answers one request while another one waits for a slow backend", () => {
+        cy.task("gatewayRequestsRunIndependently").should("equal", true);
+    });
     it("streams a live HTTP response without waiting for the peer to close", () => {
         cy.task("gatewayStreamsHeadersWithoutBuffering").should("equal", true);
     });
