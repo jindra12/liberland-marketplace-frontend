@@ -4,6 +4,7 @@ import { Typography } from "antd";
 
 import { Identity, ListIdentitiesQuery } from "../../generated/graphql";
 import { routes } from "../../routes";
+import { toWebHref } from "../../utils/links/utils";
 import { useDislikeIdentityMutation, useLikeIdentityMutation } from "../hooks";
 import { Markdown } from "../Markdown";
 import { getImage } from "../shared/image/utils";
@@ -44,8 +45,8 @@ export const IdentityCard: React.FunctionComponent<IdentityCardProps> = (props) 
                                 {Boolean(identity.itemCount) && (
                                     <Typography.Text type="secondary">{`${identity.itemCount} listings`}</Typography.Text>
                                 )}
-                                {identity.website && (
-                                    <Typography.Link href={identity.website} target="_blank" rel="noreferrer">
+                                {toWebHref(identity.website) && (
+                                    <Typography.Link href={toWebHref(identity.website)} target="_blank" rel="noreferrer">
                                         Website
                                     </Typography.Link>
                                 )}

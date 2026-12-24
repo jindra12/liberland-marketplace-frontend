@@ -1,4 +1,10 @@
+import React from "react";
+import { mount } from "cypress/react";
+import { AntProvider } from "../../src/components/AntProvider";
+import { CompanyContactLinks } from "../../src/components/shared/CompanyContactLinks";
+import { PostRepostLink } from "../../src/components/shared/post/PostRepostLink";
 import { serializeJsonLd } from "../../src/jsonLd/utils";
+import { toWebHref } from "../../src/utils/links/utils";
 
 describe("security boundaries", () => {
     it("enforces per-client request limits and charges RAG quota per backend", () => {
@@ -21,6 +27,22 @@ describe("security boundaries", () => {
             expect(template.content.querySelectorAll("script")).to.have.length(1);
             expect(template.content.querySelector("script")?.textContent).to.equal(serialized);
         });
+    });
+
+    it("links listings only to web addresses", () => {
+        mount(
+            <AntProvider>
+                <CompanyContactLinks website="custom-app:open" email="sales@seller.example" />
+                <PostRepostLink repost="custom-app:open" />
+                <CompanyContactLinks website="https://seller.example/shop" />
+                <PostRepostLink repost="https://news.example/story" />
+            </AntProvider>,
+        );
+        cy.get('a[href="mailto:sales@seller.example"]').should("be.visible");
+        cy.get('a[href="https://seller.example/shop"]').should("be.visible");
+        cy.get('a[href="https://news.example/story"]').should("be.visible");
+        cy.get('a[href^="custom-app:"]').should("not.exist");
+        cy.wrap(toWebHref("/companies/company/source")).should("equal", "/companies/company/source");
     });
 
     it("rejects private IPs, mapped IPv6, URL credentials, and non-HTTPS backends", () => {

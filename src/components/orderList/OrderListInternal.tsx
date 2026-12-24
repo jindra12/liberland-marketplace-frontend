@@ -4,6 +4,7 @@ import { LinkOutlined, WalletOutlined } from "@ant-design/icons";
 import { Divider, Flex, Tag, Typography } from "antd";
 import { base } from "thirdweb/chains";
 
+import { toWebHref } from "../../utils/links/utils";
 import { AppList } from "../AppList";
 
 import { OrderListItemActions } from "./OrderListItemActions";
@@ -68,7 +69,9 @@ export const OrderListInternal: React.FunctionComponent<OrderListInternalProps> 
                             </Typography.Text>
                         </Typography.Text>
                         <Typography.Link
-                            href={buildTransactionExplorerUrl(order.chain, order.transactionHash, order.chainId)}
+                            href={toWebHref(
+                                buildTransactionExplorerUrl(order.chain, order.transactionHash, order.chainId),
+                            )}
                             target="_blank"
                             rel="noreferrer"
                             className="OrderList__transactionLink"

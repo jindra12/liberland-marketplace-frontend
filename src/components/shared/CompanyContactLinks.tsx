@@ -4,6 +4,7 @@ import { GlobalOutlined, MailOutlined, PhoneOutlined } from "@ant-design/icons";
 import { Flex, List, Typography } from "antd";
 
 import type { IdentityTagItem } from "../../types";
+import { toWebHref } from "../../utils/links/utils";
 
 type CompanyContactLinksProps = {
     identity?: IdentityTagItem;
@@ -24,15 +25,16 @@ type ContactItem = {
 export const CompanyContactLinks: React.FunctionComponent<CompanyContactLinksProps> = (props) => {
     const variant = props.variant === undefined ? "detail" : props.variant;
     const normalizedEmail = typeof props.email === "string" ? props.email : undefined;
+    const website = toWebHref(props.website);
     const items: ContactItem[] = [
-        ...(props.website
+        ...(website
             ? [
                   {
                       key: "website",
                       title: "Website",
-                      href: props.website,
+                      href: website,
                       icon: <GlobalOutlined />,
-                      text: props.website,
+                      text: website,
                       external: true,
                   },
               ]

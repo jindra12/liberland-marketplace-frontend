@@ -3,19 +3,22 @@ import * as React from "react";
 import { GlobalOutlined } from "@ant-design/icons";
 import { Flex, Typography } from "antd";
 
+import { toWebHref } from "../../../utils/links/utils";
+
 type PostRepostLinkProps = {
     repost?: string | null;
     className?: string;
 };
 
 export const PostRepostLink: React.FunctionComponent<PostRepostLinkProps> = (props) => {
-    if (!props.repost) {
+    const href = toWebHref(props.repost);
+    if (!href) {
         return null;
     }
 
     return (
         <Typography.Link
-            href={props.repost}
+            href={href}
             target="_blank"
             rel="noreferrer"
             className={["PostRepostLink", props.className].filter(Boolean).join(" ")}

@@ -4,6 +4,7 @@ import { Typography } from "antd";
 
 import { Company, ListCompaniesQuery } from "../../generated/graphql";
 import { routes } from "../../routes";
+import { toWebHref } from "../../utils/links/utils";
 import { useDislikeCompanyMutation, useLikeCompanyMutation } from "../hooks";
 import { EntityDescription } from "../shared/EntityDescription";
 import { getImage } from "../shared/image/utils";
@@ -42,8 +43,8 @@ export const CompanyCard: React.FunctionComponent<CompanyCardProps> = (props) =>
                         meta={
                             <>
                                 <EntityCardMeta identity={company.identity} serverURL={company.serverURL} />
-                                {company.website && (
-                                    <Typography.Link href={company.website} target="_blank" rel="noreferrer">
+                                {toWebHref(company.website) && (
+                                    <Typography.Link href={toWebHref(company.website)} target="_blank" rel="noreferrer">
                                         Website
                                     </Typography.Link>
                                 )}
