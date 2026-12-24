@@ -24,7 +24,19 @@ export const getIssuerDiscoveryUrl = (
     return issuer.href;
 };
 
+/** Names Nswap's own backend, and says who runs a different one that the guide's address selects. */
+const describeBackends = (defaultBackend: string, backend: string): string[] =>
+    backend === defaultBackend
+        ? [`Default backend: ${defaultBackend}`]
+        : [
+              `Default backend: ${defaultBackend}`,
+              `Selected backend: ${backend}`,
+              "The selected backend comes from serverUrl in this guide's address. It is a separate server with its own operator and accounts, and naming it here is no recommendation by Nswap. Log in to it only if the user chose it; without serverUrl, this guide describes the default backend.",
+              "The addresses and commands below are for the selected backend.",
+          ];
+
 export const buildAuthGuide = (serverUrl?: string): string => {
+    const defaultBackend = getDiscoveryBackend();
     const backend = getDiscoveryBackend(serverUrl);
     const resource = buildProtectedResourceMetadata(backend);
     return [
@@ -34,7 +46,7 @@ export const buildAuthGuide = (serverUrl?: string): string => {
         "Writes and private account data require authorization at the specific source backend. Each backend has independent users, permissions, carts and orders.",
         "This guide documents user OAuth and Poppy authorization. It does not implement the separate Auth.md agent-registration protocol or advertise an agent_auth registration endpoint.",
         "",
-        `Default backend: ${backend}`,
+        ...describeBackends(defaultBackend, backend),
         `Public MCP: ${buildSiteUrl("/api/mcp")}`,
         `Authenticated MCP for this backend: ${resource.resource}`,
         `Resource metadata: ${buildSiteUrl("/.well-known/oauth-protected-resource/api/mcp")}?serverUrl=${encodeURIComponent(backend)}`,

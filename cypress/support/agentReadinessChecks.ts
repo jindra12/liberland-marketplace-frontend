@@ -185,6 +185,19 @@ export const agentReadinessChecks = {
             await handler(privateSource.req, privateSource.res);
             assert.equal(privateSource.res.statusCode, 400);
         }),
+    agentReadinessAuthBackends: async () =>
+        withDiscoveryConfig(async () => {
+            const { findDiscoveryDocument } = await import("../../src/server/agentDiscovery/utils");
+            const read = (serverUrl?: string) => findDiscoveryDocument("auth.txt", serverUrl)!.body;
+            const own = fixture.company.serverURL;
+            assert.equal(read(own), read(), "Naming the default backend changes nothing");
+            assert(read().includes(`\nDefault backend: ${own}\n`));
+            assert(!read().includes("Selected backend"));
+            const other = read("https://another.example");
+            assert(other.includes(`\nDefault backend: ${own}\nSelected backend: https://another.example\n`));
+            assert.match(other, /separate server with its own operator and accounts/);
+            assert(other.includes("serverUrl=https%3A%2F%2Fanother.example"), "Its login addresses are still given");
+        }),
     agentReadinessAuthCommand: async () =>
         withDiscoveryConfig(async () => {
             const { buildProtectedResourceMetadata } = await import("../../src/mcp/auth");
