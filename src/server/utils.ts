@@ -70,7 +70,30 @@ export const fetchServerQuery = async <TData, TVariables extends object | undefi
     return payload.data;
 };
 
-const SHORT_LIVED_CACHE_MAX_ENTRIES = 500;
+const SHORT_LIVED_CACHE_MAX_ENTRIES = 100;
+
+/** All of a cache's results together, as characters of JSON; one full tribe list is far below it. */
+const SHORT_LIVED_CACHE_MAX_CHARACTERS = 20_000_000;
+
+type ShortLivedEntry<TResult> = { expiresAt: number; characters: number; value: Promise<TResult> };
+
+/** Drops expired results, then the oldest ones, until the cache is within its limits. */
+const trimCache = <TResult>(entries: Map<string, ShortLivedEntry<TResult>>) => {
+    const now = Date.now();
+    const kept = { entries: 0, characters: 0 };
+    // Maps keep insertion order, so counting from the newest entry leaves the oldest ones over the limit.
+    [...entries].reverse().forEach(([key, entry]) => {
+        kept.entries += 1;
+        kept.characters += entry.characters;
+        if (
+            entry.expiresAt <= now ||
+            kept.entries > SHORT_LIVED_CACHE_MAX_ENTRIES ||
+            kept.characters > SHORT_LIVED_CACHE_MAX_CHARACTERS
+        ) {
+            entries.delete(key);
+        }
+    });
+};
 
 /**
  * Memoizes a public, read-only lookup for `ttlMs` and shares one in-flight request between concurrent callers.
@@ -81,7 +104,7 @@ export const memoizeShortLived = <TArgs extends unknown[], TResult>(
     getKey: (...args: TArgs) => string,
     load: (...args: TArgs) => Promise<TResult>,
 ) => {
-    const entries = new Map<string, { expiresAt: number; value: Promise<TResult> }>();
+    const entries = new Map<string, ShortLivedEntry<TResult>>();
     return (...args: TArgs): Promise<TResult> => {
         const key = getKey(...args);
         const now = Date.now();
@@ -90,17 +113,21 @@ export const memoizeShortLived = <TArgs extends unknown[], TResult>(
             return cached.value;
         }
         entries.delete(key);
-        if (entries.size >= SHORT_LIVED_CACHE_MAX_ENTRIES) {
-            // Maps keep insertion order, so the first key is the oldest entry.
-            entries.delete(entries.keys().next().value!);
-        }
         const value = load(...args);
-        entries.set(key, { expiresAt: now + ttlMs, value });
-        value.catch(() => {
-            if (entries.get(key)?.value === value) {
-                entries.delete(key);
-            }
-        });
+        const entry = { expiresAt: now + ttlMs, characters: 0, value };
+        entries.set(key, entry);
+        trimCache(entries);
+        value.then(
+            (result) => {
+                entry.characters = String(JSON.stringify(result)).length;
+                trimCache(entries);
+            },
+            () => {
+                if (entries.get(key) === entry) {
+                    entries.delete(key);
+                }
+            },
+        );
         return value;
     };
 };

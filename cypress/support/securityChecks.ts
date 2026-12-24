@@ -65,6 +65,37 @@ export const securityChecks = {
         }
         return true;
     },
+    securityShortLivedCache: async () => {
+        const { memoizeShortLived } = await import("../../src/server/utils");
+        const loads: string[] = [];
+        const now = { value: 1_800_000_000_000 };
+        const clock = mock.method(Date, "now", () => now.value);
+        const read = memoizeShortLived(60_000, (key: string, _size?: number) => key, async (key: string, size = 10) => {
+            loads.push(key);
+            return "x".repeat(size);
+        });
+        const countLoads = async (keys: string[]) => {
+            const before = loads.length;
+            await keys.reduce<Promise<unknown>>((previous, key) => previous.then(() => read(key)), Promise.resolve());
+            return loads.length - before;
+        };
+        try {
+            assert.equal(await countLoads(["a", "a", "a"]), 1, "A repeated lookup is answered from the cache");
+            now.value += 60_000;
+            assert.equal(await countLoads(["a"]), 1, "An expired result is loaded again");
+            assert.equal(await countLoads(Array.from({ length: 100 }, (_, index) => `small-${index}`)), 100);
+            assert.equal(await countLoads(["small-0", "small-99"]), 0, "The newest hundred results stay");
+            assert.equal(await countLoads(["a"]), 1, "Older results leave first");
+            await read("large-1", 12_000_000);
+            assert.equal(await countLoads(["large-1"]), 0);
+            await read("large-2", 12_000_000);
+            assert.equal(await countLoads(["large-2"]), 0);
+            assert.equal(await countLoads(["large-1"]), 1, "Large results together stay within the cache's size");
+        } finally {
+            clock.mock.restore();
+        }
+        return true;
+    },
     securityAddresses: () => {
         [
             "127.0.0.1",

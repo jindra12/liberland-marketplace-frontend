@@ -45,6 +45,10 @@ describe("security boundaries", () => {
         cy.wrap(toWebHref("/companies/company/source")).should("equal", "/companies/company/source");
     });
 
+    it("bounds short-lived lookups by age, number and size", () => {
+        cy.task("securityShortLivedCache").should("equal", true);
+    });
+
     it("rejects private IPs, mapped IPv6, URL credentials, and non-HTTPS backends", () => {
         cy.task("securityAddresses").should("equal", true);
     });
