@@ -1,13 +1,11 @@
-import { isDefaultBackendUrl } from "../../backendUrl";
+import { isDefaultBackendUrl, trimTrailingSlashes } from "../../backendUrl";
 import { decodeServerUrlSegment, encodeServerUrlSegment } from "../../routes";
 
 import { TRIBE_PARAM, TRIBE_SCOPED_ROUTES, TRIBE_SERVER_PARAM } from "./constants";
 import type { ActiveTribe, TribeParam } from "./types";
 
-const trimTrailingSlashes = (value?: string | null) => (value || "").replace(/\/+$/, "");
-
 export const isSameServer = (left?: string | null, right?: string | null) =>
-    Boolean(left) && trimTrailingSlashes(left) === trimTrailingSlashes(right);
+    Boolean(left) && trimTrailingSlashes(left || "") === trimTrailingSlashes(right || "");
 
 export const isSameTribe = (left?: Pick<ActiveTribe, "id" | "serverURL">, right?: Pick<ActiveTribe, "id" | "serverURL">) =>
     Boolean(left && right) && left!.id === right!.id && isSameServer(left!.serverURL, right!.serverURL);

@@ -1,6 +1,13 @@
 import axios from "axios";
 import { uploadMedia } from "../../src/mediaApi";
-import { createEndpointEntry, enableOrInsertEndpoint, mergeSyndicationUrls } from "../../src/components/endpoints/utils";
+import { isDefaultBackendUrl } from "../../src/backendUrl";
+import {
+    createEndpointEntry,
+    enableOrInsertEndpoint,
+    mergeSyndicationUrls,
+    normalizeSyndicationUrl,
+} from "../../src/components/endpoints/utils";
+import { isSameServer } from "../../src/components/tribeContext/utils";
 
 describe("Syndication trust and credential routing", { retries: 0 }, () => {
     it("keeps upload credentials paired with their owning backend", () => {
@@ -14,6 +21,18 @@ describe("Syndication trust and credential routing", { retries: 0 }, () => {
             expect(post.firstCall.args[0]).to.equal(`${source}/api/media`);
             expect(post.firstCall.args[2].headers).to.deep.equal({ Authorization: "Bearer selected-backend-token" });
         });
+    });
+
+    it("compares backend addresses without their trailing slashes, however long they are", () => {
+        const source = "https://market.example";
+        expect(isSameServer(`${source}//`, source)).to.equal(true);
+        expect(normalizeSyndicationUrl(`${source}/shop//`)).to.equal(`${source}/shop`);
+        const long = `${source}${"/".repeat(200_000)}x`;
+        const started = performance.now();
+        expect(isSameServer(long, source)).to.equal(false);
+        expect(isDefaultBackendUrl(long)).to.equal(false);
+        expect(normalizeSyndicationUrl(long)).to.equal(long);
+        expect(performance.now() - started).to.be.lessThan(1_000);
     });
 
     it("requires explicit peer activation and preserves user trust decisions across directory refreshes", () => {
