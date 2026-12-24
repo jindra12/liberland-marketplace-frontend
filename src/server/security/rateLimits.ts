@@ -8,18 +8,23 @@ import {
     CLIENT_PAGES_PER_MINUTE,
     CLIENT_RAG_SEARCHES_PER_HOUR,
     CLIENT_REQUESTS_PER_MINUTE,
+    CLIENT_SOLANA_CALLS_PER_MINUTE,
     GLOBAL_PAGES_PER_MINUTE,
     GLOBAL_RAG_SEARCHES_PER_HOUR,
     GLOBAL_REQUESTS_PER_MINUTE,
+    GLOBAL_SOLANA_CALLS_PER_MINUTE,
     LIGHT_USE_PAGES_PER_MINUTE,
     LIGHT_USE_RAG_SEARCHES_PER_HOUR,
     LIGHT_USE_REQUESTS_PER_MINUTE,
+    LIGHT_USE_SOLANA_CALLS_PER_MINUTE,
     NETWORK_PAGES_PER_MINUTE,
     NETWORK_RAG_SEARCHES_PER_HOUR,
     NETWORK_REQUESTS_PER_MINUTE,
+    NETWORK_SOLANA_CALLS_PER_MINUTE,
     RESERVED_PAGES_PER_MINUTE,
     RESERVED_RAG_SEARCHES_PER_HOUR,
     RESERVED_REQUESTS_PER_MINUTE,
+    RESERVED_SOLANA_CALLS_PER_MINUTE,
 } from "./constants";
 
 type UsageLimits = {
@@ -52,6 +57,14 @@ const pageLimits: UsageLimits = {
     shared: new RateLimiterMemory({ points: GLOBAL_PAGES_PER_MINUTE, duration: 60 }),
     lightUse: LIGHT_USE_PAGES_PER_MINUTE,
     reserved: RESERVED_PAGES_PER_MINUTE,
+};
+
+const solanaLimits: UsageLimits = {
+    client: new RateLimiterMemory({ points: CLIENT_SOLANA_CALLS_PER_MINUTE, duration: 60 }),
+    network: new RateLimiterMemory({ points: NETWORK_SOLANA_CALLS_PER_MINUTE, duration: 60 }),
+    shared: new RateLimiterMemory({ points: GLOBAL_SOLANA_CALLS_PER_MINUTE, duration: 60 }),
+    lightUse: LIGHT_USE_SOLANA_CALLS_PER_MINUTE,
+    reserved: RESERVED_SOLANA_CALLS_PER_MINUTE,
 };
 
 const NETWORK_SEPARATOR = ":";
@@ -114,6 +127,10 @@ export const checkRequestLimit = async (clientKey: string, requests = 1): Promis
 
 export const checkPageLimit = async (clientKey: string): Promise<number> => {
     return consumeBudgets(pageLimits, clientKey, 1);
+};
+
+export const checkSolanaRpcLimit = async (clientKey: string): Promise<number> => {
+    return consumeBudgets(solanaLimits, clientKey, 1);
 };
 
 /** Every searched backend counts for the client; the shared limit protects the default backend's AI costs only. */

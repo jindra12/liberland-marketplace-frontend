@@ -15,6 +15,10 @@ describe("security boundaries", () => {
         cy.task("securitySharedSearches").should("equal", true);
     });
 
+    it("passes only a payment's Solana calls on to the provider and keeps its address", () => {
+        cy.task("securitySolanaRpc").should("equal", true);
+    });
+
     it("counts IPv6 clients by their own and by their wider network", () => {
         cy.task("securityNetworkLimits").should("equal", true);
     });

@@ -3,6 +3,9 @@ import dns from "node:dns";
 import { mock } from "node:test";
 import { syncBuiltinESMExports } from "node:module";
 import { setImmediate } from "node:timers/promises";
+import { inspect } from "node:util";
+import { createMocks } from "node-mocks-http";
+import type { NextApiRequest, NextApiResponse } from "next";
 import { GuardedFetchErrorCode, isGuardedFetchError, isSafeIpAddress } from "guarded-fetch";
 import { authorizationForBackend } from "../../src/mcp/backend";
 import { discoverBackends } from "../../src/mcp/discovery";
@@ -309,6 +312,60 @@ export const securityChecks = {
             },
             async () => Response.json({ sub: "fixture-user" }),
         );
+        return true;
+    },
+    securitySolanaRpc: async () => {
+        const { default: handler } = await import("../../src/pages/api/solana-rpc");
+        const rpcUrl = "https://rpc.example/?key=fixture";
+        const calls: Array<{ method: string }> = [];
+        const state = { offline: false };
+        const original = process.env.SOLANA_RPC_URL;
+        process.env.SOLANA_RPC_URL = rpcUrl;
+        const send = async (body: object, method: "POST" | "GET" = "POST") => {
+            const { req, res } = createMocks<NextApiRequest, NextApiResponse>({ method, body });
+            await handler(req, res);
+            assert(!String(res._getData()).includes("rpc.example"), "The provider's address stays on the server");
+            return res;
+        };
+        const status = { jsonrpc: "2.0", id: "1", method: "getSignatureStatuses", params: [["signature"]] };
+        try {
+            await withBackend(
+                async () => {
+                    const answer = await send(status);
+                    assert.equal(answer.statusCode, 200);
+                    assert.deepEqual(answer._getJSONData(), { jsonrpc: "2.0", id: "1", result: { value: [null] } });
+                    assert.deepEqual(calls, [status], "A payment's call is passed on as it is");
+                    assert.equal((await send({ ...status, method: "getProgramAccounts" })).statusCode, 400);
+                    assert.equal((await send([status, status])).statusCode, 400);
+                    assert.equal((await send(status, "GET")).statusCode, 405);
+                    assert.equal(calls.length, 1, "Other calls do not reach the provider");
+                    state.offline = true;
+                    const log = mock.method(console, "error", () => undefined);
+                    try {
+                        assert.equal((await send(status)).statusCode, 502);
+                        assert.equal(log.mock.callCount(), 1);
+                        assert(!inspect(log.mock.calls[0].arguments).includes("rpc.example"), "Nor does a log hold it");
+                    } finally {
+                        log.mock.restore();
+                    }
+                },
+                async (input, init) => {
+                    const request = new Request(input, init);
+                    assert.equal(request.url, rpcUrl);
+                    if (state.offline) {
+                        throw new Error("connection refused");
+                    }
+                    calls.push(await request.json());
+                    return Response.json({ jsonrpc: "2.0", id: "1", result: { value: [null] } });
+                },
+            );
+        } finally {
+            if (original === undefined) {
+                delete process.env.SOLANA_RPC_URL;
+            } else {
+                process.env.SOLANA_RPC_URL = original;
+            }
+        }
         return true;
     },
     securityConcurrency: async () => {

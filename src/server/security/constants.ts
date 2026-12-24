@@ -50,5 +50,11 @@ export const NETWORK_PAGES_PER_MINUTE = 1200;
 export const GLOBAL_PAGES_PER_MINUTE = 3000;
 export const RESERVED_PAGES_PER_MINUTE = 600;
 export const LIGHT_USE_PAGES_PER_MINUTE = 60;
+/** Solana calls of the payment page; one payment makes seven, and one more each time it is checked again. */
+export const CLIENT_SOLANA_CALLS_PER_MINUTE = 120;
+export const NETWORK_SOLANA_CALLS_PER_MINUTE = 600;
+export const GLOBAL_SOLANA_CALLS_PER_MINUTE = 1200;
+export const RESERVED_SOLANA_CALLS_PER_MINUTE = 240;
+export const LIGHT_USE_SOLANA_CALLS_PER_MINUTE = 30;
 export const MAX_ACTIVE_PAGES = 64;
 export const MAX_ACTIVE_PAGES_PER_CLIENT = 16;
