@@ -2,7 +2,7 @@
 import type { NextApiRequest, NextApiResponse } from "next";
 import Negotiator from "negotiator";
 import { findDiscoveryDocument } from "../../../server/agentDiscovery/utils";
-import { getIssuerDiscoveryUrl } from "../../../server/agentDiscovery/auth/utils";
+import { getDiscoveryBackend, getIssuerDiscoveryUrl, isListedBackend } from "../../../server/agentDiscovery/auth/utils";
 import { fetchPoppyDiscovery } from "../../../server/agentDiscovery/poppy/utils";
 
 const handler = async (request: NextApiRequest, response: NextApiResponse) => {
@@ -24,7 +24,16 @@ const handler = async (request: NextApiRequest, response: NextApiResponse) => {
     try {
         if (path === "oauth-authorization-server" || path === "openid-configuration") {
             response.setHeader("Cache-Control", "no-store");
-            response.redirect(302, getIssuerDiscoveryUrl(path, serverUrl));
+            const metadataUrl = getIssuerDiscoveryUrl(path, serverUrl);
+            if (await isListedBackend(getDiscoveryBackend(serverUrl))) {
+                response.redirect(302, metadataUrl);
+                return;
+            }
+            response.status(404).json({
+                code: "UNLISTED_BACKEND",
+                error: "This backend is not in Nswap's syndication list, so this address does not redirect to it. If the user chose this backend, read its metadata at metadataUrl.",
+                metadataUrl,
+            });
             return;
         }
         const document =

@@ -45,8 +45,10 @@ Public interfaces are advertised through `/.well-known/api-catalog` (or add
 `/auth.txt` explains per-backend OAuth. Existing authenticated MCP resource URLs
 are unchanged; challenges also expose path-specific resource metadata at
 `/.well-known/oauth-protected-resource/api/mcp?serverUrl=...`.
-Frontend OAuth/OpenID discovery redirects to the selected backend's canonical
-issuer rather than impersonating a frontend authorization server.
+Frontend OAuth/OpenID discovery redirects to the canonical issuer of the default
+backend, or of a selected backend in its published syndication list, rather than
+impersonating a frontend authorization server. For any other backend it answers
+`404` with the issuer's `metadataUrl` in JSON.
 
 Public Next pages accept `Accept: text/markdown` or `?format=markdown`, preserving
 HTML, JSON-LD and plain JSON alternatives. Markdown is generated from the same

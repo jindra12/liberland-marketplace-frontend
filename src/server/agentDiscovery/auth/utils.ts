@@ -1,5 +1,7 @@
 import { buildSiteUrl } from "../../../siteUrl";
-import { normalizePublicBackendUrl } from "../../security/utils";
+import { fetchListPublishedSyndicationUrls } from "../../queries";
+import { isPublicBackendUrl, normalizePublicBackendUrl } from "../../security/utils";
+import { memoizeShortLived } from "../../utils";
 import { buildProtectedResourceMetadata } from "../../../mcp/auth";
 
 export const getDiscoveryBackend = (serverUrl?: string): string => {
@@ -8,6 +10,33 @@ export const getDiscoveryBackend = (serverUrl?: string): string => {
         throw new Error("REACT_APP_BACKEND_URL is required.");
     }
     return normalizePublicBackendUrl(configured);
+};
+
+const LISTED_BACKENDS_CACHE_TTL_MS = 60_000;
+
+const fetchListedBackends = memoizeShortLived(
+    LISTED_BACKENDS_CACHE_TTL_MS,
+    (defaultBackend: string) => defaultBackend,
+    async (defaultBackend: string) => {
+        const { Syndications } = await fetchListPublishedSyndicationUrls({}, defaultBackend);
+        return (Syndications?.docs ?? []).flatMap(({ url }) =>
+            url && isPublicBackendUrl(url) ? [normalizePublicBackendUrl(url)] : [],
+        );
+    },
+);
+
+/** Whether a backend is the default one or in the default one's published syndication list. */
+export const isListedBackend = async (serverUrl: string): Promise<boolean> => {
+    const defaultBackend = getDiscoveryBackend();
+    if (serverUrl === defaultBackend) {
+        return true;
+    }
+    try {
+        return (await fetchListedBackends(defaultBackend)).includes(serverUrl);
+    } catch (error) {
+        console.error("The syndication list is unavailable", error);
+        return false;
+    }
 };
 
 export const getIssuerDiscoveryUrl = (
@@ -56,7 +85,7 @@ export const buildAuthGuide = (serverUrl?: string): string => {
         "",
         "Use an OAuth-capable MCP client. Configure the authenticated MCP URL, then ask the client to log in. Follow its browser consent flow with authorization code and PKCE; never paste passwords or bearer tokens into chat.",
         "An unauthenticated request to the authenticated MCP URL returns 401 with WWW-Authenticate pointing to resource metadata. Follow authorization_servers to the selected backend's canonical issuer and endpoints.",
-        "The frontend authorization-server and OpenID discovery URLs redirect to the selected backend; the frontend does not pretend to be that issuer. Resource identifiers and token audiences remain the exact backend-qualified MCP URL.",
+        "The frontend authorization-server and OpenID discovery URLs redirect to the default backend and to backends in its published syndication list, and answer 404 with the metadata address for any other; the frontend does not pretend to be that issuer. Resource identifiers and token audiences remain the exact backend-qualified MCP URL.",
         "Replace serverUrl with another public HTTPS backend when needed. Register and authorize a separate connection for each backend. Do not reuse an authorization grant across unrelated servers.",
         "",
         "## Codex example",

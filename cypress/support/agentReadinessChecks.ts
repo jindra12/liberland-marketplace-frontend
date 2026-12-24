@@ -168,15 +168,34 @@ export const agentReadinessChecks = {
             });
             await handler(missing.req, missing.res);
             assert.equal(missing.res.statusCode, 404);
-            const issuer = createMocks<NextApiRequest, NextApiResponse>({
-                method: "GET",
-                query: { path: ["oauth-authorization-server"], serverUrl: "https://another.example" },
-            });
-            await handler(issuer.req, issuer.res);
-            assert.equal(issuer.res.statusCode, 302);
-            assert.equal(
-                issuer.res._getRedirectUrl(),
-                "https://another.example/.well-known/oauth-authorization-server",
+            const openIssuer = async (serverUrl?: string) => {
+                const issuer = createMocks<NextApiRequest, NextApiResponse>({
+                    method: "GET",
+                    query: { path: ["oauth-authorization-server"], ...(serverUrl && { serverUrl }) },
+                });
+                await handler(issuer.req, issuer.res);
+                return issuer.res;
+            };
+            const metadataPath = "/.well-known/oauth-authorization-server";
+            const own = await openIssuer();
+            assert.equal(own.statusCode, 302, "The default backend needs no list");
+            assert.equal(own._getRedirectUrl(), `${fixture.company.serverURL}${metadataPath}`);
+            await withBackend(
+                async () => {
+                    const listed = await openIssuer("https://another.example");
+                    assert.equal(listed.statusCode, 302);
+                    assert.equal(listed._getRedirectUrl(), `https://another.example${metadataPath}`);
+                    const unlisted = await openIssuer("https://unlisted.example");
+                    assert.equal(unlisted.statusCode, 404);
+                    assert.equal(unlisted.getHeader("Location"), undefined);
+                    const answer: { code: string; metadataUrl: string } = unlisted._getJSONData();
+                    assert.equal(answer.code, "UNLISTED_BACKEND");
+                    assert.equal(answer.metadataUrl, `https://unlisted.example${metadataPath}`);
+                },
+                async (input) => {
+                    assert.equal(new URL(new Request(input).url).origin, fixture.company.serverURL);
+                    return Response.json({ data: { Syndications: { docs: [{ id: "s", url: "https://another.example/" }] } } });
+                },
             );
             const privateSource = createMocks<NextApiRequest, NextApiResponse>({
                 method: "GET",
