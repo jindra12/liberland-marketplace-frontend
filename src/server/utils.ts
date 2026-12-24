@@ -1,3 +1,4 @@
+import { MAX_BACKEND_LIST_LENGTH, MAX_BACKEND_NAME_LENGTH, MAX_BACKEND_TEXT_LENGTH } from "./security/constants";
 import { normalizePublicBackendUrl, publicBackendFetch } from "./security/utils";
 import { BackendNotFoundError } from "./types";
 import type { DetailRouteParams, FetchAdditionalDetailData, GraphQLServerResponse } from "./types";
@@ -15,6 +16,22 @@ export const fetchOptionalDetailData = async <TEntity, TExtra>(
         return undefined;
     }
 };
+
+const NAME_FIELDS = ["id", "name", "slug", "title"];
+
+/** Reads a backend's answer, keeping no more records than were asked for and texts of a usable length. */
+const parseAnswer = <TData>(body: string, requestedRecords?: number): GraphQLServerResponse<TData> =>
+    JSON.parse(body, (key, value: unknown) => {
+        if (Array.isArray(value)) {
+            return value.slice(0, key === "docs" && requestedRecords ? requestedRecords : MAX_BACKEND_LIST_LENGTH);
+        }
+        return typeof value === "string"
+            ? value.slice(0, NAME_FIELDS.includes(key) ? MAX_BACKEND_NAME_LENGTH : MAX_BACKEND_TEXT_LENGTH)
+            : value;
+    });
+
+const getRequestedRecords = (variables: object | undefined): number | undefined =>
+    variables && "limit" in variables && typeof variables.limit === "number" ? variables.limit : undefined;
 
 export const fetchServerQuery = async <TData, TVariables extends object | undefined>(
     query: string,
@@ -39,7 +56,7 @@ export const fetchServerQuery = async <TData, TVariables extends object | undefi
         throw new Error(`GraphQL request failed with status ${response.status}`);
     }
 
-    const payload = (await response.json()) as GraphQLServerResponse<TData>;
+    const payload = parseAnswer<TData>(await response.text(), getRequestedRecords(variables));
     if (payload.errors?.length) {
         // Payload reports a missing or unpublished record as an error with statusCode 404.
         if (payload.errors.every((error) => error.extensions?.statusCode === 404)) {

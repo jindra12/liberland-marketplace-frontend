@@ -46,6 +46,10 @@ describe("public tribe discovery", () => {
         cy.task("tribeSearchSafety").should("equal", true);
     });
 
+    it("keeps a backend's answer within the page that was asked for", () => {
+        cy.task("tribeSearchReplyLimits").should("equal", true);
+    });
+
     it("advertises public GET search and complete collections through home, listing, and tribe metadata", () => {
         cy.task("tribeSearchDiscovery").should("equal", true);
     });

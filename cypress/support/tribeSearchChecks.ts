@@ -128,6 +128,44 @@ export const tribeSearchChecks = {
             fetchMock.mock.restore();
         }
     }),
+    tribeSearchReplyLimits: async () => withPublicDns(async () => {
+        const { fetchTribeSearchResult } = await import("../../src/server/tribeSearch/utils");
+        const { fetchServerQuery } = await import("../../src/server/utils");
+        const repeat = <TItem>(count: number, build: (index: number) => TItem) => Array.from({ length: count }, (_, index) => build(index));
+        const allies = repeat(300, (index) => ({ distance: 1, tribe: { id: `ally-${index}`, name: "Ally ".repeat(1_000), slug: null } }));
+        const requestedAllies: number[] = [];
+        const fetchMock = mock.method(globalThis, "fetch", async (input: string | URL | Request, init?: RequestInit) => {
+            const body = await new Request(input, init).json() as { query: string; variables: { identityIds?: string[] } };
+            switch (body.query) {
+                case ListIdentitiesDocument:
+                    return Response.json({ data: { Identities: { docs: [tribe], hasNextPage: false } } });
+                case TribeNetworkDocument:
+                    return Response.json({ data: { TribeNetwork: allies } });
+                case ListCompaniesByIdentityDocument:
+                    requestedAllies.push(body.variables.identityIds!.length);
+                    return Response.json({ data: { Companies: {
+                        docs: repeat(300, (index) => ({ id: `company-${index}`, name: "Company", description: "x".repeat(200) })),
+                        totalDocs: 300, hasNextPage: true,
+                    } } });
+                default:
+                    return Response.json({ data: { Post: { id: "post", content: "x".repeat(150_000), description: "x".repeat(50_000) } } });
+            }
+        });
+        try {
+            const input: TribeSearchInput = { entity: "companies", tribe: "Liberland", serverUrl: "https://long-lists.example", page: 1, limit: 20 };
+            const { listing, allies: kept } = await fetchTribeSearchResult(input);
+            assert.equal(listing.docs.length, 20, "A page holds the records that were asked for");
+            assert.equal(listing.totalDocs, 300);
+            assert.equal(kept.length, 100);
+            assert.equal(kept[0].name.length, 500);
+            assert.deepEqual(requestedAllies, [101]);
+            const { Post } = await fetchServerQuery<{ Post: { content: string; description: string } }, object>("query Post", { id: "post" }, source);
+            assert.equal(Post.content.length, 100_000);
+            assert.equal(Post.description.length, 50_000, "The longest text the marketplace accepts arrives whole");
+        } finally {
+            fetchMock.mock.restore();
+        }
+    }),
     tribeSearchDiscovery: async () => {
         const { buildIdentityPageMetadata } = await import("../../src/detailMetadata/identity");
         const { SEO_BY_ROUTE } = await import("../../src/shellPage/seo");

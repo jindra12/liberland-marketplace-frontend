@@ -7,6 +7,9 @@ export const MARKET_SEARCH_PARAM = "q";
  */
 export const MARKET_SEARCH_LIMIT = 40;
 
+/** Allied tribes read from one tribe's network; a backend ranks at most 100 tribes together. */
+export const MARKET_MAX_ALLIES = 100;
+
 export const MARKET_SEARCH_QUERY_MAX_LENGTH = 200;
 
 /** Longest description kept per result in server-rendered pages and the JSON API. */

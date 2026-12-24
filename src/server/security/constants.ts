@@ -2,6 +2,10 @@ import type { Options } from "normalize-url";
 
 export const MAX_REQUEST_BYTES = 256 * 1024;
 export const MAX_RESPONSE_BYTES = 2 * 1024 * 1024;
+/** Kept from one backend answer; the marketplace's own limits are 100 records, 100 characters and 50,000 characters. */
+export const MAX_BACKEND_LIST_LENGTH = 1000;
+export const MAX_BACKEND_NAME_LENGTH = 500;
+export const MAX_BACKEND_TEXT_LENGTH = 100_000;
 export const MAX_TOOL_INPUT_ELEMENTS = 2000;
 export const BACKEND_TIMEOUT_MS = 15000;
 export const REQUEST_TIMEOUT_MS = 30000;

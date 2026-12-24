@@ -2,7 +2,7 @@ import type { ActiveTribe } from "../components/tribeContext/types";
 import { isSameServer, isSameTribe, isTribeItem } from "../components/tribeContext/utils";
 import { SITE_URL } from "../siteUrl";
 
-import { MARKET_SEARCH_PARAM, MARKET_SEARCH_TERM_PLACEHOLDER } from "./constants";
+import { MARKET_MAX_ALLIES, MARKET_SEARCH_PARAM, MARKET_SEARCH_TERM_PLACEHOLDER } from "./constants";
 import type { MarketSearchCategoryKey, MarketSearchDoc, MarketSearchSplit, TribeMarket } from "./types";
 
 /** A result's tribes: its own, its company's, and any secondary tribes it is listed under. */
@@ -31,6 +31,7 @@ export const buildTribeMarket = (
     tribe,
     allies: network
         .filter((entry) => entry.distance > 0 && !isSameTribe(tribe, { id: entry.tribe.id, serverURL: tribe.serverURL }))
+        .slice(0, MARKET_MAX_ALLIES)
         .map((entry) => ({
             id: entry.tribe.id,
             name: entry.tribe.name,

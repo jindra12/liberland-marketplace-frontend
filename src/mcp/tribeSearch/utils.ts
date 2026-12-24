@@ -30,7 +30,7 @@ export const findBackendEntitiesByTribe = async (
     const affiliation = input.entity === "companies" ? "identity" : "companyIdentityId";
     // This discovery tool always reads anonymously, so backend access rules restrict it
     // to published records even when the gateway caller can also read private drafts.
-    const result = parseBackendToolResult<TribeListing>(await callBackendTool(serverUrl, undefined, "list_entities", {
+    const reply = parseBackendToolResult<TribeListing>(await callBackendTool(serverUrl, undefined, "list_entities", {
         entity: input.entity,
         page: input.page,
         limit: input.limit,
@@ -39,6 +39,7 @@ export const findBackendEntitiesByTribe = async (
             ...(input.entity === "companies" ? [{ isPrivate: { equals: false } }] : []),
         ] },
     }, signal));
+    const result = { ...reply, docs: reply.docs.slice(0, input.limit) };
     const metadata = buildTribeListingMetadata(input, tribe, serverUrl, result, allies);
     return {
         tribe,
